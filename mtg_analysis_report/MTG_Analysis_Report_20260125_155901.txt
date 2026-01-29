@@ -1,0 +1,90 @@
+================================================================================
+MTG CARD GENERATION ANALYSIS REPORT
+================================================================================
+Generated on: 2026-01-25 15:59:01
+
+------------------------------------------------------------
+DATA SUMMARY
+------------------------------------------------------------
+Raw cards: 2701
+Processed cards: 2701
+Training cards: 2689
+Primary types: Artifact, Creature, Enchantment, Instant, Land, Planeswalker, Sorcery
+Sets included: Aetherdrift, Avatar: The Last Airbender, Duskmourn: House of Horror, Edge of Eternities, Final Fantasy, Foundations, Innistrad Remastered, Lorwyn Eclipsed, Marvel's Spider-Man, Tarkir: Dragonstorm
+
+------------------------------------------------------------
+DISTRIBUTION ANALYSIS
+------------------------------------------------------------
+
+Rarity distribution:
+  common: 942
+  uncommon: 934
+  rare: 610
+  mythic: 203
+
+Primary type distribution:
+  Creature: 1484
+  Land: 262
+  Instant: 262
+  Artifact: 230
+  Sorcery: 229
+  Enchantment: 207
+  Planeswalker: 15
+
+Tag statistics by rarity:
+  common: {'max_tags': np.int64(1), 'avg_tags': np.float64(0.12)}
+  uncommon: {'max_tags': np.int64(1), 'avg_tags': np.float64(0.15)}
+  rare: {'max_tags': np.int64(1), 'avg_tags': np.float64(0.1)}
+  mythic: {'max_tags': np.int64(1), 'avg_tags': np.float64(0.18)}
+
+------------------------------------------------------------
+MODEL TRAINING SUMMARY
+------------------------------------------------------------
+
+Primary model:
+  rarities: 4
+  primary_types: 7
+  total_parameters: 28
+
+Combo model:
+  primaries: 7
+  total_combos: 23
+
+CMC model:
+  cmc_bins: 7
+  rarity_primary_combinations: 24
+
+------------------------------------------------------------
+GENERATED SET SUMMARY
+------------------------------------------------------------
+Total cards generated: 249
+
+Rarity distribution:
+  common: 87
+  uncommon: 86
+  rare: 56
+  mythic: 20
+
+Primary type distribution:
+  Creature: 129
+  Land: 29
+  Sorcery: 27
+  Instant: 24
+  Artifact: 23
+  Enchantment: 16
+  Planeswalker: 1
+Average CMC: 3.16
+Land percentage: 11.6
+
+------------------------------------------------------------
+SET COMPARISON STATISTICS
+------------------------------------------------------------
+
+CMC KS test:
+  statistic: 0.0888
+  p_value: 0.0781
+Primary type TV distance: 0.0491
+Training avg CMC: 3.34
+Generated avg CMC: 3.57
+Training land %: 9.7
+Generated land %: 11.6

@@ -1,0 +1,43 @@
+{
+  "model_type": "power_level_costs",
+  "version": "1.0.0",
+  "created_at": "2026-01-29T21:40:34.914375",
+  "description": "Stat costs for abilities and keywords based on median method",
+  "methodology": "single-keyword/ability baseline with vanilla creature reference",
+  "ability_features": [
+    "eff_bounce",
+    "eff_ramp",
+    "trig_dies",
+    "damage_dealt",
+    "cost_tap_cost",
+    "eff_exile",
+    "eff_destroy",
+    "trig_attack",
+    "life_gained",
+    "cost_mana_cost",
+    "cost_sacrifice_cost"
+  ],
+  "keywords": [
+    "Morph",
+    "Double strike",
+    "Hexproof",
+    "Lifelink",
+    "Flying",
+    "Haste",
+    "Deathtouch",
+    "Flash",
+    "Vigilance",
+    "Menace",
+    "Reach",
+    "Trample",
+    "Defender"
+  ],
+  "num_abilities": 11,
+  "num_keywords": 13,
+  "baseline_cmc_range": [
+    1,
+    8
+  ],
+  "training_rarity": "common",
+  "validation_pending": "uncommon"
+}

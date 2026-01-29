@@ -1,0 +1,40 @@
+{
+  "[python]": {
+    "editor.inlayHints.enabled": "off",
+    "editor.hover.enabled": "off",
+    "editor.parameterHints.enabled": false,
+    "editor.inlineSuggest.enabled": true,
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    }
+  },
+  "[jupyter]": {
+    "editor.inlayHints.enabled": "off",
+    "editor.hover.enabled": "off",
+    "editor.parameterHints.enabled": false,
+    "editor.inlineSuggest.enabled": true,
+    "editor.quickSuggestions": {
+      "comments": "on",
+      "strings": "on",
+      "other": "on"
+    }
+  },
+  "editor.inlayHints.enabled": "off",
+  "editor.hover.enabled": "off",
+  "editor.parameterHints.enabled": false,
+  "editor.inlineSuggest.enabled": true,
+  "editor.suggestOnTriggerCharacters": true,
+  "editor.quickSuggestions": {
+    "comments": "on",
+    "strings": "on",
+    "other": "on"
+  },
+  "editor.codeLens": false,
+  "python.analysis.extraPaths": ["${workspaceFolder}"],
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "notebook.cwd": "${workspaceFolder}",
+  "python.envFile": "${workspaceFolder}/.env"
+  
+}
