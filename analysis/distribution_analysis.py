@@ -647,3 +647,24 @@ def plot_training_data_distributions(training_df: pd.DataFrame,
         'rarity_levels': rarity_levels,
         'cmc_levels': cmc_levels
     }
+
+def plot_power_share_distribution(df
+                                  , save_path: str = None
+                                  , show_plot: bool = True  ):
+    df["power_share"] = df["power"] / df["stats"]
+    colors = ["W", "U", "B", "R", "G"]
+    colors_graph = ["white", "blue", "black", "red", "green"]
+    fig, axs = plt.subplots(2, 3, figsize=(12, 5))
+    for color in colors:
+        subset = df[df[color] == 1]
+        axs_flat = axs.flatten()
+        ax = axs_flat[colors.index(color)]
+        ax.hist(subset["power_share"], bins=30, color=colors_graph[colors.index(color)], edgecolor='black')
+        ax.set_title(f"Distribution of Power Share - {color}")
+    plt.title("Distribution of Power Share")
+    plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path)
+    if show_plot:
+        plt.show()
+    return fig, axs

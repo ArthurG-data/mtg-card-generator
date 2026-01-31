@@ -1,0 +1,8 @@
+{
+  "model_type": "stat_model_enhanced",
+  "version": "1.0.0",
+  "created_at": "2026-01-31T15:59:07.720803",
+  "saved_at": "2026-01-31T15:59:07.747980",
+  "file_path": "models/saved/stat_model_enhanced.pkl",
+  "training_samples": 107
+}

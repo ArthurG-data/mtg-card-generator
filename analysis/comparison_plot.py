@@ -717,4 +717,237 @@ def plot_stats_model_comparison(stats_model: Dict,
         model_mean = model_by_rarity_df[model_by_rarity_df['rarity_name'] == rarity]['mean'].iloc[0] if rarity in model_by_rarity_df['rarity_name'].values else 0
         print(f"  {rarity}: Training={training_mean:.1f}, Model={model_mean:.1f}, Diff={model_mean-training_mean:.1f}")
 
+def validate_stats_model_enhanced(model_results, df):
+    """
+    Validate the enhanced stats model by comparing training data with predictions.
     
+    Args:
+        model_results: Dict containing the fitted model and metadata
+        df: Training dataframe with features
+    
+    Returns:
+        None (displays plots)
+    """
+    import matplotlib.pyplot as plt
+    import numpy as np
+    
+    # Extract model from results
+    model = model_results['model']
+    
+    # Prepare features for prediction
+    X = df[['cmc', 'colored_pips', 'generic_mana', 'W', 'U', 'B', 'R', 'G']].copy()
+    X = X.fillna(0)
+    
+    # Add constant term
+    import statsmodels.api as sm
+    X = sm.add_constant(X, has_constant='add')
+    
+    # Get predictions
+    y_pred = model.predict(X)
+    y_actual = df['stats']
+    
+    # Calculate residuals
+    residuals = y_actual - y_pred
+    
+    # Create figure with subplots
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    
+    # 1. Predicted vs Actual scatter
+    ax1 = axes[0, 0]
+    ax1.scatter(y_pred, y_actual, alpha=0.5, s=20)
+    
+    # Add perfect prediction line
+    min_val = min(y_pred.min(), y_actual.min())
+    max_val = max(y_pred.max(), y_actual.max())
+    ax1.plot([min_val, max_val], [min_val, max_val], 'r--', lw=2, label='Perfect prediction')
+    
+    ax1.set_xlabel('Predicted Stats')
+    ax1.set_ylabel('Actual Stats')
+    ax1.set_title('Predicted vs Actual Stats')
+    ax1.legend()
+    ax1.grid(True, alpha=0.3)
+    
+    # Add R² to plot
+    r_squared = model.rsquared
+    ax1.text(0.05, 0.95, f'R² = {r_squared:.4f}', 
+             transform=ax1.transAxes, verticalalignment='top',
+             bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+    
+    # 2. Residuals vs Predicted
+    ax2 = axes[0, 1]
+    ax2.scatter(y_pred, residuals, alpha=0.5, s=20)
+    ax2.axhline(y=0, color='r', linestyle='--', lw=2)
+    ax2.set_xlabel('Predicted Stats')
+    ax2.set_ylabel('Residuals (Actual - Predicted)')
+    ax2.set_title('Residual Plot')
+    ax2.grid(True, alpha=0.3)
+    
+    # 3. Residuals distribution
+    ax3 = axes[1, 0]
+    ax3.hist(residuals, bins=30, edgecolor='black', alpha=0.7)
+    ax3.axvline(x=0, color='r', linestyle='--', lw=2)
+    ax3.set_xlabel('Residuals')
+    ax3.set_ylabel('Frequency')
+    ax3.set_title(f'Residual Distribution (μ={residuals.mean():.2f}, σ={residuals.std():.2f})')
+    ax3.grid(True, alpha=0.3)
+    
+    # 4. Predicted vs Actual by CMC
+    ax4 = axes[1, 1]
+    
+    # Group by CMC and calculate means
+    cmc_groups = df.groupby('cmc').apply(
+        lambda g: pd.Series({
+            'actual_mean': g['stats'].mean(),
+            'predicted_mean': y_pred[g.index].mean(),
+            'count': len(g)
+        })
+    ).reset_index()
+    
+    cmc_values = cmc_groups['cmc']
+    ax4.plot(cmc_values, cmc_groups['actual_mean'], 'o-', label='Actual (mean)', linewidth=2)
+    ax4.plot(cmc_values, cmc_groups['predicted_mean'], 's-', label='Predicted (mean)', linewidth=2)
+    
+    ax4.set_xlabel('CMC')
+    ax4.set_ylabel('Mean Stats')
+    ax4.set_title('Stats by CMC: Actual vs Predicted')
+    ax4.legend()
+    ax4.grid(True, alpha=0.3)
+    
+    plt.tight_layout()
+    plt.show()
+    
+    # Print summary statistics
+    print("\n" + "="*60)
+    print("MODEL VALIDATION SUMMARY")
+    print("="*60)
+    print(f"R² Score: {r_squared:.4f}")
+    print(f"Adjusted R²: {model.rsquared_adj:.4f}")
+    print(f"Mean Absolute Error (MAE): {np.abs(residuals).mean():.4f}")
+    print(f"Root Mean Squared Error (RMSE): {np.sqrt((residuals**2).mean()):.4f}")
+    print(f"Mean Residual: {residuals.mean():.4f}")
+    print(f"Std Residual: {residuals.std():.4f}")
+    print(f"\nNumber of observations: {len(df)}")
+    print(f"Number of parameters: {len(model.params)}")
+    print("="*60)
+    
+    return {
+        'predictions': y_pred,
+        'residuals': residuals,
+        'r_squared': r_squared,
+        'mae': np.abs(residuals).mean(),
+        'rmse': np.sqrt((residuals**2).mean())
+    }
+    
+def plot_comparison_histograms_ratio_color(power_share_config
+                                           , df_train
+                                           , n_samples=10000
+                                           , bins=12
+                                           , save_path=None
+                                           , show_plot=True) -> pd.DataFrame:
+    """
+    Compare fitted power share distributions with training data.
+    
+    Args:
+        power_share_config: Fitted configuration from fit_power_share_models()
+        df_train: Training dataframe with 'color' and 'power_share' columns
+        n_samples: Number of samples to generate per color (default: 10000)
+        bins: Number of histogram bins (default: 12)
+        save_path: Optional path to save the plot image
+        show_plot: Whether to display the plot (default: True)
+    """
+    import matplotlib.pyplot as plt
+    import numpy as np
+    import pandas as pd
+    
+    # Prepare training data if needed
+    if "color" not in df_train.columns and "color_identities" in df_train.columns:
+        df_train = df_train.copy()
+        df_train["color"] = df_train["color_identities"].str[0]
+    
+    if "power_share" not in df_train.columns and "power" in df_train.columns and "stats" in df_train.columns:
+        df_train = df_train.copy()
+        df_train["power_share"] = df_train["power"] / df_train["stats"]
+    
+    # Generate synthetic samples
+    sampled_rows = []
+    for color in power_share_config.keys():
+        samples = sample_power_share(color, power_share_config, n=n_samples)
+        sampled_rows.extend([{"color": color, "power_share": x} for x in samples])
+    
+    df_synth = pd.DataFrame(sampled_rows)
+    
+    # Print summary statistics
+    def summarize(df):
+        return df.groupby("color")["power_share"].agg(["count", "mean", "median", "std", "min", "max"])
+    
+    train_summary = summarize(df_train)
+    synth_summary = summarize(df_synth)
+    
+    print("TRAINING DATA:")
+    print(train_summary)
+    print("\nSYNTHETIC SAMPLES:")
+    print(synth_summary)
+    print("\nDIFFERENCE (Synth - Train):")
+    print(synth_summary[["mean", "median", "std", "min", "max"]] - train_summary[["mean", "median", "std", "min", "max"]])
+    print()
+    
+    # Create visualization
+    colors = ["W", "U", "B", "R", "G"]
+    available_colors = [c for c in colors if c in power_share_config]
+    
+    n_colors = len(available_colors)
+    n_cols = 3
+    n_rows = (n_colors + n_cols - 1) // n_cols  # Ceiling division
+    
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=(5 * n_cols, 3.5 * n_rows))
+    axes = axes.flatten() if n_colors > 1 else [axes]
+    
+    for idx, color in enumerate(available_colors):
+        ax = axes[idx]
+        
+        # Get data for this color
+        t = df_train.loc[df_train["color"] == color, "power_share"].dropna().values
+        s = df_synth.loc[df_synth["color"] == color, "power_share"].dropna().values
+        
+        if len(t) == 0 or len(s) == 0:
+            ax.text(0.5, 0.5, f"No data for {color}", 
+                   ha='center', va='center', transform=ax.transAxes)
+            ax.set_title(f"Color: {color}")
+            continue
+        
+        # Use the SAME bin edges for both (important for comparison)
+        lo = min(t.min(), s.min())
+        hi = max(t.max(), s.max())
+        edges = np.linspace(lo, hi, bins + 1)
+        
+        # Plot histograms
+        ax.hist(t, bins=edges, density=True, alpha=0.6, label="Training", color='blue', edgecolor='black')
+        ax.hist(s, bins=edges, density=True, alpha=0.6, label="Sampled", color='orange', edgecolor='black')
+        
+        # Add statistics
+        ax.axvline(t.mean(), color='blue', linestyle='--', linewidth=2, alpha=0.8, label=f'Train μ={t.mean():.3f}')
+        ax.axvline(s.mean(), color='orange', linestyle='--', linewidth=2, alpha=0.8, label=f'Synth μ={s.mean():.3f}')
+        
+        # Labels and formatting
+        ax.set_title(f"Power Share: {color} ({power_share_config[color]['type']})", fontweight='bold')
+        ax.set_xlabel("Power Share (P/Stats)")
+        ax.set_ylabel("Density")
+        ax.legend(fontsize=8, loc='best')
+        ax.grid(True, alpha=0.3)
+        
+        # Add sample count
+        ax.text(0.02, 0.98, f"n_train={len(t)}\nn_synth={len(s)}", 
+               transform=ax.transAxes, fontsize=8, verticalalignment='top',
+               bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.3))
+    
+    # Hide unused subplots
+    for idx in range(n_colors, len(axes)):
+        axes[idx].axis('off')
+    
+    plt.tight_layout()
+    if save_path:
+        plt.savefig(save_path, dpi=300)
+    if show_plot:
+        plt.show()
+    
+    return fig, axes

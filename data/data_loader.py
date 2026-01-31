@@ -46,6 +46,7 @@ def get_last_sets_creatures_stats_keywords_raw(x:int) -> pd.DataFrame:
 
 
 def get_last_sets_creatures_stats_keywords_raw(x:int
+                                               , remove_duplicates: bool = False
                                             , last_bin:int=7) -> pd.DataFrame:
     from data.card_select_queries import query_select_last_N_sets_creatures_stats_keywords
     from utils.constants import IRRELEVANT_KEYWORDS
@@ -62,7 +63,8 @@ def get_last_sets_creatures_stats_keywords_raw(x:int
             rows = cur.fetchall()
 
     card_df = pd.DataFrame(rows, columns=[desc[0] for desc in cur.description])
-
+    if remove_duplicates:
+            card_df = card_df.sort_values('released_at', ascending=False).drop_duplicates(subset=['card_name'])
     allowed_rarities = ['common', 'uncommon', 'rare', 'mythic']
     card_df = card_df[card_df['rarity_name'].isin(allowed_rarities)]
     card_df= card_df[card_df["cmc"] > 0]
