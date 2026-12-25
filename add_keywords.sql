@@ -24,17 +24,23 @@ BEGIN
     IF v_card_id IS NULL THEN
         RAISE EXCEPTION 'Card version not found for %, %', p_set_name, p_collector_number;
     END IF;
-    
+    IF p_keywords IS NULL OR btrim(p_keywords) = '' THEN
+        RETURN;
+    END IF;
+
     DELETE FROM card_catalog.card_keyword
     WHERE unique_card_id = v_card_id;
 
-    FOR v_keyword IN SELECT unnest(v_keywords) AS kw_name
+    FOR v_keyword IN SELECT btrim(kw_name) FROM unnest(v_keywords) AS kw_name
     LOOP
+        IF v_keyword IS NULL OR v_keyword = '' THEN
+            CONTINUE;
+        END IF;
 
         SELECT keyword_id, first_added
         FROM card_catalog.keywords_ref
         WHERE keyword_name = v_keyword
-        INTO v_keyword_id,  v_current_date;
+        INTO v_keyword_id, v_current_date;
 
         IF v_keyword_id IS NULL THEN
             INSERT INTO card_catalog.keywords_ref (keyword_name, first_added)

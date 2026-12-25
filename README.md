@@ -1,80 +1,54 @@
-# MTG Card Generator 🎴
+# MTG Card Generator
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**AI-powered Magic: The Gathering creature card generator using statistical models trained on recent sets.**
+**Statistical Magic: The Gathering set and creature stat generator trained on historical MTG set distributions.**
 
-Analyzes power/toughness distributions, keyword costs, and ability values to create balanced cards across all rarities and mana costs.
+Currently implemented as a **Phase 1 Proof-of-Concept** that samples validated MTG sets (rarity, primary type, type tags, mana value/CMC, color, and integer creature Power/Toughness) completely offline from bundled training datasets or directly from PostgreSQL.
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
-- [Features](#features)
+- [Current Capabilities (Phase 1 POC)](#current-capabilities-phase-1-poc)
 - [Installation](#installation)
+- [Quick Start (Offline POC)](#quick-start-offline-poc)
 - [Project Structure](#project-structure)
-- [Usage](#usage)
-- [Methodology](#methodology)
+- [Python API Usage](#python-api-usage)
 - [Models](#models)
-- [Analysis Notebooks](#analysis-notebooks)
-- [Contributing](#contributing)
+- [Running Tests](#running-tests)
+- [Roadmap](#roadmap)
 - [License](#license)
 
 ---
 
-## 🎯 Overview
+## Overview
 
-This project applies statistical analysis and machine learning to understand the "economics" of Magic: The Gathering card design. By analyzing thousands of creature cards from recent sets, we build models that can:
+This project models Magic: The Gathering set composition and creature statlines empirically from historical sets:
 
-1. **Predict balanced Power/Toughness** for any combination of CMC, rarity, and color
-2. **Quantify keyword costs** - how many stat points does Flying cost? Trample? Deathtouch?
-3. **Value abilities** - what's the stat cost of an ETB draw effect vs. a dies trigger?
-4. **Generate complete card sets** with realistic rarity distributions and power levels
-
-The core insight is that MTG designers follow consistent "budgeting" rules:
-
-```
-Stat Budget = Baseline(CMC, Rarity) - Keyword_Costs - Ability_Costs + Drawback_Bonuses
-```
+1. **Set Composition**: Dirichlet-smoothed categorical models for `P(primary_type | rarity)`, `P(type_tags | primary_type, rarity)`, and `P(CMC | rarity, primary_type)` with an empirical `6+` tail distribution.
+2. **Creature Statlines**: Empirical Bayes CMC-marginal Dirichlet model for `P(Power + Toughness | rarity, CMC)` paired with color-specific power-share distributions to produce valid integer `P/T` pairs (`power >= 0`, `toughness >= 1`).
+3. **Validation & Reporting**: Automated domain validation (`generation/validators.py`) and distribution comparison reports (`pipelines/MTGCardAnalysisReport.py`).
 
 ---
 
-## ✨ Features
+## Current Capabilities (Phase 1 POC)
 
-### 🔬 Statistical Analysis
-- **Vanilla baseline calculation** - Pure creatures with no abilities as reference points
-- **Median-based cost estimation** - Robust to outliers, interpretable as P+T points
-- **Multi-keyword additivity testing** - Validates that keyword costs sum linearly
-- **CMC binning** - Groups mana costs (0, 1, 2, 3, 4, 5, 6, 7+) for analysis
-
-### 🏷️ Keyword Cost Model
-Estimates stat costs for common keywords:
-- **Flying** - ~1.0 stat point cost
-- **Vigilance** - ~0.5 stat point cost  
-- **Trample** - ~0.0 stat point cost (often on already-large creatures)
-- **Defender** - Negative cost (adds stats as compensation)
-- And 15+ more keywords...
-
-### 🎭 Ability Classification
-Regex-based extraction of:
-- **Effects**: Card draw, removal, bounce, ramp, tokens, lifegain, etc.
-- **Triggers**: ETB, dies, attack, damage dealt, upkeep, end step
-- **Costs**: Tap, mana, sacrifice, discard, life payment
-
-### 🎲 Card Generation Pipeline
-- Sample complete sets with proper rarity distribution
-- Generate creature stats based on trained models
-- Validate generated cards against baseline distributions
+- **Offline-first execution**: Runs end-to-end with zero database setup using the deduplicated training snapshots bundled in `models/saved/`.
+- **Optional PostgreSQL training**: Connects to a local Scryfall-backed Postgres database via `.env` when retraining on fresh sets.
+- **Set + Stat generation**: `sample_set_with_stats()` generates complete sets with `rarity_name`, `primary_type`, `type_tags`, `combo_key`, `cmc_bin`, `cmc`, `color`, `stats`, `power`, and `toughness`.
+- **Domain validation**: `validate_generated_set()` enforces rarity counts, zero CMC for lands, rarity tag caps, and integer creature `P/T` invariants.
+- **Modern + legacy MTG text extractors**: `utils/feature_extraction_utils.py` parses multi-symbol Ward/Cycling costs, strips reminder text, and detects both post-Bloomburrow (`"enters"`) and legacy (`"enters the battlefield"`) triggers plus English number words (`"draw a/two cards"`, `"create a/two ... tokens"`).
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 - Python 3.11+
-- PostgreSQL database with MTG card data (via Scryfall import)
+- *(Optional)* PostgreSQL database with Scryfall card data (only required if loading new sets from DB)
 
 ### Setup
 
@@ -83,333 +57,202 @@ Regex-based extraction of:
 git clone https://github.com/ArthurG-data/mtg-card-generator.git
 cd mtg-card-generator
 
-# Create virtual environment
+# Create and activate a virtual environment
 python -m venv .venv
-
-# Activate (Windows)
-.venv\Scripts\activate
-# Activate (Linux/Mac)
-source .venv/bin/activate
+source .venv/bin/activate  # Linux/Mac
+# .venv\Scripts\activate   # Windows
 
 # Install dependencies
 pip install -r requirements.txt
 
-# Configure database connection
+# Optional: configure PostgreSQL credentials for DB-backed training
 cp .env.example .env
-chmod 600 .env
-```
-
-Set the five database values in the ignored `.env` file before starting Jupyter
-from the repository root. Use a read-only account with access to the card data.
-Keep its password out of notebooks and saved outputs. Environment variables
-take precedence over `.env`. Restart the kernel after changing the file.
-
-### Dependencies
-
-```txt
-pandas>=2.0.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-scikit-learn>=1.3.0
-psycopg2-binary>=2.9.0
-python-dotenv>=1.0.0
+# Edit .env with your PostgreSQL credentials
 ```
 
 ---
 
-## 📁 Project Structure
+## Quick Start (Offline POC)
 
+Generate a validated 249-card set completely offline:
+
+```bash
+python scripts/run_poc.py --seed 42 --size 249
 ```
+
+Export generated cards to CSV:
+
+```bash
+python scripts/run_poc.py --seed 42 --size 249 --output generated_set.csv
+```
+
+Refit all Phase 1 models from the bundled offline datasets and run a fresh generation:
+
+```bash
+python scripts/run_poc.py --refit --seed 42 --size 249
+```
+
+Generate the full distribution comparison plots and text report offline:
+
+```bash
+python scripts/run_poc.py --seed 42 --size 249 --run-report --report-dir poc_report
+```
+
+---
+
+## Project Structure
+
+```text
 mtg-card-generator/
-├── analysis/                    # Visualization and analysis tools
-│   ├── comparison_plot.py       # Model vs actual comparison charts
-│   └── distribution_analysis.py # Stat distribution visualizations
+├── analysis/                      # Distribution and comparison visualizations
+│   ├── comparison_plot.py         # Training vs generated comparison charts
+│   └── distribution_analysis.py   # Set & CMC distribution plots
 │
-├── data/                        # Data access layer
-│   ├── database.py              # PostgreSQL connection handling
-│   ├── data_loader.py           # Query functions for card data
-│   └── card_select_queries.py   # SQL query definitions
+├── data/                          # Data access layer
+│   ├── database.py                # PostgreSQL connection handling (.env)
+│   ├── data_loader.py             # DB queries, creature cleaning, offline loader
+│   └── card_select_queries.py     # SQL queries
 │
-├── generation/                  # Card generation pipeline
-│   ├── set_generator.py         # Full set generation with rarity
-│   ├── card_sampler.py          # Individual card sampling
-│   ├── stats_sampler.py         # Power/Toughness sampling
-│   └── validators.py            # Generated card validation
+├── generation/                    # Card & set generation pipeline
+│   ├── set_generator.py           # sample_set, sample_set_with_cmc, sample_set_with_stats
+│   ├── card_sampler.py            # Primary/combo/mythic sampling helpers
+│   ├── stats_sampler.py           # Deterministic baselines, stat sampling, P/T split
+│   ├── power_share_sampler.py     # Color-conditioned power share sampling
+│   └── validators.py              # Set & card invariant validation
 │
-├── models/                      # Statistical models
-│   ├── stats_model.py           # P+T distribution model
-│   ├── cmc_model.py             # Mana cost distribution
-│   ├── rarity_model.py          # Rarity distribution modeling
-│   ├── type_model.py            # Card type modeling
-│   ├── keywords_models.py       # Keyword probability models
-│   ├── model_utils.py           # Save/load utilities
-│   └── saved/                   # Serialized model files
+├── models/                        # Probabilistic models & persistence
+│   ├── type_model.py              # Primary type & tag combo Dirichlet models
+│   ├── cmc_model.py               # CMC bin + empirical tail model
+│   ├── rarity_model.py            # Set rarity slot calculator
+│   ├── stats_model.py             # Empirical Bayes P+T model, OLS & PowerShareSampler
+│   ├── model_utils.py             # Schema-validated pickle/JSON save & load
+│   └── saved/                     # Serialized Phase 1 models & cost lookups
 │
-├── mtg_dataclasses/             # Data structures
-│   ├── card_models.py           # Card dataclass definitions
-│   └── set_requests.py          # Set generation parameters
+├── mtg_dataclasses/               # Typed card/set containers
+│   ├── card_models.py             # GeneratedCard dataclass
+│   └── set_requests.py            # Set generation request schema
 │
-├── notebooks/                   # Jupyter notebooks
-│   └── mtg_power_level_analysis.ipynb  # Main analysis notebook
+├── notebooks/                     # Exploratory analysis notebooks
+│   └── mtg_power_level_stats.ipynb
 │
-├── pipelines/                   # End-to-end workflows
-│   └── MTGCardAnalysisReport.py # Full analysis pipeline
+├── pipelines/                     # End-to-end analysis workflow
+│   └── MTGCardAnalysisReport.py   # Offline or DB-backed report generator
 │
-├── utils/                       # Utility functions
-│   ├── card_preprocessing.py    # Data cleaning and prep
-│   ├── constants.py             # Global constants
-│   ├── data_pipeline.py         # ETL utilities
-│   └── feature_extraction_utils.py  # Keyword/ability parsing
+├── scripts/                       # CLI entry points
+│   └── run_poc.py                 # Phase 1 offline POC runner
 │
-├── .env.example                 # Environment template
-├── .gitignore
+├── tests/                         # Pytest test suite
+│   ├── test_extractors.py
+│   ├── test_preprocessing_and_models.py
+│   └── test_generation_and_poc.py
+│
+├── utils/                         # Preprocessing, constants & regex extractors
+│   ├── card_preprocessing.py
+│   ├── constants.py
+│   ├── data_pipeline.py
+│   ├── feature_extraction_utils.py
+│   └── test_processing.py         # Backward-compatible re-exports
+│
+├── .env.example
+├── pytest.ini
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-## 💻 Usage
+## Python API Usage
 
-### Quick Start: Load Pre-trained Models
+### Generate and Validate a Complete Set (with Creature P/T)
 
 ```python
+import numpy as np
+
+from generation.set_generator import sample_set_with_stats
+from generation.validators import validate_generated_set
 from models.model_utils import load_model_from_disk
-import pickle
-from pathlib import Path
+from models.rarity_model import RarityModel
+from utils.constants import MAX_TAGS_BY_RARITY
 
-# Load the power level cost model
-with open('models/saved/power_level_costs_v1.0.0.pkl', 'rb') as f:
-    cost_model = pickle.load(f)
+primary_model = load_model_from_disk("primary_model", "1")
+combo_models = load_model_from_disk("combo_model", "1")
+cmc_model = load_model_from_disk("cmc_model", "1")
+stats_model = load_model_from_disk("stat_model", "1")
+power_share = load_model_from_disk("power_share_model", "1", validate=False)
 
-# Access keyword costs
-print(cost_model['keyword_cost_lookup'])
-# {'Flying': 1.0, 'Vigilance': 0.5, 'Defender': -1.0, ...}
-
-# Access ability costs
-print(cost_model['ability_cost_lookup'])
-# {'trig_etb': 0.8, 'eff_bounce': 1.2, 'cards_drawn': 0.5, ...}
-
-# Get vanilla baseline by CMC
-print(cost_model['baseline_by_cmc'])
-# {1: 3.0, 2: 4.0, 3: 5.0, 4: 6.0, 5: 7.0, 6: 8.0, 7: 9.0}
-```
-
-### Predict Stats for a Card Design
-
-```python
-def predict_stats(cmc, keywords, abilities, cost_model):
-    """Calculate expected P+T for a card design."""
-    baseline = cost_model['baseline_by_cmc'].get(cmc, 9.0)
-    
-    kw_cost = sum(cost_model['keyword_cost_lookup'].get(kw, 0) 
-                  for kw in keywords)
-    
-    ab_cost = sum(cost_model['ability_cost_lookup'].get(ab, 0) 
-                  for ab in abilities)
-    
-    return max(0, baseline - kw_cost - ab_cost)
-
-# Example: 3-mana creature with Flying and ETB draw
-stats = predict_stats(
-    cmc=3,
-    keywords=['Flying'],
-    abilities=['trig_etb', 'cards_drawn'],
-    cost_model=cost_model
-)
-print(f"Expected P+T: {stats}")  # ~3.0-3.5
-```
-
-### Train Models from Scratch
-
-```python
-from data.data_loader import get_last_sets_creatures_stats_keywords_raw
-from models.stats_model import fit_stats_model
-from models.model_utils import save_model_to_disk
-
-# Load creature data from last 20 sets
-creature_df = get_last_sets_creatures_stats_keywords_raw(20)
-
-# Fit the stats distribution model
-model = fit_stats_model(creature_df, alpha_strength=10.0)
-
-# Save for later use
-save_model_to_disk(
-    model,
-    model_type="stat_model",
-    version="1.0.0",
-    training_df=creature_df,
-    file_path="models/saved/stat_model.pkl"
-)
-```
-
-### Generate a Complete Set
-
-```python
-from generation.set_generator import sample_set_with_cmc
-
-# Define set structure
-rarity_counts = {
-    "common": 101,
-    "uncommon": 80,
-    "rare": 53,
-    "mythic": 15
-}
-
-# Generate cards
-generated_set = sample_set_with_cmc(
+rarity_counts = RarityModel().calculate_rarity_counts(249)
+generated_set = sample_set_with_stats(
     rarity_counts=rarity_counts,
     primary_model=primary_model,
     combo_models=combo_models,
     cmc_model=cmc_model,
-    set_name="MY_CUSTOM_SET"
+    stats_model=stats_model,
+    power_share_config=power_share,
+    set_name="MY_CUSTOM_SET",
+    rng=np.random.default_rng(42),
 )
 
-print(generated_set.head())
+validation = validate_generated_set(
+    generated_set,
+    expected_rarity_counts=rarity_counts,
+    max_tags_by_rarity=MAX_TAGS_BY_RARITY,
+)
+assert validation.is_valid
+print(generated_set[["rarity_name", "primary_type", "color", "cmc", "power", "toughness"]].head())
 ```
 
----
-
-## 📊 Methodology
-
-### 1. Vanilla Baseline Establishment
-
-We identify "vanilla" creatures - those with no keywords and no text abilities - as the baseline for each CMC:
-
-| CMC | Median P+T (Common) |
-|-----|---------------------|
-| 1   | 3.0                 |
-| 2   | 4.0                 |
-| 3   | 5.0                 |
-| 4   | 6.0                 |
-| 5   | 7.0                 |
-| 6   | 8.0                 |
-| 7+  | 9.0                 |
-
-### 2. Keyword Cost Calculation
-
-For each keyword, we:
-1. Filter to cards with **exactly one keyword** (no confounding)
-2. Filter to cards with **no text abilities**
-3. Calculate: `stat_cost = baseline_vanilla - actual_stats`
-4. Take the **median** across all qualifying cards
-
-This gives interpretable costs: "Flying costs ~1 stat point at common"
-
-### 3. Multi-Keyword Validation
-
-We validate the additive model on cards with 2+ keywords:
-- **Predicted cost** = sum of individual keyword costs
-- **Actual cost** = baseline - actual stats
-- Test correlation between predicted and actual
-
-### 4. Ability Classification
-
-Regex patterns extract ability types:
+### Generate Set Skeleton Only (CMC without Creature Stats)
 
 ```python
-ABILITY_CATEGORIES = {
-    'card_draw': ['draw', 'draws'],
-    'bounce': ['return.*hand', 'to its owner'],
-    'destroy': ['destroy'],
-    'exile': ['exile'],
-    # ... 20+ more categories
-}
+import numpy as np
+from generation.set_generator import sample_set_with_cmc
 
-TRIGGER_TYPES = {
-    'etb': r'when .* enters the battlefield',
-    'dies': r'when .* dies',
-    'attack': r'whenever .* attacks',
-    # ... more triggers
-}
+rarity_counts = {"common": 101, "uncommon": 80, "rare": 53, "mythic": 15}
+skeleton = sample_set_with_cmc(
+    rarity_counts=rarity_counts,
+    primary_model=primary_model,
+    combo_models=combo_models,
+    cmc_model=cmc_model,
+    set_name="MY_CUSTOM_SET",
+    rng=np.random.default_rng(42),
+)
 ```
 
 ---
 
-## 🧠 Models
+## Models
 
-### Stats Model (`stats_model.py`)
-- **Type**: Dirichlet-smoothed probability distribution
-- **Input**: Rarity, CMC bin
-- **Output**: P(Stats | Rarity, CMC)
-- **Smoothing**: α = 10.0 (prevents zero probabilities)
-
-### Power Level Cost Model (`power_level_costs_v1.0.0.pkl`)
-- **Keyword costs**: Median stat cost for 15+ keywords
-- **Ability costs**: Median stat cost for 17 ability features
-- **Baseline lookup**: Vanilla P+T by CMC
-- **Training data**: Common rarity, 50 sets
-
-### CMC Model (`cmc_model.py`)
-- **Type**: Empirical distribution
-- **Output**: P(CMC | Rarity, Primary Type)
+| Artifact (`models/saved/`) | Model Type | Description |
+|---|---|---|
+| `primary_model_v1.pkl` | `primary_model` | Dirichlet-smoothed `P(primary_type \| rarity)` + deduplicated training snapshot (`n=3,110`) |
+| `combo_model_v1.pkl` | `combo_model` | Dirichlet-smoothed `P(type_tags \| primary_type, rarity)` with rarity tag caps enforced |
+| `cmc_model_v1.pkl` | `cmc_model` | `P(cmc_bin \| rarity, primary_type)` + empirical `6+` CMC tail distribution |
+| `stat_model_v1.pkl` | `stat_model` | Empirical Bayes CMC-marginal `P(P+T \| rarity, cmc_bin)` + creature snapshot (`n=2,313`) |
+| `power_share_model_v1.pkl` | `power_share_model` | Color-conditioned picklable `PowerShareSampler` distributions (W/U/B/R/G) |
+| `power_level_costs_v1.0.0.pkl` | Experimental | Exploratory keyword/ability cost lookup from `notebooks/mtg_power_level_stats.ipynb` |
 
 ---
 
-## 📓 Analysis Notebooks
-
-### `notebooks/mtg_power_level_analysis.ipynb`
-
-The main analysis notebook containing:
-- Data loading and preprocessing
-- Vanilla baseline calculation
-- Keyword cost estimation with validation
-- Ability classification and costing
-- Visualization of cost distributions
-- Model saving and loading
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Areas for improvement:
-
-1. **More ability patterns** - Expand regex coverage
-2. **Non-creature support** - Extend to instants, sorceries, enchantments
-3. **Color-specific analysis** - Keyword costs may vary by color
-4. **Rarity scaling** - How do costs change at uncommon/rare/mythic?
-5. **Set-specific trends** - Power creep analysis over time
-
-### Development Setup
+## Running Tests
 
 ```bash
-# Fork and clone
-git clone https://github.com/YOUR_USERNAME/mtg-card-generator.git
-cd mtg-card-generator
-
-# Create branch
-git checkout -b feature/my-improvement
-
-# Make changes and test
-python -m pytest tests/
-
-# Submit PR
-git push origin feature/my-improvement
+pytest -v
 ```
 
 ---
 
-## 📜 License
+## Roadmap
+
+- **Phase 1 (Complete):** Data deduplication, fixed extractors, schema-validated models, Empirical Bayes stat smoothing, empirical CMC tail, end-to-end offline POC generator, validator, and test suite.
+- **Phase 2 (Planned):** Wire color-pie-aware keyword & ability sampling with stat-budget tradeoffs into `sample_set_with_stats` and re-estimate keyword/ability costs using the fixed extractors.
+- **Phase 3 (Planned):** Colored mana cost synthesis (`{1}{W}{W}`), rules text templating/generation, and card name/art integration.
+
+---
+
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ### Disclaimer
 
-This project is unofficial and is not affiliated with or endorsed by Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC.
-
-Card data is sourced from [Scryfall](https://scryfall.com/), used in accordance with their terms of service.
-
----
-
-## 🙏 Acknowledgments
-
-- [Scryfall](https://scryfall.com/) for comprehensive MTG card data
-- The MTG community for design analysis inspiration
-- [Frank Karsten](https://twitter.com/karaborhaven) and other analysts for mana/stat analysis frameworks
-
----
-
-<p align="center">
-  <i>May your topdecks be favorable and your mana curves smooth. 🎴</i>
-</p>
+This project is unofficial and is not affiliated with or endorsed by Wizards of the Coast. Magic: The Gathering is a trademark of Wizards of the Coast LLC. Card data is sourced from [Scryfall](https://scryfall.com/).

@@ -1,113 +1,208 @@
-import pandas as pd
+from typing import Optional
 import numpy as np
+import pandas as pd
+
 
 def sample_set(
     n_cards: int,
-    rarity_counts: dict,          # e.g. {"common": 101, "uncommon": 80, "rare": 53, "mythic": 15}
-    primary_model: dict,          # output of fit_primary_model(...)
-    combo_models: dict, 
-       # output of fit_combo_model(...)
+    rarity_counts: dict,
+    primary_model: dict,
+    combo_models: dict,
     set_name: str = "GENERATED_SET",
-    rng=None
+    rng=None,
 ) -> pd.DataFrame:
     rng = rng or np.random.default_rng()
 
-    # Sanity: rarity counts should sum to n_cards
     if sum(rarity_counts.values()) != n_cards:
         raise ValueError(f"rarity_counts sums to {sum(rarity_counts.values())}, expected {n_cards}")
 
     rows = []
+    primaries = primary_model["primaries"]
     for rarity, n in rarity_counts.items():
         for _ in range(n):
-            # sample primary
-            primaries = primary_model["primaries"]
             probs = primary_model["posterior_mean"].loc[rarity, primaries].values
-            primary = rng.choice(primaries, p=probs)
+            primary = str(rng.choice(primaries, p=probs))
 
-            # sample tags via combo model (spells will naturally map to 'none' if you set allowed combos)
             combos = combo_models["combos_by_primary"].get(primary, ["none"])
             combo_probs = combo_models["combo_post"][primary].loc[rarity, combos].values
-            combo = rng.choice(combos, p=combo_probs)
+            combo = str(rng.choice(combos, p=combo_probs))
 
             tags = [] if combo == "none" else combo.split("+")
 
-            rows.append({
-                "set_name": set_name,
-                "rarity_name": rarity,
-                "primary_type": primary,
-                "type_tags": tags,
-                "combo_key": combo
-            })
+            rows.append(
+                {
+                    "set_name": set_name,
+                    "rarity_name": rarity,
+                    "primary_type": primary,
+                    "type_tags": tags,
+                    "combo_key": combo,
+                }
+            )
 
     return pd.DataFrame(rows)
+
+
+def _sample_tail_cmc(cmc_model: dict, tail_floor: int, max_cmc: int, rng: np.random.Generator) -> int:
+    """Sample CMC for the open-ended tail bin ('6+') from empirical frequencies when available."""
+    if "tail_cmc_values" in cmc_model and "tail_cmc_probs" in cmc_model:
+        vals = np.asarray(cmc_model["tail_cmc_values"], dtype=int)
+        probs = np.asarray(cmc_model["tail_cmc_probs"], dtype=float)
+        if len(vals) > 0 and probs.sum() > 0:
+            probs = probs / probs.sum()
+            return int(rng.choice(vals, p=probs))
+    return int(rng.integers(tail_floor, max(tail_floor, max_cmc) + 1))
+
 
 def sample_set_with_cmc(
     rarity_counts: dict[str, int],
     primary_model: dict,
     combo_models: dict,
     cmc_model: dict,
-    mythic_ramp_weight: dict,
+    mythic_ramp_weight: Optional[dict] = None,
     set_name: str = "GENERATED_SET",
     rng=None,
-    max_cmc: int = 10,  # cap for sampling from 6+
-):
-    from generation.card_sampler import sample_mythic_cmc_ramp
-    rng = rng or np.random.default_rng()
+    max_cmc: int = 10,
+) -> pd.DataFrame:
+    """
+    Generate a set skeleton with rarity, primary_type, type_tags, combo_key, cmc_bin, and cmc.
 
+    Note: mythic_ramp_weight defaults to None because cmc_model is already rarity-conditioned.
+    Pass a weight dict explicitly only if you intentionally want to override mythic CMC weights.
+    """
+    from generation.card_sampler import sample_mythic_cmc_ramp
+
+    rng = rng or np.random.default_rng()
     bin_labels = cmc_model["cmc_labels"]
     primaries = primary_model["primaries"]
+    tail_label = next((b for b in bin_labels if "+" in str(b)), None)
+    tail_floor = int(str(tail_label).replace("+", "")) if tail_label else 6
 
     rows = []
     for rarity, n in rarity_counts.items():
         for _ in range(n):
-            # 1) sample primary
             p_primary = primary_model["posterior_mean"].loc[rarity, primaries].values
-            primary = rng.choice(primaries, p=p_primary)
-            
-            # 2) sample combo -> tags
+            primary = str(rng.choice(primaries, p=p_primary))
+
             combos = combo_models["combos_by_primary"].get(primary, ["none"])
             p_combo = combo_models["combo_post"][primary].loc[rarity, combos].values
-            combo = rng.choice(combos, p=p_combo)
+            combo = str(rng.choice(combos, p=p_combo))
             tags = [] if combo == "none" else combo.split("+")
 
-
-
-    
-            # 3) sample cmc_bin -> cmc
-            if primary == "Land":
-                        cmc_bin = "0"
-                        cmc = 0
+            if primary == "Land" or "Land" in tags:
+                cmc_bin = "0"
+                cmc = 0
             else:
                 row_key = (rarity, primary)
-
                 if row_key in cmc_model["posterior_mean"].index:
                     p_cmc = cmc_model["posterior_mean"].loc[row_key, bin_labels].values
+                elif primary in cmc_model["base_prior_p_by_primary"]:
+                    base_p = cmc_model["base_prior_p_by_primary"][primary]
+                    p_cmc = base_p / base_p.sum()
                 else:
-                    # fallback: use base prior for this primary (if available), else uniform
-                    if primary in cmc_model["base_prior_p_by_primary"]:
-                        base_p = cmc_model["base_prior_p_by_primary"][primary]
-                        p_cmc = base_p / base_p.sum()
-                    else:
-                        p_cmc = np.ones(len(bin_labels)) / len(bin_labels)
-                if rarity == "mythic":
-                    cmc_bin = sample_mythic_cmc_ramp(p_cmc, bin_labels,mythic_ramp_weight, rng)
+                    p_cmc = np.ones(len(bin_labels)) / len(bin_labels)
+
+                if rarity == "mythic" and mythic_ramp_weight is not None:
+                    cmc_bin = str(sample_mythic_cmc_ramp(p_cmc, bin_labels, mythic_ramp_weight, rng))
                 else:
-                    cmc_bin = rng.choice(bin_labels, p=p_cmc)
+                    cmc_bin = str(rng.choice(bin_labels, p=p_cmc))
 
-            if cmc_bin == "6+":
-                cmc = int(rng.integers(6, max_cmc + 1))  # 6..max_cmc
-            else:
-                cmc = int(cmc_bin)
+                if tail_label is not None and cmc_bin == tail_label:
+                    cmc = _sample_tail_cmc(cmc_model, tail_floor=tail_floor, max_cmc=max_cmc, rng=rng)
+                else:
+                    cmc = int(cmc_bin)
 
-            rows.append({
-                "set_name": set_name,
-                "rarity_name": rarity,
-                "primary_type": primary,
-                "combo_key": combo,
-                "type_tags": tags,
-                "cmc_bin": cmc_bin,
-                "cmc": cmc,
-            })
-                              
+            rows.append(
+                {
+                    "set_name": set_name,
+                    "rarity_name": rarity,
+                    "primary_type": primary,
+                    "combo_key": combo,
+                    "type_tags": tags,
+                    "cmc_bin": cmc_bin,
+                    "cmc": cmc,
+                }
+            )
 
     return pd.DataFrame(rows)
+
+
+def sample_set_with_stats(
+    rarity_counts: dict[str, int],
+    primary_model: dict,
+    combo_models: dict,
+    cmc_model: dict,
+    stats_model: dict,
+    power_share_config: Optional[dict] = None,
+    set_name: str = "GENERATED_SET",
+    rng=None,
+    max_cmc: int = 10,
+) -> pd.DataFrame:
+    """
+    End-to-end Phase 1 POC generator: samples a full set skeleton plus color
+    assignment and valid integer creature Power/Toughness stats.
+    """
+    from generation.power_share_sampler import sample_power_share
+    from generation.stats_sampler import sample_stats_from_model, split_stats_to_power_toughness
+
+    rng = rng or np.random.default_rng()
+    df = sample_set_with_cmc(
+        rarity_counts=rarity_counts,
+        primary_model=primary_model,
+        combo_models=combo_models,
+        cmc_model=cmc_model,
+        mythic_ramp_weight=None,
+        set_name=set_name,
+        rng=rng,
+        max_cmc=max_cmc,
+    )
+
+    available_colors = (
+        [c for c in ["W", "U", "B", "R", "G"] if c in power_share_config]
+        if power_share_config
+        else ["W", "U", "B", "R", "G"]
+    )
+
+    colors = []
+    stats_list = []
+    powers = []
+    toughnesses = []
+
+    for _, row in df.iterrows():
+        is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
+        is_creature = row["primary_type"] == "Creature" or "Creature" in row["type_tags"]
+
+        if is_land:
+            color = "C"
+        else:
+            color = str(rng.choice(available_colors))
+        colors.append(color)
+
+        if is_creature:
+            cmc_for_stats = str(max(1, int(row["cmc"]))) if row["cmc"] < 7 else "7+"
+            total_stats = int(
+                sample_stats_from_model(
+                    stats_model=stats_model,
+                    rarity=row["rarity_name"],
+                    cmc_bin=cmc_for_stats,
+                    n_samples=1,
+                    rng=rng,
+                )[0]
+            )
+            if power_share_config and color in power_share_config:
+                share = float(sample_power_share(color, power_share_config, n=1, rng=rng))
+            else:
+                share = 0.5
+            p, t = split_stats_to_power_toughness(total_stats, share)
+            stats_list.append(p + t)
+            powers.append(p)
+            toughnesses.append(t)
+        else:
+            stats_list.append(None)
+            powers.append(None)
+            toughnesses.append(None)
+
+    df["color"] = colors
+    df["stats"] = pd.Series(stats_list, dtype="Int64")
+    df["power"] = pd.Series(powers, dtype="Int64")
+    df["toughness"] = pd.Series(toughnesses, dtype="Int64")
+    return df

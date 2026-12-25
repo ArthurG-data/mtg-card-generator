@@ -74,9 +74,12 @@ def fit_primary_model(
         "posterior_mean": post,    # DataFrame: rarity x primary
     }
 
-def fit_combo_model(train_df: pd.DataFrame
-                    , allowed_combos_by_primary: dict[str, set[str]]
-                    , alpha_strength: float = 50.0):
+def fit_combo_model(
+    train_df: pd.DataFrame,
+    allowed_combos_by_primary: dict[str, set[str]],
+    alpha_strength: float = 50.0,
+    max_tags_by_rarity: dict[str, int] | None = None,
+):
     rarities = sorted(train_df["rarity_name"].unique())
     primaries = sorted(train_df["primary_type"].unique())
 
@@ -85,6 +88,9 @@ def fit_combo_model(train_df: pd.DataFrame
         p: sorted(allowed_combos_by_primary.get(p, {"none"}))
         for p in primaries
     }
+
+    def _combo_tag_count(combo_key: str) -> int:
+        return 0 if combo_key == "none" else combo_key.count("+") + 1
 
     # Count table: for each (rarity, primary), counts over combos
     combo_post = {}  # primary -> DataFrame (rarity x combos)
@@ -95,30 +101,45 @@ def fit_combo_model(train_df: pd.DataFrame
         sub = train_df[train_df["primary_type"] == p]
         if sub.empty:
             # If absent in data, fallback to uniform
-            combo_post[p] = pd.DataFrame(
-                np.full((len(rarities), len(combos)), 1/len(combos)),
-                index=rarities, columns=combos
+            post = pd.DataFrame(
+                np.full((len(rarities), len(combos)), 1.0 / len(combos)),
+                index=rarities,
+                columns=combos,
             )
-            continue
+        else:
+            # Observed counts per rarity x combo
+            counts = (
+                sub.groupby(["rarity_name", "combo_key"]).size()
+                .unstack(fill_value=0)
+                .reindex(index=rarities, columns=combos, fill_value=0)
+            ).astype(float)
 
-        # Observed counts per rarity x combo
-        counts = (
-            sub.groupby(["rarity_name", "combo_key"]).size()
-            .unstack(fill_value=0)
-            .reindex(index=rarities, columns=combos, fill_value=0)
-        ).astype(float)
+            # Empirical Bayes prior: global combo distribution within this primary
+            global_p = sub["combo_key"].value_counts(normalize=True).reindex(combos).fillna(0.0).values
+            # Avoid zero-prob prior entries (keeps posterior well-behaved)
+            global_p = np.clip(global_p, 1e-6, None)
+            global_p = global_p / global_p.sum()
 
-        # Empirical Bayes prior: global combo distribution within this primary
-        global_p = sub["combo_key"].value_counts(normalize=True).reindex(combos).fillna(0.0).values
-        # Avoid zero-prob prior entries (keeps posterior well-behaved)
-        global_p = np.clip(global_p, 1e-6, None)
-        global_p = global_p / global_p.sum()
+            alpha = alpha_strength * global_p  # Dirichlet prior params for combos
 
-        alpha = alpha_strength * global_p  # Dirichlet prior params for combos
+            # Posterior mean per rarity row
+            post = counts + alpha
+            post = post.div(post.sum(axis=1), axis=0)
 
-        # Posterior mean per rarity row
-        post = counts + alpha
-        post = post.div(post.sum(axis=1), axis=0)
+        if max_tags_by_rarity:
+            for r in rarities:
+                cap = max_tags_by_rarity.get(r)
+                if cap is None:
+                    continue
+                disallowed = [c for c in combos if _combo_tag_count(c) > cap]
+                if disallowed:
+                    row_before = post.loc[r].copy()
+                    post.loc[r, disallowed] = 0.0
+                    s = post.loc[r].sum()
+                    if s > 0:
+                        post.loc[r] = post.loc[r] / s
+                    else:
+                        post.loc[r] = row_before
 
         combo_post[p] = post
 

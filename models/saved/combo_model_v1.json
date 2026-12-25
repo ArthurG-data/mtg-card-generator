@@ -1,7 +1,7 @@
 {
-  "saved_at": "2026-01-27T06:43:01.701436",
+  "saved_at": "2026-12-25T15:11:31.772043",
   "model_type": "combo_model",
-  "version": "1.0",
+  "version": "1",
   "file_path": "models/saved/combo_model_v1.pkl",
-  "training_samples": 3542
+  "training_samples": 3110
 }

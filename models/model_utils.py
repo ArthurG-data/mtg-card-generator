@@ -1,105 +1,130 @@
-from typing import Dict
-import pickle, json
-from pathlib import Path
 from datetime import datetime
+import json
+from pathlib import Path
+import pickle
+from typing import Dict, Optional
 
-def save_model_to_disk(model: Dict, model_type: str, version: str, training_df, file_path: str):
+REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
+    "primary_model": {"rarities", "primaries", "posterior_mean"},
+    "combo_model": {"rarities", "primaries", "combos_by_primary", "combo_post"},
+    "cmc_model": {"rarities", "primaries", "cmc_labels", "posterior_mean"},
+    "stat_model": {"rarity_levels", "cmc_levels", "stats_levels", "prob_stats", "prob_cost", "baseline_stats"},
+    "stat_model_enhanced": {"model"},
+}
+
+
+def validate_model_schema(model: Dict, model_type: str) -> None:
+    """Ensure a model dictionary has the expected keys for its model_type."""
+    required = REQUIRED_KEYS_BY_MODEL_TYPE.get(model_type)
+    if required is None:
+        return
+    missing = required - set(model.keys())
+    if missing:
+        raise ValueError(
+            f"Model '{model_type}' is missing required keys {sorted(missing)}. "
+            f"Found keys: {sorted(model.keys())}"
+        )
+
+
+def save_model_to_disk(
+    model: Dict,
+    model_type: str,
+    version: str,
+    training_df=None,
+    file_path: str = "",
+    include_training_data: bool = True,
+):
     """
-    Save the fitted model to disk.
-    
-    Args:
-        model: Fitted model dictionary
-        model_type: Type of the model (e.g., 'neural_network')
+    Validate and save a fitted model to disk alongside JSON metadata.
     """
+    validate_model_schema(model, model_type)
 
+    to_save = dict(model)
+    metadata = dict(to_save.get("_metadata", {}))
+    metadata.update(
+        {
+            "saved_at": datetime.now().isoformat(),
+            "model_type": model_type,
+            "version": version or metadata.get("version", "1.0"),
+            "file_path": str(file_path),
+        }
+    )
 
-    if '_metadata' not in model:
-        model['_metadata'] = {}
+    if training_df is not None:
+        metadata.update(
+            {
+                "training_samples": len(training_df),
+                "training_shape": list(training_df.shape),
+                "training_columns": list(training_df.columns),
+                "training_dtypes": {col: str(dtype) for col, dtype in training_df.dtypes.items()},
+            }
+        )
+        if include_training_data:
+            to_save["_training_data"] = training_df.copy()
 
-    model['_training_data'] = training_df.copy()
-    
-    model['_metadata'].update({
-        'saved_at': datetime.now().isoformat(),
-        'model_type': model_type,
-        'version': version or model.get('_metadata', {}).get('version', '1.0'),
-        'file_path': str(file_path),
-        'training_samples': len(training_df),
-        'training_shape': list(training_df.shape),
-        'training_columns': list(training_df.columns),
-        'training_dtypes': {col: str(dtype) for col, dtype in training_df.dtypes.items()}
-    })
-    file_path = Path(file_path)
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    
-    with open(file_path, 'wb') as f:
-        pickle.dump(model, f, protocol=pickle.HIGHEST_PROTOCOL)
+    to_save["_metadata"] = metadata
 
-    metadata_path = file_path.with_suffix('.json')
-    with open(metadata_path, 'w') as f:
-        # Extract only serializable metadata
+    path = Path(file_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(path, "wb") as f:
+        pickle.dump(to_save, f, protocol=pickle.HIGHEST_PROTOCOL)
+
+    metadata_path = path.with_suffix(".json")
+    with open(metadata_path, "w") as f:
         serializable_metadata = {
-            k: v for k, v in model['_metadata'].items() 
-            if isinstance(v, (str, int, float, bool, type(None)))
+            k: v for k, v in metadata.items() if isinstance(v, (str, int, float, bool, type(None)))
         }
         json.dump(serializable_metadata, f, indent=2)
-    
-    print(f"✓ Model saved to {file_path}")
+
+    print(f"✓ Model saved to {path}")
     print(f"✓ Metadata saved to {metadata_path}")
-    
-     # Print summary
-    file_size_mb = file_path.stat().st_size / (1024 * 1024)
+
+    file_size_mb = path.stat().st_size / (1024 * 1024)
     print(f"  File size: {file_size_mb:.2f} MB")
-    if 'training_samples' in model['_metadata']:
-        print(f"  Training samples: {model['_metadata']['training_samples']}")
+    if "training_samples" in metadata:
+        print(f"  Training samples: {metadata['training_samples']}")
 
 
-def load_model_from_disk(model_type: str,model_version: str, folder_path: str) -> Dict:
+def load_model_from_disk(
+    model_type: str,
+    model_version: str,
+    folder_path: str = "models/saved",
+    validate: bool = True,
+) -> Dict:
     """
-    Load a fitted model from disk.
-    
-    Args:
-        model_type: Type of the model (e.g., 'neural_network')
-        model_version: Version of the model (e.g., '1.0.0')
-        folder_path: Directory containing the saved model file
-        
-    Returns:
-        Loaded model dictionary
-        
-    Raises:
-        FileNotFoundError: If the model file doesn't exist
+    Load a fitted model from disk and optionally validate its schema.
     """
     full_file_name = f"{model_type}_v{model_version}.pkl"
-    file_path = f"{folder_path}/{full_file_name}"
-    filepath = Path(file_path)
-    
+    filepath = Path(folder_path) / full_file_name
+
     if not filepath.exists():
-        # Try to list available models in the same directory
         available_models = []
         if filepath.parent.exists():
-            available_models = [f.name for f in filepath.parent.glob("*.pkl")]
-        
+            available_models = sorted(f.name for f in filepath.parent.glob("*.pkl"))
+
         error_msg = f"Model file not found: {filepath}"
         if available_models:
             error_msg += f"\n\nAvailable models in {filepath.parent}:\n"
-            error_msg += "\n".join([f"  - {model}" for model in available_models])
-        
+            error_msg += "\n".join([f"  - {m}" for m in available_models])
+
         raise FileNotFoundError(error_msg)
-    
-    # Load the model
-    with open(filepath, 'rb') as f:
+
+    with open(filepath, "rb") as f:
         model = pickle.load(f)
-    
+
+    if validate:
+        validate_model_schema(model, model_type)
+
     print(f"✓ Model loaded from {filepath}")
-    
-    # Print model info if metadata exists
-    if '_metadata' in model:
-        metadata = model['_metadata']
+    if "_metadata" in model:
+        metadata = model["_metadata"]
         print(f"  Model type: {metadata.get('model_type', 'unknown')}")
         print(f"  Version: {metadata.get('version', 'unknown')}")
         print(f"  Saved at: {metadata.get('saved_at', 'unknown')}")
-        if 'training_samples' in metadata:
+        if "training_samples" in metadata:
             print(f"  Training samples: {metadata['training_samples']}")
-    
+
     return model
 
 def list_saved_models(models_dir: str = "models/saved") -> list:

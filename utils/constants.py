@@ -46,6 +46,7 @@ ALPHA_STRENGTH_BY_RARITY = {
     "mythic": 5,
 }
 
+# Legacy mythic ramp weights (deprecated: cmc_model is already rarity-conditioned)
 MYTHIC_RAMP_WEIGHTS = {
     "0": 0.02,
     "1": 0.02,
@@ -54,6 +55,15 @@ MYTHIC_RAMP_WEIGHTS = {
     "4": 0.24,
     "5": 0.30,
     "6+": 0.35,
+}
+
+BASIC_LAND_NAMES = {
+    "Plains",
+    "Island",
+    "Swamp",
+    "Mountain",
+    "Forest",
+    "Wastes",
 }
 
 IRRELEVANT_KEYWORDS = {
