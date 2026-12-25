@@ -101,6 +101,53 @@ def validate_generated_set(
         if len(non_creature_pt) > 0:
             errors.append(f"Found {len(non_creature_pt)} non-Creature cards with power/toughness assigned.")
 
+    # 5. Phase 2 keyword & ability invariants (color pie + compatibility)
+    if "keywords" in generated_df.columns or "abilities" in generated_df.columns:
+        from utils.constants import COLOR_PIE_ABILITIES, COLOR_PIE_KEYWORDS, INCOMPATIBLE_KEYWORD_PAIRS
+
+        is_creature = generated_df["primary_type"] == "Creature"
+        if has_tags:
+            is_creature = is_creature | generated_df["type_tags"].apply(lambda t: "Creature" in ensure_list_tags(t))
+
+        off_pie_kw = 0
+        incompatible_kw = 0
+        off_pie_ab = 0
+        non_creature_kit = 0
+
+        for idx, row in generated_df.iterrows():
+            kws = row["keywords"] if "keywords" in generated_df.columns and isinstance(row["keywords"], list) else []
+            abs_tags = (
+                row["abilities"] if "abilities" in generated_df.columns and isinstance(row["abilities"], list) else []
+            )
+
+            if not bool(is_creature.loc[idx]):
+                if kws or abs_tags:
+                    non_creature_kit += 1
+                continue
+
+            color = str(row["color"]) if "color" in generated_df.columns and pd.notna(row["color"]) else "C"
+            allowed_kws = COLOR_PIE_KEYWORDS.get(color, set())
+            if allowed_kws and any(k not in allowed_kws for k in kws):
+                off_pie_kw += 1
+
+            for i in range(len(kws)):
+                for j in range(i + 1, len(kws)):
+                    if frozenset({kws[i], kws[j]}) in INCOMPATIBLE_KEYWORD_PAIRS:
+                        incompatible_kw += 1
+
+            allowed_abs = COLOR_PIE_ABILITIES.get(color, set())
+            if allowed_abs and any(a not in allowed_abs for a in abs_tags):
+                off_pie_ab += 1
+
+        if non_creature_kit > 0:
+            errors.append(f"Found {non_creature_kit} non-Creature cards with creature keywords/abilities.")
+        if off_pie_kw > 0:
+            errors.append(f"Found {off_pie_kw} Creature cards with off-pie keywords.")
+        if incompatible_kw > 0:
+            errors.append(f"Found {incompatible_kw} Creature cards with incompatible keyword pairs.")
+        if off_pie_ab > 0:
+            errors.append(f"Found {off_pie_ab} Creature cards with off-pie abilities.")
+
     summary = {
         "total_cards": len(generated_df),
         "rarities": actual_rarities,

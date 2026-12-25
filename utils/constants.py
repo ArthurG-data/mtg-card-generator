@@ -77,3 +77,61 @@ NUMERICAL_KEYWORDS = {
     'Surveil',
     'Scry'
 }
+
+# Phase 2: Evergreen creature keyword universe and MTG color-pie rules
+EVERGREEN_KEYWORDS = [
+    "Flying",
+    "Vigilance",
+    "Trample",
+    "Haste",
+    "Reach",
+    "Flash",
+    "Menace",
+    "Deathtouch",
+    "Lifelink",
+    "Ward",
+    "First strike",
+    "Double strike",
+    "Defender",
+    "Prowess",
+]
+
+COLOR_PIE_KEYWORDS = {
+    "W": {"Flying", "Vigilance", "Lifelink", "Flash", "First strike", "Double strike", "Defender", "Ward"},
+    "U": {"Flying", "Flash", "Vigilance", "Ward", "Prowess", "Defender"},
+    "B": {"Flying", "Deathtouch", "Menace", "Lifelink", "Flash", "Ward", "Defender"},
+    "R": {"Haste", "Flying", "Trample", "Reach", "Menace", "First strike", "Double strike", "Prowess", "Defender", "Ward"},
+    "G": {"Trample", "Reach", "Vigilance", "Deathtouch", "Ward", "Flash", "Haste", "Defender"},
+    "C": {"Flying", "Trample", "Reach", "Vigilance", "Defender", "Ward", "Haste", "First strike", "Lifelink", "Menace"},
+}
+
+INCOMPATIBLE_KEYWORD_PAIRS = {
+    frozenset({"First strike", "Double strike"}),
+    frozenset({"Flying", "Reach"}),
+    frozenset({"Defender", "Haste"}),
+    frozenset({"Defender", "Menace"}),
+    frozenset({"Defender", "Trample"}),
+}
+
+ABILITY_FEATURES = [
+    "etb",
+    "dies",
+    "attack",
+    "activated",
+    "draw",
+    "tokens",
+    "removal",
+    "ramp",
+    "lifegain",
+    "counters",
+    "scry_surveil",
+]
+
+COLOR_PIE_ABILITIES = {
+    "W": {"etb", "dies", "attack", "activated", "draw", "tokens", "removal", "lifegain", "counters", "scry_surveil"},
+    "U": {"etb", "attack", "activated", "draw", "tokens", "scry_surveil", "counters"},
+    "B": {"etb", "dies", "attack", "activated", "draw", "tokens", "removal", "lifegain", "counters", "scry_surveil"},
+    "R": {"etb", "dies", "attack", "activated", "tokens", "removal", "counters", "scry_surveil"},
+    "G": {"etb", "dies", "attack", "activated", "draw", "tokens", "ramp", "lifegain", "counters", "scry_surveil"},
+    "C": {"etb", "dies", "attack", "activated", "draw", "tokens", "ramp", "counters", "scry_surveil"},
+}
