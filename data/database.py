@@ -12,7 +12,7 @@ connection = None
 
 def get_connection(conn_string: str):
     global connection
-    if connection is None:
+    if connection is None or getattr(connection, "closed", 0) != 0:
         connection = connect(conn_string)
     return connection
 

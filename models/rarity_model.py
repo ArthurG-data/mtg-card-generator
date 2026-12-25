@@ -43,79 +43,79 @@ class RarityModel:
     def __init__(self, rarity_ratios: Optional[Dict[str, float]] = None):
         """
         Initialize the rarity model with custom or default ratios.
-        
+
         Args:
             rarity_ratios: Custom rarity ratios. If None, uses DEFAULT_RARITY_RATIOS
         """
-        self.rarity_ratios = rarity_ratios or self.DEFAULT_RARITY_RATIOS.copy()
+        self.rarity_ratios = dict(rarity_ratios) if rarity_ratios is not None else self.DEFAULT_RARITY_RATIOS.copy()
         self._validate_ratios()
-    
+
     def _validate_ratios(self):
-        """Validate that ratios sum to approximately 1.0"""
+        """Validate that ratios are non-negative and sum to approximately 1.0."""
+        if any(v < 0 for v in self.rarity_ratios.values()):
+            raise ValueError("Rarity ratios must be non-negative")
         total = sum(self.rarity_ratios.values())
         if not (0.98 <= total <= 1.02):  # Allow small floating point errors
             raise ValueError(f"Rarity ratios must sum to 1.0, got {total}")
-    
-    def calculate_rarity_counts(self, total_cards: int, 
-                              ensure_minimum: bool = True,
-                              round_method: str = "nearest") -> Dict[str, int]:
+
+    def calculate_rarity_counts(
+        self,
+        total_cards: int,
+        ensure_minimum: bool = True,
+        round_method: str = "nearest",
+    ) -> Dict[str, int]:
         """
-        Calculate rarity counts for a given total number of cards.
-        
+        Calculate non-negative rarity counts that sum exactly to total_cards.
+
         Args:
             total_cards: Total number of cards to generate
-            ensure_minimum: If True, ensures at least 1 card per rarity
+            ensure_minimum: If True and total_cards >= number of rarities, ensures at least 1 card per rarity
             round_method: How to handle rounding ("nearest", "floor", "ceiling")
-            
-        Returns:
-            Dictionary mapping rarity names to card counts
         """
         if total_cards <= 0:
             raise ValueError("Total cards must be positive")
-        
-        counts = {}
-        remaining_cards = total_cards
-        
-        # Calculate base counts for each rarity
-        for rarity in ["common", "uncommon", "rare"]:  # Handle mythic last
-            if rarity in self.rarity_ratios:
-                raw_count = total_cards * self.rarity_ratios[rarity]
-                
-                if round_method == "nearest":
-                    count = round(raw_count)
-                elif round_method == "floor":
-                    count = int(raw_count)
-                elif round_method == "ceiling":
-                    count = int(np.ceil(raw_count))
-                else:
-                    raise ValueError(f"Unknown round_method: {round_method}")
-                
-                # Ensure minimum if requested
-                if ensure_minimum and count == 0:
-                    count = 1
-                
-                counts[rarity] = count
-                remaining_cards -= count
-        
-        # Handle mythic with remaining cards to ensure exact total
-        if "mythic" in self.rarity_ratios:
-            mythic_count = max(remaining_cards, 0)
-            if ensure_minimum and mythic_count == 0:
-                mythic_count = 1
-                # Take 1 card from the largest rarity to maintain total
-                largest_rarity = max(counts.keys(), key=lambda x: counts[x])
-                counts[largest_rarity] -= 1
-            counts["mythic"] = mythic_count
-        
-        # Final validation
-        actual_total = sum(counts.values())
-        if actual_total != total_cards:
-            # Adjust the largest non-mythic rarity to match exactly
-            diff = total_cards - actual_total
-            largest_non_mythic = max([r for r in counts.keys() if r != "mythic"], 
-                                   key=lambda x: counts[x])
-            counts[largest_non_mythic] += diff
-        
+        if round_method not in {"nearest", "floor", "ceiling"}:
+            raise ValueError(f"Unknown round_method: {round_method}")
+
+        rarities = list(self.rarity_ratios.keys())
+        ratio_sum = sum(self.rarity_ratios.values())
+        norm_ratios = {r: self.rarity_ratios[r] / ratio_sum for r in rarities}
+
+        raw_counts = {r: total_cards * norm_ratios[r] for r in rarities}
+
+        if round_method == "floor":
+            counts = {r: int(np.floor(raw_counts[r])) for r in rarities}
+        elif round_method == "ceiling":
+            counts = {r: int(np.ceil(raw_counts[r])) for r in rarities}
+        else:
+            counts = {r: int(np.floor(raw_counts[r])) for r in rarities}
+            remainder = total_cards - sum(counts.values())
+            if remainder > 0:
+                order = sorted(rarities, key=lambda r: (raw_counts[r] - counts[r], norm_ratios[r]), reverse=True)
+                for r in order[:remainder]:
+                    counts[r] += 1
+
+        if ensure_minimum and total_cards >= len(rarities):
+            for r in rarities:
+                if counts[r] == 0:
+                    counts[r] = 1
+
+        # Rebalance to exact total_cards without ever dropping any rarity below 0 (or below 1 if ensure_minimum)
+        min_allowed = 1 if (ensure_minimum and total_cards >= len(rarities)) else 0
+        diff = total_cards - sum(counts.values())
+        while diff != 0:
+            if diff > 0:
+                target = max(rarities, key=lambda r: (raw_counts[r] - counts[r], norm_ratios[r]))
+                counts[target] += 1
+                diff -= 1
+            else:
+                reducible = [r for r in rarities if counts[r] > min_allowed]
+                if not reducible:
+                    reducible = [r for r in rarities if counts[r] > 0]
+                target = max(reducible, key=lambda r: (counts[r] - raw_counts[r], counts[r]))
+                counts[target] -= 1
+                diff += 1
+
         return counts
     
     def calculate_rarity_distribution(self, card_df: pd.DataFrame) -> Dict[str, float]:

@@ -1,7 +1,7 @@
 {
-  "saved_at": "2026-01-27T07:05:18.197482",
+  "saved_at": "2026-12-25T15:11:31.773583",
   "model_type": "stat_model",
-  "version": "1.0.0",
-  "file_path": "models/saved/stat_model.pkl",
-  "training_samples": 2334
+  "version": "1",
+  "file_path": "models/saved/stat_model_v1.pkl",
+  "training_samples": 2313
 }

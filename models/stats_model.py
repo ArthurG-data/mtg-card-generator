@@ -1,363 +1,361 @@
+from dataclasses import dataclass
+from typing import Dict, Optional
 import numpy as np
 import pandas as pd
-from typing import Dict
 
-def fit_stats_model(df: pd.DataFrame,
-                   alpha_strength: float = 10.0) -> Dict:
+
+@dataclass
+class PowerShareSampler:
+    """Picklable, RNG-aware sampler for color power-share ratios."""
+
+    dist_type: str
+    params: dict
+
+    def __call__(self, rng: Optional[np.random.Generator] = None) -> float:
+        rng = rng if rng is not None else np.random.default_rng()
+        lo = float(self.params["min"])
+        hi = float(self.params["max"])
+        if hi <= lo:
+            return lo
+
+        if self.dist_type == "uniform":
+            return float(rng.uniform(lo, hi))
+        if self.dist_type == "inverse_exponential":
+            lam = float(self.params["lambda"])
+            width = hi - lo
+            u = float(rng.random())
+            x = -np.log(1.0 - u * (1.0 - np.exp(-lam * width))) / lam
+            return float(np.clip(hi - x, lo, hi))
+        if self.dist_type == "scaled_beta_tight":
+            a = float(self.params["alpha"])
+            b = float(self.params["beta"])
+            return float(lo + (hi - lo) * rng.beta(a, b))
+        if self.dist_type == "three_peak_beta":
+            meta = self.params["meta"]
+            weights = meta["weights"]
+            shapes = meta["shapes"]
+            r = float(rng.random())
+            if r < weights["left"]:
+                a, b = shapes["left"]
+            elif r < weights["left"] + weights["center"]:
+                a, b = shapes["center"]
+            else:
+                a, b = shapes["right"]
+            return float(lo + (hi - lo) * rng.beta(a, b))
+        raise ValueError(f"Unknown power share distribution type: {self.dist_type}")
+
+
+def fit_stats_model(
+    df: pd.DataFrame,
+    alpha_strength: float = 10.0,
+    eps: float = 1e-6,
+) -> Dict:
     """
-    deprecated 
-    Use fit_stats_model_enhanced instead.           
-    Fit a statistical model for Power+Toughness distribution by rarity and CMC.
-    
-    Args:
-        df: DataFrame with creature data including 'Stats', 'rarity_name', 'cmc_bin'
-        last_cmc_bin: Maximum CMC bin (6+ gets grouped)
-        alpha_strength: Dirichlet smoothing strength
-        
-    Returns:
-        Dictionary containing the fitted model components
+    Fit a statistical model for Power+Toughness distribution by rarity and CMC
+    using an Empirical Bayes CMC-marginal Dirichlet prior (shrinking sparse
+    (rarity, cmc) cells toward the same-CMC distribution across all rarities
+    instead of a flat uniform prior over all 0..30 stat values).
     """
-    
-    # Setup levels and bins
-    rarity_order = ['common', 'uncommon', 'rare', 'mythic']
-    rarity_levels = [r for r in rarity_order if r in df['rarity_name'].unique()]
-    cmc_levels = sorted(df['cmc_bin'].unique())
-    stats_levels = sorted(df['Stats'].unique())
-    
+    stats_col = "Stats" if "Stats" in df.columns else "stats"
+    rarity_order = ["common", "uncommon", "rare", "mythic"]
+    rarity_levels = [r for r in rarity_order if r in df["rarity_name"].unique()]
+    cmc_levels = sorted(df["cmc_bin"].unique(), key=lambda x: (int(str(x).replace("+", "")), "+" in str(x)))
+    stats_levels = sorted(df[stats_col].dropna().astype(int).unique().tolist())
+
     R = len(rarity_levels)
     K = len(cmc_levels)
     Z = len(stats_levels)
-    
+
     # Build count matrix: counts[rarity, cmc_bin, stats_value]
     counts_stat = np.zeros((R, K, Z), dtype=int)
-    
-    for (rarity_id, cmc_bin), group in df.groupby(['rarity_name', 'cmc_bin']):
-        if rarity_id in rarity_levels:
+
+    for (rarity_id, cmc_bin), group in df.groupby(["rarity_name", "cmc_bin"], observed=False):
+        if rarity_id in rarity_levels and cmc_bin in cmc_levels:
             rarity_idx = rarity_levels.index(rarity_id)
             cmc_idx = cmc_levels.index(cmc_bin)
-            
-            value_counts = group['Stats'].value_counts()
+
+            value_counts = group[stats_col].dropna().astype(int).value_counts()
             for stat_val, count in value_counts.items():
                 if stat_val in stats_levels:
                     z_idx = stats_levels.index(stat_val)
                     counts_stat[rarity_idx, cmc_idx, z_idx] += int(count)
-    
-    # Convert to probabilities with Dirichlet smoothing
+
+    # Empirical Bayes prior per CMC bin: P(Stats | cmc_bin) across all rarities
     counts = counts_stat.astype(float)
-    row_sums = counts.sum(axis=2, keepdims=True)
-    
-    # Add Dirichlet prior (uniform)
-    alpha = alpha_strength / Z
-    counts_smoothed = counts + alpha
+    cmc_totals = counts.sum(axis=0)  # shape (K, Z)
+    global_stats = counts.sum(axis=(0, 1))
+    global_prior = (global_stats + eps) / (global_stats.sum() + eps * Z)
+
+    prior_by_cmc = np.zeros((K, Z), dtype=float)
+    for k in range(K):
+        row_sum = cmc_totals[k].sum()
+        if row_sum > 0:
+            p = cmc_totals[k] / row_sum
+            p = np.clip(p, eps, None)
+            prior_by_cmc[k] = p / p.sum()
+        else:
+            prior_by_cmc[k] = global_prior
+
+    # Posterior mean: (n_{r,k,z} + alpha_strength * prior_{k,z}) / sum_z(...)
+    counts_smoothed = counts + alpha_strength * prior_by_cmc[None, :, :]
     row_sums_smoothed = counts_smoothed.sum(axis=2, keepdims=True)
     prob_stats = counts_smoothed / row_sums_smoothed
-    
+
     # Calculate baseline (median) stats for each (rarity, cmc) combination
     stats_vals = np.array(stats_levels)
     cdf = np.cumsum(prob_stats, axis=2)
     median_idx = (cdf >= 0.5).argmax(axis=2)
     baseline_stats = stats_vals[median_idx]
-    
-    # Build cost distribution model
+
+    # Build cost distribution model relative to baseline
     min_stat, max_stat = int(stats_vals.min()), int(stats_vals.max())
-    max_abs_cost = max(abs(baseline_stats.max() - min_stat), 
-                      abs(baseline_stats.min() - max_stat)) + 10
+    max_abs_cost = max(abs(int(baseline_stats.max()) - min_stat), abs(int(baseline_stats.min()) - max_stat)) + 10
     cost_levels = np.arange(-max_abs_cost, max_abs_cost + 1)
     C = len(cost_levels)
-    
-    # Convert stats probabilities to cost probabilities
+
     prob_cost = np.zeros((R, K, C), dtype=float)
-    
     for r in range(R):
         for k in range(K):
             if row_sums_smoothed[r, k, 0] == 0:
                 continue
-                
             baseline = baseline_stats[r, k]
-            
-            # Map each stat value to its cost relative to baseline
             for z, stat_val in enumerate(stats_vals):
-                cost = int(stat_val - baseline)  # Positive = above baseline
+                cost = int(stat_val - baseline)
                 cost_idx = np.where(cost_levels == cost)[0]
                 if len(cost_idx) > 0:
                     prob_cost[r, k, cost_idx[0]] += prob_stats[r, k, z]
-    
-    # Calculate summary statistics
+
     expected_cost = (prob_cost * cost_levels[None, None, :]).sum(axis=2)
     p_above_baseline = prob_cost[:, :, cost_levels > 0].sum(axis=2)
     p_below_baseline = prob_cost[:, :, cost_levels < 0].sum(axis=2)
-    
+
     return {
-        'rarity_levels': rarity_levels,
-        'cmc_levels': cmc_levels,
-        'stats_levels': stats_levels,
-        'cost_levels': cost_levels,
-        'counts_raw': counts_stat,
-        'prob_stats': prob_stats,
-        'prob_cost': prob_cost,
-        'baseline_stats': baseline_stats,
-        'expected_cost': expected_cost,
-        'p_above_baseline': p_above_baseline,
-        'p_below_baseline': p_below_baseline,
-        'alpha_strength': alpha_strength
+        "rarity_levels": rarity_levels,
+        "cmc_levels": cmc_levels,
+        "stats_levels": stats_levels,
+        "cost_levels": cost_levels,
+        "counts_raw": counts_stat,
+        "prob_stats": prob_stats,
+        "prob_cost": prob_cost,
+        "baseline_stats": baseline_stats,
+        "expected_cost": expected_cost,
+        "p_above_baseline": p_above_baseline,
+        "p_below_baseline": p_below_baseline,
+        "alpha_strength": alpha_strength,
     }
 
-def fit_stats_model_enhanced(df
-                    ,save_model: bool = False
-                    , file_path: str ="models/saved/stat_model_enhanced.pkl"
-                   , print_summary=False):
-    import statsmodels.formula.api as smf
-    from datetime import datetime
 
-    # Define the formula for the regression model
+def fit_stats_model_enhanced(
+    df: pd.DataFrame,
+    save_model: bool = False,
+    file_path: str = "models/saved/stat_model_enhanced.pkl",
+    print_summary: bool = False,
+):
+    from datetime import datetime
+    import statsmodels.formula.api as smf
+
+    # Include an intercept so R^2 is properly centered (plain OLS on mana components)
     formula_stats = """
-stats ~ 
-       0
-       + colored_pips
+stats ~
+       colored_pips
        + generic_mana
        + W + U + B + R + G
 """
-    # Fit the model with regularization (Ridge regression)
     model = smf.ols(formula=formula_stats, data=df).fit()
     model_wrapper = {
-            'model': model,  # The actual regression results
-            '_metadata': {
-                'model_type': 'stat_model',
-                'version': '1.0.0',
-                'created_at': datetime.now().isoformat(),
-                'formula': formula_stats
-            }
-        }
+        "model": model,
+        "_metadata": {
+            "model_type": "stat_model_enhanced",
+            "version": "1.0.0",
+            "created_at": datetime.now().isoformat(),
+            "formula": formula_stats.strip(),
+        },
+    }
 
     if print_summary:
         print(model.summary())
     if save_model:
         from models.model_utils import save_model_to_disk
 
-        save_model_to_disk(model_wrapper
-                           ,model_type="stat_model_enhanced"
-                           , version="1.0.0"
-                           , training_df=df.copy()
-                           ,file_path=file_path)
+        save_model_to_disk(
+            model_wrapper,
+            model_type="stat_model_enhanced",
+            version="1.0.0",
+            training_df=df.copy(),
+            file_path=file_path,
+        )
     return model_wrapper
+
 
 def fit_power_share_models(df: pd.DataFrame) -> dict:
     """
-    Fit power share distribution models for each color from training data.
-    
+    Fit picklable, RNG-aware power share distribution models for each color.
+
     Args:
         df: DataFrame with columns ['power', 'stats', 'color_identities']
-            where color_identities contains color symbols like ['W'], ['U'], etc.
-    
-    Returns:
-        Dictionary with power share models and samplers for each color
     """
-    from scipy.stats import beta
-    import numpy as np
-    
-    # Calculate power share and extract color
+    from scipy.optimize import brentq
+
+    stats_col = "stats" if "stats" in df.columns else "Stats"
     df_prep = df.copy()
-    df_prep["power_share"] = df_prep["power"] / df_prep["stats"]
-    df_prep["color"] = df_prep["color_identities"].str[0]
-    
-    # Get statistics per color
-    color_stats = (
-        df_prep.groupby("color")["power_share"]
-        .agg(["mean", "median", "std", "min", "max"])
-    )
-    
-    print("Power Share Statistics by Color:")
-    print(color_stats)
-    print()
-    
-    # Helper functions (defined locally to avoid dependencies)
+    df_prep = df_prep[df_prep[stats_col] > 0].copy()
+    df_prep["power_share"] = df_prep["power"] / df_prep[stats_col]
+
+    if "color" not in df_prep.columns:
+        df_prep["color"] = df_prep["color_identities"].apply(
+            lambda c: c[0] if isinstance(c, (list, tuple)) and len(c) > 0 else (c if isinstance(c, str) and c else None)
+        )
+    df_prep = df_prep.dropna(subset=["color", "power_share"])
+
+    color_stats = df_prep.groupby("color")["power_share"].agg(["mean", "median", "std", "min", "max"])
+
     def beta_alpha_beta_from_mean_std(m, s, eps=1e-9):
         m = float(np.clip(m, eps, 1 - eps))
         v = float(s) ** 2
         max_v = m * (1 - m) - eps
         v = min(v, max_v)
-        k = (m * (1 - m) / v) - 1.0
-        a = m * k
-        b = (1 - m) * k
-        return a, b
+        k = max((m * (1 - m) / max(v, eps)) - 1.0, 1e-3)
+        return m * k, (1 - m) * k
 
     def scaled_beta_alpha_beta_from_mean_std(mean, std, min_, max_, eps=1e-9):
-        min_ = float(min_)
-        max_ = float(max_)
+        min_, max_ = float(min_), float(max_)
         width = max_ - min_
         if width <= 0:
             raise ValueError("max_ must be > min_")
         mu_u = (mean - min_) / width
-        std_u = std / width
-        a, b = beta_alpha_beta_from_mean_std(mu_u, std_u, eps=eps)
-        return a, b
-
-    def white_inverse_exponential_sampler(min_, max_, lam):
-        width = max_ - min_
-        u = np.random.rand()
-        x = -np.log(1 - u * (1 - np.exp(-lam * width))) / lam
-        return max_ - x
+        std_u = (std if not np.isnan(std) else 0.1 * width) / width
+        return beta_alpha_beta_from_mean_std(mu_u, std_u, eps=eps)
 
     def mean_trunc_exp(lam, width):
-        return (1/lam) - (width / (np.exp(lam*width) - 1))
+        return (1.0 / lam) - (width / (np.exp(lam * width) - 1.0))
 
     def solve_lambda_from_mean(mean, min_, max_):
-        from scipy.optimize import brentq
-        width = max_ - min_
-        d_mean = max_ - mean
-        return brentq(
-            lambda lam: mean_trunc_exp(lam, width) - d_mean,
-            1e-3, 100
-        )
-    
+        width = float(max_ - min_)
+        d_mean = float(max_ - mean)
+        if width <= 0 or d_mean <= 0 or d_mean >= width:
+            return 1.0
+        lo_val = mean_trunc_exp(1e-3, width) - d_mean
+        hi_val = mean_trunc_exp(100.0, width) - d_mean
+        if lo_val * hi_val > 0:
+            return 1.0
+        return float(brentq(lambda lam: mean_trunc_exp(lam, width) - d_mean, 1e-3, 100.0))
+
     def beta_params_from_mode_kappa(mode_u: float, kappa: float):
-        if not (0 < mode_u < 1):
-            raise ValueError("mode_u must be in (0,1)")
-        if kappa <= 2:
-            raise ValueError("kappa must be > 2")
-        a = 1 + mode_u * (kappa - 2)
-        b = 1 + (1 - mode_u) * (kappa - 2)
-        return a, b
+        a = 1.0 + mode_u * (kappa - 2.0)
+        b = 1.0 + (1.0 - mode_u) * (kappa - 2.0)
+        return float(a), float(b)
 
-    def scaled_beta_rvs(a_shape, b_shape, lo, hi, size=None):
-        return lo + (hi - lo) * beta.rvs(a_shape, b_shape, size=size)
-
-    def make_black_three_peak_sampler(
-        lo, hi, mode_x, peak_lo_x=None, peak_hi_x=None,
-        kappa_center=14, kappa_edges=8,
-        w_lo=0.12, w_center=0.76, w_hi=0.12
-    ):
-        width = hi - lo
-        if width <= 0:
-            raise ValueError("hi must be > lo")
-
-        if peak_lo_x is None:
-            peak_lo_x = lo + 0.08 * width
-        if peak_hi_x is None:
-            peak_hi_x = hi - 0.08 * width
-
-        mode_center_u = (mode_x - lo) / width
-        mode_lo_u = (peak_lo_x - lo) / width
-        mode_hi_u = (peak_hi_x - lo) / width
-
+    def build_black_meta(lo, hi, mode_x, peak_lo_x, peak_hi_x, kappa_center=16, kappa_edges=16, w_lo=0.20, w_center=0.65, w_hi=0.15):
+        width = float(hi - lo)
         eps = 1e-4
-        mode_center_u = float(np.clip(mode_center_u, eps, 1-eps))
-        mode_lo_u = float(np.clip(mode_lo_u, eps, 1-eps))
-        mode_hi_u = float(np.clip(mode_hi_u, eps, 1-eps))
-
+        mode_center_u = float(np.clip((mode_x - lo) / width, eps, 1 - eps))
+        mode_lo_u = float(np.clip((peak_lo_x - lo) / width, eps, 1 - eps))
+        mode_hi_u = float(np.clip((peak_hi_x - lo) / width, eps, 1 - eps))
         a_c, b_c = beta_params_from_mode_kappa(mode_center_u, kappa_center)
         a_l, b_l = beta_params_from_mode_kappa(mode_lo_u, kappa_edges)
         a_r, b_r = beta_params_from_mode_kappa(mode_hi_u, kappa_edges)
-
-        weights = np.array([w_lo, w_center, w_hi], dtype=float)
-        weights = weights / weights.sum()
-
-        def sampler():
-            r = np.random.rand()
-            if r < weights[0]:
-                return scaled_beta_rvs(a_l, b_l, lo, hi)
-            elif r < weights[0] + weights[1]:
-                return scaled_beta_rvs(a_c, b_c, lo, hi)
-            else:
-                return scaled_beta_rvs(a_r, b_r, lo, hi)
-
-        meta = {
-            "lo": lo, "hi": hi,
-            "modes_x": {"left": peak_lo_x, "center": mode_x, "right": peak_hi_x},
+        w = np.array([w_lo, w_center, w_hi], dtype=float)
+        w = w / w.sum()
+        return {
+            "lo": float(lo),
+            "hi": float(hi),
+            "modes_x": {"left": float(peak_lo_x), "center": float(mode_x), "right": float(peak_hi_x)},
             "kappas": {"left/right": kappa_edges, "center": kappa_center},
-            "weights": {"left": float(weights[0]), "center": float(weights[1]), "right": float(weights[2])},
-            "shapes": {"left": (a_l, b_l), "center": (a_c, b_c), "right": (a_r, b_r)}
+            "weights": {"left": float(w[0]), "center": float(w[1]), "right": float(w[2])},
+            "shapes": {"left": (a_l, b_l), "center": (a_c, b_c), "right": (a_r, b_r)},
         }
-        return sampler, meta
-    
-    # Build configuration for each color
+
     power_share_config = {}
-    
-    # Blue (U): Uniform distribution
-    if "U" in color_stats.index:
-        stats_U = color_stats.loc["U"]
-        power_share_config["U"] = {
-            "type": "uniform",
-            "min": float(stats_U["min"]),
-            "max": float(stats_U["max"]),
-            "mean": float(stats_U["mean"]),
-            "median": float(stats_U["median"]),
-            "std": float(stats_U["std"]),
-            "sampler": lambda min_=stats_U["min"], max_=stats_U["max"]: np.random.uniform(min_, max_)
-        }
-    
-    # White (W): Inverse exponential (skewed high)
+
+    for color in ["U", "R"]:
+        if color in color_stats.index:
+            s = color_stats.loc[color]
+            entry = {
+                "type": "uniform",
+                "min": float(s["min"]),
+                "max": float(s["max"]),
+                "mean": float(s["mean"]),
+                "median": float(s["median"]),
+                "std": float(s["std"]) if not np.isnan(s["std"]) else 0.0,
+            }
+            entry["sampler"] = PowerShareSampler("uniform", dict(entry))
+            power_share_config[color] = entry
+
     if "W" in color_stats.index:
-        stats_W = color_stats.loc["W"]
-        lambda_W = solve_lambda_from_mean(stats_W["mean"], stats_W["min"], stats_W["max"])
-        power_share_config["W"] = {
+        s = color_stats.loc["W"]
+        lam = solve_lambda_from_mean(s["mean"], s["min"], s["max"])
+        entry = {
             "type": "inverse_exponential",
-            "min": float(stats_W["min"]),
-            "max": float(stats_W["max"]),
-            "mean": float(stats_W["mean"]),
-            "median": float(stats_W["median"]),
-            "std": float(stats_W["std"]),
-            "lambda": float(lambda_W),
-            "sampler": lambda min_=stats_W["min"], max_=stats_W["max"], lam=lambda_W: 
-                white_inverse_exponential_sampler(min_, max_, lam)
+            "min": float(s["min"]),
+            "max": float(s["max"]),
+            "mean": float(s["mean"]),
+            "median": float(s["median"]),
+            "std": float(s["std"]) if not np.isnan(s["std"]) else 0.0,
+            "lambda": float(lam),
         }
-    
-    # Black (B): Three-peak beta mixture (symmetric around median)
+        entry["sampler"] = PowerShareSampler("inverse_exponential", dict(entry))
+        power_share_config["W"] = entry
+
     if "B" in color_stats.index:
-        stats_B = color_stats.loc["B"]
-        sampler_B, meta_B = make_black_three_peak_sampler(
-            lo=stats_B["min"],
-            hi=stats_B["max"],
-            mode_x=stats_B["median"],
-            peak_lo_x=stats_B["min"] + 0.06 * (stats_B["max"] - stats_B["min"]),
-            peak_hi_x=stats_B["max"] - 0.06 * (stats_B["max"] - stats_B["min"]),
-            kappa_center=16,
-            kappa_edges=16,
-            w_lo=0.20, w_center=0.65, w_hi=0.15
-        )
-        power_share_config["B"] = {
-            "type": "three_peak_beta",
-            "min": float(stats_B["min"]),
-            "max": float(stats_B["max"]),
-            "mean": float(stats_B["mean"]),
-            "median": float(stats_B["median"]),
-            "std": float(stats_B["std"]),
-            "meta": meta_B,
-            "sampler": sampler_B
-        }
-    
-    # Green (G): Tight beta distribution (concentrated around mean)
+        s = color_stats.loc["B"]
+        lo, hi = float(s["min"]), float(s["max"])
+        if hi > lo:
+            meta_B = build_black_meta(
+                lo=lo,
+                hi=hi,
+                mode_x=float(s["median"]),
+                peak_lo_x=lo + 0.06 * (hi - lo),
+                peak_hi_x=hi - 0.06 * (hi - lo),
+            )
+            entry = {
+                "type": "three_peak_beta",
+                "min": lo,
+                "max": hi,
+                "mean": float(s["mean"]),
+                "median": float(s["median"]),
+                "std": float(s["std"]) if not np.isnan(s["std"]) else 0.0,
+                "meta": meta_B,
+            }
+            entry["sampler"] = PowerShareSampler("three_peak_beta", dict(entry))
+        else:
+            entry = {
+                "type": "uniform",
+                "min": lo,
+                "max": hi,
+                "mean": float(s["mean"]),
+                "median": float(s["median"]),
+                "std": 0.0,
+            }
+            entry["sampler"] = PowerShareSampler("uniform", dict(entry))
+        power_share_config["B"] = entry
+
     if "G" in color_stats.index:
-        stats_G = color_stats.loc["G"]
-        alpha_G, beta_G = scaled_beta_alpha_beta_from_mean_std(
-            stats_G["mean"], stats_G["std"], stats_G["min"], stats_G["max"]
-        )
-        power_share_config["G"] = {
-            "type": "scaled_beta_tight",
-            "min": float(stats_G["min"]),
-            "max": float(stats_G["max"]),
-            "mean": float(stats_G["mean"]),
-            "median": float(stats_G["median"]),
-            "std": float(stats_G["std"]),
-            "alpha": float(alpha_G),
-            "beta": float(beta_G),
-            "sampler": lambda min_=stats_G["min"], max_=stats_G["max"], a=alpha_G, b=beta_G:
-                min_ + (max_ - min_) * beta.rvs(a, b)
-        }
-    
-    # Red (R): Uniform distribution (wide range)
-    if "R" in color_stats.index:
-        stats_R = color_stats.loc["R"]
-        power_share_config["R"] = {
-            "type": "uniform",
-            "min": float(stats_R["min"]),
-            "max": float(stats_R["max"]),
-            "mean": float(stats_R["mean"]),
-            "median": float(stats_R["median"]),
-            "std": float(stats_R["std"]),
-            "sampler": lambda min_=stats_R["min"], max_=stats_R["max"]: np.random.uniform(min_, max_)
-        }
-    
-    print(f"✓ Power share models fitted for {len(power_share_config)} colors: {list(power_share_config.keys())}")
-    
+        s = color_stats.loc["G"]
+        lo, hi = float(s["min"]), float(s["max"])
+        if hi > lo:
+            alpha_G, beta_G = scaled_beta_alpha_beta_from_mean_std(s["mean"], s["std"], lo, hi)
+            entry = {
+                "type": "scaled_beta_tight",
+                "min": lo,
+                "max": hi,
+                "mean": float(s["mean"]),
+                "median": float(s["median"]),
+                "std": float(s["std"]) if not np.isnan(s["std"]) else 0.0,
+                "alpha": float(alpha_G),
+                "beta": float(beta_G),
+            }
+            entry["sampler"] = PowerShareSampler("scaled_beta_tight", dict(entry))
+        else:
+            entry = {
+                "type": "uniform",
+                "min": lo,
+                "max": hi,
+                "mean": float(s["mean"]),
+                "median": float(s["median"]),
+                "std": 0.0,
+            }
+            entry["sampler"] = PowerShareSampler("uniform", dict(entry))
+        power_share_config["G"] = entry
+
     return power_share_config
+

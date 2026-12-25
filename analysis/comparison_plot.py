@@ -733,18 +733,13 @@ def validate_stats_model_enhanced(model_results, df):
     
     # Extract model from results
     model = model_results['model']
-    
-    # Prepare features for prediction
-    X = df[['cmc', 'colored_pips', 'generic_mana', 'W', 'U', 'B', 'R', 'G']].copy()
-    X = X.fillna(0)
-    
-    # Add constant term
-    import statsmodels.api as sm
-    X = sm.add_constant(X, has_constant='add')
-    
-    # Get predictions
-    y_pred = model.predict(X)
-    y_actual = df['stats']
+
+    # Predict directly on df so formula-based models align columns properly
+    df_clean = df.copy()
+    feature_cols = [c for c in ['cmc', 'colored_pips', 'generic_mana', 'W', 'U', 'B', 'R', 'G'] if c in df_clean.columns]
+    df_clean[feature_cols] = df_clean[feature_cols].fillna(0)
+    y_pred = model.predict(df_clean)
+    y_actual = df_clean['stats']
     
     # Calculate residuals
     residuals = y_actual - y_pred
@@ -795,7 +790,7 @@ def validate_stats_model_enhanced(model_results, df):
     ax4 = axes[1, 1]
     
     # Group by CMC and calculate means
-    cmc_groups = df.groupby('cmc').apply(
+    cmc_groups = df_clean.groupby('cmc').apply(
         lambda g: pd.Series({
             'actual_mean': g['stats'].mean(),
             'predicted_mean': y_pred[g.index].mean(),
@@ -826,7 +821,7 @@ def validate_stats_model_enhanced(model_results, df):
     print(f"Root Mean Squared Error (RMSE): {np.sqrt((residuals**2).mean()):.4f}")
     print(f"Mean Residual: {residuals.mean():.4f}")
     print(f"Std Residual: {residuals.std():.4f}")
-    print(f"\nNumber of observations: {len(df)}")
+    print(f"\nNumber of observations: {len(df_clean)}")
     print(f"Number of parameters: {len(model.params)}")
     print("="*60)
     
@@ -858,14 +853,15 @@ def plot_comparison_histograms_ratio_color(power_share_config
     import matplotlib.pyplot as plt
     import numpy as np
     import pandas as pd
+    from generation.power_share_sampler import sample_power_share
     
     # Prepare training data if needed
+    df_train = df_train.copy()
     if "color" not in df_train.columns and "color_identities" in df_train.columns:
-        df_train = df_train.copy()
         df_train["color"] = df_train["color_identities"].str[0]
     
     if "power_share" not in df_train.columns and "power" in df_train.columns and "stats" in df_train.columns:
-        df_train = df_train.copy()
+        df_train = df_train[df_train["stats"] > 0].copy()
         df_train["power_share"] = df_train["power"] / df_train["stats"]
     
     # Generate synthetic samples

@@ -174,10 +174,8 @@ def plot_cmc_distribution(card_df: pd.DataFrame,
     """
     # Filter data if needed
     if exclude_lands:
-        df_filtered = card_df[
-            (card_df['primary_type'] != 'Land') & 
-            (~card_df['type_tags'].str.contains('Land', na=False))
-        ].copy()
+        from utils.card_preprocessing import make_and_ensure_non_land
+        df_filtered = make_and_ensure_non_land(card_df)
     else:
         df_filtered = card_df.copy()
     
@@ -412,7 +410,7 @@ def create_analysis_report(card_df: pd.DataFrame,
     )
     report['rarity_plot'] = (fig1, ax1)
     
-    fig2, ax2 = plot_type_distribution_heatmap(
+    fig2, ax2 = plot_primary_type_distribution_heatmap(
         card_df,
         save_path=f"{output_dir}/type_distribution.png", 
         show=False
