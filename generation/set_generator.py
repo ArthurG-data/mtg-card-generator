@@ -133,14 +133,23 @@ def sample_set_with_stats(
     cmc_model: dict,
     stats_model: dict,
     power_share_config: Optional[dict] = None,
+    keyword_model: Optional[dict] = None,
+    cost_model: Optional[dict] = None,
     set_name: str = "GENERATED_SET",
     rng=None,
     max_cmc: int = 10,
 ) -> pd.DataFrame:
     """
-    End-to-end Phase 1 POC generator: samples a full set skeleton plus color
-    assignment and valid integer creature Power/Toughness stats.
+    End-to-end Phase 1/2 generator: samples a full set skeleton plus color
+    assignment, optional color-pie-legal creature keywords & abilities with
+    mean-centered stat-budget tradeoffs, and valid integer Power/Toughness.
     """
+    from generation.keyword_sampler import (
+        apply_stat_budget,
+        compute_kit_stat_cost,
+        sample_creature_abilities,
+        sample_creature_keywords,
+    )
     from generation.power_share_sampler import sample_power_share
     from generation.stats_sampler import sample_stats_from_model, split_stats_to_power_toughness
 
@@ -166,6 +175,9 @@ def sample_set_with_stats(
     stats_list = []
     powers = []
     toughnesses = []
+    keywords_list = []
+    abilities_list = []
+    kit_costs = []
 
     for _, row in df.iterrows():
         is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
@@ -178,8 +190,9 @@ def sample_set_with_stats(
         colors.append(color)
 
         if is_creature:
-            cmc_for_stats = str(max(1, int(row["cmc"]))) if row["cmc"] < 7 else "7+"
-            total_stats = int(
+            cmc_val = int(row["cmc"])
+            cmc_for_stats = str(max(1, cmc_val)) if cmc_val < 7 else "7+"
+            base_stats = int(
                 sample_stats_from_model(
                     stats_model=stats_model,
                     rarity=row["rarity_name"],
@@ -188,21 +201,57 @@ def sample_set_with_stats(
                     rng=rng,
                 )[0]
             )
+
+            if keyword_model is not None:
+                kws = sample_creature_keywords(keyword_model, color=color, rarity=row["rarity_name"], rng=rng)
+                abs_tags = sample_creature_abilities(keyword_model, color=color, rarity=row["rarity_name"], rng=rng)
+            else:
+                kws = []
+                abs_tags = []
+
+            if cost_model is not None and keyword_model is not None:
+                total_stats, kit_cost = apply_stat_budget(
+                    base_stats=base_stats,
+                    keywords=kws,
+                    abilities=abs_tags,
+                    cost_model=cost_model,
+                    rarity=row["rarity_name"],
+                    cmc=cmc_val,
+                )
+            else:
+                total_stats = base_stats
+                kit_cost = compute_kit_stat_cost(kws, abs_tags, cost_model) if cost_model is not None else 0.0
+
             if power_share_config and color in power_share_config:
                 share = float(sample_power_share(color, power_share_config, n=1, rng=rng))
             else:
                 share = 0.5
+
+            # Defenders naturally skew toward toughness (walls rarely have power > toughness)
+            if "Defender" in kws:
+                share = min(share * 0.45, 0.35)
+
             p, t = split_stats_to_power_toughness(total_stats, share)
             stats_list.append(p + t)
             powers.append(p)
             toughnesses.append(t)
+            keywords_list.append(kws)
+            abilities_list.append(abs_tags)
+            kit_costs.append(kit_cost)
         else:
             stats_list.append(None)
             powers.append(None)
             toughnesses.append(None)
+            keywords_list.append([])
+            abilities_list.append([])
+            kit_costs.append(None)
 
     df["color"] = colors
     df["stats"] = pd.Series(stats_list, dtype="Int64")
     df["power"] = pd.Series(powers, dtype="Int64")
     df["toughness"] = pd.Series(toughnesses, dtype="Int64")
+    if keyword_model is not None or cost_model is not None:
+        df["keywords"] = keywords_list
+        df["abilities"] = abilities_list
+        df["kit_stat_cost"] = pd.Series(kit_costs, dtype="Float64")
     return df

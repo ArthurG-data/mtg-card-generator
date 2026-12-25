@@ -10,6 +10,14 @@ REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
     "cmc_model": {"rarities", "primaries", "cmc_labels", "posterior_mean"},
     "stat_model": {"rarity_levels", "cmc_levels", "stats_levels", "prob_stats", "prob_cost", "baseline_stats"},
     "stat_model_enhanced": {"model"},
+    "keyword_model": {"rarities", "colors", "keywords", "abilities", "kw_count_post", "ab_count_post", "kw_post", "ab_post"},
+    "power_level_cost_model": {
+        "keyword_cost_lookup",
+        "ability_cost_lookup",
+        "expected_feature_cost_by_rarity",
+        "baseline_by_cmc",
+        "cv_r2",
+    },
 }
 
 
