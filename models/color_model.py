@@ -171,15 +171,23 @@ def sample_card_colors(
     type_tags: list[str] | None,
     rarity: str,
     rng: np.random.Generator | None = None,
+    max_colors: int | None = None,
 ) -> tuple[str, list[str]]:
     """
     Sample a card's canonical color identity string and WUBRG list.
+
+    Args:
+        max_colors: Optional upper bound on number of colors (e.g. card CMC for non-lands)
+            so standard mana costs remain representable without impossible color counts.
 
     Returns:
         (color_key, colors_list) e.g. ('W', ['W']), ('UB', ['U', 'B']), or ('C', []).
     """
     tags = ensure_list_tags(type_tags)
     if primary_type == "Land" or "Land" in tags:
+        return "C", []
+
+    if max_colors is not None and max_colors <= 0:
         return "C", []
 
     rng = rng if rng is not None else np.random.default_rng()
@@ -194,7 +202,15 @@ def sample_card_colors(
     if probs is None:
         probs = color_model["global_prior"]
 
-    probs = np.asarray(probs, dtype=float)
-    probs = probs / probs.sum()
-    color_key = str(rng.choice(color_model["color_keys"], p=probs))
+    keys = color_model["color_keys"]
+    probs = np.asarray(probs, dtype=float).copy()
+    if max_colors is not None:
+        mask = np.array([len(parse_color_key(k)) <= max_colors for k in keys], dtype=bool)
+        if mask.any():
+            probs = np.where(mask, probs, 0.0)
+    total = probs.sum()
+    if total <= 0:
+        return "C", []
+    probs = probs / total
+    color_key = str(rng.choice(keys, p=probs))
     return color_key, parse_color_key(color_key)

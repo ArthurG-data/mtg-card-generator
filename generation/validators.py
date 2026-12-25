@@ -215,6 +215,108 @@ def validate_generated_set(
         if zero_power_combat > 0:
             errors.append(f"Found {zero_power_combat} zero-power Creature cards with combat keywords or attack triggers.")
 
+    # 7. Phase 3 synthesis invariants (mana_cost, card_name, type_line, oracle_text, loyalty)
+    if "mana_cost" in generated_df.columns:
+        from models.color_model import extract_color_identity_list
+        from utils.feature_extraction_utils import parse_mana_cost_cmc
+
+        bad_land_mc = 0
+        missing_nonland_mc = 0
+        cmc_mismatch = 0
+        color_mismatch = 0
+
+        for idx, row in generated_df.iterrows():
+            raw_mc = row["mana_cost"]
+            mc = "" if (raw_mc is None or (isinstance(raw_mc, float) and pd.isna(raw_mc))) else str(raw_mc).strip()
+            if bool(is_land.loc[idx]):
+                if mc != "":
+                    bad_land_mc += 1
+                continue
+            if not mc:
+                missing_nonland_mc += 1
+                continue
+            if parse_mana_cost_cmc(mc) != int(row["cmc"]):
+                cmc_mismatch += 1
+            if has_color:
+                mc_colors = extract_color_identity_list(mc)
+                if set(mc_colors) != set(parsed_colors.get(idx, [])):
+                    color_mismatch += 1
+
+        if bad_land_mc > 0:
+            errors.append(f"Found {bad_land_mc} Land cards with non-empty mana_cost.")
+        if missing_nonland_mc > 0:
+            errors.append(f"Found {missing_nonland_mc} non-Land cards with empty mana_cost.")
+        if cmc_mismatch > 0:
+            errors.append(f"Found {cmc_mismatch} cards where parse_mana_cost_cmc(mana_cost) != cmc.")
+        if color_mismatch > 0:
+            errors.append(f"Found {color_mismatch} cards where mana_cost colors do not match card color identity.")
+
+    if "card_name" in generated_df.columns:
+        names = [
+            "" if (v is None or (isinstance(v, float) and pd.isna(v))) else str(v).strip()
+            for v in generated_df["card_name"]
+        ]
+        empty_names = sum(1 for n in names if not n)
+        if empty_names > 0:
+            errors.append(f"Found {empty_names} cards with empty card_name.")
+        dup_names = len(names) - len(set(names))
+        if dup_names > 0:
+            errors.append(f"Found {dup_names} duplicate card_name entries in set.")
+
+    if "type_line" in generated_df.columns:
+        bad_type_line = 0
+        for idx, row in generated_df.iterrows():
+            raw_tl = row["type_line"]
+            tl = "" if (raw_tl is None or (isinstance(raw_tl, float) and pd.isna(raw_tl))) else str(raw_tl).strip()
+            pt = str(row["primary_type"])
+            tags = parse_list_field(row["type_tags"]) if has_tags else []
+            if not tl or pt not in tl:
+                bad_type_line += 1
+            elif ("Legendary" in tags or pt == "Planeswalker") and "Legendary" not in tl:
+                bad_type_line += 1
+        if bad_type_line > 0:
+            errors.append(f"Found {bad_type_line} cards with missing or inconsistent type_line.")
+
+    if "oracle_text" in generated_df.columns and ("keywords" in generated_df.columns or "abilities" in generated_df.columns):
+        from models.keywords_model import extract_creature_ability_flags
+        from utils.feature_extraction_utils import extract_draw_count
+
+        kw_text_mismatch = 0
+        ab_text_mismatch = 0
+        for idx, row in generated_df.iterrows():
+            if not bool(is_creature.loc[idx]):
+                continue
+            raw_ot = row["oracle_text"]
+            ot = "" if (raw_ot is None or (isinstance(raw_ot, float) and pd.isna(raw_ot))) else str(raw_ot)
+            ot_low = ot.lower()
+            kws = parse_list_field(row["keywords"]) if "keywords" in generated_df.columns else []
+            abs_tags = parse_list_field(row["abilities"]) if "abilities" in generated_df.columns else []
+            if any(k.lower() not in ot_low for k in kws):
+                kw_text_mismatch += 1
+            if abs_tags:
+                detected = extract_creature_ability_flags(ot)
+                for a in abs_tags:
+                    if a == "draw" and "loot_rummage" in abs_tags:
+                        if extract_draw_count(ot) <= 0:
+                            ab_text_mismatch += 1
+                            break
+                    elif detected.get(a, 0) != 1:
+                        ab_text_mismatch += 1
+                        break
+        if kw_text_mismatch > 0:
+            errors.append(f"Found {kw_text_mismatch} Creature cards whose oracle_text is missing sampled keywords.")
+        if ab_text_mismatch > 0:
+            errors.append(f"Found {ab_text_mismatch} Creature cards whose oracle_text does not match sampled abilities.")
+
+    if "loyalty" in generated_df.columns:
+        is_pw = generated_df["primary_type"] == "Planeswalker"
+        bad_pw_loyalty = generated_df[is_pw & (generated_df["loyalty"].isna() | (generated_df["loyalty"] < 1))]
+        if len(bad_pw_loyalty) > 0:
+            errors.append(f"Found {len(bad_pw_loyalty)} Planeswalker cards missing valid loyalty >= 1.")
+        non_pw_loyalty = generated_df[(~is_pw) & generated_df["loyalty"].notna()]
+        if len(non_pw_loyalty) > 0:
+            errors.append(f"Found {len(non_pw_loyalty)} non-Planeswalker cards with loyalty assigned.")
+
     summary = {
         "total_cards": len(generated_df),
         "rarities": actual_rarities,

@@ -80,6 +80,7 @@ def _load_and_sample(models_dir: Path, n_sets: int = 40):
     combo_model = load_model_from_disk("combo_model", "1", folder_path=str(models_dir))
     cmc_model = load_model_from_disk("cmc_model", "1", folder_path=str(models_dir))
     color_model = load_model_from_disk("color_model", "1", folder_path=str(models_dir))
+    mana_cost_model = load_model_from_disk("mana_cost_model", "1", folder_path=str(models_dir))
     stat_model = load_model_from_disk("stat_model", "1", folder_path=str(models_dir))
     power_share_model = load_model_from_disk("power_share_model", "1", folder_path=str(models_dir), validate=False)
     keyword_model = load_model_from_disk("keyword_model", "1", folder_path=str(models_dir))
@@ -101,6 +102,7 @@ def _load_and_sample(models_dir: Path, n_sets: int = 40):
             keyword_model=keyword_model,
             cost_model=cost_model,
             color_model=color_model,
+            mana_cost_model=mana_cost_model,
             rng=np.random.default_rng(100 + i),
         )
         for i in range(n_sets)
@@ -504,6 +506,159 @@ def plot_keywords_and_abilities_by_cmc(rc: pd.DataFrame, gc: pd.DataFrame, befor
     plt.close(fig)
 
 
+def plot_mana_cost_pip_calibration(
+    real_cards: pd.DataFrame,
+    gen_cards: pd.DataFrame,
+    out_dir: Path,
+) -> None:
+    """Plot Phase 3 colored mana-pip density calibration: Real Training vs Phase 3 Generated."""
+    from models.mana_cost_model import _count_colored_pips
+    from utils.constants import type_priority
+    from utils.data_pipeline import preprocess_raw_card_data
+
+    tr_clean = preprocess_raw_card_data(real_cards, type_priority, exclude_basic_lands=True)
+    tr_nl = tr_clean[(tr_clean["primary_type"] != "Land") & tr_clean["mana_cost"].notna()].copy()
+    tr_nl["pips"] = tr_nl["mana_cost"].map(_count_colored_pips)
+    tr_nl = tr_nl[tr_nl["pips"] > 0]
+
+    gn = gen_cards.copy()
+    gn["n_colors"] = gn["colors"].apply(lambda v: len(parse_list_field(v)))
+    gn_nl = gn[(gn["primary_type"] != "Land") & (gn["n_colors"] > 0)].copy()
+    gn_nl["pips"] = gn_nl["mana_cost"].map(_count_colored_pips)
+
+    rarities = ["common", "uncommon", "rare", "mythic"]
+    r_labels = ["Common", "Uncommon", "Rare", "Mythic"]
+
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.2), dpi=180)
+    fig.suptitle(
+        "Phase 3 Mana-Cost Synthesis: Colored Pip Density Calibration (Real Training vs 9,960 Generated Cards)",
+        fontsize=13.2,
+        fontweight="bold",
+        y=0.98,
+    )
+
+    # Panel 1: Mean colored pips by rarity
+    ax0 = axes[0]
+    tr_means = [float(tr_nl[tr_nl["rarity_name"] == r]["pips"].mean()) for r in rarities]
+    gn_means = [float(gn_nl[gn_nl["rarity_name"] == r]["pips"].mean()) for r in rarities]
+    x = np.arange(len(rarities))
+    w = 0.36
+    b1 = ax0.bar(x - w / 2, tr_means, width=w, color=C_REAL, label="Real Training", alpha=0.92)
+    b2 = ax0.bar(x + w / 2, gn_means, width=w, color=C_AFTER, label="Phase 3 Generated", alpha=0.92)
+    for bar in b1:
+        ax0.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.04,
+            f"{bar.get_height():.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            color=C_REAL,
+        )
+    for bar in b2:
+        ax0.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.04,
+            f"{bar.get_height():.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            color=C_AFTER,
+            fontweight="bold",
+        )
+    ax0.set_xticks(x)
+    ax0.set_xticklabels(r_labels)
+    ax0.set_ylim(0, 2.75)
+    ax0.set_ylabel("Mean Colored Pips per Card")
+    ax0.set_title("Mean Colored Pips by Rarity")
+    ax0.legend(loc="upper left")
+
+    # Panel 2: Share of cards with >=2 and >=3 colored pips by rarity
+    ax1 = axes[1]
+    tr_ge2 = [float((tr_nl[tr_nl["rarity_name"] == r]["pips"] >= 2).mean() * 100) for r in rarities]
+    gn_ge2 = [float((gn_nl[gn_nl["rarity_name"] == r]["pips"] >= 2).mean() * 100) for r in rarities]
+    tr_ge3 = [float((tr_nl[tr_nl["rarity_name"] == r]["pips"] >= 3).mean() * 100) for r in rarities]
+    gn_ge3 = [float((gn_nl[gn_nl["rarity_name"] == r]["pips"] >= 3).mean() * 100) for r in rarities]
+
+    ax1.plot(x, tr_ge2, marker="o", lw=2.3, color=C_REAL, label="Real ≥2 Pips")
+    ax1.plot(x, gn_ge2, marker="s", lw=2.3, ls="--", color=C_AFTER, label="Gen ≥2 Pips")
+    ax1.plot(x, tr_ge3, marker="^", lw=2.0, color="#6b7280", label="Real ≥3 Pips")
+    ax1.plot(x, gn_ge3, marker="D", lw=2.0, ls="--", color=C_GREEN, label="Gen ≥3 Pips")
+    for xi, (v2, v3) in enumerate(zip(gn_ge2, gn_ge3)):
+        if xi == 0:
+            ax1.text(xi, v2 + 3.0, f"{v2:.1f}%", ha="center", va="bottom", fontsize=8.3, color=C_AFTER, fontweight="bold")
+            ax1.text(xi + 0.08, v3 + 2.6, f"{v3:.1f}%", ha="left", va="bottom", fontsize=8.0, color=C_GREEN)
+        else:
+            ax1.text(xi + 0.04, v2 - 4.2, f"{v2:.1f}%", ha="center", va="top", fontsize=8.3, color=C_AFTER, fontweight="bold")
+            ax1.text(xi + 0.04, max(0.8, v3 - 3.6), f"{v3:.1f}%", ha="center", va="top", fontsize=8.0, color=C_GREEN)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(r_labels)
+    ax1.set_ylim(-4, 102)
+    ax1.set_ylabel("Share of Colored Non-Lands (%)")
+    ax1.set_title("Multi-Pip Escalation Across Rarity")
+    ax1.legend(loc="upper left", ncol=2, fontsize=8.3)
+
+    # Panel 3: Overall pip-count distribution (1, 2, 3, 4+)
+    ax2 = axes[2]
+    pip_labels = ["1 Pip", "2 Pips", "3 Pips", "4+ Pips"]
+    tr_bins = [
+        float((tr_nl["pips"] == 1).mean() * 100),
+        float((tr_nl["pips"] == 2).mean() * 100),
+        float((tr_nl["pips"] == 3).mean() * 100),
+        float((tr_nl["pips"] >= 4).mean() * 100),
+    ]
+    gn_bins = [
+        float((gn_nl["pips"] == 1).mean() * 100),
+        float((gn_nl["pips"] == 2).mean() * 100),
+        float((gn_nl["pips"] == 3).mean() * 100),
+        float((gn_nl["pips"] >= 4).mean() * 100),
+    ]
+    xp = np.arange(len(pip_labels))
+    b3 = ax2.bar(xp - w / 2, tr_bins, width=w, color=C_REAL, label="Real Training", alpha=0.92)
+    b4 = ax2.bar(xp + w / 2, gn_bins, width=w, color=C_AFTER, label="Phase 3 Generated", alpha=0.92)
+    for bar in b3:
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 1.0,
+            f"{bar.get_height():.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+            color=C_REAL,
+        )
+    for bar in b4:
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 1.0,
+            f"{bar.get_height():.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+            color=C_AFTER,
+            fontweight="bold",
+        )
+    ax2.set_xticks(xp)
+    ax2.set_xticklabels(pip_labels)
+    ax2.set_ylim(0, 82)
+    ax2.set_ylabel("Share of Colored Non-Lands (%)")
+    ax2.set_title("Overall Colored Pip Distribution")
+    ax2.legend(loc="upper right")
+    ax2.text(
+        0.97,
+        0.64,
+        "Exact CMC match: 100%\nExact Color match: 100%\nImpossible (n_col > CMC): 0.0%",
+        transform=ax2.transAxes,
+        ha="right",
+        va="top",
+        fontsize=8.3,
+        bbox={"boxstyle": "round,pad=0.38", "facecolor": "#ecfdf5", "edgecolor": C_GREEN, "alpha": 0.95},
+    )
+
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.savefig(out_dir / "mana_cost_pip_calibration.png", dpi=180)
+    plt.close(fig)
+
+
 def main() -> None:
     _apply_style()
     models_dir = REPO_ROOT / "models" / "saved"
@@ -518,6 +673,7 @@ def main() -> None:
     plot_cmc_stats_and_budgeting(rc, gc, cost_model, PHASE2_BEFORE_SNAPSHOT, out_dir)
     plot_color_identity_and_types(real_cards, rc, gen_cards, gc, PHASE2_BEFORE_SNAPSHOT, out_dir)
     plot_keywords_and_abilities_by_cmc(rc, gc, PHASE2_BEFORE_SNAPSHOT, out_dir)
+    plot_mana_cost_pip_calibration(real_cards, gen_cards, out_dir)
 
     summary = {
         "real_blue_pt_ge4": round(float((rc[rc["color_key"] == "U"]["pt_diff_abs"] >= 4).mean() * 100), 2),

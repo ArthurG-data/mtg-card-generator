@@ -13,6 +13,7 @@ REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
     "stat_model": {"rarity_levels", "cmc_levels", "stats_levels", "prob_stats", "prob_cost", "baseline_stats"},
     "stat_model_enhanced": {"model"},
     "color_model": {"color_keys", "global_prior", "posterior_by_type", "posterior_by_cell"},
+    "mana_cost_model": {"extra_pip_bins", "global_prior", "posterior_by_rarity", "posterior_by_cell"},
     "keyword_model": {"rarities", "colors", "keywords", "abilities", "kw_count_post", "ab_count_post", "kw_post", "ab_post"},
     "power_level_cost_model": {
         "keyword_cost_lookup",
