@@ -187,24 +187,145 @@ stats ~
     return model_wrapper
 
 
+def _stats_bucket(total_stats: int) -> str:
+    """Group total P+T stats into calibration buckets so P-T spread tracks creature size."""
+    s = int(total_stats)
+    if s <= 2:
+        return "1-2"
+    if s <= 4:
+        return "3-4"
+    if s <= 6:
+        return "5-6"
+    if s <= 9:
+        return "7-9"
+    return "10+"
+
+
+def _resolve_pt_color_group(row_color_val) -> str:
+    """Map mana_cost, color_identities, or color string to one of W/U/B/R/G/C/M."""
+    from models.color_model import extract_color_identity_list
+
+    if isinstance(row_color_val, (list, tuple)):
+        cs = [c for c in row_color_val if c in {"W", "U", "B", "R", "G"}]
+    elif isinstance(row_color_val, str):
+        s = row_color_val.strip()
+        if "{" in s:
+            cs = extract_color_identity_list(s)
+        elif s == "C" or not s:
+            cs = []
+        else:
+            cs = [c for c in ["W", "U", "B", "R", "G"] if c in s]
+    else:
+        cs = []
+
+    if len(cs) == 0:
+        return "C"
+    if len(cs) == 1:
+        return cs[0]
+    return "M"
+
+
+def fit_pt_diff_model(
+    df: pd.DataFrame,
+    alpha_color: float = 15.0,
+) -> dict:
+    """
+    Fit an Empirical-Bayes size- and color-conditioned P-T difference model on
+    all creatures so P/T spread naturally stays realistic across every CMC and color.
+    """
+    stats_col = "Stats" if "Stats" in df.columns else "stats"
+    prep = df.copy()
+    prep = prep.dropna(subset=["power", "toughness"]).copy()
+    prep["power"] = prep["power"].astype(int)
+    prep["toughness"] = prep["toughness"].astype(int)
+    if stats_col not in prep.columns:
+        prep[stats_col] = prep["power"] + prep["toughness"]
+    prep = prep[prep[stats_col] > 0].copy()
+
+    prep["_diff"] = prep["power"] - prep["toughness"]
+    prep["_bucket"] = prep[stats_col].apply(_stats_bucket)
+
+    if "mana_cost" in prep.columns:
+        prep["_cgroup"] = prep["mana_cost"].apply(_resolve_pt_color_group)
+    elif "color_identities" in prep.columns:
+        prep["_cgroup"] = prep["color_identities"].apply(_resolve_pt_color_group)
+    elif "color" in prep.columns:
+        prep["_cgroup"] = prep["color"].apply(_resolve_pt_color_group)
+    else:
+        prep["_cgroup"] = "C"
+
+    buckets = ["1-2", "3-4", "5-6", "7-9", "10+"]
+    color_groups = ["W", "U", "B", "R", "G", "C", "M"]
+
+    # Build empirical diff distributions per bucket, then shrink each color_group toward its bucket marginal
+    bucket_marginal: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+    cell_probs: dict[tuple[str, str], tuple[np.ndarray, np.ndarray]] = {}
+
+    global_vc = prep["_diff"].value_counts().sort_index()
+    global_vals = global_vc.index.to_numpy(dtype=int)
+    global_p = global_vc.to_numpy(dtype=float)
+    global_p = global_p / global_p.sum() if global_p.sum() > 0 else np.array([1.0])
+
+    for b in buckets:
+        b_sub = prep[prep["_bucket"] == b]
+        if len(b_sub) == 0:
+            bucket_marginal[b] = (global_vals.copy(), global_p.copy())
+            continue
+        vc = b_sub["_diff"].value_counts().sort_index()
+        b_vals = vc.index.to_numpy(dtype=int)
+        b_counts = vc.to_numpy(dtype=float)
+        b_prior = b_counts / b_counts.sum()
+        bucket_marginal[b] = (b_vals, b_prior)
+
+        val_to_idx = {int(v): i for i, v in enumerate(b_vals)}
+        for cg in color_groups:
+            cg_sub = b_sub[b_sub["_cgroup"] == cg]
+            cnt = np.zeros(len(b_vals), dtype=float)
+            for d_val, c_num in cg_sub["_diff"].value_counts().items():
+                if int(d_val) in val_to_idx:
+                    cnt[val_to_idx[int(d_val)]] = float(c_num)
+            post = (cnt + alpha_color * b_prior) / (cnt.sum() + alpha_color)
+            post = post / post.sum()
+            cell_probs[(cg, b)] = (b_vals.copy(), post)
+
+    return {
+        "buckets": buckets,
+        "color_groups": color_groups,
+        "bucket_marginal": bucket_marginal,
+        "cell_probs": cell_probs,
+        "n_samples": len(prep),
+        "alpha_color": alpha_color,
+    }
+
+
 def fit_power_share_models(df: pd.DataFrame) -> dict:
     """
-    Fit picklable, RNG-aware power share distribution models for each color.
+    Fit picklable, RNG-aware power share distribution models for each color plus
+    a size- and color-aware P-T difference model (pt_diff_model) fitted on the
+    full creature dataset.
 
     Args:
-        df: DataFrame with columns ['power', 'stats', 'color_identities']
+        df: DataFrame with creature stats ['power', 'toughness' (optional),
+            'stats'/'Stats', and 'mana_cost'/'color'/'color_identities']
     """
     from scipy.optimize import brentq
 
     stats_col = "stats" if "stats" in df.columns else "Stats"
     df_prep = df.copy()
+    if stats_col not in df_prep.columns and {"power", "toughness"}.issubset(df_prep.columns):
+        df_prep[stats_col] = df_prep["power"] + df_prep["toughness"]
     df_prep = df_prep[df_prep[stats_col] > 0].copy()
     df_prep["power_share"] = df_prep["power"] / df_prep[stats_col]
 
     if "color" not in df_prep.columns:
-        df_prep["color"] = df_prep["color_identities"].apply(
-            lambda c: c[0] if isinstance(c, (list, tuple)) and len(c) > 0 else (c if isinstance(c, str) and c else None)
-        )
+        if "mana_cost" in df_prep.columns:
+            df_prep["color"] = df_prep["mana_cost"].apply(_resolve_pt_color_group)
+        elif "color_identities" in df_prep.columns:
+            df_prep["color"] = df_prep["color_identities"].apply(
+                lambda c: c[0] if isinstance(c, (list, tuple)) and len(c) > 0 else (c if isinstance(c, str) and c else None)
+            )
+        else:
+            df_prep["color"] = "C"
     df_prep = df_prep.dropna(subset=["color", "power_share"])
 
     color_stats = df_prep.groupby("color")["power_share"].agg(["mean", "median", "std", "min", "max"])
@@ -356,6 +477,10 @@ def fit_power_share_models(df: pd.DataFrame) -> dict:
             }
             entry["sampler"] = PowerShareSampler("uniform", dict(entry))
         power_share_config["G"] = entry
+
+    # Attach size- and color-aware P-T split model when toughness is available
+    if "toughness" in df.columns:
+        power_share_config["pt_diff_model"] = fit_pt_diff_model(df)
 
     return power_share_config
 

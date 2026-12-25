@@ -1,8 +1,10 @@
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import pickle
-from typing import Dict, Optional
+import tempfile
+from typing import Dict
 
 REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
     "primary_model": {"rarities", "primaries", "posterior_mean"},
@@ -10,6 +12,15 @@ REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
     "cmc_model": {"rarities", "primaries", "cmc_labels", "posterior_mean"},
     "stat_model": {"rarity_levels", "cmc_levels", "stats_levels", "prob_stats", "prob_cost", "baseline_stats"},
     "stat_model_enhanced": {"model"},
+    "color_model": {"color_keys", "global_prior", "posterior_by_type", "posterior_by_cell"},
+    "keyword_model": {"rarities", "colors", "keywords", "abilities", "kw_count_post", "ab_count_post", "kw_post", "ab_post"},
+    "power_level_cost_model": {
+        "keyword_cost_lookup",
+        "ability_cost_lookup",
+        "expected_feature_cost_by_rarity",
+        "baseline_by_cmc",
+        "cv_r2",
+    },
 }
 
 
@@ -26,6 +37,19 @@ def validate_model_schema(model: Dict, model_type: str) -> None:
         )
 
 
+def _atomic_write_bytes(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(path.parent), prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp_name, path)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
+
+
 def save_model_to_disk(
     model: Dict,
     model_type: str,
@@ -35,7 +59,7 @@ def save_model_to_disk(
     include_training_data: bool = True,
 ):
     """
-    Validate and save a fitted model to disk alongside JSON metadata.
+    Validate and atomically save a fitted model to disk alongside JSON metadata.
     """
     validate_model_schema(model, model_type)
 
@@ -65,17 +89,13 @@ def save_model_to_disk(
     to_save["_metadata"] = metadata
 
     path = Path(file_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(path, "wb") as f:
-        pickle.dump(to_save, f, protocol=pickle.HIGHEST_PROTOCOL)
+    _atomic_write_bytes(path, pickle.dumps(to_save, protocol=pickle.HIGHEST_PROTOCOL))
 
     metadata_path = path.with_suffix(".json")
-    with open(metadata_path, "w") as f:
-        serializable_metadata = {
-            k: v for k, v in metadata.items() if isinstance(v, (str, int, float, bool, type(None)))
-        }
-        json.dump(serializable_metadata, f, indent=2)
+    serializable_metadata = {
+        k: v for k, v in metadata.items() if isinstance(v, (str, int, float, bool, type(None)))
+    }
+    _atomic_write_bytes(metadata_path, (json.dumps(serializable_metadata, indent=2) + "\n").encode("utf-8"))
 
     print(f"✓ Model saved to {path}")
     print(f"✓ Metadata saved to {metadata_path}")

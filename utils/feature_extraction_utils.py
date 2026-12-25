@@ -3,6 +3,9 @@ Feature extraction utilities for MTG card data.
 Contains functions for processing card types, tags, mana costs, and oracle text features.
 """
 
+import ast
+import json
+import math
 import re
 from typing import Dict, List, Set, Tuple
 
@@ -51,15 +54,49 @@ def parse_mana_cost_cmc(mana_cost: str) -> int:
     return total
 
 
-def ensure_list_tags(x) -> List[str]:
-    """Convert various tag formats to a consistent list format."""
+def parse_list_field(x) -> List[str]:
+    """
+    Parse list-like card fields (keywords, abilities, type_tags, colors) across
+    in-memory Python lists, JSON strings, Python-repr strings (e.g. from CSV
+    round-trips), and pipe-delimited strings.
+    """
     if x is None:
         return []
-    if isinstance(x, list):
-        return [t for t in x if isinstance(t, str) and t]
+    if isinstance(x, float) and math.isnan(x):
+        return []
+    if isinstance(x, (list, tuple)):
+        return [str(t).strip() for t in x if t is not None and str(t).strip()]
     if isinstance(x, str):
-        return [t for t in x.split("|") if t] if x else []
+        s = x.strip()
+        if not s or s.lower() in {"nan", "none"}:
+            return []
+        if s.startswith("[") and s.endswith("]"):
+            try:
+                parsed = json.loads(s)
+                if isinstance(parsed, list):
+                    return [str(t).strip() for t in parsed if t is not None and str(t).strip()]
+            except (json.JSONDecodeError, TypeError, ValueError):
+                pass
+            try:
+                parsed = ast.literal_eval(s)
+                if isinstance(parsed, (list, tuple)):
+                    return [str(t).strip() for t in parsed if t is not None and str(t).strip()]
+            except (ValueError, SyntaxError):
+                pass
+        if "|" in s:
+            return [t.strip() for t in s.split("|") if t.strip()]
+        return [s]
     return []
+
+
+def serialize_list_field(x) -> str:
+    """Serialize a list-like field as compact JSON for lossless CSV round-trips."""
+    return json.dumps(parse_list_field(x))
+
+
+def ensure_list_tags(x) -> List[str]:
+    """Convert various tag formats to a consistent list of non-empty strings."""
+    return parse_list_field(x)
 
 
 def make_combo_key(tags, tags_order: Dict[str, int]) -> str:

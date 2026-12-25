@@ -133,16 +133,28 @@ def sample_set_with_stats(
     cmc_model: dict,
     stats_model: dict,
     power_share_config: Optional[dict] = None,
+    keyword_model: Optional[dict] = None,
+    cost_model: Optional[dict] = None,
+    color_model: Optional[dict] = None,
     set_name: str = "GENERATED_SET",
     rng=None,
     max_cmc: int = 10,
 ) -> pd.DataFrame:
     """
-    End-to-end Phase 1 POC generator: samples a full set skeleton plus color
-    assignment and valid integer creature Power/Toughness stats.
+    End-to-end Phase 1/2/2.5 generator: samples a full set skeleton plus
+    color identity (mono, multicolor, colorless), CMC-conditioned color-pie-legal
+    creature keywords & abilities with unbiased stochastic stat budgeting, and
+    size- and color-aware integer Power/Toughness splits.
     """
-    from generation.power_share_sampler import sample_power_share
-    from generation.stats_sampler import sample_stats_from_model, split_stats_to_power_toughness
+    from generation.keyword_sampler import (
+        apply_stat_budget,
+        compute_kit_stat_cost,
+        sample_creature_abilities,
+        sample_creature_keywords,
+    )
+    from generation.stats_sampler import sample_power_toughness_split, sample_stats_from_model
+    from models.color_model import parse_color_key, sample_card_colors
+    from utils.constants import COMBAT_ABILITIES_REQUIRE_POWER, COMBAT_KEYWORDS_REQUIRE_POWER
 
     rng = rng or np.random.default_rng()
     df = sample_set_with_cmc(
@@ -161,25 +173,43 @@ def sample_set_with_stats(
         if power_share_config
         else ["W", "U", "B", "R", "G"]
     )
+    if not available_colors:
+        available_colors = ["W", "U", "B", "R", "G"]
 
-    colors = []
+    color_strs = []
+    colors_lists = []
     stats_list = []
     powers = []
     toughnesses = []
+    keywords_list = []
+    abilities_list = []
+    kit_costs = []
 
     for _, row in df.iterrows():
         is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
         is_creature = row["primary_type"] == "Creature" or "Creature" in row["type_tags"]
 
-        if is_land:
-            color = "C"
+        if color_model is not None:
+            color, c_list = sample_card_colors(
+                color_model=color_model,
+                primary_type=row["primary_type"],
+                type_tags=row["type_tags"],
+                rarity=row["rarity_name"],
+                rng=rng,
+            )
+        elif is_land:
+            color, c_list = "C", []
         else:
             color = str(rng.choice(available_colors))
-        colors.append(color)
+            c_list = parse_color_key(color)
+
+        color_strs.append(color)
+        colors_lists.append(c_list)
 
         if is_creature:
-            cmc_for_stats = str(max(1, int(row["cmc"]))) if row["cmc"] < 7 else "7+"
-            total_stats = int(
+            cmc_val = int(row["cmc"])
+            cmc_for_stats = str(max(1, cmc_val)) if cmc_val < 7 else "7+"
+            base_stats = int(
                 sample_stats_from_model(
                     stats_model=stats_model,
                     rarity=row["rarity_name"],
@@ -188,21 +218,79 @@ def sample_set_with_stats(
                     rng=rng,
                 )[0]
             )
-            if power_share_config and color in power_share_config:
-                share = float(sample_power_share(color, power_share_config, n=1, rng=rng))
+
+            if keyword_model is not None:
+                kws = sample_creature_keywords(
+                    keyword_model,
+                    color=c_list if c_list else "C",
+                    rarity=row["rarity_name"],
+                    rng=rng,
+                    cmc=cmc_val,
+                )
+                abs_tags = sample_creature_abilities(
+                    keyword_model,
+                    color=c_list if c_list else "C",
+                    rarity=row["rarity_name"],
+                    rng=rng,
+                    cmc=cmc_val,
+                    keywords=kws,
+                )
             else:
-                share = 0.5
-            p, t = split_stats_to_power_toughness(total_stats, share)
+                kws = []
+                abs_tags = []
+
+            if cost_model is not None and keyword_model is not None:
+                total_stats, kit_cost = apply_stat_budget(
+                    base_stats=base_stats,
+                    keywords=kws,
+                    abilities=abs_tags,
+                    cost_model=cost_model,
+                    rarity=row["rarity_name"],
+                    cmc=cmc_val,
+                    rng=rng,
+                )
+            else:
+                total_stats = base_stats
+                kit_cost = (
+                    compute_kit_stat_cost(kws, abs_tags, cost_model, cmc=cmc_val)
+                    if cost_model is not None
+                    else 0.0
+                )
+
+            requires_power = any(k in COMBAT_KEYWORDS_REQUIRE_POWER for k in kws) or any(
+                a in COMBAT_ABILITIES_REQUIRE_POWER for a in abs_tags
+            )
+            min_power = 1 if requires_power else 0
+
+            p, t = sample_power_toughness_split(
+                total_stats=total_stats,
+                color=color,
+                power_share_config=power_share_config,
+                has_defender=("Defender" in kws),
+                min_power=min_power,
+                rng=rng,
+            )
             stats_list.append(p + t)
             powers.append(p)
             toughnesses.append(t)
+            keywords_list.append(kws)
+            abilities_list.append(abs_tags)
+            kit_costs.append(kit_cost)
         else:
             stats_list.append(None)
             powers.append(None)
             toughnesses.append(None)
+            keywords_list.append([])
+            abilities_list.append([])
+            kit_costs.append(None)
 
-    df["color"] = colors
+    df["color"] = color_strs
+    df["colors"] = colors_lists
     df["stats"] = pd.Series(stats_list, dtype="Int64")
     df["power"] = pd.Series(powers, dtype="Int64")
     df["toughness"] = pd.Series(toughnesses, dtype="Int64")
+    if keyword_model is not None or cost_model is not None:
+        df["keywords"] = keywords_list
+        df["abilities"] = abilities_list
+        df["kit_stat_cost"] = pd.Series(kit_costs, dtype="Float64")
     return df
