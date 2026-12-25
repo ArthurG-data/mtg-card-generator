@@ -80,7 +80,7 @@ Regex-based extraction of:
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/mtg-card-generator.git
+git clone https://github.com/ArthurG-data/mtg-card-generator.git
 cd mtg-card-generator
 
 # Create virtual environment
@@ -96,8 +96,13 @@ pip install -r requirements.txt
 
 # Configure database connection
 cp .env.example .env
-# Edit .env with your PostgreSQL credentials
+chmod 600 .env
 ```
+
+Set the five database values in the ignored `.env` file before starting Jupyter
+from the repository root. Use a read-only account with access to the card data.
+Keep its password out of notebooks and saved outputs. Environment variables
+take precedence over `.env`. Restart the kernel after changing the file.
 
 ### Dependencies
 
