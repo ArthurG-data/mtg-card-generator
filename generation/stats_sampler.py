@@ -83,3 +83,72 @@ def split_stats_to_power_toughness(total_stats: int, power_share: float) -> Tupl
     power = max(0, min(power, total - 1))
     toughness = total - power
     return power, toughness
+
+
+def sample_power_toughness_split(
+    total_stats: int,
+    color: str,
+    power_share_config: Optional[dict] = None,
+    has_defender: bool = False,
+    min_power: int = 0,
+    rng: Optional[np.random.Generator] = None,
+) -> Tuple[int, int]:
+    """
+    Sample a realistic integer (power, toughness) split using the size- and
+    color-conditioned P-T difference model when available, falling back to the
+    legacy power_share sampler otherwise.
+    """
+    from generation.power_share_sampler import sample_power_share
+    from models.stats_model import _resolve_pt_color_group, _stats_bucket
+
+    rng = rng if rng is not None else np.random.default_rng()
+    total = max(1, int(round(total_stats)))
+    min_p = max(0, int(min_power))
+    if total <= min_p:
+        total = min_p + 1
+
+    pt_model = power_share_config.get("pt_diff_model") if isinstance(power_share_config, dict) else None
+    if pt_model is not None:
+        cg = _resolve_pt_color_group(color)
+        bucket = _stats_bucket(total)
+        pair = pt_model["cell_probs"].get((cg, bucket)) or pt_model["bucket_marginal"].get(bucket)
+        if pair is not None:
+            diff_vals, diff_probs = pair
+            diff_vals = np.asarray(diff_vals, dtype=int)
+            diff_probs = np.asarray(diff_probs, dtype=float)
+
+            # Restrict to diffs matching parity of total_stats with valid P >= min_p, T >= 1
+            p_cand = (total + diff_vals) // 2
+            t_cand = (total - diff_vals) // 2
+            valid = ((diff_vals - total) % 2 == 0) & (p_cand >= min_p) & (t_cand >= 1)
+
+            if has_defender:
+                # Prefer strong toughness skew for Defender walls, falling back to any P <= T
+                def_strict = valid & (p_cand <= max(min_p, int(np.floor(total * 0.35)))) & (p_cand <= t_cand)
+                if np.any(def_strict) and diff_probs[def_strict].sum() > 0:
+                    valid = def_strict
+                else:
+                    def_loose = valid & (p_cand <= t_cand)
+                    if np.any(def_loose) and diff_probs[def_loose].sum() > 0:
+                        valid = def_loose
+
+            if np.any(valid) and diff_probs[valid].sum() > 0:
+                p_valid = diff_probs[valid]
+                p_valid = p_valid / p_valid.sum()
+                chosen_diff = int(rng.choice(diff_vals[valid], p=p_valid))
+                power = (total + chosen_diff) // 2
+                toughness = total - power
+                return int(power), int(toughness)
+
+    # Fallback path (legacy config without pt_diff_model or extreme edge case)
+    if power_share_config and color in power_share_config and "sampler" in power_share_config[color]:
+        share = float(sample_power_share(color, power_share_config, n=1, rng=rng))
+    else:
+        share = 0.5
+    if has_defender:
+        share = min(share * 0.45, 0.35)
+    p, t = split_stats_to_power_toughness(total, share)
+    if p < min_p:
+        p = min_p
+        t = max(1, total - p)
+    return int(p), int(t)

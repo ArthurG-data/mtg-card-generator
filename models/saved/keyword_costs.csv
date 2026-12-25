@@ -1,15 +1,15 @@
-keyword,stat_cost,sample_count
-Double strike,1.5113,19
-Prowess,0.6259,22
-First strike,0.5245,31
-Flying,0.4116,411
-Deathtouch,0.3825,72
-Lifelink,0.3456,71
-Flash,0.3151,81
-Haste,0.2419,97
-Vigilance,-0.2165,138
-Menace,-0.3054,77
-Ward,-0.5682,57
-Reach,-0.7929,93
-Defender,-1.2929,29
-Trample,-1.3643,135
+keyword,stat_association,stat_cost,ci_low,ci_high,sample_count
+Double strike,1.4942,1.4942,0.897,2.047,19
+Prowess,0.6009,0.6009,0.2673,1.0706,22
+First strike,0.5192,0.5192,0.1929,0.8324,31
+Flying,0.4279,0.4279,0.2312,0.6028,411
+Deathtouch,0.3587,0.3587,0.129,0.5852,72
+Lifelink,0.3232,0.3232,-0.0801,0.5582,71
+Flash,0.2952,0.2952,0.0652,0.6055,81
+Haste,0.2333,0.2333,0.0156,0.513,97
+Vigilance,-0.2022,-0.2022,-0.4603,0.0733,138
+Menace,-0.3013,-0.3013,-0.6009,-0.0859,77
+Ward,-0.579,-0.579,-1.0901,0.0202,57
+Reach,-0.736,-0.736,-0.9075,-0.4647,93
+Defender,-1.2759,-1.2759,-2.3831,-0.5013,29
+Trample,-1.6333,-1.6333,-2.1027,-1.2,135

@@ -36,7 +36,6 @@ def get_last_sets_creatures_stats_keywords_raw(
     last_bin: int = 7,
 ) -> pd.DataFrame:
     from data.card_select_queries import query_select_last_N_sets_creatures_stats_keywords
-    from utils.card_preprocessing import make_and_ensure_cmc_bin
     from utils.constants import IRRELEVANT_KEYWORDS
 
     conn_string = get_conn_string()
@@ -205,11 +204,21 @@ def get_last_sets_creatures_stats_cleaned_keywords_training(
 
 def load_offline_datasets(models_dir: str = "models/saved") -> dict[str, pd.DataFrame]:
     """
-    Load embedded training datasets from saved model artifacts so the POC
-    and tests can run completely offline without a PostgreSQL database.
+    Load offline training datasets so the POC, refit, and tests run without PostgreSQL.
+    Prefers an immutable ``raw_offline_snapshot.pkl`` when present so repeated ``--refit``
+    runs never destructively overwrite their own source data.
     """
     base = Path(models_dir)
     datasets: dict[str, pd.DataFrame] = {}
+
+    snapshot_path = base / "raw_offline_snapshot.pkl"
+    if snapshot_path.exists():
+        with open(snapshot_path, "rb") as f:
+            snap = pickle.load(f)
+        if isinstance(snap, dict):
+            for key in ("cards", "creatures", "vanilla_creatures"):
+                if key in snap and isinstance(snap[key], pd.DataFrame):
+                    datasets[key] = snap[key].copy()
 
     sources = {
         "cards": base / "primary_model_v1.pkl",
@@ -217,7 +226,7 @@ def load_offline_datasets(models_dir: str = "models/saved") -> dict[str, pd.Data
         "vanilla_creatures": base / "stat_model_enhanced.pkl",
     }
     for name, path in sources.items():
-        if path.exists():
+        if name not in datasets and path.exists():
             with open(path, "rb") as f:
                 obj = pickle.load(f)
             if isinstance(obj, dict) and "_training_data" in obj and obj["_training_data"] is not None:

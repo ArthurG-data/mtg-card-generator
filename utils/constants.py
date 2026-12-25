@@ -78,7 +78,10 @@ NUMERICAL_KEYWORDS = {
     'Scry'
 }
 
-# Phase 2: Evergreen creature keyword universe and MTG color-pie rules
+VALID_RARITIES = ("common", "uncommon", "rare", "mythic")
+WUBRG_ORDER = ("W", "U", "B", "R", "G")
+
+# Phase 2/2.5: Evergreen creature keyword universe and MTG color-pie rules
 EVERGREEN_KEYWORDS = [
     "Flying",
     "Vigilance",
@@ -111,16 +114,37 @@ INCOMPATIBLE_KEYWORD_PAIRS = {
     frozenset({"Defender", "Haste"}),
     frozenset({"Defender", "Menace"}),
     frozenset({"Defender", "Trample"}),
+    frozenset({"Defender", "Vigilance"}),
 }
 
+# Keyword-ability incompatibilities (e.g. a Defender cannot attack)
+INCOMPATIBLE_KEYWORD_ABILITY_PAIRS = {
+    ("Defender", "attack"),
+}
+
+# Combat keywords and triggers that require power >= 1 to be mechanically meaningful
+COMBAT_KEYWORDS_REQUIRE_POWER = {
+    "Trample",
+    "Menace",
+    "Lifelink",
+    "Deathtouch",
+    "First strike",
+    "Double strike",
+}
+COMBAT_ABILITIES_REQUIRE_POWER = {"attack"}
+
 ABILITY_FEATURES = [
-    "etb",
+    "self_etb",
+    "other_etb",
     "dies",
     "attack",
     "activated",
     "draw",
+    "loot_rummage",
     "tokens",
-    "removal",
+    "creature_removal",
+    "artifact_enchantment_removal",
+    "graveyard_hate",
     "ramp",
     "lifegain",
     "counters",
@@ -128,10 +152,86 @@ ABILITY_FEATURES = [
 ]
 
 COLOR_PIE_ABILITIES = {
-    "W": {"etb", "dies", "attack", "activated", "draw", "tokens", "removal", "lifegain", "counters", "scry_surveil"},
-    "U": {"etb", "attack", "activated", "draw", "tokens", "scry_surveil", "counters"},
-    "B": {"etb", "dies", "attack", "activated", "draw", "tokens", "removal", "lifegain", "counters", "scry_surveil"},
-    "R": {"etb", "dies", "attack", "activated", "tokens", "removal", "counters", "scry_surveil"},
-    "G": {"etb", "dies", "attack", "activated", "draw", "tokens", "ramp", "lifegain", "counters", "scry_surveil"},
-    "C": {"etb", "dies", "attack", "activated", "draw", "tokens", "ramp", "counters", "scry_surveil"},
+    "W": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "draw",
+        "tokens",
+        "creature_removal",
+        "artifact_enchantment_removal",
+        "graveyard_hate",
+        "lifegain",
+        "counters",
+        "scry_surveil",
+    },
+    "U": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "draw",
+        "loot_rummage",
+        "tokens",
+        "scry_surveil",
+        "counters",
+    },
+    "B": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "draw",
+        "tokens",
+        "creature_removal",
+        "graveyard_hate",
+        "lifegain",
+        "counters",
+        "scry_surveil",
+    },
+    "R": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "loot_rummage",
+        "tokens",
+        "creature_removal",
+        "artifact_enchantment_removal",
+        "counters",
+        "scry_surveil",
+    },
+    "G": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "draw",
+        "tokens",
+        "creature_removal",
+        "artifact_enchantment_removal",
+        "graveyard_hate",
+        "ramp",
+        "lifegain",
+        "counters",
+        "scry_surveil",
+    },
+    "C": {
+        "self_etb",
+        "other_etb",
+        "dies",
+        "attack",
+        "activated",
+        "draw",
+        "tokens",
+        "ramp",
+        "counters",
+        "scry_surveil",
+    },
 }

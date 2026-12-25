@@ -1,7 +1,7 @@
 {
-  "saved_at": "2026-12-25T15:11:31.765871",
+  "saved_at": "2026-12-25T16:49:11.235436",
   "model_type": "primary_model",
   "version": "1",
-  "file_path": "models/saved/primary_model_v1.pkl",
+  "file_path": "/home/arthur/.t3/scratch/2026-12-25-there-is-project-in-my-fdce6430/mtg-card-generator/models/saved/primary_model_v1.pkl",
   "training_samples": 3110
 }
