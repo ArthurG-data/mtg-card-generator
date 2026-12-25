@@ -229,7 +229,8 @@ skeleton = sample_set_with_cmc(
 | `cmc_model_v1.pkl` | `cmc_model` | `P(cmc_bin \| rarity, primary_type)` + empirical `6+` CMC tail distribution |
 | `stat_model_v1.pkl` | `stat_model` | Empirical Bayes CMC-marginal `P(P+T \| rarity, cmc_bin)` + creature snapshot (`n=2,313`) |
 | `power_share_model_v1.pkl` | `power_share_model` | Color-conditioned picklable `PowerShareSampler` distributions (W/U/B/R/G) |
-| `power_level_costs_v1.0.0.pkl` | Experimental | Exploratory keyword/ability cost lookup from `notebooks/mtg_power_level_stats.ipynb` |
+| `keyword_model_v1.pkl` | `keyword_model` | Color-pie-masked `P(keywords \| color, rarity)` & `P(abilities \| color, rarity)` |
+| `power_level_cost_model_v1.pkl` | `power_level_cost_model` | Joint `RidgeCV` stat-cost model (5-fold CV `R²=0.707`, `MAE=1.11`) + `keyword_costs.csv` & `ability_costs.csv` |
 
 ---
 
@@ -244,7 +245,7 @@ pytest -v
 ## Roadmap
 
 - **Phase 1 (Complete):** Data deduplication, fixed extractors, schema-validated models, Empirical Bayes stat smoothing, empirical CMC tail, end-to-end offline POC generator, validator, and test suite.
-- **Phase 2 (Planned):** Wire color-pie-aware keyword & ability sampling with stat-budget tradeoffs into `sample_set_with_stats` and re-estimate keyword/ability costs using the fixed extractors.
+- **Phase 2 (Complete):** Color-pie-aware evergreen keyword & ability sampling (`models/keywords_model.py`, `generation/keyword_sampler.py`), joint `RidgeCV` stat-cost modeling (`R²=0.707`), mean-centered stat-budget tradeoffs, incompatibility & color-pie validation.
 - **Phase 3 (Planned):** Colored mana cost synthesis (`{1}{W}{W}`), rules text templating/generation, and card name/art integration.
 
 ---

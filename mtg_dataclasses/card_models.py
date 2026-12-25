@@ -21,6 +21,8 @@ class GeneratedCard:
     toughness: Optional[int] = None
     stats: Optional[int] = None
     keywords: list[str] = field(default_factory=list)
+    abilities: list[str] = field(default_factory=list)
+    kit_stat_cost: Optional[float] = None
 
     @property
     def is_creature(self) -> bool:
@@ -40,6 +42,11 @@ class GeneratedCard:
                 return None
             return int(val)
 
+        def _opt_float(val) -> Optional[float]:
+            if val is None or pd.isna(val):
+                return None
+            return float(val)
+
         return cls(
             set_name=str(row["set_name"]),
             rarity_name=str(row["rarity_name"]),
@@ -53,4 +60,6 @@ class GeneratedCard:
             toughness=_opt_int(row.get("toughness")),
             stats=_opt_int(row.get("stats")),
             keywords=list(row.get("keywords", [])) if isinstance(row.get("keywords"), list) else [],
+            abilities=list(row.get("abilities", [])) if isinstance(row.get("abilities"), list) else [],
+            kit_stat_cost=_opt_float(row.get("kit_stat_cost")),
         )
