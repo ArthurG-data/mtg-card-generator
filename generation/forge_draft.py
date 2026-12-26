@@ -220,8 +220,8 @@ ABILITIES = {
 }
 
 
-def translate(card):
-    """Only called on trusted design records after their fingerprint is checked."""
+def translate(card, *, triggers=TRIGGERS, abilities=ABILITIES):
+    """Compile complete, recognized lines from a reviewed or validated frame."""
     lines = []
     for index, text in enumerate(card["oracle_text"].splitlines()):
         keywords = [kw.capitalize() for kw in text.split(", ")]
@@ -235,14 +235,16 @@ def translate(card):
             "Reach",
             "Vigilance",
             "Haste",
+            "Trample",
+            "Double strike",
         }:
             lines.extend("K:" + kw for kw in keywords)
         elif text == "Ward {1}":
             lines.append("K:Ward:1")
-        elif text in ABILITIES:
-            lines.append(ABILITIES[text])
-        elif text in TRIGGERS:
-            event, effect = TRIGGERS[text]
+        elif text in abilities:
+            lines.append(abilities[text])
+        elif text in triggers:
+            event, effect = triggers[text]
             action = f"Trigger{index}"
             lines.extend(
                 [

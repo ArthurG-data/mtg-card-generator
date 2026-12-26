@@ -86,6 +86,7 @@ class ForgeProbe {
         GuiBase.setInterface(new GuiDesktop());
         FModel.initialize(null, null);
         edition = args[0];
+        var translatedNumbers = Arrays.asList(System.getProperty("translatedNumbers", "").split(","));
         List<RegisteredPlayer> seats = new ArrayList<>();
         for (String deckName : Arrays.copyOfRange(args, 3, args.length)) {
             var deck = DeckSerializer.fromFile(new File(System.getProperty("user.home"),
@@ -98,7 +99,14 @@ class ForgeProbe {
                 if (!List.of("Plains","Island","Swamp","Mountain","Forest").contains(name)) {
                     require(pc.getRules().isCustom() && pc.getEdition().equals(edition), "Unexpected edition " + name);
                     number = pc.getCollectorNumber();
-                    if (args[2].equals("draft")) drafted.add(name.substring(0, name.length() - edition.length() - 1));
+                    if (args[2].equals("draft")) {
+                        String baseName = name.substring(0, name.length() - edition.length() - 1);
+                        if (translatedNumbers.contains(number)) {
+                            String text = pc.getRules().getOracleText().replace("\r", "").replace("\\n", "\n");
+                            translated.put(text, baseName);
+                        }
+                        else drafted.add(baseName);
+                    }
                     if (args[2].equals("pairs") && pc.getRules().getType().isLand()) {
                         require(duals.put(deckName, name.substring(0, name.length() - edition.length() - 1)) == null,
                                 "More than one dual in " + deckName);
@@ -307,6 +315,134 @@ class ForgeProbe {
 
     // A different pair of seats may omit any of these designs.
     static final Set<String> drafted = new HashSet<>();
+    // Look up new translations by their full rules, never by a reused name.
+    static final Map<String,String> translated = new HashMap<>();
+
+    static void checkCost(String name) {
+        for (boolean paid : List.of(false, true)) {
+            Card source = card(name);
+            player.getZone(ZoneType.Hand).add(source);
+            var spell = source.getFirstSpellAbility();
+            spell.setActivatingPlayer(player);
+            var choices = GameActionUtil.getOptionalCostValues(spell);
+            require(choices.size() == 1, "Expected one optional artifact cost");
+            if (paid) spell = GameActionUtil.addOptionalCosts(spell, choices);
+            Card target = enter(card("Root Surveyor"));
+            int before = target.getNetToughness();
+            spell.getTargets().add(target);
+            AbilityUtils.resolve(spell);
+            require(target.getNetToughness() == before - (paid ? 4 : 2),
+                    "Unexpected reduction with optional cost selected = " + paid);
+        }
+        System.out.println("CHECK optional cost selection changes reduction");
+    }
+
+    static void checkVehicle(String name) {
+        Card vehicle = enter(card(name));
+        require(vehicle.isArtifact() && !vehicle.isCreature(), "Vehicle should start as a noncreature");
+        var crew = vehicle.getSpellAbilities().stream().filter(a -> a.isCrew()).findFirst().orElseThrow();
+        crew.setActivatingPlayer(player);
+        AbilityUtils.resolve(crew);
+        require(vehicle.isCreature() && vehicle.hasKeyword("Trample"), "Crew did not animate vehicle");
+        System.out.println("CHECK Vehicle animation");
+    }
+
+    static void checkAura(String name) {
+        Card target = enter(card("Root Surveyor"));
+        Card aura = card(name);
+        var spell = aura.getFirstSpellAbility();
+        spell.setActivatingPlayer(player);
+        require(spell.canTarget(target) && CombatUtil.canBlock(target), "Aura target");
+        require(!target.getTriggers().isEmpty(), "Need a creature with a triggered ability");
+        player.getZone(ZoneType.Hand).add(aura);
+        spell.getTargets().add(target);
+        game.getAction().moveToStack(aura, spell);
+        AbilityUtils.resolve(spell);
+        aura = game.getCardState(aura, null);
+        game.getAction().checkStaticAbilities();
+        require(aura.getEnchantingCard() == target && !CombatUtil.canBlock(target) &&
+                target.getTriggers().isEmpty(), "Aura must remove abilities and prevent blocking");
+        game.getAction().moveToGraveyard(aura, null);
+        game.getAction().checkStaticAbilities();
+        require(CombatUtil.canBlock(target) && !target.getTriggers().isEmpty(), "Aura removal");
+        System.out.println("CHECK Aura restriction and removal");
+    }
+
+    static void checkFight(String name) {
+        Card mine = enter(card("Root Surveyor"));
+        Card theirs = opposingCreature("Ration Courier");
+        var spell = card(name).getFirstSpellAbility();
+        spell.setActivatingPlayer(player);
+        var other = spell.getSubAbility();
+        require(spell.canTarget(mine) && !spell.canTarget(theirs) &&
+            other.canTarget(theirs) && !other.canTarget(mine), "Fight controller restrictions");
+        spell.getTargets().add(mine);
+        other.getTargets().add(theirs);
+        AbilityUtils.resolve(spell);
+        require(mine.getDamage() == theirs.getNetPower() && theirs.getDamage() == mine.getNetPower(),
+                "Fight did not deal reciprocal damage");
+        System.out.println("CHECK fight targets and damage");
+    }
+
+    static void checkImpulse(String name) {
+        Card source = enter(card(name));
+        var ability = source.getSpellAbilities().stream().filter(a -> a.isActivatedAbility()).findFirst().orElseThrow();
+        ability.setActivatingPlayer(player);
+        var library = player.getZone(ZoneType.Library);
+        Card top = library.get(0);
+        int before = library.size();
+        AbilityUtils.resolve(ability);
+        game.getAction().checkStaticAbilities();
+        Card exiled = player.getCardsIn(ZoneType.Exile).stream().filter(c -> c.equals(top)).findFirst().orElseThrow();
+        require(library.size() == before - 1 && !exiled.mayPlay(player).isEmpty(),
+                "Missing permission to play top card from exile");
+        System.out.println("CHECK top card exile and play permission");
+    }
+
+    static void checkLoot(String name) {
+        Card source = enter(card(name));
+        require(source.isEnchantment() && !source.isInstant(), "Upkeep effect must be an enchantment");
+        var ability = watched(source, "Trigger0").ensureAbility();
+        ability.setActivatingPlayer(player);
+        int hand = player.getCardsIn(ZoneType.Hand).size();
+        int library = player.getCardsIn(ZoneType.Library).size();
+        int grave = player.getCardsIn(ZoneType.Graveyard).size();
+        AbilityUtils.resolve(ability);
+        require(player.getCardsIn(ZoneType.Hand).size() == hand &&
+                player.getCardsIn(ZoneType.Graveyard).size() == grave + 1 &&
+                player.getCardsIn(ZoneType.Library).size() == library - 1, "Upkeep draw and discard");
+        System.out.println("CHECK translated enchantment draw and discard");
+    }
+
+    static void checkGoblin(String name) {
+        var make = watched(enter(card(name)), "Trigger0").ensureAbility();
+        make.setActivatingPlayer(player);
+        AbilityUtils.resolve(make);
+        require(player.getCardsIn(ZoneType.Battlefield).stream().anyMatch(c ->
+            c.isToken() && c.getType().hasSubtype("Goblin") && c.getColor().hasRed()
+            && c.getNetPower() == 1 && c.getNetToughness() == 1), "Goblin token");
+        System.out.println("CHECK red Goblin token");
+    }
+
+    static void checkTranslations() {
+        if (translated.isEmpty()) return;
+        String loot = translated.get("At the beginning of your upkeep, draw a card, then discard a card.");
+        if (loot != null) checkLoot(loot);
+        String goblin = translated.get("When this creature enters, create a 1/1 red Goblin creature token.");
+        if (goblin != null) checkGoblin(goblin);
+        String vehicle = translated.get("Trample\nCrew 2");
+        if (vehicle != null) checkVehicle(vehicle);
+        String impulse = translated.get("{2}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.");
+        if (impulse != null) checkImpulse(impulse);
+        if (!drafted.contains("Root Surveyor")) return;
+        String cost = translated.get("As an additional cost to cast this spell, you may sacrifice an artifact.\nTarget creature gets -2/-2 until end of turn. If the additional cost was paid, it gets -4/-4 until end of turn instead.");
+        if (cost != null) checkCost(cost);
+        String aura = translated.get("Enchant creature\nEnchanted creature loses all abilities and can't attack or block.");
+        if (aura != null) checkAura(aura);
+        String fight = translated.get("Target creature you control fights target creature you don't control.");
+        if (fight != null && drafted.contains("Ration Courier")) checkFight(fight);
+    }
+
 
     static Card opposingCreature(String name) {
         Player opponent = game.getPlayers().get(1);
@@ -544,6 +680,7 @@ class ForgeProbe {
             checkDecks(args);
             if (args[2].equals("draft")) {
                 checkDraft();
+                checkTranslations();
             } else {
                 boolean pilot = args[2].equals("pilot");
                 checkLands(pilot);
