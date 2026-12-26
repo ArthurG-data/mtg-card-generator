@@ -42,11 +42,20 @@ CANONICAL_THREE_COLOR_ORDER: dict[frozenset[str], tuple[str, str, str]] = {
     frozenset({"G", "U", "R"}): ("G", "U", "R"),
 }
 
+# Official four-color canonical wheel orderings (clockwise starting right after the missing color)
+CANONICAL_FOUR_COLOR_ORDER: dict[frozenset[str], tuple[str, str, str, str]] = {
+    frozenset({"U", "B", "R", "G"}): ("U", "B", "R", "G"),  # non-W
+    frozenset({"B", "R", "G", "W"}): ("B", "R", "G", "W"),  # non-U
+    frozenset({"R", "G", "W", "U"}): ("R", "G", "W", "U"),  # non-B
+    frozenset({"G", "W", "U", "B"}): ("G", "W", "U", "B"),  # non-R
+    frozenset({"W", "U", "B", "R"}): ("W", "U", "B", "R"),  # non-G
+}
+
 EXTRA_PIP_BINS: tuple[int, ...] = (0, 1, 2, 3)
 
 
 def order_colors_for_mana_cost(colors: list[str]) -> list[str]:
-    """Return canonical MTG mana-cost ordering for a set of WUBRG color symbols."""
+    """Return canonical MTG mana-cost ordering for any subset of WUBRG color symbols."""
     unique = [c for c in WUBRG_ORDER if c in set(colors)]
     n = len(unique)
     if n <= 1:
@@ -56,6 +65,8 @@ def order_colors_for_mana_cost(colors: list[str]) -> list[str]:
         return list(CANONICAL_TWO_COLOR_ORDER[fs])
     if n == 3 and fs in CANONICAL_THREE_COLOR_ORDER:
         return list(CANONICAL_THREE_COLOR_ORDER[fs])
+    if n == 4 and fs in CANONICAL_FOUR_COLOR_ORDER:
+        return list(CANONICAL_FOUR_COLOR_ORDER[fs])
     return unique
 
 
@@ -96,8 +107,8 @@ def _count_colored_pips(mana_cost: str) -> int:
 
 def fit_mana_cost_model(
     cards_df: pd.DataFrame,
-    alpha_rarity: float = 4.0,
-    alpha_cell: float = 4.0,
+    alpha_rarity: float = 2.0,
+    alpha_cell: float = 2.5,
 ) -> dict:
     """
     Fit a hierarchical Empirical Bayes model for extra colored mana pips:
@@ -158,6 +169,7 @@ def fit_mana_cost_model(
             "global_prior": global_prior,
             "posterior_by_rarity": {},
             "posterior_by_cell": {},
+            "cell_sample_counts": {},
             "n_samples": 0,
             "training_summary": {},
         }
@@ -171,10 +183,13 @@ def fit_mana_cost_model(
         posterior_by_rarity[str(rarity)] = c / c.sum()
 
     posterior_by_cell: dict[tuple[str, str, str], np.ndarray] = {}
+    cell_sample_counts: dict[tuple[str, str, str], int] = {}
     for (rarity, cmc_b, ncol_b), sub_c in train_elig.groupby(["rarity", "cmc_bucket", "n_color_bucket"]):
         r_prior = posterior_by_rarity.get(str(rarity), global_prior)
         c = _counts(sub_c) + alpha_cell * r_prior
-        posterior_by_cell[(str(rarity), str(cmc_b), str(ncol_b))] = c / c.sum()
+        key = (str(rarity), str(cmc_b), str(ncol_b))
+        posterior_by_cell[key] = c / c.sum()
+        cell_sample_counts[key] = int(len(sub_c))
 
     # Summary statistics across all colored non-land cards for diagnostics and charts
     pip_means_by_rarity = {
@@ -189,6 +204,7 @@ def fit_mana_cost_model(
         "global_prior": global_prior,
         "posterior_by_rarity": posterior_by_rarity,
         "posterior_by_cell": posterior_by_cell,
+        "cell_sample_counts": cell_sample_counts,
         "n_samples": int(len(train)),
         "training_summary": {
             "mean_colored_pips_by_rarity": pip_means_by_rarity,
@@ -212,7 +228,9 @@ def synthesize_mana_cost(
         - Colored non-lands -> set(extract_mana_colors(mana_cost)) == set(colors)
 
     Supports colorless ({0}, {3}), mono-color ({2}{W}, {1}{W}{W}), multicolor
-    ({1}{W}{U}, {2}{B}{B}{G}), and hybrid fallback when len(colors) > cmc.
+    ({1}{W}{U}, {2}{B}{B}{G}), and hybrid fallback when cmc < len(colors) <= 2 * cmc.
+    Raises ValueError if the requested (cmc, colors) pair cannot preserve every color
+    (colored cmc == 0 or len(colors) > 2 * cmc).
     """
     if is_land:
         return ""
@@ -223,14 +241,23 @@ def synthesize_mana_cost(
     n_col = len(ordered)
 
     if cmc_int == 0:
+        if n_col > 0:
+            raise ValueError(
+                f"Cannot synthesize a colored mana cost with cmc=0 for colors={ordered} without losing colors."
+            )
         return "{0}"
     if n_col == 0:
         return f"{{{cmc_int}}}"
 
     rng = rng if rng is not None else np.random.default_rng()
 
-    # Edge case: more colors than CMC -> use hybrid pairs to preserve both CMC and color identity
+    # Edge case: more colors than CMC -> use hybrid pairs when representable (n_col <= 2 * cmc)
     if n_col > cmc_int:
+        if n_col > 2 * cmc_int:
+            raise ValueError(
+                f"Cannot represent {n_col} colors ({ordered}) in cmc={cmc_int} with 2-color hybrid pips "
+                f"(maximum representable colors is {2 * cmc_int})."
+            )
         symbols: list[str] = []
         idx = 0
         rem_slots = cmc_int

@@ -518,6 +518,7 @@ def plot_mana_cost_pip_calibration(
 
     tr_clean = preprocess_raw_card_data(real_cards, type_priority, exclude_basic_lands=True)
     tr_nl = tr_clean[(tr_clean["primary_type"] != "Land") & tr_clean["mana_cost"].notna()].copy()
+    tr_nl = tr_nl[~tr_nl["mana_cost"].astype(str).str.upper().str.contains("{X}", regex=False)].copy()
     tr_nl["pips"] = tr_nl["mana_cost"].map(_count_colored_pips)
     tr_nl = tr_nl[tr_nl["pips"] > 0]
 

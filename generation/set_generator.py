@@ -136,11 +136,11 @@ def sample_set_with_stats(
     keyword_model: Optional[dict] = None,
     cost_model: Optional[dict] = None,
     color_model: Optional[dict] = None,
-    mana_cost_model: Optional[dict] = None,
-    synthesize_cards: bool = True,
     set_name: str = "GENERATED_SET",
     rng=None,
     max_cmc: int = 10,
+    mana_cost_model: Optional[dict] = None,
+    synthesize_cards: bool = True,
 ) -> pd.DataFrame:
     """
     End-to-end Phase 1/2/2.5/3 generator: samples a full set skeleton plus
@@ -149,6 +149,11 @@ def sample_set_with_stats(
     size- and color-aware integer Power/Toughness splits, empirical colored mana
     costs, type lines, self-consistent rules text, Planeswalker loyalty, and
     set-unique card names.
+
+    Phase 3 parameters (`mana_cost_model`, `synthesize_cards`) are appended after
+    the Phase 2.5 positional signature for backward compatibility, and Phase 3
+    text/cost synthesis runs on a separate derived RNG stream so toggling
+    `synthesize_cards` never perturbs skeleton, color, or stat sampling.
     """
     from generation.keyword_sampler import (
         apply_stat_budget,
@@ -191,12 +196,6 @@ def sample_set_with_stats(
     keywords_list = []
     abilities_list = []
     kit_costs = []
-    card_names = []
-    mana_costs = []
-    type_lines = []
-    oracle_texts = []
-    loyalties = []
-    used_names: set[str] = set()
 
     for _, row in df.iterrows():
         is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
@@ -211,6 +210,7 @@ def sample_set_with_stats(
                 rarity=row["rarity_name"],
                 rng=rng,
                 max_colors=None if is_land else cmc_val,
+                cmc=None if is_land else cmc_val,
             )
         elif is_land or cmc_val == 0:
             color, c_list = "C", []
@@ -291,48 +291,12 @@ def sample_set_with_stats(
             abilities_list.append(abs_tags)
             kit_costs.append(kit_cost)
         else:
-            kws = []
-            abs_tags = []
             stats_list.append(None)
             powers.append(None)
             toughnesses.append(None)
             keywords_list.append([])
             abilities_list.append([])
             kit_costs.append(None)
-
-        if synthesize_cards:
-            mc = synthesize_mana_cost(
-                cmc=cmc_val,
-                colors=c_list,
-                rarity=row["rarity_name"],
-                mana_cost_model=mana_cost_model,
-                is_land=is_land,
-                rng=rng,
-            )
-            rules = synthesize_card_rules(
-                primary_type=row["primary_type"],
-                type_tags=row["type_tags"],
-                colors=c_list,
-                cmc=cmc_val,
-                rarity=row["rarity_name"],
-                keywords=kws,
-                abilities=abs_tags,
-                rng=rng,
-            )
-            cname = synthesize_card_name(
-                primary_type=row["primary_type"],
-                colors=c_list,
-                type_tags=row["type_tags"],
-                subtype=rules["subtype"],
-                rarity=row["rarity_name"],
-                used_names=used_names,
-                rng=rng,
-            )
-            mana_costs.append(mc)
-            type_lines.append(rules["type_line"])
-            oracle_texts.append(rules["oracle_text"])
-            loyalties.append(rules["loyalty"])
-            card_names.append(cname)
 
     df["color"] = color_strs
     df["colors"] = colors_lists
@@ -343,10 +307,63 @@ def sample_set_with_stats(
         df["keywords"] = keywords_list
         df["abilities"] = abilities_list
         df["kit_stat_cost"] = pd.Series(kit_costs, dtype="Float64")
+
     if synthesize_cards:
+        # Independent derived RNG stream so synthesis never alters skeleton/stat draws (M1)
+        synth_seed = int(rng.integers(0, 2**32 - 1))
+        synth_rng = np.random.default_rng(synth_seed)
+
+        card_names = []
+        mana_costs = []
+        type_lines = []
+        oracle_texts = []
+        loyalties = []
+        used_names: set[str] = set()
+
+        for i, (_, row) in enumerate(df.iterrows()):
+            is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
+            cmc_val = int(row["cmc"])
+            c_list = colors_lists[i]
+            kws = keywords_list[i]
+            abs_tags = abilities_list[i]
+
+            mc = synthesize_mana_cost(
+                cmc=cmc_val,
+                colors=c_list,
+                rarity=row["rarity_name"],
+                mana_cost_model=mana_cost_model,
+                is_land=is_land,
+                rng=synth_rng,
+            )
+            rules = synthesize_card_rules(
+                primary_type=row["primary_type"],
+                type_tags=row["type_tags"],
+                colors=c_list,
+                cmc=cmc_val,
+                rarity=row["rarity_name"],
+                keywords=kws,
+                abilities=abs_tags,
+                rng=synth_rng,
+            )
+            cname = synthesize_card_name(
+                primary_type=row["primary_type"],
+                colors=c_list,
+                type_tags=row["type_tags"],
+                subtype=rules["subtype"],
+                rarity=row["rarity_name"],
+                used_names=used_names,
+                rng=synth_rng,
+            )
+            mana_costs.append(mc)
+            type_lines.append(rules["type_line"])
+            oracle_texts.append(rules["oracle_text"])
+            loyalties.append(rules["loyalty"])
+            card_names.append(cname)
+
         df["card_name"] = card_names
         df["mana_cost"] = mana_costs
         df["type_line"] = type_lines
         df["oracle_text"] = oracle_texts
         df["loyalty"] = pd.Series(loyalties, dtype="Int64")
+
     return df

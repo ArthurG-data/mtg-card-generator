@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from models.color_model import parse_color_key
+from models.mana_cost_model import CANONICAL_THREE_COLOR_ORDER, CANONICAL_TWO_COLOR_ORDER
 from utils.feature_extraction_utils import parse_list_field
 
 # Color-authentic creature subtypes
@@ -35,7 +36,7 @@ COLOR_NAME_WORD: dict[str, str] = {
     "C": "colorless",
 }
 
-TOKEN_BY_COLOR: dict[str, str] = {
+TOKEN_SINGULAR_BY_COLOR: dict[str, str] = {
     "W": "1/1 white Soldier creature token",
     "U": "1/1 blue Illusion creature token",
     "B": "2/2 black Zombie creature token",
@@ -43,6 +44,18 @@ TOKEN_BY_COLOR: dict[str, str] = {
     "G": "1/1 green Saproling creature token",
     "C": "1/1 colorless Thopter artifact creature token with flying",
 }
+
+TOKEN_PLURAL_BY_COLOR: dict[str, str] = {
+    "W": "1/1 white Soldier creature tokens",
+    "U": "1/1 blue Illusion creature tokens",
+    "B": "2/2 black Zombie creature tokens",
+    "R": "1/1 red Goblin creature tokens",
+    "G": "1/1 green Saproling creature tokens",
+    "C": "1/1 colorless Thopter artifact creature tokens with flying",
+}
+
+_TWO_COLOR_PAIRS: list[tuple[str, str]] = list(CANONICAL_TWO_COLOR_ORDER.values())
+_THREE_COLOR_TRIPLES: list[tuple[str, str, str]] = list(CANONICAL_THREE_COLOR_ORDER.values())
 
 TRIGGER_ABILITIES = ("self_etb", "other_etb", "attack", "dies", "activated")
 PAYLOAD_ABILITIES = (
@@ -57,6 +70,27 @@ PAYLOAD_ABILITIES = (
     "lifegain",
     "scry_surveil",
 )
+
+_NUMBER_WORDS: dict[int, str] = {
+    1: "a",
+    2: "two",
+    3: "three",
+    4: "four",
+    5: "five",
+    6: "six",
+}
+
+
+def _number_word(n: int) -> str:
+    return _NUMBER_WORDS.get(int(n), str(int(n)))
+
+
+def _create_token_phrase(color: str, count: int) -> str:
+    if count <= 1:
+        tok = TOKEN_SINGULAR_BY_COLOR.get(color, TOKEN_SINGULAR_BY_COLOR["C"])
+        return f"create a {tok}"
+    tok = TOKEN_PLURAL_BY_COLOR.get(color, TOKEN_PLURAL_BY_COLOR["C"])
+    return f"create {_number_word(count)} {tok}"
 
 
 def _primary_color(colors: list[str] | str) -> str:
@@ -78,9 +112,12 @@ def synthesize_type_line(
     """
     Build a canonical MTG type line and return (type_line, subtype).
 
-    Examples:
+    Preserves all structural card-type tags (including Artifact, Enchantment,
+    Land, and Creature) in official MTG type order:
         ("Creature — Human Soldier", "Human Soldier")
         ("Legendary Artifact Creature — Construct", "Construct")
+        ("Artifact Land", "")
+        ("Enchantment Land", "")
         ("Legendary Planeswalker — Jace", "Jace")
         ("Instant", "")
     """
@@ -98,8 +135,8 @@ def synthesize_type_line(
     if "Snow" in tags:
         supertypes.append("Snow")
 
-    # Preserve canonical MTG type order: Artifact / Enchantment before Creature
-    for t in ("Artifact", "Enchantment"):
+    # Preserve canonical MTG type order: Artifact / Enchantment / Land before Creature
+    for t in ("Artifact", "Enchantment", "Land"):
         if t == primary_type or t in tags:
             card_types.append(t)
 
@@ -151,14 +188,21 @@ def _payload_clause(
     cmc: int,
     rarity: str,
     rng: np.random.Generator,
+    trigger: str | None = None,
 ) -> str:
-    """Render an ability payload as an imperative verb phrase (no trailing period)."""
+    """Render an ability payload as a trigger-aware imperative verb phrase (no trailing period)."""
     lead = colors[0] if colors else "C"
     tier = _rarity_tier(rarity)
     c_set = set(colors)
+    is_repeatable = trigger in ("other_etb", "attack", "activated")
 
     if ability == "draw":
-        n_cards = 2 if (cmc >= 5 and tier >= 2) else 1
+        n_cards = 2 if (cmc >= 5 and tier >= 2 and not is_repeatable) else 1
+        # Black card draw pays life to respect the MTG color pie
+        if "B" in c_set and "U" not in c_set:
+            if n_cards == 1:
+                return "you draw a card and you lose 1 life"
+            return "you draw two cards and you lose 2 life"
         return "draw a card" if n_cards == 1 else "draw two cards"
 
     if ability == "loot_rummage":
@@ -169,23 +213,23 @@ def _payload_clause(
         return "draw a card, then discard a card"
 
     if ability == "tokens":
-        tok = TOKEN_BY_COLOR.get(lead, TOKEN_BY_COLOR["C"])
-        if cmc >= 5 and tier >= 2:
-            return f"create two {tok}s"
-        return f"create a {tok}"
+        count = 2 if (cmc >= 5 and tier >= 2 and not is_repeatable) else 1
+        return _create_token_phrase(lead, count)
 
     if ability == "counters":
-        n = 2 if (cmc >= 5 and tier >= 2) else 1
+        n = 2 if (cmc >= 5 and tier >= 2 and not is_repeatable) else 1
+        # Dead creatures cannot receive +1/+1 counters on themselves (H1)
+        target = "target creature you control" if trigger == "dies" else "this creature"
         if n == 1:
-            return "put a +1/+1 counter on this creature"
-        return "put two +1/+1 counters on this creature"
+            return f"put a +1/+1 counter on {target}"
+        return f"put two +1/+1 counters on {target}"
 
     if ability == "lifegain":
-        amt = 2 if cmc <= 3 else (3 if cmc <= 5 else 4)
+        amt = 1 if is_repeatable and cmc <= 3 else (2 if cmc <= 3 else (3 if cmc <= 5 else 4))
         return f"you gain {amt} life"
 
     if ability == "scry_surveil":
-        n = 2 if (cmc >= 4 or tier >= 2) else 1
+        n = 2 if ((cmc >= 4 or tier >= 2) and not is_repeatable) else 1
         verb = "surveil" if ("B" in c_set or ("U" in c_set and rng.random() < 0.45)) else "scry"
         return f"{verb} {n}"
 
@@ -201,6 +245,9 @@ def _payload_clause(
         if "R" in c_set:
             return f"this creature deals {dmg} damage to target creature an opponent controls"
         if "G" in c_set:
+            # A dying creature cannot fight; use Green's anti-air removal on death triggers (H1)
+            if trigger == "dies":
+                return "destroy target creature with flying"
             return "this creature fights up to one target creature you don't control"
         if "B" in c_set:
             if cmc <= 3 and tier == 0:
@@ -247,18 +294,29 @@ def _capitalize_clause(clause: str) -> str:
     return clause[0].upper() + clause[1:]
 
 
-def _wrap_trigger(trigger: str, effect: str, colors: list[str], cmc: int) -> str:
+def _wrap_trigger(
+    trigger: str,
+    effect: str,
+    colors: list[str],
+    cmc: int,
+    payload: str | None = None,
+) -> str:
     lead = colors[0] if colors else "C"
+    c_set = set(colors)
     if trigger == "self_etb":
         return f"When this creature enters, {effect}."
     if trigger == "other_etb":
-        return f"Whenever another creature enters under your control, {effect}."
+        # Prevent mandatory infinite token loops (C1)
+        if payload == "tokens" or "token" in effect.lower():
+            return f"Whenever another nontoken creature enters under your control, {effect}."
+        suffix = " This ability triggers only once each turn." if (payload == "draw" and c_set == {"W"}) else ""
+        return f"Whenever another creature enters under your control, {effect}.{suffix}"
     if trigger == "attack":
-        return f"Whenever this creature attacks, {effect}."
+        suffix = " This ability triggers only once each turn." if (payload == "draw" and c_set == {"W"}) else ""
+        return f"Whenever this creature attacks, {effect}.{suffix}"
     if trigger == "dies":
         return f"When this creature dies, {effect}."
     if trigger == "activated":
-        # Choose a clean mana+tap or tap activation cost
         if effect.startswith("add "):
             return f"{{T}}: {_capitalize_clause(effect)}."
         act_generic = max(1, min(3, cmc // 2))
@@ -273,6 +331,7 @@ def _synthesize_creature_text(
     rarity: str,
     keywords: list[str],
     abilities: list[str],
+    type_tags: list[str],
     rng: np.random.Generator,
 ) -> str:
     lines: list[str] = []
@@ -287,21 +346,26 @@ def _synthesize_creature_text(
     paired_idx = 0
     for trig in triggers:
         if paired_idx < len(payloads):
-            eff = _payload_clause(payloads[paired_idx], colors, cmc, rarity, rng)
+            pay = payloads[paired_idx]
+            eff = _payload_clause(pay, colors, cmc, rarity, rng, trigger=trig)
             paired_idx += 1
         else:
+            pay = None
             eff = _default_trigger_effect(colors, cmc, rarity)
-        lines.append(_wrap_trigger(trig, eff, colors, cmc))
+        lines.append(_wrap_trigger(trig, eff, colors, cmc, payload=pay))
 
-    # Render any remaining unpaired payloads cleanly as standalone abilities
+    # Render remaining unpaired payloads as bounded one-shot ETB abilities (never unbudgeted free upkeep draw, H4)
     for pay in payloads[paired_idx:]:
-        eff = _payload_clause(pay, colors, cmc, rarity, rng)
+        eff = _payload_clause(pay, colors, cmc, rarity, rng, trigger="self_etb")
         if pay == "ramp" and eff.startswith("add "):
             lines.append(f"{{T}}: {_capitalize_clause(eff)}.")
-        elif pay in ("creature_removal", "artifact_enchantment_removal", "graveyard_hate", "tokens", "ramp"):
-            lines.append(f"When this creature enters, {eff}.")
         else:
-            lines.append(f"At the beginning of your upkeep, {eff}.")
+            lines.append(f"When this creature enters, {eff}.")
+
+    # Ensure Equipment creatures still carry an Equip ability if ever combined
+    if "Equipment" in type_tags:
+        eq_cost = max(1, min(3, cmc))
+        lines.append(f"Equipped creature gets +2/+1.\nEquip {{{eq_cost}}}")
 
     return "\n".join(lines)
 
@@ -318,24 +382,26 @@ def _synthesize_spell_text(
     is_instant = primary_type == "Instant"
 
     if lead == "W":
+        tok_n = max(1, min(3, cmc // 2 + 1))
         opts = [
             f"Exile target creature with mana value {max(2, cmc + 1)} or less.",
             f"Target creature gets +{max(2, cmc)}/+{max(2, cmc)} and gains lifelink until end of turn.",
-            f"Create {max(1, min(3, cmc // 2 + 1))} 1/1 white Soldier creature token"
-            + ("s." if max(1, min(3, cmc // 2 + 1)) > 1 else "."),
+            f"{_capitalize_clause(_create_token_phrase('W', tok_n))}.",
             "Destroy target artifact or enchantment. You gain 2 life.",
         ]
     elif lead == "U":
+        draw_n = max(2, min(3, (cmc + 1) // 2))
         opts = [
             "Counter target spell unless its controller pays {2}." if is_instant and cmc <= 3 else "Draw two cards, then discard a card.",
             f"Return target nonland permanent to its owner's hand. Scry {1 + (1 if tier >= 1 else 0)}.",
-            f"Draw {max(1, min(3, (cmc + 1) // 2))} cards." if cmc >= 3 else "Draw a card. Scry 2.",
+            f"Draw {_number_word(draw_n)} cards." if cmc >= 3 else "Draw a card. Scry 2.",
             "Tap up to two target creatures. Put a stun counter on each of them.",
         ]
     elif lead == "B":
+        disc_phrase = "two cards" if cmc >= 3 else "a card"
         opts = [
             "Destroy target creature." if cmc >= 3 else "Target creature gets -3/-3 until end of turn.",
-            f"Target opponent discards {2 if cmc >= 3 else 1} card{'s' if cmc >= 3 else ''} and loses 2 life.",
+            f"Target opponent discards {disc_phrase} and loses 2 life.",
             "Return target creature card from your graveyard to your hand. You lose 1 life.",
             f"Each opponent sacrifices a creature. You gain {max(2, cmc)} life.",
         ]
@@ -357,10 +423,25 @@ def _synthesize_spell_text(
             "Destroy target artifact, enchantment, or creature with flying.",
         ]
     else:
-        opts = [
-            f"Exile target nonland permanent with mana value {max(2, cmc)} or less.",
-            "Scry 2, then draw a card.",
-        ]
+        # Colorless spells: gate exile removal behind high CMC (>= 5) to respect color pie & balance (H4)
+        if cmc >= 5:
+            opts = [
+                "Exile target nonland permanent.",
+                "Scry 2, then draw two cards.",
+                "Each opponent sacrifices a nonland permanent. Scry 2.",
+            ]
+        elif cmc >= 3:
+            opts = [
+                "Scry 2, then draw a card.",
+                "This spell deals 2 damage to target creature. Exile that creature if it would die this turn.",
+                "Target creature gets +3/+3 and gains trample until end of turn.",
+            ]
+        else:
+            opts = [
+                "Tap target artifact or creature. Scry 1.",
+                "Target creature gets +2/+1 until end of turn. Scry 1.",
+                "Exile up to two target cards from a graveyard. Draw a card.",
+            ]
 
     return str(opts[int(rng.integers(0, len(opts)))])
 
@@ -386,29 +467,57 @@ def _synthesize_enchantment_text(
         }
         return aura_by_color.get(lead, aura_by_color["C"])
 
+    if "Saga" in type_tags:
+        saga_by_color = {
+            "W": "I — Create a 1/1 white Soldier creature token.\nII — Put a +1/+1 counter on target creature you control.\nIII — Creatures you control get +1/+1 and gain vigilance until end of turn.",
+            "U": "I — Scry 2.\nII — Tap target creature an opponent controls and put a stun counter on it.\nIII — Draw two cards.",
+            "B": "I — Target opponent discards a card.\nII — Target creature an opponent controls gets -2/-2 until end of turn.\nIII — Return target creature card from your graveyard to your hand.",
+            "R": "I — This Saga deals 2 damage to target creature.\nII — Exile the top card of your library. Until the end of your next turn, you may play it.\nIII — Creatures you control get +2/+0 and gain haste until end of turn.",
+            "G": "I — Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nII — Put a +1/+1 counter on target creature you control.\nIII — Create a 3/3 green Beast creature token.",
+            "C": "I — Scry 2.\nII — Create a 1/1 colorless Thopter artifact creature token with flying.\nIII — Draw a card.",
+        }
+        return saga_by_color.get(lead, saga_by_color["C"])
+
     opts_by_color = {
         "W": [
             "Creatures you control get +1/+1.",
             "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+            "Whenever a creature enters under your control, you gain 1 life.",
+            "At the beginning of combat on your turn, target creature you control gains vigilance until end of turn.",
+            "Whenever one or more creatures attack you, create a 1/1 white Soldier creature token.",
         ],
         "U": [
             "Whenever you cast a noncreature spell, scry 1.",
             "At the beginning of your upkeep, draw a card, then discard a card.",
+            "Whenever a creature you control deals combat damage to a player, scry 1.",
+            "When this enchantment enters, tap target creature an opponent controls and put two stun counters on it.",
+            "Noncreature spells you cast cost {1} less to cast.",
         ],
         "B": [
             "Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.",
             f"At the beginning of your upkeep, you draw a card and you lose {1 if tier >= 2 else 2} life.",
+            "When this enchantment enters, each opponent discards a card.",
+            "Whenever a creature an opponent controls dies, surveil 1.",
+            "{2}{B}, Sacrifice a creature: Draw a card and you lose 1 life.",
         ],
         "R": [
             "Whenever a creature you control attacks, it gets +1/+0 until end of turn.",
             "Whenever you cast an instant or sorcery spell, this enchantment deals 1 damage to each opponent.",
+            "Creatures you control have haste.",
+            "At the beginning of your upkeep, exile the top card of your library. You may play it this turn.",
+            "When this enchantment enters, create two 1/1 red Goblin creature tokens.",
         ],
         "G": [
             "Whenever a creature with power 4 or greater enters under your control, draw a card.",
             "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.",
+            "Whenever a land enters under your control, you gain 2 life.",
+            "Creatures you control with +1/+1 counters on them have trample.",
+            "When this enchantment enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
         ],
         "C": [
             f"At the beginning of your upkeep, scry {1 + (1 if cmc >= 4 else 0)}.",
+            "Colorless spells you cast cost {1} less to cast.",
+            "When this enchantment enters, create a 1/1 colorless Thopter artifact creature token with flying.",
         ],
     }
     pool = opts_by_color.get(lead, opts_by_color["C"])
@@ -430,17 +539,53 @@ def _synthesize_artifact_text(
         crew = max(1, min(4, cmc - 1 if cmc >= 2 else 1))
         return f"Trample\nCrew {crew}"
 
-    opts = [
-        "{T}: Add one mana of any color." if not colors else f"{{T}}: Add {{{lead}}}.",
-        f"{{{max(1, min(3, cmc))}}}, {{T}}: Scry 1, then draw a card.",
-        "When this artifact enters, draw a card.\n{2}, {T}, Sacrifice this artifact: You gain 3 life.",
-    ]
+    # Strict balance tiers by CMC: never print a 0-mana unrestricted Mox (H4)
+    if cmc == 0:
+        opts = [
+            "{T}, Sacrifice this artifact: Add one mana of any color.",
+            "{1}, {T}, Sacrifice this artifact: Scry 1, then draw a card.",
+            "{2}, {T}: Add one mana of any color.",
+            "{1}, {T}: Target creature gets +1/+0 until end of turn.",
+        ]
+    elif cmc == 1:
+        opts = [
+            "{1}, {T}: Add one mana of any color.",
+            "{2}, {T}, Sacrifice this artifact: Draw a card.",
+            "{T}, Sacrifice this artifact: Exile up to two target cards from a graveyard. Draw a card.",
+            "{1}, {T}: Scry 1.",
+            "{2}, {T}: Tap target creature with power 2 or less.",
+        ]
+    elif cmc == 2:
+        mana_line = f"{{T}}: Add {{{lead}}}." if colors else "{T}: Add {C}."
+        opts = [
+            mana_line,
+            "{1}, {T}: Add one mana of any color.\n{2}, {T}, Sacrifice this artifact: Draw a card.",
+            "When this artifact enters, scry 2.\n{2}, {T}, Sacrifice this artifact: You gain 3 life.",
+            "{2}, {T}: Put a +1/+1 counter on target creature. Activate only as a sorcery.",
+            "{3}, {T}: Scry 1, then draw a card.",
+        ]
+    else:
+        mana_line = f"{{T}}: Add {{{lead}}}." if colors else "{T}: Add one mana of any color."
+        opts = [
+            f"{mana_line}\n{{3}}, {{T}}, Sacrifice this artifact: Draw a card.",
+            f"{{{max(2, min(3, cmc - 1))}}}, {{T}}: Scry 1, then draw a card.",
+            "When this artifact enters, draw a card.\n{2}, {T}, Sacrifice this artifact: You gain 3 life.",
+            "{3}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying.",
+            "{2}, {T}: Target creature you control gets +2/+2 and gains trample until end of turn.",
+            "When this artifact enters, create a Treasure token.\n{2}, {T}: Surveil 2.",
+        ]
     return str(opts[int(rng.integers(0, len(opts)))])
 
 
 def _synthesize_land_text(colors: list[str], rarity: str, rng: np.random.Generator) -> str:
+    """
+    Synthesize varied, Limited-playable land mana-production and utility rules text.
+    Because lands are colorless permanents in MTG rules, mana-production colors are
+    sampled empirically when `colors` is empty (M6).
+    """
     tier = _rarity_tier(rarity)
     c_list = list(colors)
+
     if len(c_list) >= 2:
         mana_opts = " or ".join(f"{{{c}}}" for c in c_list[:2])
         if tier >= 2:
@@ -449,11 +594,56 @@ def _synthesize_land_text(colors: list[str], rarity: str, rng: np.random.Generat
     if len(c_list) == 1:
         c = c_list[0]
         return f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Scry 1."
-    opts = [
+
+    # Sample an authentic land archetype: dual fixing, mono utility, tri-land (rare/mythic), or colorless utility
+    roll = float(rng.random())
+    if tier >= 2:
+        # Rare / Mythic: dual fast/pain/check lands, tri-lands, or strong utility lands
+        if roll < 0.60:
+            c1, c2 = _TWO_COLOR_PAIRS[int(rng.integers(0, len(_TWO_COLOR_PAIRS)))]
+            variant = int(rng.integers(0, 3))
+            if variant == 0:
+                return f"This land enters tapped unless you control two or fewer other lands.\n{{T}}: Add {{{c1}}} or {{{c2}}}."
+            if variant == 1:
+                return f"{{T}}: Add {{C}}.\n{{T}}: Add {{{c1}}} or {{{c2}}}. This land deals 1 damage to you."
+            return f"This land enters tapped unless you pay 2 life.\n{{T}}: Add {{{c1}}} or {{{c2}}}."
+        if roll < 0.80:
+            c1, c2, c3 = _THREE_COLOR_TRIPLES[int(rng.integers(0, len(_THREE_COLOR_TRIPLES)))]
+            return f"This land enters tapped.\n{{T}}: Add {{{c1}}}, {{{c2}}}, or {{{c3}}}."
+        c = ("W", "U", "B", "R", "G")[int(rng.integers(0, 5))]
+        utility_by_color = {
+            "W": f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Create a 1/1 white Soldier creature token.",
+            "U": f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Scry 2.",
+            "B": f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Target opponent loses 2 life and you gain 2 life.",
+            "R": f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Creatures you control get +1/+0 until end of turn.",
+            "G": f"{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}: Put a +1/+1 counter on target creature you control. Activate only as a sorcery.",
+        }
+        return utility_by_color[c]
+
+    # Common / Uncommon: ~55% dual taplands, ~25% mono utility lands, ~20% colorless fixing/utility lands
+    if roll < 0.55:
+        c1, c2 = _TWO_COLOR_PAIRS[int(rng.integers(0, len(_TWO_COLOR_PAIRS)))]
+        variant = int(rng.integers(0, 3))
+        if variant == 0:
+            return f"This land enters tapped.\nWhen this land enters, you gain 1 life.\n{{T}}: Add {{{c1}}} or {{{c2}}}."
+        if variant == 1:
+            return f"This land enters tapped.\nWhen this land enters, scry 1.\n{{T}}: Add {{{c1}}} or {{{c2}}}."
+        return f"This land enters tapped.\n{{T}}: Add {{{c1}}} or {{{c2}}}.\n{{4}}, {{T}}, Sacrifice this land: Draw a card."
+
+    if roll < 0.80:
+        c = ("W", "U", "B", "R", "G")[int(rng.integers(0, 5))]
+        variant = int(rng.integers(0, 2))
+        if variant == 0:
+            return f"This land enters tapped.\n{{T}}: Add {{{c}}}.\n{{3}}{{{c}}}, {{T}}, Sacrifice this land: Draw a card."
+        return f"{{T}}: Add {{{c}}}.\n{{4}}{{{c}}}, {{T}}: Scry 1."
+
+    colorless_opts = [
         "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.",
         "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Draw a card.",
+        "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+        "{T}: Add {C}.\n{3}, {T}: Scry 1.",
     ]
-    return str(opts[int(rng.integers(0, len(opts)))])
+    return str(colorless_opts[int(rng.integers(0, len(colorless_opts)))])
 
 
 def _synthesize_planeswalker_text_and_loyalty(
@@ -463,7 +653,9 @@ def _synthesize_planeswalker_text_and_loyalty(
     rng: np.random.Generator,
 ) -> tuple[str, int]:
     lead = colors[0] if colors else "C"
-    loyalty = max(3, min(6, cmc))
+    # Cap starting loyalty to 3..5 and scale ultimate cost strictly above loyalty (L1)
+    loyalty = max(3, min(5, cmc))
+    ult_cost = max(6, loyalty + 2)
 
     plus_by_color = {
         "W": "+1: Create a 1/1 white Soldier creature token.",
@@ -482,12 +674,12 @@ def _synthesize_planeswalker_text_and_loyalty(
         "C": "−2: Destroy target artifact or enchantment.",
     }
     ult_by_color = {
-        "W": "−6: Creatures you control get +2/+2 and gain flying until end of turn.",
-        "U": "−6: Draw three cards. You have no maximum hand size for the rest of the game.",
-        "B": "−6: Return up to two target creature cards from your graveyard to the battlefield.",
-        "R": "−6: This planeswalker deals 5 damage to each opponent and each creature they control.",
-        "G": "−6: Search your library for a creature card, put it onto the battlefield, then shuffle.",
-        "C": "−6: Exile up to two target nonland permanents.",
+        "W": f"−{ult_cost}: Creatures you control get +2/+2 and gain flying until end of turn.",
+        "U": f"−{ult_cost}: Draw three cards. You have no maximum hand size for the rest of the game.",
+        "B": f"−{ult_cost}: Return up to two target creature cards from your graveyard to the battlefield.",
+        "R": f"−{ult_cost}: This planeswalker deals 5 damage to each opponent and each creature they control.",
+        "G": f"−{ult_cost}: Search your library for a creature card, put it onto the battlefield, then shuffle.",
+        "C": f"−{ult_cost}: Exile up to two target nonland permanents.",
     }
     lines = [
         plus_by_color.get(lead, plus_by_color["C"]),
@@ -538,6 +730,7 @@ def synthesize_card_rules(
             rarity=rarity,
             keywords=kw_list,
             abilities=ab_list,
+            type_tags=tags,
             rng=rng,
         )
     elif primary_type in ("Instant", "Sorcery"):

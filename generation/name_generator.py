@@ -38,7 +38,7 @@ CREATURE_ROLES_BY_COLOR: dict[str, list[str]] = {
     "W": ["Vanguard", "Sentinel", "Paladin", "Warden", "Archon", "Crusader", "Exemplar", "Protector", "Herald", "Marshal"],
     "U": ["Seer", "Invoker", "Archivist", "Voyager", "Savant", "Adept", "Oracle", "Weaver", "Scholar", "Corsair"],
     "B": ["Reaper", "Stalker", "Cutthroat", "Necromancer", "Harbinger", "Scourge", "Acolyte", "Lurker", "Fiend", "Dredger"],
-    "R": ["Raider", "Pyromancer", "Berserker", "Vandal", "Outrider", "Striker", "Bruiser", "Igniters", "Marauder", "Brawler"],
+    "R": ["Raider", "Pyromancer", "Berserker", "Vandal", "Outrider", "Striker", "Bruiser", "Igniter", "Marauder", "Brawler"],
     "G": ["Tracker", "Behemoth", "Stalker", "Wayfarer", "Forager", "Guardian", "Warden", "Colossus", "Pathfinder", "Prowler"],
     "C": ["Automaton", "Sentinel", "Colossus", "Juggernaut", "Caretaker", "Drone", "Golem", "Warden", "Surveyor", "Walker"],
 }
@@ -198,9 +198,23 @@ def synthesize_card_name(
             name = _candidate(attempt)
         if name in used_names:
             # Deterministic Roman-numeral suffix guarantees uniqueness even in 10k-card batches
+            def _to_roman(n: int) -> str:
+                vals = [
+                    (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+                    (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+                    (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+                ]
+                out = []
+                rem = n
+                for v, sym in vals:
+                    while rem >= v:
+                        out.append(sym)
+                        rem -= v
+                return "".join(out)
+
             idx = 2
-            while f"{name} #{idx}" in used_names:
+            while f"{name} {_to_roman(idx)}" in used_names:
                 idx += 1
-            name = f"{name} #{idx}"
+            name = f"{name} {_to_roman(idx)}"
         used_names.add(name)
     return name

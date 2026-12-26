@@ -1,7 +1,8 @@
 """Validation rules for generated MTG cards and sets."""
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+import re
+from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from models.color_model import parse_color_key
@@ -16,6 +17,13 @@ from utils.constants import (
 )
 from utils.feature_extraction_utils import parse_list_field
 
+PHASE3_SYNTHESIS_COLUMNS = ("card_name", "mana_cost", "type_line", "oracle_text", "loyalty")
+_VALID_MANA_COST_RE = re.compile(r"^(?:\{(?:[0-9]|1[0-9]|20|[WUBRGC]|[WUBRG]/[WUBRG])\})+$")
+_STRUCTURAL_CARD_TYPES = ("Artifact", "Enchantment", "Land", "Creature")
+_STRUCTURAL_SUBTYPES = ("Aura", "Equipment", "Vehicle", "Saga")
+_LOYALTY_ABILITY_RE = re.compile(r"^[+−\-]\d+:\s+\S", re.MULTILINE)
+_LOYALTY_MINUS_RE = re.compile(r"^[−\-](\d+):", re.MULTILINE)
+
 
 @dataclass
 class ValidationResult:
@@ -23,6 +31,22 @@ class ValidationResult:
     errors: List[str] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     summary: Dict[str, object] = field(default_factory=dict)
+
+
+def _scalar_str(val: Any) -> str:
+    """Normalize None, NaN, and pandas pd.NA scalars to '' without producing '<NA>' (M7)."""
+    if val is None:
+        return ""
+    if isinstance(val, (list, tuple, dict, set)):
+        return str(val)
+    try:
+        na = pd.isna(val)
+        if isinstance(na, (bool, pd.BooleanDtype)) or getattr(na, "ndim", 0) == 0:
+            if bool(na):
+                return ""
+    except (TypeError, ValueError):
+        pass
+    return str(val)
 
 
 def _allowed_pie_set(colors_list: List[str], pie_map: Dict[str, set]) -> set:
@@ -39,10 +63,14 @@ def validate_generated_set(
     generated_df: pd.DataFrame,
     expected_rarity_counts: Optional[Dict[str, int]] = None,
     max_tags_by_rarity: Optional[Dict[str, int]] = None,
+    require_synthesis: bool = False,
 ) -> ValidationResult:
     """
     Validate structural and MTG domain invariants for a generated set DataFrame
-    (including CSV round-tripped DataFrames where list columns are serialized strings).
+    (including CSV round-tripped DataFrames and pandas nullable string dtypes).
+
+    When `require_synthesis=True` or any Phase 3 column is present, enforces the
+    complete Phase 3 schema plus semantic rules-text invariants.
     """
     errors: List[str] = []
     warnings: List[str] = []
@@ -215,25 +243,37 @@ def validate_generated_set(
         if zero_power_combat > 0:
             errors.append(f"Found {zero_power_combat} zero-power Creature cards with combat keywords or attack triggers.")
 
-    # 7. Phase 3 synthesis invariants (mana_cost, card_name, type_line, oracle_text, loyalty)
+    # 7. Phase 3 synthesis invariants (complete schema, mana symbols, type tokens, semantics, loyalty)
+    present_phase3_cols = [c for c in PHASE3_SYNTHESIS_COLUMNS if c in generated_df.columns]
+    check_synthesis = require_synthesis or len(present_phase3_cols) > 0
+    if check_synthesis:
+        missing_phase3_cols = [c for c in PHASE3_SYNTHESIS_COLUMNS if c not in generated_df.columns]
+        if missing_phase3_cols:
+            errors.append(
+                f"Incomplete Phase 3 synthesis schema; missing columns: {missing_phase3_cols}."
+            )
+
     if "mana_cost" in generated_df.columns:
         from models.color_model import extract_color_identity_list
         from utils.feature_extraction_utils import parse_mana_cost_cmc
 
         bad_land_mc = 0
         missing_nonland_mc = 0
+        invalid_mc_syntax = 0
         cmc_mismatch = 0
         color_mismatch = 0
 
         for idx, row in generated_df.iterrows():
-            raw_mc = row["mana_cost"]
-            mc = "" if (raw_mc is None or (isinstance(raw_mc, float) and pd.isna(raw_mc))) else str(raw_mc).strip()
+            mc = _scalar_str(row["mana_cost"]).strip()
             if bool(is_land.loc[idx]):
                 if mc != "":
                     bad_land_mc += 1
                 continue
             if not mc:
                 missing_nonland_mc += 1
+                continue
+            if not _VALID_MANA_COST_RE.match(mc):
+                invalid_mc_syntax += 1
                 continue
             if parse_mana_cost_cmc(mc) != int(row["cmc"]):
                 cmc_mismatch += 1
@@ -246,16 +286,15 @@ def validate_generated_set(
             errors.append(f"Found {bad_land_mc} Land cards with non-empty mana_cost.")
         if missing_nonland_mc > 0:
             errors.append(f"Found {missing_nonland_mc} non-Land cards with empty mana_cost.")
+        if invalid_mc_syntax > 0:
+            errors.append(f"Found {invalid_mc_syntax} cards with unsupported or malformed mana_cost symbols.")
         if cmc_mismatch > 0:
             errors.append(f"Found {cmc_mismatch} cards where parse_mana_cost_cmc(mana_cost) != cmc.")
         if color_mismatch > 0:
             errors.append(f"Found {color_mismatch} cards where mana_cost colors do not match card color identity.")
 
     if "card_name" in generated_df.columns:
-        names = [
-            "" if (v is None or (isinstance(v, float) and pd.isna(v))) else str(v).strip()
-            for v in generated_df["card_name"]
-        ]
+        names = [_scalar_str(v).strip() for v in generated_df["card_name"]]
         empty_names = sum(1 for n in names if not n)
         if empty_names > 0:
             errors.append(f"Found {empty_names} cards with empty card_name.")
@@ -263,46 +302,181 @@ def validate_generated_set(
         if dup_names > 0:
             errors.append(f"Found {dup_names} duplicate card_name entries in set.")
 
+    parsed_type_lines: Dict[Any, tuple[list[str], list[str]]] = {}
     if "type_line" in generated_df.columns:
         bad_type_line = 0
         for idx, row in generated_df.iterrows():
-            raw_tl = row["type_line"]
-            tl = "" if (raw_tl is None or (isinstance(raw_tl, float) and pd.isna(raw_tl))) else str(raw_tl).strip()
+            tl = _scalar_str(row["type_line"]).strip()
             pt = str(row["primary_type"])
             tags = parse_list_field(row["type_tags"]) if has_tags else []
-            if not tl or pt not in tl:
+            if not tl:
                 bad_type_line += 1
-            elif ("Legendary" in tags or pt == "Planeswalker") and "Legendary" not in tl:
+                continue
+            if "—" in tl:
+                lhs_part, rhs_part = tl.split("—", 1)
+                lhs_tokens = lhs_part.strip().split()
+                rhs_tokens = rhs_part.strip().split()
+            else:
+                lhs_tokens = tl.split()
+                rhs_tokens = []
+            parsed_type_lines[idx] = (lhs_tokens, rhs_tokens)
+
+            lhs_set = set(lhs_tokens)
+            rhs_set = set(rhs_tokens)
+            # Exact token checks for primary_type, structural card types (incl. Land), Legendary, and structural subtypes (H2, H3)
+            type_ok = pt in lhs_set
+            for st in _STRUCTURAL_CARD_TYPES:
+                if st in tags and st not in lhs_set:
+                    type_ok = False
+            needs_legendary = ("Legendary" in tags) or (pt == "Planeswalker")
+            if needs_legendary and "Legendary" not in lhs_set:
+                type_ok = False
+            for sub in _STRUCTURAL_SUBTYPES:
+                if sub in tags and sub not in rhs_set:
+                    type_ok = False
+            if pt == "Planeswalker" and not rhs_tokens:
+                type_ok = False
+            if not type_ok:
                 bad_type_line += 1
+
         if bad_type_line > 0:
             errors.append(f"Found {bad_type_line} cards with missing or inconsistent type_line.")
 
-    if "oracle_text" in generated_df.columns and ("keywords" in generated_df.columns or "abilities" in generated_df.columns):
+    if "oracle_text" in generated_df.columns:
         from models.keywords_model import extract_creature_ability_flags
         from utils.feature_extraction_utils import extract_draw_count
 
         kw_text_mismatch = 0
         ab_text_mismatch = 0
+        empty_noncreature_text = 0
+        bad_subtype_mechanics = 0
+        bad_enchantment_text = 0
+        infinite_token_loop = 0
+        dead_source_self_mod = 0
+        bad_pw_text = 0
+
         for idx, row in generated_df.iterrows():
-            if not bool(is_creature.loc[idx]):
-                continue
-            raw_ot = row["oracle_text"]
-            ot = "" if (raw_ot is None or (isinstance(raw_ot, float) and pd.isna(raw_ot))) else str(raw_ot)
+            ot = _scalar_str(row["oracle_text"]).strip()
             ot_low = ot.lower()
-            kws = parse_list_field(row["keywords"]) if "keywords" in generated_df.columns else []
-            abs_tags = parse_list_field(row["abilities"]) if "abilities" in generated_df.columns else []
-            if any(k.lower() not in ot_low for k in kws):
-                kw_text_mismatch += 1
-            if abs_tags:
-                detected = extract_creature_ability_flags(ot)
-                for a in abs_tags:
-                    if a == "draw" and "loot_rummage" in abs_tags:
-                        if extract_draw_count(ot) <= 0:
+            pt = str(row["primary_type"])
+            tags = parse_list_field(row["type_tags"]) if has_tags else []
+            lhs_tokens, rhs_tokens = parsed_type_lines.get(idx, ([], []))
+            rhs_set = set(rhs_tokens)
+            card_is_creature = bool(is_creature.loc[idx])
+            card_is_land = bool(is_land.loc[idx])
+
+            # Semantic gameplay checks (C1: mandatory infinite token loop; H1: dead-source modification)
+            for line in ot_low.split("\n"):
+                if (
+                    "whenever another creature enters" in line
+                    and "nontoken" not in line
+                    and "once each turn" not in line
+                    and "create " in line
+                    and "token" in line
+                ):
+                    infinite_token_loop += 1
+                if "when this creature dies" in line and (
+                    "on this creature" in line or "this creature fights" in line
+                ):
+                    dead_source_self_mod += 1
+
+            # Subtype mechanic requirements (H3)
+            if ("Aura" in tags or "Aura" in rhs_set) and "enchant " not in ot_low:
+                bad_subtype_mechanics += 1
+            if ("Equipment" in tags or "Equipment" in rhs_set) and "equip " not in ot_low:
+                bad_subtype_mechanics += 1
+            if ("Vehicle" in tags or "Vehicle" in rhs_set) and "crew " not in ot_low:
+                bad_subtype_mechanics += 1
+            if ("Saga" in tags or "Saga" in rhs_set) and "i —" not in ot_low:
+                bad_subtype_mechanics += 1
+
+            # Non-creature cards must have non-empty oracle_text (H3)
+            if not card_is_creature and not ot:
+                empty_noncreature_text += 1
+                continue
+
+            # Ordinary non-creature, non-land, non-Aura, non-Saga Enchantments must have permanent phrasing (H3)
+            if (
+                pt == "Enchantment"
+                and not card_is_creature
+                and not card_is_land
+                and "Aura" not in tags
+                and "Aura" not in rhs_set
+                and "Saga" not in tags
+                and "Saga" not in rhs_set
+            ):
+                has_perm_structure = (
+                    any(
+                        tok in ot_low
+                        for tok in (
+                            "when ",
+                            "whenever ",
+                            "at the beginning",
+                            ":",
+                            "get +",
+                            "gets +",
+                            "have ",
+                            "cost {",
+                            "can't",
+                        )
+                    )
+                )
+                if not has_perm_structure:
+                    bad_enchantment_text += 1
+
+            # Planeswalker loyalty abilities & name/subtype consistency (H3, L1)
+            if pt == "Planeswalker":
+                if not _LOYALTY_ABILITY_RE.search(ot):
+                    bad_pw_text += 1
+                elif "loyalty" in generated_df.columns and not pd.isna(row["loyalty"]):
+                    loy_val = int(row["loyalty"])
+                    minus_costs = [int(m) for m in _LOYALTY_MINUS_RE.findall(ot)]
+                    if len(minus_costs) >= 2 and max(minus_costs) <= loy_val:
+                        bad_pw_text += 1
+                if "card_name" in generated_df.columns and rhs_tokens:
+                    cname = _scalar_str(row["card_name"]).strip()
+                    if not cname.startswith(rhs_tokens[0]):
+                        bad_pw_text += 1
+
+            # Creature keyword & ability round-trip self-consistency
+            if card_is_creature and ("keywords" in generated_df.columns or "abilities" in generated_df.columns):
+                kws = parse_list_field(row["keywords"]) if "keywords" in generated_df.columns else []
+                abs_tags = parse_list_field(row["abilities"]) if "abilities" in generated_df.columns else []
+                if any(k.lower() not in ot_low for k in kws):
+                    kw_text_mismatch += 1
+                if abs_tags:
+                    detected = extract_creature_ability_flags(ot)
+                    for a in abs_tags:
+                        if a == "draw" and "loot_rummage" in abs_tags:
+                            if extract_draw_count(ot) <= 0:
+                                ab_text_mismatch += 1
+                                break
+                        elif detected.get(a, 0) != 1:
                             ab_text_mismatch += 1
                             break
-                    elif detected.get(a, 0) != 1:
-                        ab_text_mismatch += 1
-                        break
+
+        if infinite_token_loop > 0:
+            errors.append(
+                f"Found {infinite_token_loop} cards with a mandatory infinite token-generation loop."
+            )
+        if dead_source_self_mod > 0:
+            errors.append(
+                f"Found {dead_source_self_mod} cards whose death trigger attempts to modify or fight with the dead creature."
+            )
+        if empty_noncreature_text > 0:
+            errors.append(f"Found {empty_noncreature_text} non-Creature cards with empty oracle_text.")
+        if bad_subtype_mechanics > 0:
+            errors.append(
+                f"Found {bad_subtype_mechanics} Aura/Equipment/Vehicle/Saga cards missing required subtype mechanics."
+            )
+        if bad_enchantment_text > 0:
+            errors.append(
+                f"Found {bad_enchantment_text} Enchantment cards with non-permanent spell-only oracle_text."
+            )
+        if bad_pw_text > 0:
+            errors.append(
+                f"Found {bad_pw_text} Planeswalker cards with invalid loyalty abilities, immediately activatable ultimates, or name/subtype mismatch."
+            )
         if kw_text_mismatch > 0:
             errors.append(f"Found {kw_text_mismatch} Creature cards whose oracle_text is missing sampled keywords.")
         if ab_text_mismatch > 0:
