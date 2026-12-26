@@ -820,3 +820,104 @@ class TestAstraReviewRegressions:
         rendered = card.render_text_card(width=54)
         assert "{4}{W}{U}{B}{R}{G}" in rendered
 
+    def test_rereview_h3_strict_semantic_rejections_and_m5_reconfigure(self):
+        bundle = load_poc_models(models_dir=str(MODELS_DIR))
+        rarity_counts = RarityModel().calculate_rarity_counts(60)
+        base = sample_set_with_stats(
+            rarity_counts=rarity_counts,
+            primary_model=bundle["primary_model"],
+            combo_models=bundle["combo_model"],
+            cmc_model=bundle["cmc_model"],
+            stats_model=bundle["stat_model"],
+            power_share_config=bundle["power_share_model"],
+            keyword_model=bundle["keyword_model"],
+            cost_model=bundle["cost_model"],
+            color_model=bundle["color_model"],
+            mana_cost_model=bundle["mana_cost_model"],
+            set_name="ReReviewStrict",
+            rng=np.random.default_rng(909),
+        )
+        assert validate_generated_set(base, require_synthesis=True).is_valid
+
+        # H3-1: Instant with extra structural card types ("Instant Land Creature") must fail
+        inst_idx = base[base["primary_type"] == "Instant"].index[0]
+        bad_tl = base.copy()
+        bad_tl.at[inst_idx, "type_tags"] = []
+        bad_tl.at[inst_idx, "type_line"] = "Instant Land Creature"
+        r1 = validate_generated_set(bad_tl, require_synthesis=True)
+        assert not r1.is_valid
+        assert any("inconsistent type_line" in e.lower() for e in r1.errors)
+
+        # H3-2: Enchantment with spell-like temporary pump ("Target creature gets +2/+2 until end of turn.") must fail
+        ench_idx = base[base["primary_type"] == "Enchantment"].index[0]
+        bad_ench = base.copy()
+        bad_ench.at[ench_idx, "type_tags"] = []
+        bad_ench.at[ench_idx, "type_line"] = "Enchantment"
+        bad_ench.at[ench_idx, "oracle_text"] = "Target creature gets +2/+2 until end of turn."
+        r2 = validate_generated_set(bad_ench, require_synthesis=True)
+        assert not r2.is_valid
+        assert any("enchantment" in e.lower() for e in r2.errors)
+
+        # H3-3: Saga containing only chapter III ("III — ...") must fail anchored chapter I check
+        bad_saga = base.copy()
+        bad_saga.at[ench_idx, "type_tags"] = ["Saga"]
+        bad_saga.at[ench_idx, "type_line"] = "Enchantment — Saga"
+        bad_saga.at[ench_idx, "oracle_text"] = "III — Draw two cards."
+        r3 = validate_generated_set(bad_saga, require_synthesis=True)
+        assert not r3.is_valid
+        assert any("subtype mechanics" in e.lower() for e in r3.errors)
+
+        # H3-4: Planeswalker subtype "Koth" named "Kothar, Impostor" must fail word-boundary check
+        bad_pw = base.copy()
+        pw_idx = bad_pw.index[0]
+        bad_pw.at[pw_idx, "primary_type"] = "Planeswalker"
+        bad_pw.at[pw_idx, "type_tags"] = ["Legendary"]
+        bad_pw.at[pw_idx, "cmc"] = 4
+        bad_pw.at[pw_idx, "colors"] = ["R"]
+        bad_pw.at[pw_idx, "mana_cost"] = "{2}{R}{R}"
+        bad_pw.at[pw_idx, "power"] = np.nan
+        bad_pw.at[pw_idx, "toughness"] = np.nan
+        bad_pw.at[pw_idx, "loyalty"] = 4
+        bad_pw.at[pw_idx, "type_line"] = "Legendary Planeswalker — Koth"
+        bad_pw.at[pw_idx, "card_name"] = "Kothar, Impostor"
+        bad_pw.at[pw_idx, "oracle_text"] = "+1: Scry 1.\n−2: Deal 2 damage to target creature.\n−6: You get an emblem."
+        r4 = validate_generated_set(bad_pw, require_synthesis=True)
+        assert not r4.is_valid
+        assert any("planeswalker" in e.lower() for e in r4.errors)
+
+        # M5: Manually tagged Equipment creature must synthesize Reconfigure (not plain Equip) and pass validation
+        rng = np.random.default_rng(910)
+        eq_cr_tl, _ = synthesize_type_line("Creature", ["Artifact", "Equipment"], ["W"], rng=rng)
+        assert eq_cr_tl.startswith("Artifact Creature — Equipment ")
+        eq_cr_rules = synthesize_card_rules(
+            "Creature", ["Artifact", "Equipment"], ["W"], cmc=3, rarity="rare", keywords=[], abilities=[], rng=rng
+        )
+        assert "Reconfigure {" in eq_cr_rules["oracle_text"]
+        assert "\nEquip {" not in eq_cr_rules["oracle_text"]
+
+        # Validator accepts Reconfigure on Equipment creature and rejects plain Equip on Equipment creature
+        cr_idx = base[base["primary_type"] == "Creature"].index[0]
+        good_eq_cr = base.copy()
+        good_eq_cr.at[cr_idx, "type_tags"] = ["Artifact", "Equipment"]
+        good_eq_cr.at[cr_idx, "type_line"] = "Artifact Creature — Equipment Angel"
+        good_eq_cr.at[cr_idx, "keywords"] = []
+        good_eq_cr.at[cr_idx, "abilities"] = []
+        good_eq_cr.at[cr_idx, "oracle_text"] = "Equipped creature gets +2/+1.\nReconfigure {3}"
+        assert validate_generated_set(good_eq_cr, require_synthesis=True).is_valid
+
+        bad_eq_cr = good_eq_cr.copy()
+        bad_eq_cr.at[cr_idx, "oracle_text"] = "Equipped creature gets +2/+1.\nEquip {3}"
+        r5 = validate_generated_set(bad_eq_cr, require_synthesis=True)
+        assert not r5.is_valid
+        assert any("subtype mechanics" in e.lower() for e in r5.errors)
+
+        # Common-balance notes: low-CMC other_etb draw is capped once/turn; 1-mana W enchantment has no anthem
+        low_draw = synthesize_card_rules(
+            "Creature", [], ["U"], cmc=1, rarity="common", keywords=[], abilities=["other_etb", "draw"], rng=rng
+        )
+        assert "once each turn" in low_draw["oracle_text"].lower()
+        for _ in range(30):
+            low_w_ench = synthesize_card_rules("Enchantment", [], ["W"], cmc=1, rarity="common", rng=rng)
+            assert "creatures you control get +1/+1" not in low_w_ench["oracle_text"].lower()
+
+

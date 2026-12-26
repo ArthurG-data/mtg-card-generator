@@ -23,6 +23,17 @@ _STRUCTURAL_CARD_TYPES = ("Artifact", "Enchantment", "Land", "Creature")
 _STRUCTURAL_SUBTYPES = ("Aura", "Equipment", "Vehicle", "Saga")
 _LOYALTY_ABILITY_RE = re.compile(r"^[+−\-]\d+:\s+\S", re.MULTILINE)
 _LOYALTY_MINUS_RE = re.compile(r"^[−\-](\d+):", re.MULTILINE)
+_SAGA_CHAPTER_I_RE = re.compile(r"^I(?:\s*,\s*II)?\s*—", re.MULTILINE)
+_EQUIP_ABILITY_RE = re.compile(r"^equip\b", re.IGNORECASE | re.MULTILINE)
+_RECONFIGURE_ABILITY_RE = re.compile(r"^reconfigure\s+\{", re.IGNORECASE | re.MULTILINE)
+_AURA_ENCHANT_RE = re.compile(r"^enchant\s+\S", re.IGNORECASE | re.MULTILINE)
+_VEHICLE_CREW_RE = re.compile(r"^crew\s+\d+", re.IGNORECASE | re.MULTILINE)
+_ENCHANTMENT_PERM_LINE_RE = re.compile(
+    r"^(?:when\b|whenever\b|at the beginning\b|creatures you control\b|other creatures\b|"
+    r"all creatures\b|noncreature spells\b|colorless spells\b|spells you cast\b|"
+    r"players can't\b|opponents can't\b|if\b|as long as\b|\{[^}]+\}[^.\n]*:)",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 
 @dataclass
@@ -323,17 +334,28 @@ def validate_generated_set(
 
             lhs_set = set(lhs_tokens)
             rhs_set = set(rhs_tokens)
-            # Exact token checks for primary_type, structural card types (incl. Land), Legendary, and structural subtypes (H2, H3)
-            type_ok = pt in lhs_set
+            # Bi-directional structural card-type, supertype, and subtype consistency (H2, H3)
+            expected_lhs = {pt}
             for st in _STRUCTURAL_CARD_TYPES:
-                if st in tags and st not in lhs_set:
-                    type_ok = False
-            needs_legendary = ("Legendary" in tags) or (pt == "Planeswalker")
-            if needs_legendary and "Legendary" not in lhs_set:
-                type_ok = False
-            for sub in _STRUCTURAL_SUBTYPES:
-                if sub in tags and sub not in rhs_set:
-                    type_ok = False
+                if st in tags:
+                    expected_lhs.add(st)
+            if "Equipment" in tags or "Vehicle" in tags:
+                expected_lhs.add("Artifact")
+            if "Aura" in tags or "Saga" in tags:
+                expected_lhs.add("Enchantment")
+            if "Legendary" in tags or pt == "Planeswalker":
+                expected_lhs.add("Legendary")
+            if "Snow" in tags:
+                expected_lhs.add("Snow")
+
+            expected_struct_subs = {sub for sub in _STRUCTURAL_SUBTYPES if sub in tags}
+            actual_struct_subs = rhs_set & set(_STRUCTURAL_SUBTYPES)
+
+            type_ok = (
+                len(lhs_tokens) == len(lhs_set)
+                and lhs_set == expected_lhs
+                and actual_struct_subs == expected_struct_subs
+            )
             if pt == "Planeswalker" and not rhs_tokens:
                 type_ok = False
             if not type_ok:
@@ -380,14 +402,20 @@ def validate_generated_set(
                 ):
                     dead_source_self_mod += 1
 
-            # Subtype mechanic requirements (H3)
-            if ("Aura" in tags or "Aura" in rhs_set) and "enchant " not in ot_low:
+            # Anchored subtype mechanic requirements (H3, M5)
+            if ("Aura" in tags or "Aura" in rhs_set) and not _AURA_ENCHANT_RE.search(ot):
                 bad_subtype_mechanics += 1
-            if ("Equipment" in tags or "Equipment" in rhs_set) and "equip " not in ot_low:
+            if "Equipment" in tags or "Equipment" in rhs_set:
+                if card_is_creature:
+                    # MTG CR 301.5c: Equipment creatures cannot use plain Equip; must use Reconfigure
+                    if not _RECONFIGURE_ABILITY_RE.search(ot) or _EQUIP_ABILITY_RE.search(ot):
+                        bad_subtype_mechanics += 1
+                else:
+                    if not _EQUIP_ABILITY_RE.search(ot):
+                        bad_subtype_mechanics += 1
+            if ("Vehicle" in tags or "Vehicle" in rhs_set) and not _VEHICLE_CREW_RE.search(ot):
                 bad_subtype_mechanics += 1
-            if ("Vehicle" in tags or "Vehicle" in rhs_set) and "crew " not in ot_low:
-                bad_subtype_mechanics += 1
-            if ("Saga" in tags or "Saga" in rhs_set) and "i —" not in ot_low:
+            if ("Saga" in tags or "Saga" in rhs_set) and not _SAGA_CHAPTER_I_RE.search(ot):
                 bad_subtype_mechanics += 1
 
             # Non-creature cards must have non-empty oracle_text (H3)
@@ -405,26 +433,10 @@ def validate_generated_set(
                 and "Saga" not in tags
                 and "Saga" not in rhs_set
             ):
-                has_perm_structure = (
-                    any(
-                        tok in ot_low
-                        for tok in (
-                            "when ",
-                            "whenever ",
-                            "at the beginning",
-                            ":",
-                            "get +",
-                            "gets +",
-                            "have ",
-                            "cost {",
-                            "can't",
-                        )
-                    )
-                )
-                if not has_perm_structure:
+                if not _ENCHANTMENT_PERM_LINE_RE.search(ot):
                     bad_enchantment_text += 1
 
-            # Planeswalker loyalty abilities & name/subtype consistency (H3, L1)
+            # Planeswalker loyalty abilities & exact name/subtype word-boundary consistency (H3, L1)
             if pt == "Planeswalker":
                 if not _LOYALTY_ABILITY_RE.search(ot):
                     bad_pw_text += 1
@@ -435,7 +447,8 @@ def validate_generated_set(
                         bad_pw_text += 1
                 if "card_name" in generated_df.columns and rhs_tokens:
                     cname = _scalar_str(row["card_name"]).strip()
-                    if not cname.startswith(rhs_tokens[0]):
+                    pw_sub = rhs_tokens[0]
+                    if not re.match(rf"^{re.escape(pw_sub)}(?:\b|['’])", cname):
                         bad_pw_text += 1
 
             # Creature keyword & ability round-trip self-consistency

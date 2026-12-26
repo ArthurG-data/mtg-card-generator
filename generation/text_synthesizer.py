@@ -136,9 +136,15 @@ def synthesize_type_line(
         supertypes.append("Snow")
 
     # Preserve canonical MTG type order: Artifact / Enchantment / Land before Creature
-    for t in ("Artifact", "Enchantment", "Land"):
-        if t == primary_type or t in tags:
-            card_types.append(t)
+    needs_artifact = primary_type == "Artifact" or "Artifact" in tags or "Equipment" in tags or "Vehicle" in tags
+    needs_enchantment = primary_type == "Enchantment" or "Enchantment" in tags or "Aura" in tags or "Saga" in tags
+    needs_land = primary_type == "Land" or "Land" in tags
+    if needs_artifact:
+        card_types.append("Artifact")
+    if needs_enchantment:
+        card_types.append("Enchantment")
+    if needs_land:
+        card_types.append("Land")
 
     if primary_type not in card_types:
         card_types.append(primary_type)
@@ -309,10 +315,12 @@ def _wrap_trigger(
         # Prevent mandatory infinite token loops (C1)
         if payload == "tokens" or "token" in effect.lower():
             return f"Whenever another nontoken creature enters under your control, {effect}."
-        suffix = " This ability triggers only once each turn." if (payload == "draw" and c_set == {"W"}) else ""
+        cap_once = payload == "draw" and (c_set == {"W"} or cmc <= 2)
+        suffix = " This ability triggers only once each turn." if cap_once else ""
         return f"Whenever another creature enters under your control, {effect}.{suffix}"
     if trigger == "attack":
-        suffix = " This ability triggers only once each turn." if (payload == "draw" and c_set == {"W"}) else ""
+        cap_once = payload == "draw" and (c_set == {"W"} or cmc <= 2)
+        suffix = " This ability triggers only once each turn." if cap_once else ""
         return f"Whenever this creature attacks, {effect}.{suffix}"
     if trigger == "dies":
         return f"When this creature dies, {effect}."
@@ -362,10 +370,10 @@ def _synthesize_creature_text(
         else:
             lines.append(f"When this creature enters, {eff}.")
 
-    # Ensure Equipment creatures still carry an Equip ability if ever combined
+    # Equipment creatures cannot attach via plain Equip (MTG CR 301.5c); emit Reconfigure instead (M5)
     if "Equipment" in type_tags:
-        eq_cost = max(1, min(3, cmc))
-        lines.append(f"Equipped creature gets +2/+1.\nEquip {{{eq_cost}}}")
+        eq_cost = max(1, min(4, cmc))
+        lines.append(f"Equipped creature gets +2/+1.\nReconfigure {{{eq_cost}}}")
 
     return "\n".join(lines)
 
@@ -480,8 +488,12 @@ def _synthesize_enchantment_text(
 
     opts_by_color = {
         "W": [
-            "Creatures you control get +1/+1.",
-            "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+            "Creatures you control get +1/+1."
+            if cmc >= 3
+            else "When this enchantment enters, scry 2 and you gain 2 life.",
+            "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield."
+            if cmc >= 3
+            else "When this enchantment enters, tap target creature an opponent controls and put a stun counter on it.",
             "Whenever a creature enters under your control, you gain 1 life.",
             "At the beginning of combat on your turn, target creature you control gains vigilance until end of turn.",
             "Whenever one or more creatures attack you, create a 1/1 white Soldier creature token.",
