@@ -40,10 +40,12 @@ from models.keywords_model import (
     fit_keyword_model,
     fit_power_level_cost_model,
 )
+from models.mana_cost_model import fit_mana_cost_model
 from models.model_utils import _atomic_write_bytes, load_model_from_disk, save_model_to_disk
 from models.rarity_model import RarityModel
 from models.stats_model import fit_power_share_models, fit_stats_model
 from models.type_model import fit_combo_model, fit_primary_model
+from mtg_dataclasses.card_models import GeneratedCard
 from utils.constants import (
     ALLOWED_COMBOS_BY_PRIMARY,
     ALPHA_STRENGTH_BY_RARITY,
@@ -59,9 +61,9 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
     """
     Load offline datasets (preserving an immutable raw snapshot before writing),
     deduplicate and clean them, refit all models (primary, combo, CMC, color
-    identity, stats, size-aware power/toughness split, CMC-conditioned
-    color-pie keywords/abilities, and RidgeCV stat-association model), and save
-    them atomically with schema validation.
+    identity, colored mana cost, stats, size-aware power/toughness split,
+    CMC-conditioned color-pie keywords/abilities, and RidgeCV stat-association
+    model), and save them atomically with schema validation.
     """
     print("=" * 70)
     print("REFITTING MTG CARD GENERATOR MODELS FROM OFFLINE DATASETS")
@@ -111,6 +113,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         alpha_strength_by_rarity=ALPHA_STRENGTH_BY_RARITY,
     )
     color_model = fit_color_model(training_cards)
+    mana_cost_model = fit_mana_cost_model(training_cards)
     stat_model = fit_stats_model(cleaned_creatures, alpha_strength=10.0)
     # Fit P/T split on ALL cleaned creatures (not only 107 near-vanilla cards)
     power_share_model = fit_power_share_models(cleaned_creatures)
@@ -128,6 +131,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         f"(CMC-only={cost_model['cv_r2_cmc_only']:.3f}, +rarity={cost_model['cv_r2_cmc_rarity']:.3f}"
         f"{grouped_str}), MAE={cost_model['cv_mae']:.3f}"
     )
+    print(f"Mana cost model:           n={mana_cost_model['n_samples']}, {mana_cost_model['training_summary']}")
 
     save_model_to_disk(
         primary_model,
@@ -159,6 +163,14 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         version=version,
         training_df=training_cards,
         file_path=str(out_dir / f"color_model_v{version}.pkl"),
+        include_training_data=False,
+    )
+    save_model_to_disk(
+        mana_cost_model,
+        model_type="mana_cost_model",
+        version=version,
+        training_df=training_cards,
+        file_path=str(out_dir / f"mana_cost_model_v{version}.pkl"),
         include_training_data=False,
     )
     save_model_to_disk(
@@ -201,6 +213,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         "combo_model": combo_model,
         "cmc_model": cmc_model,
         "color_model": color_model,
+        "mana_cost_model": mana_cost_model,
         "stat_model": stat_model,
         "power_share_model": power_share_model,
         "keyword_model": keyword_model,
@@ -221,6 +234,13 @@ def load_poc_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1") ->
     color_model = (
         load_model_from_disk("color_model", version, folder_path=models_dir)
         if color_path.exists()
+        else None
+    )
+
+    mana_cost_path = Path(models_dir) / f"mana_cost_model_v{version}.pkl"
+    mana_cost_model = (
+        load_model_from_disk("mana_cost_model", version, folder_path=models_dir)
+        if mana_cost_path.exists()
         else None
     )
 
@@ -250,6 +270,7 @@ def load_poc_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1") ->
         "combo_model": combo_model,
         "cmc_model": cmc_model,
         "color_model": color_model,
+        "mana_cost_model": mana_cost_model,
         "stat_model": stat_model,
         "power_share_model": power_share_model,
         "keyword_model": keyword_model,
@@ -272,10 +293,11 @@ def print_poc_summary(
     validation,
     training_cards: pd.DataFrame | None = None,
     cost_model: dict | None = None,
+    show_cards: int = 4,
 ) -> None:
-    """Print concise quality metrics and sample generated cards."""
+    """Print concise quality metrics, sample creatures, and rendered card previews."""
     print("\n" + "=" * 70)
-    print("MTG CARD GENERATOR POC SUMMARY (PHASE 1 + PHASE 2 + PHASE 2.5)")
+    print("MTG CARD GENERATOR SUMMARY (PHASE 1 + PHASE 2 + PHASE 2.5 + PHASE 3)")
     print("=" * 70)
     print(f"Validation passed: {validation.is_valid}")
     if validation.errors:
@@ -343,16 +365,42 @@ def print_poc_summary(
         gen_land_pct = 100.0 * is_land.mean()
         print(f"  Land share: training={tr_land_pct:.1f}% vs generated={gen_land_pct:.1f}%")
 
-    print("\nSample generated creatures (first 12):")
-    sample_cols = ["rarity_name", "color", "cmc", "power", "toughness"]
+    print("\nSample generated creatures (first 10):")
+    sample_cols = ["card_name", "mana_cost", "rarity_name", "power", "toughness"] if "card_name" in generated_df.columns else ["rarity_name", "color", "cmc", "power", "toughness"]
     if "keywords" in generated_df.columns:
-        sample_cols += ["keywords", "abilities", "kit_stat_cost"]
+        sample_cols += ["keywords", "abilities"]
     sample_src = creatures if len(creatures) > 0 else generated_df
-    print(sample_src[sample_cols].head(12).to_string(index=False))
+    print(sample_src[sample_cols].head(10).to_string(index=False))
+
+    if show_cards > 0 and "card_name" in generated_df.columns:
+        print(f"\nRendered Card Previews (sample {show_cards}):")
+        # Pick a diverse showcase: mythic/rare creature, multicolor card, instant/sorcery, planeswalker/enchantment/land
+        picks = []
+        selectors = [
+            generated_df[(generated_df["primary_type"] == "Creature") & (generated_df["rarity_name"].isin(["rare", "mythic"]))],
+            generated_df[generated_df["color"].astype(str).str.len() >= 2],
+            generated_df[generated_df["primary_type"].isin(["Instant", "Sorcery"])],
+            generated_df[generated_df["primary_type"].isin(["Planeswalker", "Enchantment", "Artifact", "Land"])],
+        ]
+        seen_idx: set = set()
+        for sel in selectors:
+            for idx in sel.index:
+                if idx not in seen_idx:
+                    seen_idx.add(idx)
+                    picks.append(generated_df.loc[idx])
+                    break
+        for idx in generated_df.index:
+            if len(picks) >= show_cards:
+                break
+            if idx not in seen_idx:
+                seen_idx.add(idx)
+                picks.append(generated_df.loc[idx])
+        for row in picks[:show_cards]:
+            print(GeneratedCard.from_row(row).render_text_card())
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run the MTG Card Generator POC (Phase 1 + 2 + 2.5).")
+    parser = argparse.ArgumentParser(description="Run the MTG Card Generator (Phase 1 + 2 + 2.5 + 3).")
     parser.add_argument("--size", type=int, default=249, help="Number of cards to generate (default: 249)")
     parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
     parser.add_argument("--set-name", type=str, default="POC_SET", help="Generated set name")
@@ -364,6 +412,7 @@ def main() -> int:
     )
     parser.add_argument("--refit", action="store_true", help="Refit and overwrite models from offline data first")
     parser.add_argument("--output", type=str, default=None, help="Optional CSV output path for the generated set")
+    parser.add_argument("--show-cards", type=int, default=4, help="Number of rendered card previews to display")
     parser.add_argument("--run-report", action="store_true", help="Also run the full offline MTGCardAnalysisReport")
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
     args = parser.parse_args()
@@ -389,6 +438,7 @@ def main() -> int:
         keyword_model=bundle["keyword_model"],
         cost_model=bundle["cost_model"],
         color_model=bundle["color_model"],
+        mana_cost_model=bundle["mana_cost_model"],
         set_name=args.set_name,
         rng=rng,
     )
@@ -403,6 +453,7 @@ def main() -> int:
         validation,
         training_cards=training_cards,
         cost_model=bundle["cost_model"],
+        show_cards=args.show_cards,
     )
 
     if args.output:

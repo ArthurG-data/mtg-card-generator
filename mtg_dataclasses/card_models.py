@@ -24,6 +24,11 @@ class GeneratedCard:
     keywords: list[str] = field(default_factory=list)
     abilities: list[str] = field(default_factory=list)
     kit_stat_cost: Optional[float] = None
+    card_name: str = ""
+    mana_cost: str = ""
+    type_line: str = ""
+    oracle_text: str = ""
+    loyalty: Optional[int] = None
 
     @property
     def is_creature(self) -> bool:
@@ -36,23 +41,84 @@ class GeneratedCard:
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
+    def render_text_card(self, width: int = 56) -> str:
+        """Render a clean ASCII card frame preview for CLI / inspection."""
+        import textwrap
+
+        inner = width - 4
+        border = "+" + "-" * (width - 2) + "+"
+        title = self.card_name or f"Unnamed {self.primary_type}"
+        cost = self.mana_cost or ""
+        if cost:
+            max_title = max(1, inner - len(cost) - 1)
+            if len(title) > max_title:
+                title = title[: max(1, max_title - 3)] + "..." if max_title >= 4 else title[:max_title]
+            gap = max(1, inner - len(title) - len(cost))
+            header = f"{title}{' ' * gap}{cost}"
+        else:
+            header = title[:inner]
+
+        tline = self.type_line or self.primary_type
+        rarity_tag = self.rarity_name[:1].upper()
+        max_tline = max(1, inner - len(rarity_tag) - 1)
+        if len(tline) > max_tline:
+            tline = tline[: max(1, max_tline - 3)] + "..." if max_tline >= 4 else tline[:max_tline]
+        t_gap = max(1, inner - len(tline) - len(rarity_tag))
+        type_row = f"{tline}{' ' * t_gap}{rarity_tag}"
+
+        lines = [border, f"| {header:<{inner}} |", border, f"| {type_row:<{inner}} |", border]
+        body = self.oracle_text.strip()
+        if body:
+            for raw_line in body.split("\n"):
+                for wrapped in textwrap.wrap(raw_line, width=inner) or [""]:
+                    lines.append(f"| {wrapped:<{inner}} |")
+        else:
+            lines.append(f"| {'(vanilla)':<{inner}} |")
+
+        footer = ""
+        if self.is_creature and self.power is not None and self.toughness is not None:
+            footer = f"{self.power}/{self.toughness}"
+        elif self.loyalty is not None:
+            footer = f"Loyalty: {self.loyalty}"
+        if footer:
+            lines.append(f"| {footer:>{inner}} |")
+        lines.append(border)
+        return "\n".join(lines)
+
     @classmethod
     def from_row(cls, row: Any) -> "GeneratedCard":
         from models.color_model import parse_color_key
 
+        def _is_scalar_missing(val: Any) -> bool:
+            if val is None:
+                return True
+            if isinstance(val, (list, tuple, dict, set)):
+                return False
+            try:
+                res = pd.isna(val)
+                return bool(res) if isinstance(res, (bool, pd.BooleanDtype)) or getattr(res, "ndim", 0) == 0 else False
+            except (TypeError, ValueError):
+                return False
+
         def _opt_int(val) -> Optional[int]:
-            if val is None or pd.isna(val):
+            if _is_scalar_missing(val):
                 return None
             return int(val)
 
         def _opt_float(val) -> Optional[float]:
-            if val is None or pd.isna(val):
+            if _is_scalar_missing(val):
                 return None
             return float(val)
 
-        color_str = None if pd.isna(row.get("color")) else str(row.get("color"))
+        def _opt_str(val) -> str:
+            if _is_scalar_missing(val):
+                return ""
+            return str(val)
+
+        raw_color = row.get("color")
+        color_str = None if _is_scalar_missing(raw_color) else str(raw_color)
         raw_colors = row.get("colors")
-        if raw_colors is not None and not (isinstance(raw_colors, float) and pd.isna(raw_colors)):
+        if not _is_scalar_missing(raw_colors):
             colors_list = parse_list_field(raw_colors)
         elif color_str:
             try:
@@ -78,4 +144,9 @@ class GeneratedCard:
             keywords=parse_list_field(row.get("keywords", [])),
             abilities=parse_list_field(row.get("abilities", [])),
             kit_stat_cost=_opt_float(row.get("kit_stat_cost")),
+            card_name=_opt_str(row.get("card_name", "")),
+            mana_cost=_opt_str(row.get("mana_cost", "")),
+            type_line=_opt_str(row.get("type_line", "")),
+            oracle_text=_opt_str(row.get("oracle_text", "")),
+            loyalty=_opt_int(row.get("loyalty")),
         )
