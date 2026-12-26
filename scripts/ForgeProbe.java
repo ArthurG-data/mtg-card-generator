@@ -7,6 +7,8 @@ import forge.game.*;
 import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
+import forge.game.card.CardCollection;
+import forge.game.combat.CombatUtil;
 import forge.game.player.*;
 import forge.game.trigger.Trigger;
 import forge.game.zone.ZoneType;
@@ -22,6 +24,7 @@ class ForgeProbe {
     static String edition;
     static Player player;
     static Game game;
+    static final Map<String, String> duals = new HashMap<>();
 
     static Card card(String name) {
         var paper = FModel.getMagicDb().getCommonCards().getCard(name + " " + edition, edition);
@@ -40,6 +43,10 @@ class ForgeProbe {
         require(trigger.zonesCheck(player.getZone(ZoneType.Battlefield)), "Missing field trigger");
         for (ZoneType type : List.of(ZoneType.Hand, ZoneType.Library, ZoneType.Graveyard, ZoneType.Exile)) {
             require(!trigger.zonesCheck(player.getZone(type)), c.getName() + " triggers in " + type);
+        }
+        if (Set.of("Cistern Keeper", "Tithe Assessor", "Quota Overseer").contains(
+                c.getName().replace(" " + edition, ""))) {
+            require(trigger.limitByActivations(2) == 1, "Expected once per turn on " + c.getName());
         }
         return trigger;
     }
@@ -79,7 +86,7 @@ class ForgeProbe {
         FModel.initialize(null, null);
         edition = args[0];
         List<RegisteredPlayer> seats = new ArrayList<>();
-        for (String deckName : List.of("Basin", "Caravan")) {
+        for (String deckName : Arrays.copyOfRange(args, 3, args.length)) {
             var deck = DeckSerializer.fromFile(new File(System.getProperty("user.home"),
                 ".forge/decks/constructed/" + deckName + ".dck"));
             require(deck != null && deck.getMain().countAll() == 40, "Deck size " + deckName);
@@ -87,12 +94,17 @@ class ForgeProbe {
                 var pc = entry.getKey();
                 String name = pc.getName();
                 String number = "-";
-                if (!List.of("Island","Plains","Forest").contains(name)) {
+                if (!List.of("Plains","Island","Swamp","Mountain","Forest").contains(name)) {
                     require(pc.getRules().isCustom() && pc.getEdition().equals(edition), "Unexpected edition " + name);
                     number = pc.getCollectorNumber();
+                    if (pc.getRules().getType().isLand()) {
+                        require(duals.put(deckName, name.substring(0, name.length() - edition.length() - 1)) == null,
+                                "More than one dual in " + deckName);
+                    }
                 }
                 System.out.println("LOADED\t" + deckName + "\t" + name + "\t" + number + "\t" + entry.getValue());
             }
+            if (seats.size() == 2) continue; // Controlled positions only need two players.
             var seat = new RegisteredPlayer(deck);
             seat.setPlayer(GamePlayerUtil.createAiPlayer(deckName, seats.size()));
             seats.add(seat);
@@ -105,11 +117,13 @@ class ForgeProbe {
         for (Player p : game.getPlayers()) p.setLife(20, null);
     }
 
-    static void checkLands() {
+    static void checkLands(boolean pilot) {
         Card planner = enter(card("Dew Basin Planner"));
         Trigger second = watched(planner, "Landfall");
-        watched(card("Sand Plume Skater"), "Landfall");
-        watched(card("Basin Prowler"), "Landfall");
+        if (pilot) {
+            watched(card("Sand Plume Skater"), "Landfall");
+            watched(card("Basin Prowler"), "Landfall");
+        }
         Card dual = enter(card("Dew Catchment"));
         require(dual.isTapped(), "Dual did not enter tapped");
         require(!second.requirementsCheck(game), "First land incorrectly enabled Planner");
@@ -147,9 +161,9 @@ class ForgeProbe {
         require(!scry.requirementsCheck(game), "Second scry incorrectly enabled Reader");
     }
 
-    static void checkSpice(String tokenId) {
+    static void checkSpice(String tokenId, boolean pilot) {
         Card lookout = enter(card("Cistern Lookout"));
-        Card hauler = enter(card("Cartridge Hauler"));
+        Card hauler = enter(card(pilot ? "Cartridge Hauler" : "Filter Salvager"));
         var token = FModel.getMagicDb().getAllTokens().getToken(tokenId, edition);
         require(token != null && token.getName().equals("Spice") && token.getRules().isCustom(), "Missing Spice");
         var create = watched(hauler, "Arrive").ensureAbility();
@@ -162,7 +176,7 @@ class ForgeProbe {
                 "Spice must be an artifact with scry 1");
         game.getAction().checkStaticAbilities();
 
-        require(lookout.hasKeyword("Flying") && lookout.getNetPower()==2 && hauler.getNetPower()==3, "Missing Spice bonus");
+        require(lookout.hasKeyword("Flying") && lookout.getNetPower()==2 && (!pilot || hauler.getNetPower()==3), "Missing Spice bonus");
         player.getZone(ZoneType.Battlefield).remove(spice);
         game.getAction().checkStaticAbilities();
         require(!lookout.hasKeyword("Flying") && lookout.getNetPower()==1 && hauler.getNetPower()==2, "Stale Spice bonus");
@@ -173,14 +187,139 @@ class ForgeProbe {
 
     }
 
+    static void checkDuals() {
+        for (var entry : duals.entrySet()) {
+            Card land = enter(card(entry.getValue()));
+            require(land.isTapped(), "Untapped " + land.getName());
+            for (var ability : land.getManaAbilities()) ability.setActivatingPlayer(player);
+            for (String color : List.of("W", "U", "B", "R", "G", "C")) {
+                boolean produces = land.getManaAbilities().stream().anyMatch(a -> a.canProduce(color));
+                require(produces == entry.getKey().contains(color), "Wrong mana " + land.getName() + " " + color);
+            }
+        }
+        require(duals.size() == 10, "Expected a dual land for each pair");
+    }
+
+    static void checkCombat() {
+        Card small = enter(card("Ration Courier"));
+        Card big = enter(card("Burrowing Colossus"));
+        Card keeper = enter(card("Cistern Keeper"));
+        Trigger grow = watched(keeper, "Reward");
+        Trigger drum = watched(enter(card("Drumline Pathfinder")), "Reward");
+        var event = AbilityKey.newMap();
+        event.put(AbilityKey.Destination, "Battlefield");
+        event.put(AbilityKey.Card, keeper);
+        require(!grow.performTest(event) && !drum.performTest(event), "Unexpected self or low-power trigger");
+        event.put(AbilityKey.Card, big);
+        require(grow.performTest(event) && drum.performTest(event), "Missing creature trigger");
+        var pump = grow.ensureAbility();
+        pump.setActivatingPlayer(player);
+        require(!pump.canTarget(keeper) && pump.canTarget(small), "Keeper target restriction");
+        pump.getTargets().add(small);
+        AbilityUtils.resolve(pump);
+        require(small.getNetToughness() == 3, "Keeper bonus");
+        Trigger ridge = watched(enter(card("Ridge Ambusher")), "Reward");
+        var attack = AbilityKey.newMap();
+        attack.put(AbilityKey.AttackingPlayer, player);
+        attack.put(AbilityKey.Attackers, new CardCollection(small));
+        require(!ridge.performTest(attack), "Single attacker triggered Ambusher");
+        attack.put(AbilityKey.Attackers, new CardCollection(List.of(small, big)));
+        require(ridge.performTest(attack), "Two attackers should trigger Ambusher");
+        var evade = ridge.ensureAbility();
+        evade.setActivatingPlayer(player);
+        require(evade.canTarget(small) && !evade.canTarget(big), "Ambusher power restriction");
+        require(CombatUtil.canBlock(small), "Courier should be able to block");
+        evade.getTargets().add(small);
+        AbilityUtils.resolve(evade);
+        require(!CombatUtil.canBlock(small), "Courier still able to block");
+    }
+
+    static void checkSacrificeAndDeath() {
+        Card courier = enter(card("Ration Courier"));
+        Trigger quota = watched(enter(card("Quota Overseer")), "Reward");
+        Trigger tithe = watched(enter(card("Tithe Assessor")), "Reward");
+        var event = AbilityKey.newMap();
+        event.put(AbilityKey.Player, player);
+        event.put(AbilityKey.Card, courier);
+        require(!quota.performTest(event), "Nonartifact enabled Overseer");
+        event.put(AbilityKey.Card, enter(card("Sealed Field Kit")));
+        require(quota.performTest(event), "Artifact failed to enable Overseer");
+        var reward = quota.ensureAbility();
+        reward.setActivatingPlayer(player);
+        reward.getTargets().add(courier);
+        AbilityUtils.resolve(reward);
+        require(courier.hasKeyword("Menace") && courier.getNetPower() == 3, "Overseer pump");
+        var death = AbilityKey.newMap();
+        death.put(AbilityKey.Origin, "Battlefield");
+        death.put(AbilityKey.Destination, "Graveyard");
+        death.put(AbilityKey.CardLKI, tithe.getHostCard());
+        require(!tithe.performTest(death), "Assessor drained for itself");
+        death.put(AbilityKey.CardLKI, courier);
+        require(tithe.performTest(death), "Assessor missed another creature");
+        var drain = tithe.ensureAbility();
+        drain.setActivatingPlayer(player);
+        AbilityUtils.resolve(drain);
+        require(player.getLife() == 21 && game.getPlayers().get(1).getLife() == 19, "Assessor life swing");
+    }
+
+    static void checkSecondSpell() {
+        Trigger engineer = watched(enter(card("Separator Engineer")), "Reward");
+        Trigger listener = watched(enter(card("Vault Listener")), "Reward");
+        require(!listener.requirementsCheck(game), "Listener active without Spice");
+        for (int n = 1; n <= 3; n++) {
+            var spell = card("Filter Salvager").getFirstSpellAbility();
+            spell.setActivatingPlayer(player);
+            game.getStack().getSpellsCastThisTurn().add(spell);
+            var event = AbilityKey.newMap();
+            event.put(AbilityKey.Activator, player);
+            event.put(AbilityKey.SpellAbility, spell);
+            require(engineer.performTest(event) == (n == 2), "Engineer on spell " + n);
+        }
+        var create = engineer.ensureAbility();
+        create.setActivatingPlayer(player);
+        AbilityUtils.resolve(create);
+        require(listener.requirementsCheck(game), "Listener missed Engineer's Spice");
+        var loot = listener.ensureAbility();
+        loot.setActivatingPlayer(player);
+        int hand = player.getCardsIn(ZoneType.Hand).size();
+        int deck = player.getCardsIn(ZoneType.Library).size();
+        int grave = player.getCardsIn(ZoneType.Graveyard).size();
+        AbilityUtils.resolve(loot);
+        require(player.getCardsIn(ZoneType.Library).size() == deck - 1 &&
+                player.getCardsIn(ZoneType.Hand).size() == hand &&
+                player.getCardsIn(ZoneType.Graveyard).size() == grave + 1, "Listener draw and discard");
+    }
+
+    static void checkRecovery() {
+        var library = player.getZone(ZoneType.Library);
+        Card cheap = card("Filter Salvager");
+        library.add(cheap, 0);
+        library.add(card("Burrowing Colossus"), 0);
+        var recover = watched(enter(card("Basin Reclaimer")), "Arrive").ensureAbility();
+        recover.setActivatingPlayer(player);
+        int before = library.size();
+        AbilityUtils.resolve(recover);
+        require(library.size() == before - 2, "Reclaimer mill count");
+        require(player.getCardsIn(ZoneType.Hand).contains(cheap), "Reclaimer missed newly milled card");
+    }
+
     public static void main(String[] args) {
         try {
             checkDecks(args);
-            checkLands();
+            boolean pilot = args[2].equals("pilot");
+            checkLands(pilot);
             checkScry();
-            checkSpice(args[1]);
-            checkCounter(false);
-            checkCounter(true);
+            checkSpice(args[1], pilot);
+            if (pilot) {
+                checkCounter(false);
+                checkCounter(true);
+            } else {
+                checkDuals();
+                checkCombat();
+                checkSacrificeAndDeath();
+                checkRecovery();
+                checkSecondSpell();
+            }
             System.out.println("PROBE OK");
             System.exit(0);
         } catch (Throwable e) {
