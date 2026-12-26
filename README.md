@@ -5,7 +5,7 @@
 
 **Statistical Magic: The Gathering set and complete playable card generator trained on historical MTG set distributions.**
 
-Currently implemented through **Phase 3** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + **Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis**), running completely offline from bundled training snapshots or directly against PostgreSQL.
+Currently implemented through **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.
 
 ---
 
@@ -13,6 +13,7 @@ Currently implemented through **Phase 3** (Set Composition + Creature Statlines 
 
 - [Overview](#overview)
 - [Current Capabilities](#current-capabilities)
+- [Printable Card Showcase (Phase 4)](#printable-card-showcase-phase-4)
 - [Distribution Calibration](#distribution-calibration)
 - [Installation](#installation)
 - [Quick Start (Offline POC)](#quick-start-offline-poc)
@@ -27,15 +28,20 @@ Currently implemented through **Phase 3** (Set Composition + Creature Statlines 
 
 ## Overview
 
-This project models Magic: The Gathering set composition, color identity, colored mana costs, creature kits, statlines, and playable rules text empirically from historical sets (`n = 3,110` deduplicated cards, `n = 2,313` cleaned creatures):
+This project models Magic: The Gathering set composition, color identity, colored mana costs, creature kits, statlines, playable rules text, Limited draft archetypes, and print/MSE export empirically from historical sets (`n = 3,110` deduplicated cards, `n = 2,313` cleaned creatures):
 
 1. **Set Composition**: Dirichlet-smoothed categorical models for `P(primary_type | rarity)`, `P(type_tags | primary_type, rarity)`, and `P(CMC | rarity, primary_type)` with an empirical `6+` tail distribution.
 2. **Hierarchical Color Identity**: Empirical Bayes `color_model` conditioned on `(primary_type, is_artifact, rarity)` with `max_colors <= cmc` enforcement for non-lands, generating mono-color, multicolor gold, and colorless cards.
 3. **Empirical Colored Mana-Cost Synthesis (Phase 3)**: Hierarchical Empirical Bayes `mana_cost_model` for `P(extra_pips | rarity, cmc_bucket, n_color_bucket, cmc > n_colors)` emitting canonical MTG wheel-ordered mana costs (`{1}{W}{W}`, `{2}{R}{G}`, `{0}`, `""` for lands) with 100% exact CMC and color-identity agreement.
 4. **Color-Pie Keywords & Abilities**: CMC-conditioned keyword & ability counts with color-pie masking (including multicolor color-pie unions) and incompatibility constraints (`Defender + Haste/Vigilance/Menace/attack`, zero-power combat rules).
 5. **RidgeCV Stat Budgeting & Size-Aware P/T Split**: Joint `RidgeCV` stat-association model (`5-fold CV R² = 0.702`, `CMC-only = 0.643 → +rarity = 0.662 → full = 0.702`, `grouped-by-set R² = 0.699`, `MAE = 1.10`) with CMC-aware Trample interaction, 95% bootstrap CIs, unbiased stochastic rounding, and a size- and color-aware integer `P - T` offset sampler trained on all 2,313 creatures.
-6. **Playable Rules Text, Type Lines, Loyalty & Naming (Phase 3)**: Synthesizes canonical MTG type lines, color-pie-authentic rules text for all 7 card types (round-trip self-consistent with sampled creature keywords & abilities), Planeswalker loyalty + loyalty abilities, set-unique card names, and ASCII card frame rendering (`GeneratedCard.render_text_card()`).
-7. **Validation & Reporting**: Strict domain/color-pie/combat/Phase-3 self-consistency/CSV round-trip validation (`generation/validators.py`) and distribution comparison reports (`pipelines/MTGCardAnalysisReport.py`).
+6. **Playable Rules Text, Type Lines, Loyalty & Naming (Phase 3)**: Synthesizes canonical MTG type lines, color-pie-authentic rules text for all 7 card types (round-trip self-consistent with sampled creature keywords & abilities, `Reconfigure` on Equipment creatures, non-infinite `nontoken` triggers), Planeswalker loyalty + loyalty abilities, set-unique card names, and ASCII card frame rendering (`GeneratedCard.render_text_card()`).
+7. **Limited Archetypes, Empirical Subtypes, Art/Flavor & Exporters (Phase 4)**:
+   - Empirical Dirichlet-smoothed `subtype_model` (`P(Aura/Saga/Equipment/Vehicle | primary_type, rarity)`) + above-curve Vehicle P/T & `Crew N` synthesis.
+   - Three built-in Limited set themes (`classic_core`, `artifacts_matter`, `graveyard_gothic`) with 10 two-color draft archetypes, signpost uncommon marking, WUBRG collector numbering, and format-health reports (`compute_limited_set_report()`).
+   - Card-coherent art-direction prompts (`art_prompt`) & plane-themed `flavor_text`.
+   - Printable MTG-frame PNG card renderer (`render_card_png()`), curated 8-card contact sheet gallery (`render_contact_sheet_png()`), Magic Set Editor 2 `.mse-set` archive export (`export_mse_set()`), and Scryfall-compatible JSON export (`export_scryfall_json()`).
+8. **Validation & Reporting**: Strict domain/color-pie/combat/Phase-3+4 self-consistency/CSV round-trip validation (`generation/validators.py`) and distribution comparison reports (`pipelines/MTGCardAnalysisReport.py`).
 
 ---
 
@@ -43,9 +49,17 @@ This project models Magic: The Gathering set composition, color identity, colore
 
 - **Offline-first execution**: Runs end-to-end with zero database setup from an immutable raw snapshot (`models/saved/raw_offline_snapshot.pkl`), from any working directory.
 - **Optional PostgreSQL training**: Connects to a local Scryfall-backed Postgres database via `.env` when retraining on fresh sets.
-- **Complete Phase 3 playable cards**: `sample_set_with_stats()` outputs `card_name`, `mana_cost`, `type_line`, `oracle_text`, `loyalty`, `rarity_name`, `primary_type`, `type_tags`, `combo_key`, `cmc_bin`, `cmc`, `color`, `colors`, `stats`, `power`, `toughness`, `keywords`, `abilities`, and `kit_stat_cost`.
-- **Strict domain & self-consistency validation**: `validate_generated_set()` parses both native Python lists and JSON/CSV-serialized lists, verifying rarity counts, valid colors/rarities, zero CMC & empty `mana_cost` for lands, exact `parse_mana_cost_cmc(mana_cost) == cmc` and color identity match, unique `card_name`, consistent `type_line`, creature `oracle_text` keyword & ability round-trip match, Planeswalker `loyalty >= 1`, integer `P/T` invariants, color-pie legality, and combat rules.
+- **Complete Phase 4 playable & exportable cards**: Outputs `card_name`, `mana_cost`, `type_line`, `oracle_text`, `loyalty`, `flavor_text`, `art_prompt`, `archetype_tag`, `collector_number`, `is_signpost`, `rarity_name`, `primary_type`, `type_tags`, `combo_key`, `cmc_bin`, `cmc`, `color`, `colors`, `stats`, `power`, `toughness`, `keywords`, `abilities`, and `kit_stat_cost`.
+- **Strict domain & self-consistency validation**: `validate_generated_set(..., require_synthesis=True)` verifies rarity counts, valid colors/rarities, zero CMC & empty `mana_cost` for lands, exact `parse_mana_cost_cmc(mana_cost) == cmc` and color identity match, unique `card_name`, bi-directional `type_line` consistency, creature `oracle_text` keyword & ability round-trip match, Planeswalker `loyalty >= 1`, Creature & Vehicle `P/T` invariants, color-pie legality, and combat rules.
 - **Cleaned MTG oracle text extractors**: `utils/feature_extraction_utils.py` and `models/keywords_model.py` strip reminder text, parse multi-symbol Ward/Cycling costs, separate `self_etb` vs `other_etb`, split removal into `creature_removal` (incl. red damage & green fight), `artifact_enchantment_removal`, and `graveyard_hate`, and detect `loot_rummage` and widened `ramp`.
+
+---
+
+## Printable Card Showcase (Phase 4)
+
+Curated 8-card printable PNG contact sheet generated offline via `python scripts/run_poc.py --seed 11 --set-name "Aethelgard Core" --set-code AET --render-gallery docs/distributions/phase4_card_showcase.png`:
+
+![Phase 4 Printable Card Showcase](docs/distributions/phase4_card_showcase.png)
 
 ---
 
@@ -95,16 +109,21 @@ cp .env.example .env
 
 ## Quick Start (Offline POC)
 
-Generate a validated 249-card set completely offline with rendered ASCII card previews:
+Generate a validated 249-card Phase 4 set completely offline with Limited format diagnostics and ASCII previews:
 
 ```bash
-python scripts/run_poc.py --seed 42 --size 249 --show-cards 6
+python scripts/run_poc.py --seed 42 --size 249 --theme classic_core --show-cards 6
 ```
 
-Export generated cards to lossless JSON-encoded CSV:
+Export printable card gallery PNG, Magic Set Editor 2 (`.mse-set`) archive, Scryfall-compatible JSON, and lossless CSV in one command:
 
 ```bash
-python scripts/run_poc.py --seed 42 --size 249 --output generated_set.csv
+python scripts/run_poc.py --seed 11 --size 249 --theme artifacts_matter \
+  --set-name "Kaladria Foundry" --set-code KLD \
+  --render-gallery out/showcase.png \
+  --export-mse out/kaladria.mse-set \
+  --export-json out/kaladria.json \
+  --output out/kaladria.csv
 ```
 
 Refit all models atomically from the bundled offline snapshot and run a fresh generation:
@@ -140,21 +159,25 @@ mtg-card-generator/
 │   ├── data_loader.py             # DB queries, creature cleaning, offline snapshot loader
 │   └── card_select_queries.py     # SQL queries
 │
-├── docs/distributions/            # Calibration comparison screenshots (PNGs)
+├── docs/distributions/            # Calibration charts & Phase 4 card showcase PNGs
 │
 ├── generation/                    # Card & set generation pipeline
 │   ├── set_generator.py           # sample_set, sample_set_with_cmc, sample_set_with_stats
+│   ├── archetype_planner.py       # Limited themes, 10-guild signposts, subtypes & health report (Phase 4)
+│   ├── art_prompt_synthesizer.py  # Card-coherent art prompts & plane-themed flavor text (Phase 4)
+│   ├── exporters.py               # Pillow card PNG renderer, contact sheet, .mse-set & Scryfall JSON (Phase 4)
 │   ├── card_sampler.py            # Primary/combo/mythic sampling helpers
 │   ├── keyword_sampler.py         # Color-pie keyword/ability sampling & stochastic budgeting
 │   ├── name_generator.py          # Deterministic set-unique MTG card name generator (Phase 3)
 │   ├── stats_sampler.py           # Stat sampling & size/color-aware P/T split
 │   ├── text_synthesizer.py        # Type line, rules text & loyalty synthesizer (Phase 3)
 │   ├── power_share_sampler.py     # Legacy color-conditioned power share helper
-│   └── validators.py              # Strict set, color-pie, combat, Phase 3 & CSV validator
+│   └── validators.py              # Strict set, color-pie, combat, Phase 3+4 & CSV validator
 │
 ├── models/                        # Probabilistic models & atomic persistence
 │   ├── color_model.py             # Hierarchical Empirical Bayes color identity model
 │   ├── mana_cost_model.py         # Empirical Bayes colored mana-pip synthesizer (Phase 3)
+│   ├── subtype_model.py           # Empirical Aura/Saga/Equipment/Vehicle subtype & Vehicle P/T model (Phase 4)
 │   ├── type_model.py              # Primary type & tag combo Dirichlet models
 │   ├── cmc_model.py               # CMC bin + empirical tail model
 │   ├── rarity_model.py            # Set rarity slot calculator
@@ -174,15 +197,16 @@ mtg-card-generator/
 │   └── MTGCardAnalysisReport.py   # Offline or DB-backed report generator
 │
 ├── scripts/                       # CLI entry points
-│   ├── run_poc.py                 # End-to-end offline POC runner & refit CLI
+│   ├── run_poc.py                 # End-to-end offline POC runner, refit & export CLI
 │   └── generate_distribution_charts.py
 │
-├── tests/                         # Pytest test suite (91 tests)
+├── tests/                         # Pytest test suite (112 tests, 10 subtests)
 │   ├── test_database.py
 │   ├── test_extractors.py
 │   ├── test_generation_and_poc.py
 │   ├── test_keywords_and_budgeting.py
 │   ├── test_phase3_synthesis.py
+│   ├── test_phase4_archetypes_and_export.py
 │   └── test_preprocessing_and_models.py
 │
 ├── utils/                         # Preprocessing, constants & regex extractors
@@ -202,11 +226,13 @@ mtg-card-generator/
 
 ## Python API Usage
 
-### Generate, Validate, and Render a Complete Set
+### Generate, Enrich, Validate, and Export a Complete Set
 
 ```python
 import numpy as np
 
+from generation.archetype_planner import apply_phase4_enrichment, compute_limited_set_report
+from generation.exporters import export_mse_set, export_scryfall_json, render_contact_sheet_png
 from generation.set_generator import sample_set_with_stats
 from generation.validators import validate_generated_set
 from models.model_utils import load_model_from_disk
@@ -219,11 +245,13 @@ combo_models = load_model_from_disk("combo_model", "1")
 cmc_model = load_model_from_disk("cmc_model", "1")
 color_model = load_model_from_disk("color_model", "1")
 mana_cost_model = load_model_from_disk("mana_cost_model", "1")
+subtype_model = load_model_from_disk("subtype_model", "1")
 stats_model = load_model_from_disk("stat_model", "1")
 power_share = load_model_from_disk("power_share_model", "1", validate=False)
 keyword_model = load_model_from_disk("keyword_model", "1")
 cost_model = load_model_from_disk("power_level_cost_model", "1")
 
+rng = np.random.default_rng(11)
 rarity_counts = RarityModel().calculate_rarity_counts(249)
 generated_set = sample_set_with_stats(
     rarity_counts=rarity_counts,
@@ -236,17 +264,28 @@ generated_set = sample_set_with_stats(
     cost_model=cost_model,
     color_model=color_model,
     mana_cost_model=mana_cost_model,
-    set_name="MY_CUSTOM_SET",
-    rng=np.random.default_rng(42),
+    set_name="Aethelgard Core",
+    rng=rng,
+)
+enriched_set = apply_phase4_enrichment(
+    generated_set,
+    theme="classic_core",
+    subtype_model=subtype_model,
+    rng=rng,
 )
 
 validation = validate_generated_set(
-    generated_set,
+    enriched_set,
     expected_rarity_counts=rarity_counts,
     max_tags_by_rarity=MAX_TAGS_BY_RARITY,
+    require_synthesis=True,
 )
 assert validation.is_valid
-print(GeneratedCard.from_row(generated_set.iloc[0]).render_text_card())
+report = compute_limited_set_report(enriched_set, theme="classic_core")
+render_contact_sheet_png(enriched_set, "showcase.png", set_code="AET")
+export_mse_set(enriched_set, "aethelgard.mse-set", set_name="Aethelgard Core", set_code="AET")
+export_scryfall_json(enriched_set, "aethelgard.json", set_name="Aethelgard Core", set_code="AET")
+print(GeneratedCard.from_row(enriched_set.iloc[0]).render_text_card())
 ```
 
 ### Generate Set Skeleton Only (CMC without Creature Stats)
@@ -278,6 +317,7 @@ skeleton = sample_set_with_cmc(
 | `cmc_model_v1.pkl` | `cmc_model` | `P(cmc_bin \| rarity, primary_type)` + empirical `6+` CMC tail distribution |
 | `color_model_v1.pkl` | `color_model` | Hierarchical Empirical Bayes `P(colors \| primary_type, is_artifact, rarity)` with `max_colors <= cmc` |
 | `mana_cost_model_v1.pkl` | `mana_cost_model` | Hierarchical Empirical Bayes `P(extra_pips \| rarity, cmc_bucket, n_color_bucket, cmc > n_colors)` with canonical WUBRG wheel ordering |
+| `subtype_model_v1.pkl` | `subtype_model` | Dirichlet-smoothed empirical `P(Aura/Saga/Equipment/Vehicle \| primary_type, rarity)` + above-curve Vehicle P/T & Crew sampling |
 | `stat_model_v1.pkl` | `stat_model` | Empirical Bayes CMC-marginal `P(P+T \| rarity, cmc_bin)` (`n=2,313`) |
 | `power_share_model_v1.pkl` | `power_share_model` | Size- and color-aware `P-T` offset model (`pt_diff_model`) + legacy `PowerShareSampler` (`n=2,313`) |
 | `keyword_model_v1.pkl` | `keyword_model` | Color-pie-masked `P(keywords, abilities \| color, rarity)` + CMC-conditioned counts |
@@ -299,7 +339,7 @@ pytest -v
 - **Phase 2 (Complete):** Color-pie-aware evergreen keyword & ability sampling (`models/keywords_model.py`, `generation/keyword_sampler.py`), joint `RidgeCV` stat-cost modeling, mean-centered stat-budget tradeoffs, and color-pie validation.
 - **Phase 2.5 (Complete):** Stabilization & distribution calibration — size-aware `P-T` offset model fitted on all 2,313 creatures, unbiased stochastic rounding, hierarchical mono/multicolor/colorless `color_model`, CMC-conditioned keyword counts, Trample CMC interaction, cleaned ability taxonomy (`self_etb`/`other_etb`, split removal, `loot_rummage`), 95% bootstrap CIs, R² ablation + grouped-by-set CV, lossless CSV round-trip validation, and immutable raw snapshot with atomic model writes.
 - **Phase 3 (Complete):** Empirical colored mana-cost synthesis (`{1}{W}{W}`, canonical wheel ordering), canonical MTG type lines, round-trip self-consistent playable rules text for all 7 card types, Planeswalker loyalty, deterministic set-unique card naming, ASCII card rendering, and strict Phase 3 validation.
-- **Phase 4 (Planned):** Set-level Limited archetype themes, LLM/art prompt synthesis, and printable card image / MSE export.
+- **Phase 4 (Complete):** Empirical structural subtype model (`Aura`/`Saga`/`Equipment`/`Vehicle` + Vehicle P/T), 3 Limited draft set themes (`classic_core`, `artifacts_matter`, `graveyard_gothic`) with 10-guild archetypes & signpost uncommons, structured art-direction prompts & flavor text, printable MTG-frame card PNG & contact-sheet gallery rendering, Magic Set Editor `.mse-set` archive export, and Scryfall-compatible JSON export.
 
 ---
 
