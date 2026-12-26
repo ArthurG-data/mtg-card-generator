@@ -11,6 +11,8 @@ Use [the Arrakis draft plan](docs/draft_quality.md) with `--draft-plan arrakis -
 
 Use [the Arrakis faction template](docs/arrakis_factions.md) with `--theme arrakis` to reserve ten two-color teaching cards, ten dual lands and five optional three-color faction rares. A seeded balance pass fills Spice and draft support needs, then reports remaining gaps for each pair.
 
+[Simulate eight-player drafts](docs/draft_simulation.md) from a generated Arrakis export with `python scripts/simulate_drafts.py cards.json --pods 2000 --compare --out simulation.json`. The report covers archetype support, contested picks, stranded cards and mana consistency.
+
 The base generator covers **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.
 
 ---
