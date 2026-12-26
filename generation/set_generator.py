@@ -143,6 +143,7 @@ def sample_set_with_stats(
     fixed_slots: pd.DataFrame | None = None,
     triple_weights: dict[str, float] | None = None,
     color_caps: dict[str, int] | None = None,
+    trace_budget: bool = False,
 ) -> pd.DataFrame:
     """
     End-to-end Phase 1/2/2.5/3 generator: samples a full set skeleton plus
@@ -165,6 +166,7 @@ def sample_set_with_stats(
     )
     from generation.name_generator import synthesize_card_name
     from generation.stats_sampler import (
+        get_baseline_stats,
         sample_power_toughness_split,
         sample_stats_from_model,
     )
@@ -208,6 +210,7 @@ def sample_set_with_stats(
     keywords_list = []
     abilities_list = []
     kit_costs = []
+    traces = []
 
     for _, row in df.iterrows():
         is_land = row["primary_type"] == "Land" or "Land" in row["type_tags"]
@@ -241,6 +244,7 @@ def sample_set_with_stats(
         color_strs.append(color)
         colors_lists.append(c_list)
 
+        trace = None
         if is_creature:
             cmc_for_stats = str(max(1, cmc_val)) if cmc_val < 7 else "7+"
             base_stats = int(
@@ -274,7 +278,9 @@ def sample_set_with_stats(
                 abs_tags = []
 
             if cost_model is not None and keyword_model is not None:
+                trace = {} if trace_budget else None
                 total_stats, kit_cost = apply_stat_budget(
+                    trace=trace,
                     base_stats=base_stats,
                     keywords=kws,
                     abilities=abs_tags,
@@ -304,6 +310,10 @@ def sample_set_with_stats(
                 min_power=min_power,
                 rng=rng,
             )
+            if trace is not None:
+                trace["baseline"] = get_baseline_stats(stats_model, row["rarity_name"], cmc_for_stats)
+                trace["sample_delta"] = base_stats - trace["baseline"]
+                trace["split_delta"] = p + t - total_stats
             stats_list.append(p + t)
             powers.append(p)
             toughnesses.append(t)
@@ -317,6 +327,11 @@ def sample_set_with_stats(
             keywords_list.append([])
             abilities_list.append([])
             kit_costs.append(None)
+        if trace_budget:
+            traces.append(trace)
+
+    if trace_budget:
+        df["_stat_trace"] = traces
 
     df["color"] = color_strs
     df["colors"] = colors_lists

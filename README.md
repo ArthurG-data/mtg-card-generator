@@ -13,6 +13,8 @@ Use [the Arrakis faction template](docs/arrakis_factions.md) with `--theme arrak
 
 [Simulate eight-player drafts](docs/draft_simulation.md) from a generated Arrakis export with `python scripts/simulate_drafts.py cards.json --pods 2000 --compare --out simulation.json`. The report covers archetype support, contested picks, stranded cards and mana consistency.
 
+Review [per-card budget histories](docs/budget_audit.md) with `--budget-out trace.json`. Five interactive graphs cover historical data, component extraction, creature size, design revisions and individual card calculations. Whole-card prices remain unestimated.
+
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.
 
 The base generator covers **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.

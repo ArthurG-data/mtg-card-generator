@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card design audit</title>
+<style>
+:root{color-scheme:light dark;--a:var(--chart-1,light-dark(#00766b,#61d7c4));--b:var(--chart-2,light-dark(#485dc7,#a9b5ff));--c:var(--chart-3,light-dark(#ad680d,#ecbb68));--d:var(--chart-4,light-dark(#994778,#e783b5));--soft:color-mix(in srgb,currentColor 11%,transparent);--dim:color-mix(in srgb,currentColor 77%,transparent)}
+body{margin:0 auto;max-width:800px;font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums;color:var(--foreground,CanvasText)}
+*{box-sizing:border-box}
+section{padding:16px 0;border-top:1px solid var(--border,var(--soft))}
+section:first-child{border:none;padding-top:4px}
+h2{font-size:16px;letter-spacing:-.025em;font-weight:630;margin:0}
+h2 b{color:var(--a);font:600 12px var(--font-mono,monospace);margin-right:10px}
+p{margin:6px 0 10px;color:var(--dim);font-size:13px}
+header,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.legend{justify-content:flex-start;font-size:12px;margin:9px 0}
+i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}
+select{max-width:100%;background:var(--card,Canvas);color:inherit;border:1px solid var(--border,var(--soft));border-radius:6px;font:inherit;font-size:13px;padding:6px}
+.row{display:grid;grid-template-columns:minmax(78px,22%) 1fr auto;align-items:center;gap:9px;min-height:24px;font-size:12px}
+.row span{overflow-wrap:anywhere}
+.row output{min-width:62px;text-align:right}
+.track{display:flex;height:11px;background:var(--soft);border-radius:3px;overflow:hidden}
+.track em{display:block}
+.track.dual{height:18px;flex-direction:column;gap:2px;background:none}
+.dual em{height:8px;border-radius:2px}
+#bodychart .row{grid-template-columns:42px 1fr 102px;min-height:23px}
+#bodychart output{font-size:11px}
+#coverage .row output{min-width:96px}
+#pipeline .row output{min-width:94px}
+#pipeline .track{background:transparent}
+#pipeline .row{grid-template-columns:25% 1fr auto}
+#detail{padding:13px 15px;border-radius:var(--radius,12px);background:var(--card,var(--soft));color:var(--card-foreground,inherit);margin-top:10px}
+#rules{white-space:pre-line;color:inherit}
+#detail .row{grid-template-columns:32% 1fr 62px}
+#detail p:last-child,section>p:last-child{margin-bottom:0}
+#termchart .track{position:relative}
+#termchart .track:after{content:"";width:1px;height:100%;position:absolute;left:50%;background:currentColor;opacity:.45}
+details{font-size:12px;margin:8px 0;color:var(--dim)}
+summary{cursor:pointer}
+@media(max-width:480px){.row{gap:5px}select{min-height:44px;font-size:16px}#detail{padding:10px}h2{font-size:15px}}
+</style>
+<main>
+<section>
+<h2><b>01</b>Historical sample</h2>
+<p id="source"></p>
+<div id="population"></div>
+<p id="exclude"></p>
+<details><summary>Reserved products and prior training overlap</summary><p id="holdout"></p></details>
+</section>
+<section>
+<header><h2><b>02</b>How much rules text can we extract?</h2><select id="axis" aria-label="Group historical cards by"></select></header>
+<p id="total"></p>
+<div class="legend" id="key"></div>
+<div id="coverage" aria-live="polite"></div>
+<p>Labels show fully matched cards / all cards. A marker is a clue such as “target” without a complete line match. Matching text alone gives no power estimate.</p>
+<details><summary>Most frequent unmatched lines</summary><div id="residual"></div></details>
+</section>
+<section>
+<header><h2><b>03</b>Body size at three mana</h2><select id="colour" aria-label="Filter common creatures by colour"></select></header>
+<p>New common creatures with numeric stats. Bars show each group’s distribution of power plus toughness. Flying comes from the source keyword list.</p>
+<div class="legend" id="bodykey"></div>
+<div id="bodychart"></div>
+<p id="means" aria-live="polite"></p>
+</section>
+<section>
+<h2><b>04</b>Which designs retain a stat calculation?</h2>
+<p id="settings"></p>
+<div class="legend" id="stagekey"></div>
+<div id="pipeline"></div>
+<p id="stagecaption"></p>
+</section>
+<section>
+<header><h2><b>05</b>Inspect a card’s budget history</h2><select id="card" aria-label="Select card by collector number"></select></header>
+<div id="detail" aria-live="polite">
+<header><strong id="identity"></strong><select id="step" aria-label="Select design revision"></select></header>
+<p id="rules"></p>
+<div id="termchart"></div><p id="math"></p><p id="warning"></p>
+</div>
+</section>
+</main>
+<script>
+const [data,trace]=/*AUDIT_DATA*/;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US"), pct=n=>(100*n).toFixed(1)+"%";
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const put=(id,value)=>$(id).textContent=value;
+function node(parent,tag,text,cls){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;
+  parent.append(e);
+  return e;
+}
+function options(id,pairs,select){
+  const host=$(id);host.replaceChildren();
+  for(const [value,name] of pairs)host.add(new Option(name,value));
+  if(select!=null)host.value=select;
+}
+function legend(id,items){
+  $(id).replaceChildren();
+  for(const [title,c] of items){
+    const label=node($(id),"span");
+    node(label,"i").style.background="var(--"+c+")";
+    label.append(title);
+  }
+}
+function row(id,label,parts,value,alt="",dual=false){
+  const r=node($(id),"div",null,"row");
+  node(r,"span",label);
+  const bar=node(r,"div",null,dual?"track dual":"track");
+  for(const [amount,c] of parts){
+    const mark=node(bar,"em");
+    mark.style.width=(100*amount)+"%";
+    mark.style.background=c?"var(--"+c+")":"transparent";
+  }
+  node(r,"output",value);
+  if(alt){r.setAttribute("aria-label",label+" · "+alt);r.title=alt;}
+}
+const {counts:c,split:s,source,status}=data;
+put("source",fmt(source.products)+" atlas products · "+source.eligible+" draft or play products · "+s.development.length+" before "+s.cutoff);
+for(const [name,n,col] of [["Observed",c.observed,"b"],["Single face",c.included,"a"],["New printings",sum(data.groups.printing.New),"a"]]){
+  row("population",name,[[n/c.observed,col]],fmt(n));
+}
+put("exclude","Excluded "+fmt(c.insert)+" inserts, "+fmt(c.other_rarity)+" other rarities and "+fmt(c.multiple_faces)+" multi-face or linked designs. Coverage includes reprints.");
+put("holdout","Reserved for future evaluation · "+s.holdout.join(", ")+". Other later products · "+s.later_other.join(", ")+". Overlap with the bundled v1 creature data · "+s.legacy_overlap.join(", ")+". Score those separately.");
+const classes=[["matched","All lines","a"],["partial","Some lines","b"],["marker_only","Marker only","c"],["unknown","No match","d"],["blank","No text","soft"]];
+legend("key",classes.map(([,label,color])=>[label,color]));
+put("total",fmt(status.matched)+" of "+fmt(c.included)+" cards match on every nonblank line. Across all cards, "+pct(data.lines.matched/sum(data.lines))+" of lines match.");
+const axes={type:"Card type",rarity:"Rarity",mana:"Mana value",pips:"Coloured pips",colour:"Printed colour",family:"Product type",era:"Release decade",printing:"Reprint status",set:"Individual set"};
+options("axis",Object.entries(axes));
+function coverage(){
+  const axis=$("axis").value;
+  $("coverage").replaceChildren();
+  const rows=Object.entries(data.groups[axis]);
+  if(["type","colour","family","rarity"].includes(axis))rows.sort((a,b)=>sum(b[1])-sum(a[1]));
+  for(const [key,obj] of rows){
+    const n=sum(obj);
+    const label=key==="draft_innovation"?"Draft innovation":key;
+    row("coverage",label,classes.map(([k,,col])=>[(obj[k]||0)/n,col]),
+      fmt(obj.matched||0)+" / "+fmt(n),classes.map(([k,title])=>title+" "+fmt(obj[k]||0)).join(" · "));
+  }
+}
+$("axis").onchange=coverage;coverage();
+for(const [line,n] of data.unmatched.slice(0,8))node($("residual"),"p",fmt(n)+" × "+line);
+const subsets=Object.entries(data.bodies).filter(([,o])=>o.flying && o.other);
+options("colour",subsets.map(([k])=>[k,k==="All"?"All colours":k]),"All");
+function bodies(){
+  const b=data.bodies[$("colour").value];
+  $("bodychart").replaceChildren();
+  legend("bodykey",[["Flying · "+fmt(b.flying),"a"],["Without flying · "+fmt(b.other),"b"]]);
+  const bins=[...new Set(Object.keys(b).filter(k=>k.includes("_")).map(k=>Number(k.split("_")[1])))].sort((a,b)=>a-b);
+  const rates=(i,k)=>(b[k+"_"+i]||0)/b[k];
+  const mean=k=>bins.reduce((n,i)=>n+i*rates(i,k),0).toFixed(2);
+  for(const i of bins){
+    const x=rates(i,"flying"),y=rates(i,"other");
+    row("bodychart","P+T "+i,[[x,"a"],[y,"b"]],pct(x)+" / "+pct(y),"Flying "+pct(x)+" · Without "+pct(y),true);
+  }
+  put("means","Mean P+T · "+mean("flying")+" with flying vs "+mean("other")+" without. Other abilities and set context may explain part of this gap.");
+}
+$("colour").onchange=bodies;bodies();
+const stages={sample:"Initial draw",subtypes:"Subtypes",reserve:"Reservations",refine:"Draft revisions",support:"Set support",feedback:"Draft feedback",final:"Final export"};
+const cards=trace.cards, n=cards.length, settings=trace.settings;
+put("settings",settings.theme+" · card seed "+settings.card_seed+(settings.profile_seed==null?"":" · profile seed "+settings.profile_seed)+" · "+n+" slots. Labels show traced cards and slots changed at each step.");
+legend("stagekey",[["Creature stat trace","a"],["Authored design","b"],["Other unpriced","soft"]]);
+let active=new Map(),traced=0;
+for(const [stage,name] of Object.entries(stages)){
+  if(!(stage in trace.changes))continue;
+  for(const card of cards){
+    const event=card.history.find(e=>e.stage===stage);
+    if(event)active.set(card.slot,event.design);
+  }
+  const values=[...active.values()];
+  traced=values.filter(v=>v.stat_model).length;
+  const authored=values.filter(v=>!v.stat_model&&v.authored).length;
+  row("pipeline",name,[[traced/n,"a"],[authored/n,"b"],[(n-traced-authored)/n,"soft"]],traced+" · "+trace.changes[stage]+(stage==="sample"?" drawn":" changed"),
+    traced+" traced · "+authored+" authored · "+(n-traced-authored)+" other");
+}
+put("stagecaption",traced+" final cards retain a creature stat calculation. The other "+(n-traced)+" have no estimate. No card yet has a full power budget.");
+const bySlot=new Map(cards.map(c=>[String(c.slot),c]));
+const example=cards.find(c=>c.history.at(-1).design.stat_model?.terms.length>=3)||cards[0];
+options("card",[...cards].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>[c.slot,c.name+" · "+c.collector_number]),example.slot);
+const selected=()=>bySlot.get($("card").value);
+function showCard(){
+  const history=selected().history;
+  options("step",history.map((e,i)=>[i,stages[e.stage]+(i===history.length-1?" · final":"")]),history.length-1);
+  $("step").hidden=history.length===1;
+  showStep();
+}
+function showStep(){
+  const h=selected().history;
+  const d=h[Number($("step").value)].design, t=d.stat_model;
+  put("identity",d.name+" "+d.mana+(d.power==null?"":" · "+d.power+"/"+d.toughness));
+  put("rules",d.rarity+" · "+d.type+"\n"+(d.rules||"No rules text"));
+  $("termchart").replaceChildren();
+  if(!t){
+    put("math",d.authored?"This authored design replaced an earlier draw. Its price is unknown.":"This design has no creature stat calculation.");
+    put("warning",h.length>1?"Choose a revision above to inspect the earlier design.":"No component prices are available.");
+    return;
+  }
+  const signed=v=>(v>0?"+":"")+Number(v.toFixed(4));
+  const max=Math.max(0.01,...t.terms.map(k=>Math.abs(k.cost||0)));
+  if(t.terms.length)node($("termchart"),"p","Model terms in P+T units · negative ← 0 → positive");
+  for(const item of t.terms){
+    const x=(item.cost||0)/max*.5;
+    row("termchart",({other_etb:"Other enters",self_etb:"Self enters"}[item.name]||item.name.replaceAll("_"," ")),[[.5+Math.min(x,0),null],[Math.abs(x),x<0?"b":"a"]],
+      item.cost==null?"Unknown":signed(item.cost),item.interval?"Bootstrap interval "+item.interval.join(" to "):"Interval unavailable");
+  }
+  const bound=t.adjusted-t.base-t.rounded_delta;
+  put("math","Baseline "+t.baseline+" · sampled "+t.base+" · expected feature cost "+t.expected+" minus sampled feature cost ("+t.kit_cost+") gives "+signed(t.raw_delta)+". Rounding draw "+t.draw.toFixed(4)+" yields "+signed(t.rounded_delta)+". Bounds and split adjust by "+signed(bound+t.split_delta)+" for a final P+T of "+(d.power+d.toughness)+".");
+  const crosses=t.terms.filter(k=>k.interval && k.interval[0]<=0 && k.interval[1]>=0).length;
+  put("warning",(crosses?crosses+" feature interval"+(crosses===1?" includes":"s include")+" zero. ":"")+"These associations describe creature size. Repeatability, synergy and overall card value remain unpriced.");
+}
+$("card").onchange=showCard;$("step").onchange=showStep;showCard();
+</script>
+</html>

@@ -514,12 +514,22 @@ def main() -> int:
     parser.add_argument("--refit", action="store_true", help="Refit and overwrite models from offline data first")
     parser.add_argument("--output", type=str, default=None, help="Optional CSV output path for the generated set")
     parser.add_argument("--export-mse", type=str, default=None, help="Optional path to export a Magic Set Editor (.mse-set) archive")
+    parser.add_argument("--budget-out", type=Path, help="Write a separate per-slot design history and creature stat audit")
     parser.add_argument("--export-json", type=str, default=None, help="Optional path to export a Scryfall-compatible JSON file")
     parser.add_argument("--render-gallery", type=str, default=None, help="Optional path to render a printable PNG card showcase gallery")
     parser.add_argument("--show-cards", type=int, default=4, help="Number of rendered card previews to display")
     parser.add_argument("--run-report", action="store_true", help="Also run the full offline MTGCardAnalysisReport")
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
     args = parser.parse_args()
+
+    audit = None
+    if args.budget_out:
+        from generation.budget_trace import BudgetTrace
+
+        if any(args.budget_out.resolve() == Path(path).resolve() for path in
+               (args.export_json, args.output, args.profile_out, args.export_mse, args.render_gallery) if path):
+            parser.error("--budget-out needs a separate output file")
+        audit = BudgetTrace()
 
     tuning = {k: v for k, v in (("pods", args.balance_pods), ("rounds", args.balance_rounds),
                                 ("target", args.balance_target)) if v is not None}
@@ -611,17 +621,33 @@ def main() -> int:
     if template:
         profile["arrakis"] = arrakis.describe(template)
         sampling["color_caps"] = {"common": 1, "uncommon": 1, "rare": 2, "mythic": 2}
+    if audit:
+        sampling["trace_budget"] = True
     generated_df = sample_set_with_stats(**sampling, rng=rng, triple_weights=triple_weights)
+    if audit:
+        audit.capture("sample", generated_df)
     refinement = None
-    if args.draft_plan:
+    if args.draft_plan or audit:
         def refinement(cards):
+            if audit and not args.no_phase4:
+                audit.capture("subtypes", cards)
+            if not args.draft_plan:
+                return cards
             if template:
                 cards = arrakis.reserve(cards, template)
+                if audit:
+                    audit.capture("reserve", cards)
             cards = refine(cards, plan, quality, report, args.seed, sampling)
+            if audit:
+                audit.capture("refine", cards)
             if template:
                 cards = arrakis_balance.balance(cards, template, profile["arrakis"], args.seed, report["review"])
+                if audit:
+                    audit.capture("support", cards)
                 if args.auto_balance:
                     cards = draft_feedback.balance(cards, template, profile["arrakis"], args.seed, **tuning)
+                    if audit:
+                        audit.capture("feedback", cards)
                 update_review(cards, plan, quality, report)
             return cards
         if args.no_phase4:
@@ -643,6 +669,17 @@ def main() -> int:
         if template:
             generated_df = arrakis.finish(generated_df, template)
         limited_report = compute_limited_set_report(generated_df, theme=theme)
+
+    if audit:
+        budget_report = audit.finish(generated_df, {
+            "card_seed": args.seed, "profile_seed": seed if args.references else None,
+            "theme": args.theme, "model_version": "1", "references": args.references,
+            "auto_balance": args.auto_balance, "tuning": tuning,
+            "reference_share": profile["reference_share"] if args.references else None,
+            "draft_plan": args.draft_plan, "three_color": args.three_color,
+            "phase4": not args.no_phase4, "set_code": args.set_code, "size": args.size,
+        })
+        generated_df = generated_df.drop(columns="_stat_trace")
 
     validation = validate_generated_set(
         generated_df,
@@ -697,6 +734,8 @@ def main() -> int:
         profile["valid"] = bool(validation.is_valid)
         _atomic_write_bytes(args.profile_out, (json.dumps(profile, indent=2, allow_nan=False) + "\n").encode())
 
+    if audit:
+        _atomic_write_bytes(args.budget_out, (json.dumps(budget_report, indent=2, allow_nan=False) + "\n").encode())
     if args.output:
         out_path = Path(args.output)
         write_generated_set_csv(generated_df, out_path)
