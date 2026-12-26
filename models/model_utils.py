@@ -22,6 +22,13 @@ REQUIRED_KEYS_BY_MODEL_TYPE: dict[str, set[str]] = {
         "baseline_by_cmc",
         "cv_r2",
     },
+    "subtype_model": {
+        "subtypes_by_primary",
+        "global_by_primary",
+        "by_primary_rarity",
+        "counts_summary",
+        "n_samples",
+    },
 }
 
 
