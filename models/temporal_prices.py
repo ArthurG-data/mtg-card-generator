@@ -150,7 +150,7 @@ def quantile(mass, q):
     return max(mass)
 
 
-def quote(
+def lookup(
     rows,
     *,
     year,
@@ -158,13 +158,12 @@ def quote(
     feature,
     family,
     rarity,
-    seed,
     half_life,
     frame="Creature",
     cost=None,
     packages=True,
 ):
-    """Return the discrete forecast and a reproducible historical payment example."""
+    """Return a forecast with its evidence and weights, ready for seeded draws."""
     if axis not in {"body", "stats", "mana", "timing"}:
         raise ValueError("Unsupported price axis")
     if axis == "timing":
@@ -185,8 +184,7 @@ def quote(
     if selected is None:
         return None
     mass, sample, weights = selected
-    draw = Random(seed).choices(sample, weights=weights, k=1)[0]
-    return {
+    result = {
         "axis": axis,
         "feature": feature,
         "before": year,
@@ -196,15 +194,29 @@ def quote(
         "cost": cost,
         "half_life": half_life,
         "packages": packages,
-        "seed": seed,
+        "seed": None,
         "groups": len({(r.group, r.background) for r in sample}),
         "observations": len(sample),
         "latest_year": max(r.available for r in sample),
         "probabilities": mass,
         "mean": sum(k * p for k, p in mass.items()),
         "interval_80": [quantile(mass, 0.1), quantile(mass, 0.9)],
-        "draw": asdict(draw),
     }
+    return result, sample, weights
+
+
+def pick(found, seed):
+    """One historical body or payment. The same seed always gives the same source."""
+    _, sample, weights = found
+    return Random(seed).choices(sample, weights=weights, k=1)[0]
+
+
+def quote(rows, *, seed, **query):
+    """Return the discrete forecast and a reproducible historical payment example."""
+    found = lookup(rows, **query)
+    if found is None:
+        return None
+    return {**found[0], "seed": seed, "draw": asdict(pick(found, seed))}
 
 
 def forecast(snapshot, *, axis, year, **kwargs):
