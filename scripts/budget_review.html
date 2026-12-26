@@ -199,9 +199,9 @@ function showStep(){
       node($("mechanics"),"p",line.status==="draw_trigger"?"Watches a draw. No draw effect on this line.":"Draw reference with unresolved rules. No price assigned.");
       continue;
     }
-    const cost=m.cost?[m.cost.mana,m.cost.tap?"tap":"",m.cost.sacrifice?"sacrifice "+m.cost.sacrifice:""].filter(Boolean).join(", "):"";
+    const cost=m.cost?[m.cost.mana,m.cost.tap?"tap":"",m.cost.life?"pay "+m.cost.life+" life":"",m.cost.discard?"discard a card":"",m.cost.sacrifice?"sacrifice "+m.cost.sacrifice:""].filter(Boolean).join(", "):"";
     const event=({self_etb:"On entry",other_etb:"When another creature enters",large_etb:"When a creature with power 4+ enters",your_upkeep:"Your upkeep",your_end:"Your end step"})[m.event]||m.event.replaceAll("_"," ");
-    const limits=[m.frequency==="single"?"One-time":"Repeatable",event,cost,m.condition?"requires "+m.condition.replaceAll("_"," "):"",m.optional?"optional":"",m.once_per_turn?"once per turn":""];
+    const limits=[m.frequency==="single"?"One-time":"Repeatable",event,cost,m.condition?"requires "+m.condition.replaceAll("_"," "):"",m.optional?"optional":"",m.payment?"optional payment · "+m.payment.kind+" "+(m.payment.symbol||m.payment.amount):"",m.sorcery_only?"sorcery speed":"",m.once_per_turn?"once per turn":""];
     const effects=m.effects.map(e=>e.kind.replaceAll("_"," ")+" "+e.amount+(e.target==="you"?"":" · "+e.target.replaceAll("_"," ")));
     node($("mechanics"),"p",limits.filter(Boolean).join(" · ")+" → "+effects.join(" → "));
   }
