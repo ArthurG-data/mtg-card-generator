@@ -161,8 +161,14 @@ def validate_generated_set(
     creature_count = int(is_creature.sum())
 
     if has_pt:
+        is_vehicle = (
+            generated_df["type_tags"].apply(lambda t: "Vehicle" in parse_list_field(t))
+            if has_tags
+            else pd.Series(False, index=generated_df.index)
+        )
         creatures = generated_df[is_creature]
-        non_creatures = generated_df[~is_creature]
+        vehicles = generated_df[is_vehicle & (~is_creature)]
+        non_pt_cards = generated_df[~(is_creature | is_vehicle)]
 
         missing_pt = creatures[creatures["power"].isna() | creatures["toughness"].isna()]
         if len(missing_pt) > 0:
@@ -183,7 +189,16 @@ def validate_generated_set(
                 if len(mismatch) > 0:
                     errors.append(f"Found {len(mismatch)} Creature cards where power + toughness != stats.")
 
-        non_creature_pt = non_creatures[non_creatures["power"].notna() | non_creatures["toughness"].notna()]
+        if len(vehicles) > 0:
+            veh_with_pt = vehicles.dropna(subset=["power", "toughness"])
+            bad_veh_pt = veh_with_pt[(veh_with_pt["power"] < 1) | (veh_with_pt["toughness"] < 1)]
+            if len(bad_veh_pt) > 0:
+                errors.append(f"Found {len(bad_veh_pt)} Vehicle cards with invalid power/toughness (< 1).")
+            partial_veh_pt = vehicles[vehicles["power"].isna() ^ vehicles["toughness"].isna()]
+            if len(partial_veh_pt) > 0:
+                errors.append(f"Found {len(partial_veh_pt)} Vehicle cards with only one of power/toughness set.")
+
+        non_creature_pt = non_pt_cards[non_pt_cards["power"].notna() | non_pt_cards["toughness"].notna()]
         if len(non_creature_pt) > 0:
             errors.append(f"Found {len(non_creature_pt)} non-Creature cards with power/toughness assigned.")
 

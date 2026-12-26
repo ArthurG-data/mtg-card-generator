@@ -29,10 +29,19 @@ class GeneratedCard:
     type_line: str = ""
     oracle_text: str = ""
     loyalty: Optional[int] = None
+    flavor_text: str = ""
+    art_prompt: str = ""
+    archetype_tag: str = ""
+    collector_number: str = ""
+    is_signpost: bool = False
 
     @property
     def is_creature(self) -> bool:
         return self.primary_type == "Creature" or "Creature" in self.type_tags
+
+    @property
+    def is_vehicle(self) -> bool:
+        return "Vehicle" in self.type_tags
 
     @property
     def is_land(self) -> bool:
@@ -75,8 +84,15 @@ class GeneratedCard:
         else:
             lines.append(f"| {'(vanilla)':<{inner}} |")
 
+        flav = self.flavor_text.strip()
+        if flav:
+            lines.append(f"| {'':<{inner}} |")
+            for raw_line in flav.split("\n"):
+                for wrapped in textwrap.wrap(raw_line, width=inner) or [""]:
+                    lines.append(f"| {wrapped:<{inner}} |")
+
         footer = ""
-        if self.is_creature and self.power is not None and self.toughness is not None:
+        if (self.is_creature or self.is_vehicle) and self.power is not None and self.toughness is not None:
             footer = f"{self.power}/{self.toughness}"
         elif self.loyalty is not None:
             footer = f"Loyalty: {self.loyalty}"
@@ -115,6 +131,13 @@ class GeneratedCard:
                 return ""
             return str(val)
 
+        def _opt_bool(val) -> bool:
+            if _is_scalar_missing(val):
+                return False
+            if isinstance(val, str):
+                return val.strip().lower() in ("true", "1", "yes")
+            return bool(val)
+
         raw_color = row.get("color")
         color_str = None if _is_scalar_missing(raw_color) else str(raw_color)
         raw_colors = row.get("colors")
@@ -149,4 +172,9 @@ class GeneratedCard:
             type_line=_opt_str(row.get("type_line", "")),
             oracle_text=_opt_str(row.get("oracle_text", "")),
             loyalty=_opt_int(row.get("loyalty")),
+            flavor_text=_opt_str(row.get("flavor_text", "")),
+            art_prompt=_opt_str(row.get("art_prompt", "")),
+            archetype_tag=_opt_str(row.get("archetype_tag", "")),
+            collector_number=_opt_str(row.get("collector_number", "")),
+            is_signpost=_opt_bool(row.get("is_signpost", False)),
         )

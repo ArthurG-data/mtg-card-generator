@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """
-MTG Card Generator Offline Proof-of-Concept runner (Phase 1 + Phase 2 + Phase 2.5).
+MTG Card Generator Offline Proof-of-Concept runner (Phase 1 + Phase 2 + Phase 2.5 + Phase 3 + Phase 4).
 
 Runs completely offline using the datasets bundled in ``models/saved/`` (or
 refits all models cleanly with ``--refit``), generates a validated MTG set with
 rarity, type hierarchy, tags, CMC, mono/multicolor/colorless identity,
 CMC-conditioned color-pie-legal creature keywords & abilities, unbiased
-stochastic stat budgeting, and size-aware integer Power/Toughness splits.
+stochastic stat budgeting, size-aware integer Power/Toughness splits,
+names/mana costs/rules text, and Phase 4 Limited archetypes, structural subtypes
+(Aura/Saga/Equipment/Vehicle), flavor/art prompts, printable card PNGs, and
+Magic Set Editor (`.mse-set`) / Scryfall JSON export.
 
 Usage:
     python scripts/run_poc.py --seed 42 --size 249
+    python scripts/run_poc.py --seed 42 --theme artifacts_matter --render-gallery docs/distributions/phase4_card_showcase.png
+    python scripts/run_poc.py --seed 42 --export-mse out/set.mse-set --export-json out/set.json
     python scripts/run_poc.py --refit --seed 42 --size 249 --output poc_set.csv
-    python scripts/run_poc.py --run-report --report-dir poc_report
 """
 
 from __future__ import annotations
@@ -31,6 +35,16 @@ import numpy as np
 import pandas as pd
 
 from data.data_loader import clean_creature_stats_df, load_offline_datasets
+from generation.archetype_planner import (
+    SET_THEMES,
+    apply_phase4_enrichment,
+    compute_limited_set_report,
+)
+from generation.exporters import (
+    export_mse_set,
+    export_scryfall_json,
+    render_contact_sheet_png,
+)
 from generation.set_generator import sample_set_with_stats
 from generation.validators import validate_generated_set
 from models.cmc_model import fit_cmc_model_by_rarity_primary
@@ -44,6 +58,7 @@ from models.mana_cost_model import fit_mana_cost_model
 from models.model_utils import _atomic_write_bytes, load_model_from_disk, save_model_to_disk
 from models.rarity_model import RarityModel
 from models.stats_model import fit_power_share_models, fit_stats_model
+from models.subtype_model import fit_subtype_model
 from models.type_model import fit_combo_model, fit_primary_model
 from mtg_dataclasses.card_models import GeneratedCard
 from utils.constants import (
@@ -54,7 +69,7 @@ from utils.constants import (
     type_priority,
 )
 from utils.data_pipeline import create_training_subset, preprocess_raw_card_data
-from utils.feature_extraction_utils import serialize_list_field
+from utils.feature_extraction_utils import parse_list_field, serialize_list_field
 
 
 def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1") -> dict:
@@ -114,6 +129,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
     )
     color_model = fit_color_model(training_cards)
     mana_cost_model = fit_mana_cost_model(training_cards)
+    subtype_model = fit_subtype_model(training_cards)
     stat_model = fit_stats_model(cleaned_creatures, alpha_strength=10.0)
     # Fit P/T split on ALL cleaned creatures (not only 107 near-vanilla cards)
     power_share_model = fit_power_share_models(cleaned_creatures)
@@ -132,6 +148,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         f"{grouped_str}), MAE={cost_model['cv_mae']:.3f}"
     )
     print(f"Mana cost model:           n={mana_cost_model['n_samples']}, {mana_cost_model['training_summary']}")
+    print(f"Subtype model:             n={subtype_model['n_samples']}, counts={subtype_model['counts_summary']}")
 
     save_model_to_disk(
         primary_model,
@@ -171,6 +188,14 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         version=version,
         training_df=training_cards,
         file_path=str(out_dir / f"mana_cost_model_v{version}.pkl"),
+        include_training_data=False,
+    )
+    save_model_to_disk(
+        subtype_model,
+        model_type="subtype_model",
+        version=version,
+        training_df=training_cards,
+        file_path=str(out_dir / f"subtype_model_v{version}.pkl"),
         include_training_data=False,
     )
     save_model_to_disk(
@@ -214,6 +239,7 @@ def refit_offline_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1
         "cmc_model": cmc_model,
         "color_model": color_model,
         "mana_cost_model": mana_cost_model,
+        "subtype_model": subtype_model,
         "stat_model": stat_model,
         "power_share_model": power_share_model,
         "keyword_model": keyword_model,
@@ -244,6 +270,13 @@ def load_poc_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1") ->
         else None
     )
 
+    subtype_path = Path(models_dir) / f"subtype_model_v{version}.pkl"
+    subtype_model = (
+        load_model_from_disk("subtype_model", version, folder_path=models_dir)
+        if subtype_path.exists()
+        else None
+    )
+
     power_share_path = Path(models_dir) / f"power_share_model_v{version}.pkl"
     power_share_model = (
         load_model_from_disk("power_share_model", version, folder_path=models_dir, validate=False)
@@ -271,6 +304,7 @@ def load_poc_models(models_dir: str = DEFAULT_MODELS_DIR, version: str = "1") ->
         "cmc_model": cmc_model,
         "color_model": color_model,
         "mana_cost_model": mana_cost_model,
+        "subtype_model": subtype_model,
         "stat_model": stat_model,
         "power_share_model": power_share_model,
         "keyword_model": keyword_model,
@@ -294,10 +328,11 @@ def print_poc_summary(
     training_cards: pd.DataFrame | None = None,
     cost_model: dict | None = None,
     show_cards: int = 4,
+    limited_report: dict | None = None,
 ) -> None:
-    """Print concise quality metrics, sample creatures, and rendered card previews."""
+    """Print concise quality metrics, sample creatures, Limited report, and rendered card previews."""
     print("\n" + "=" * 70)
-    print("MTG CARD GENERATOR SUMMARY (PHASE 1 + PHASE 2 + PHASE 2.5 + PHASE 3)")
+    print("MTG CARD GENERATOR SUMMARY (PHASE 1 + 2 + 2.5 + 3 + 4)")
     print("=" * 70)
     print(f"Validation passed: {validation.is_valid}")
     if validation.errors:
@@ -310,7 +345,10 @@ def print_poc_summary(
     is_land = generated_df["primary_type"] == "Land"
     non_lands = generated_df[~is_land]
     mythic_non_lands = non_lands[non_lands["rarity_name"] == "mythic"]
-    creatures = generated_df[generated_df["power"].notna()]
+    is_creature = generated_df["primary_type"] == "Creature"
+    if "type_tags" in generated_df.columns:
+        is_creature = is_creature | generated_df["type_tags"].apply(lambda t: "Creature" in parse_list_field(t))
+    creatures = generated_df[is_creature & generated_df["power"].notna()]
 
     print(f"\nTotal cards:       {len(generated_df)}")
     print(f"Rarities:          {generated_df['rarity_name'].value_counts().to_dict()}")
@@ -354,6 +392,20 @@ def print_poc_summary(
             f"MAE={cost_model['cv_mae']:.3f} (n={cost_model['n_samples']})"
         )
 
+    if limited_report is not None:
+        print(f"\nPhase 4 Limited Set Report (Theme: {limited_report['theme']} — Plane of {limited_report['plane_name']}):")
+        print(f"  Subtypes:        {limited_report['subtype_counts']}")
+        print(
+            f"  Signposts:       {limited_report['signpost_count']} "
+            f"(guilds: {', '.join(limited_report['signpost_guilds_covered']) or 'none'})"
+        )
+        print(f"  Creature curve:  {limited_report['creature_curve']}")
+        print(
+            f"  Format health:   removal={limited_report['removal_count']}, "
+            f"fixing_lands={limited_report['fixing_land_count']}, "
+            f"flavor_coverage={100.0 * limited_report['flavor_text_coverage']:.1f}%"
+        )
+
     if training_cards is not None and not training_cards.empty:
         tr_non_land = training_cards[training_cards["primary_type"] != "Land"]
         tr_mythic = tr_non_land[tr_non_land["rarity_name"] == "mythic"]
@@ -366,7 +418,11 @@ def print_poc_summary(
         print(f"  Land share: training={tr_land_pct:.1f}% vs generated={gen_land_pct:.1f}%")
 
     print("\nSample generated creatures (first 10):")
-    sample_cols = ["card_name", "mana_cost", "rarity_name", "power", "toughness"] if "card_name" in generated_df.columns else ["rarity_name", "color", "cmc", "power", "toughness"]
+    sample_cols = (
+        ["card_name", "mana_cost", "rarity_name", "power", "toughness"]
+        if "card_name" in generated_df.columns
+        else ["rarity_name", "color", "cmc", "power", "toughness"]
+    )
     if "keywords" in generated_df.columns:
         sample_cols += ["keywords", "abilities"]
     sample_src = creatures if len(creatures) > 0 else generated_df
@@ -374,7 +430,6 @@ def print_poc_summary(
 
     if show_cards > 0 and "card_name" in generated_df.columns:
         print(f"\nRendered Card Previews (sample {show_cards}):")
-        # Pick a diverse showcase: mythic/rare creature, multicolor card, instant/sorcery, planeswalker/enchantment/land
         picks = []
         selectors = [
             generated_df[(generated_df["primary_type"] == "Creature") & (generated_df["rarity_name"].isin(["rare", "mythic"]))],
@@ -400,10 +455,19 @@ def print_poc_summary(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run the MTG Card Generator (Phase 1 + 2 + 2.5 + 3).")
+    parser = argparse.ArgumentParser(description="Run the MTG Card Generator (Phase 1 + 2 + 2.5 + 3 + 4).")
     parser.add_argument("--size", type=int, default=249, help="Number of cards to generate (default: 249)")
     parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
     parser.add_argument("--set-name", type=str, default="POC_SET", help="Generated set name")
+    parser.add_argument("--set-code", type=str, default="POC", help="3-letter set code for exports & frames")
+    parser.add_argument(
+        "--theme",
+        type=str,
+        default="classic_core",
+        choices=sorted(SET_THEMES.keys()),
+        help="Phase 4 Limited set theme (default: classic_core)",
+    )
+    parser.add_argument("--no-phase4", action="store_true", help="Skip Phase 4 enrichment (archetypes/subtypes/flavor)")
     parser.add_argument(
         "--models-dir",
         type=str,
@@ -412,6 +476,9 @@ def main() -> int:
     )
     parser.add_argument("--refit", action="store_true", help="Refit and overwrite models from offline data first")
     parser.add_argument("--output", type=str, default=None, help="Optional CSV output path for the generated set")
+    parser.add_argument("--export-mse", type=str, default=None, help="Optional path to export a Magic Set Editor (.mse-set) archive")
+    parser.add_argument("--export-json", type=str, default=None, help="Optional path to export a Scryfall-compatible JSON file")
+    parser.add_argument("--render-gallery", type=str, default=None, help="Optional path to render a printable PNG card showcase gallery")
     parser.add_argument("--show-cards", type=int, default=4, help="Number of rendered card previews to display")
     parser.add_argument("--run-report", action="store_true", help="Also run the full offline MTGCardAnalysisReport")
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
@@ -443,10 +510,25 @@ def main() -> int:
         rng=rng,
     )
 
+    limited_report = None
+    if not args.no_phase4:
+        subtype_model = bundle.get("subtype_model")
+        if subtype_model is None and training_cards is not None and not training_cards.empty:
+            subtype_model = fit_subtype_model(training_cards)
+        generated_df = apply_phase4_enrichment(
+            generated_df,
+            theme=args.theme,
+            subtype_model=subtype_model,
+            rng=rng,
+            max_tags_by_rarity=MAX_TAGS_BY_RARITY,
+        )
+        limited_report = compute_limited_set_report(generated_df, theme=args.theme)
+
     validation = validate_generated_set(
         generated_df,
         expected_rarity_counts=rarity_counts,
         max_tags_by_rarity=MAX_TAGS_BY_RARITY,
+        require_synthesis=True,
     )
     print_poc_summary(
         generated_df,
@@ -454,12 +536,39 @@ def main() -> int:
         training_cards=training_cards,
         cost_model=bundle["cost_model"],
         show_cards=args.show_cards,
+        limited_report=limited_report,
     )
 
     if args.output:
         out_path = Path(args.output)
         write_generated_set_csv(generated_df, out_path)
-        print(f"\n✓ Saved generated set to {out_path}")
+        print(f"\n✓ Saved generated set CSV to {out_path}")
+
+    if args.export_mse:
+        mse_path = export_mse_set(
+            generated_df,
+            output_path=args.export_mse,
+            set_name=args.set_name,
+            set_code=args.set_code,
+        )
+        print(f"✓ Exported Magic Set Editor archive to {mse_path}")
+
+    if args.export_json:
+        json_path = export_scryfall_json(
+            generated_df,
+            output_path=args.export_json,
+            set_name=args.set_name,
+            set_code=args.set_code,
+        )
+        print(f"✓ Exported Scryfall-compatible JSON to {json_path}")
+
+    if args.render_gallery:
+        gallery_path = render_contact_sheet_png(
+            generated_df,
+            output_path=args.render_gallery,
+            set_code=args.set_code,
+        )
+        print(f"✓ Rendered printable card showcase PNG to {gallery_path}")
 
     if args.run_report:
         from pipelines.MTGCardAnalysisReport import MTGCardAnalysisReport
