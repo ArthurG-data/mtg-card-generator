@@ -5,7 +5,11 @@ from __future__ import annotations
 import numpy as np
 
 from models.color_model import parse_color_key
-from models.mana_cost_model import CANONICAL_THREE_COLOR_ORDER, CANONICAL_TWO_COLOR_ORDER
+from models.mana_cost_model import (
+    CANONICAL_THREE_COLOR_ORDER,
+    CANONICAL_TWO_COLOR_ORDER,
+)
+from models.mechanics import Activation, Effect, Mechanic
 from utils.feature_extraction_utils import parse_list_field
 
 # Color-authentic creature subtypes
@@ -202,15 +206,6 @@ def _payload_clause(
     c_set = set(colors)
     is_repeatable = trigger in ("other_etb", "attack", "activated")
 
-    if ability == "draw":
-        n_cards = 2 if (cmc >= 5 and tier >= 2 and not is_repeatable) else 1
-        # Black card draw pays life to respect the MTG color pie
-        if "B" in c_set and "U" not in c_set:
-            if n_cards == 1:
-                return "you draw a card and you lose 1 life"
-            return "you draw two cards and you lose 2 life"
-        return "draw a card" if n_cards == 1 else "draw two cards"
-
     if ability == "loot_rummage":
         if "R" in c_set and "U" not in c_set:
             if rng.random() < 0.5:
@@ -300,6 +295,26 @@ def _capitalize_clause(clause: str) -> str:
     return clause[0].upper() + clause[1:]
 
 
+def _activation_mana(colors: list[str], cmc: int) -> str:
+    lead = colors[0] if colors else "C"
+    generic = max(1, min(3, cmc // 2))
+    return f"{{{generic}}}{{{lead}}}" if lead != "C" else f"{{{generic + 1}}}"
+
+
+def creature_draw(trigger: str, colors: list[str], cmc: int, rarity: str) -> Mechanic:
+    """Generate structure before text, preserving the existing design choices."""
+    if trigger not in TRIGGER_ABILITIES:
+        raise ValueError("Unsupported creature draw trigger")
+    single = trigger in ("self_etb", "dies")
+    count = 2 if single and cmc >= 5 and _rarity_tier(rarity) >= 2 else 1
+    effects = (Effect("draw", count),)
+    if "B" in colors and "U" not in colors:
+        effects += (Effect("lose_life", count),)
+    cap = trigger in ("attack", "other_etb") and (set(colors) == {"W"} or cmc <= 2)
+    cost = Activation(_activation_mana(colors, cmc), tap=True) if trigger == "activated" else None
+    return Mechanic(trigger, effects, cost=cost, once_per_turn=cap)
+
+
 def _wrap_trigger(
     trigger: str,
     effect: str,
@@ -307,29 +322,21 @@ def _wrap_trigger(
     cmc: int,
     payload: str | None = None,
 ) -> str:
-    lead = colors[0] if colors else "C"
-    c_set = set(colors)
     if trigger == "self_etb":
         return f"When this creature enters, {effect}."
     if trigger == "other_etb":
         # Prevent mandatory infinite token loops (C1)
         if payload == "tokens" or "token" in effect.lower():
             return f"Whenever another nontoken creature enters under your control, {effect}."
-        cap_once = payload == "draw" and (c_set == {"W"} or cmc <= 2)
-        suffix = " This ability triggers only once each turn." if cap_once else ""
-        return f"Whenever another creature enters under your control, {effect}.{suffix}"
+        return f"Whenever another creature enters under your control, {effect}."
     if trigger == "attack":
-        cap_once = payload == "draw" and (c_set == {"W"} or cmc <= 2)
-        suffix = " This ability triggers only once each turn." if cap_once else ""
-        return f"Whenever this creature attacks, {effect}.{suffix}"
+        return f"Whenever this creature attacks, {effect}."
     if trigger == "dies":
         return f"When this creature dies, {effect}."
     if trigger == "activated":
         if effect.startswith("add "):
             return f"{{T}}: {_capitalize_clause(effect)}."
-        act_generic = max(1, min(3, cmc // 2))
-        cost = f"{{{act_generic}}}{{{lead}}}, {{T}}" if lead != "C" else f"{{{act_generic + 1}}}, {{T}}"
-        return f"{cost}: {_capitalize_clause(effect)}."
+        return f"{_activation_mana(colors, cmc)}, {{T}}: {_capitalize_clause(effect)}."
     return f"{_capitalize_clause(effect)}."
 
 
@@ -355,8 +362,11 @@ def _synthesize_creature_text(
     for trig in triggers:
         if paired_idx < len(payloads):
             pay = payloads[paired_idx]
-            eff = _payload_clause(pay, colors, cmc, rarity, rng, trigger=trig)
             paired_idx += 1
+            if pay == "draw":
+                lines.append(creature_draw(trig, colors, cmc, rarity).render())
+                continue
+            eff = _payload_clause(pay, colors, cmc, rarity, rng, trigger=trig)
         else:
             pay = None
             eff = _default_trigger_effect(colors, cmc, rarity)
@@ -364,6 +374,9 @@ def _synthesize_creature_text(
 
     # Render remaining unpaired payloads as bounded one-shot ETB abilities (never unbudgeted free upkeep draw, H4)
     for pay in payloads[paired_idx:]:
+        if pay == "draw":
+            lines.append(creature_draw("self_etb", colors, cmc, rarity).render())
+            continue
         eff = _payload_clause(pay, colors, cmc, rarity, rng, trigger="self_etb")
         if pay == "ramp" and eff.startswith("add "):
             lines.append(f"{{T}}: {_capitalize_clause(eff)}.")
@@ -402,7 +415,7 @@ def _synthesize_spell_text(
         opts = [
             "Counter target spell unless its controller pays {2}." if is_instant and cmc <= 3 else "Draw two cards, then discard a card.",
             f"Return target nonland permanent to its owner's hand. Scry {1 + (1 if tier >= 1 else 0)}.",
-            f"Draw {_number_word(draw_n)} cards." if cmc >= 3 else "Draw a card. Scry 2.",
+            Mechanic("spell", (Effect("draw", draw_n),) if cmc >= 3 else (Effect("draw"), Effect("scry", 2))).render(),
             "Tap up to two target creatures. Put a stun counter on each of them.",
         ]
     elif lead == "B":

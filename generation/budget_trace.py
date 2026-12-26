@@ -5,6 +5,8 @@ from math import floor, isclose
 
 import pandas as pd
 
+from models.mechanics import draw_lines
+
 
 def reconcile(trace, body):
     """Check model arithmetic, including the split's possible minimum-power fix."""
@@ -44,6 +46,11 @@ def snapshot(row):
         "power": p,
         "toughness": t,
         "rules": row["oracle_text"],
+        "draw_lines": list(
+            draw_lines(
+                row["oracle_text"], spell=row["primary_type"] in {"Instant", "Sorcery"}
+            )
+        ),
         "authored": bool(row.get("reserved", False)),
         "stat_model": trace,
     }
