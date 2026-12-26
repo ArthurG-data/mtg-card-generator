@@ -126,7 +126,7 @@ def parse_results(log, order, games):
         if not line.startswith("Game Result:"):
             continue
         match = re.fullmatch(
-            r"Game Result: Game (\d+) ended in (?:(?:a Draw! Took \d+ ms\.)|(?:\d+ ms\. Ai\(([12])\)-([A-Za-z]+) has won!))",
+            r"Game Result: Game (\d+) ended in (?:(?:a Draw! Took \d+ ms\.)|(?:\d+ ms\. Ai\(([12])\)-([A-Za-z]+[0-9]*) has won!))",
             line,
         )
         if (
@@ -191,6 +191,9 @@ def run(home, manifest, jar, jdk, seed, games):
         "source_sha256": manifest["source_sha256"],
         "runs": [],
     }
+    if "draft" in manifest:
+        report["draft_seed"] = manifest["draft"]["seed"]
+        report["decks"] = manifest["decks"]
     orders = [order for pair in manifest["matchups"] for order in (pair, pair[::-1])]
     for order in orders:
         filename = order[0] + ".log"
@@ -225,11 +228,18 @@ def run(home, manifest, jar, jdk, seed, games):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cards", type=Path)
-    p.add_argument("--suite", choices=("pilot", "pairs"), default="pilot")
+    p.add_argument("--suite", choices=("pilot", "pairs", "draft"), default="pilot")
     p.add_argument(
         "--draft-seed",
         type=int,
-        help="Audit one eight-seat draft against this suite without playing it",
+        help="Seed for one eight-seat pod. Required with --suite draft",
+    )
+    p.add_argument(
+        "--seats",
+        nargs=2,
+        type=int,
+        metavar=("FIRST", "SECOND"),
+        help="Two distinct seats from 1 to 8 for the draft suite",
     )
     p.add_argument("--profile", type=Path, required=True)
     p.add_argument(
@@ -256,7 +266,14 @@ def main():
             "Supply --jar and --jdk together, positive games and a nonnegative signed-long seed"
         )
     try:
-        manifest = export(args.cards, args.profile, args.out, suite=args.suite)
+        manifest = export(
+            args.cards,
+            args.profile,
+            args.out,
+            suite=args.suite,
+            draft_seed=args.draft_seed,
+            seats=args.seats,
+        )
         verify(args.out, manifest)
         print(
             f"Exported {len(manifest['cards'])} of {manifest['input_count']} designs to {args.out}",

@@ -8,7 +8,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from generation import forge_pairs
+from generation import forge_draft, forge_pairs
 
 DESIGN = Path(__file__).resolve().parents[1] / "design"
 SPICE = "Colorless artifact token with “{1}, Sacrifice this artifact: Scry 1.”"
@@ -116,6 +116,15 @@ def reviewed_cards(suite="pilot"):
         names = PAIR_SCRIPTS.keys()
         sources = ("arrakis_factions.json",)
         expected = "1840370bbbf2a730d7f848b6c970649f9cb874ba77f6131f49ebf4626527924f"
+    elif suite == "draft":
+        sources = ("forge_draft.json", "arrakis_balance.json")
+        names = {
+            c["name"] for c in json.loads((DESIGN / sources[0]).read_bytes())["cards"]
+        }
+        names.update(
+            ("Ledger Diver", "Reclamation Clerk", "Forecast Broker", "Manifest Clerk")
+        )
+        expected = "59be027b490978c3c04ac8f1e26922e409aa19e9dfe3fa097c42389d1a54f8f4"
     elif suite == "pilot":
         names = SCRIPTS.keys()
         sources = ("arrakis_factions.json", "arrakis_balance.json")
@@ -143,6 +152,8 @@ def reviewed_cards(suite="pilot"):
         raise ValueError(
             f"{suite} designs changed. Review the Forge bindings before export."
         )
+    if suite == "draft":
+        return {**reviewed_cards("pilot"), **reviewed_cards("pairs"), **cards}
     return cards
 
 
@@ -160,14 +171,37 @@ def render(card, name, token, script):
     return "\n".join(lines) + "\n"
 
 
-def export(cards_path: Path, profile_path: Path, out: Path, *, suite="pilot"):
+def export(
+    cards_path: Path,
+    profile_path: Path,
+    out: Path,
+    *,
+    suite="pilot",
+    draft_seed=None,
+    seats=None,
+):
     raw = cards_path.read_bytes()
     data = json.loads(raw)
     profile = json.loads(profile_path.read_bytes())
     if profile["arrakis"]["spice"] != SPICE:
         raise ValueError("Unsupported Spice definition")
     expected = reviewed_cards(suite)
-    if suite == "pairs":
+    if suite != "draft" and seats is not None:
+        raise ValueError("Seat selection requires the draft suite")
+    if suite == "draft":
+        decks, trace = forge_draft.select(data["data"], draft_seed, seats)
+        matchups = [list(decks)]
+        required = set().union(*decks.values()) - BASICS
+        if missing := required - expected.keys():
+            raise ValueError(f"Unsupported draft designs: {sorted(missing)}")
+        known = {**SCRIPTS, **PAIR_SCRIPTS}
+        scripts = {
+            name: known[name]
+            if name in known
+            else forge_draft.translate(expected[name])
+            for name in required
+        }
+    elif suite == "pairs":
         scripts = PAIR_SCRIPTS
         decks = forge_pairs.decks()
         matchups = [list(m) for m in forge_pairs.MATCHUPS]
@@ -202,6 +236,9 @@ def export(cards_path: Path, profile_path: Path, out: Path, *, suite="pilot"):
         "[cards]",
     ]
     files = {f"custom/tokens/{token}.txt": TOKEN}
+    soldier = code.lower() + "_soldier"
+    if any("@SOLDIER@" in line for script in scripts.values() for line in script):
+        files[f"custom/tokens/{soldier}.txt"] = forge_draft.SOLDIER
     names = {}
     for key, card in selected.items():
         number = card["collector_number"]
@@ -210,10 +247,11 @@ def export(cards_path: Path, profile_path: Path, out: Path, *, suite="pilot"):
         edition.append(f"{number} {card['rarity'][0].upper()} {name}")
         files[f"custom/cards/{code.lower()}_{number}.txt"] = render(
             expected[key], name, token, scripts[key]
-        )
-    files[f"custom/editions/{code}.txt"] = "\n".join(
-        edition + ["", "[tokens]", f"1 {token}", ""]
-    )
+        ).replace("@SOLDIER@", soldier)
+    edition.extend(["", "[tokens]", f"1 {token}"])
+    if f"custom/tokens/{soldier}.txt" in files:
+        edition.append(f"2 {soldier}")
+    files[f"custom/editions/{code}.txt"] = "\n".join(edition + [""])
     for label, counts in decks.items():
         lines = ["[metadata]", "Name=" + label, "[main]"]
         for key, n in counts.items():
@@ -232,6 +270,16 @@ def export(cards_path: Path, profile_path: Path, out: Path, *, suite="pilot"):
         "excluded": [c["name"] for c in data["data"] if c["name"] not in scripts],
         "sha256": {k: digest(v.encode()) for k, v in files.items()},
     }
+    if suite == "draft":
+        manifest["draft"] = trace
+        # Coverage includes other reviewed cards in this pool, even when the
+        # selected seats did not play them. Never credit a same-name variant.
+        manifest["supported"] = [
+            c["name"]
+            for c in data["data"]
+            if c["name"] in expected
+            and all(c.get(f) == expected[c["name"]].get(f) for f in FIELDS)
+        ]
     out.mkdir(parents=True, exist_ok=False)
     for filename, content in files.items():
         path = out / ".forge" / filename
@@ -243,12 +291,11 @@ def export(cards_path: Path, profile_path: Path, out: Path, *, suite="pilot"):
 
 def draft_coverage(cards_path, manifest, seed):
     """Find missing main-deck copies for one simulated pod, with no replacements."""
-    from generation.draft_simulation import Pool, run
-
     raw = cards_path.read_bytes()
     if digest(raw) != manifest["source_sha256"]:
         raise ValueError("Draft source does not match the Forge export")
-    pod = run(Pool(json.loads(raw)["data"]), pods=1, seed=seed, trace=True)["first_pod"]
+    pod = forge_draft.pod(json.loads(raw)["data"], seed)
+    supported = set(manifest.get("supported", manifest["cards"]))
     seats = []
     missing = Counter()
     for seat in pod:
@@ -256,7 +303,7 @@ def draft_coverage(cards_path, manifest, seed):
         basics = sum(seat["basics"].values())
         if basics + main.total() != 40:
             raise ValueError("Incomplete draft deck")
-        gaps = {k: n for k, n in main.items() if k not in manifest["cards"]}
+        gaps = {k: n for k, n in main.items() if k not in supported}
         missing.update(gaps)
         seats.append(
             {

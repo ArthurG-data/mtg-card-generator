@@ -1,6 +1,6 @@
 # Arrakis compatibility checks for Forge
 
-The default pilot checks ten original designs, a Spice token and two decks. The optional pairs suite covers all ten colour pairs. Each hand-built test deck has 23 spells and 17 lands. The generator does not use their results to adjust cards, measure draft balance or predict win rates.
+The draft suite exports two decks built by the generator’s simulated drafters. The default pilot checks ten original designs, a Spice token and two decks. The optional pairs suite covers all ten colour pairs. Each hand-built test deck has 23 spells and 17 lands. The generator does not use game results to adjust cards, measure draft balance or predict win rates.
 
 ## Export without running Java
 
@@ -25,9 +25,36 @@ python scripts/run_forge.py cards.json --profile profile.json --out pairs \
 
 The [pairs suite](../generation/forge_pairs.py) uses 38 fixed designs from the Arrakis faction template. Each deck has 13 basics, four copies of its tapped dual, three copies of its two-colour signpost and four copies each of five support cards. It works with the reference export and card seed 11 because the required cards are shared. Each suite stands alone. Mist Current and other pilot-only designs are excluded from the pairs suite.
 
-The optional `--draft-seed` runs one eight-seat pod using the generator's existing draft heuristics on the complete input. It works with either suite and requires no Java. In `draft-coverage.json`, each seat's basic lands, supported copies and missing copies add up to 40. The aggregate missing list ranks designs by copies in main decks, excluding sideboards. The input hash ties this list to the exact export. A name may refer to different rules in another seed.
+The optional `--draft-seed` runs one eight-seat pod using the generator's existing draft heuristics on the complete input. This audit requires no Java. In `draft-coverage.json`, each seat's basic lands, supported copies and missing copies add up to 40. The aggregate missing list ranks designs by copies in main decks, excluding sideboards. The input hash ties this list to the exact export. A name may refer to different rules in another seed.
 
-No missing cards are substituted. The audit never sends drafted decks to Forge. Even a fully covered list only indicates that every design has a binding in the selected suite.
+With the pilot or pairs suite, the draft seed only requests an audit. Forge still plays the hand-built fixtures. A fully covered list indicates that every design has a binding in the selected suite.
+
+## Play two drafted decks
+
+Use the reference `cards.json` and `profile.json` generated above. To inspect the decks without launching Java, run
+
+```bash
+python scripts/run_forge.py cards.json --profile profile.json --out drafted \
+  --suite draft --draft-seed 42 --seats 6 8
+```
+
+The draft suite uses two distinct seats numbered 1 through 8. It runs the existing pick and deck-building heuristics on the whole input, then preserves every main-deck copy and the assigned basics. Sideboard picks stay in the trace. An unsupported or changed main-deck card stops the export before Java runs. The adapter never replaces a card or changes the mana base.
+
+The reference draft uses blue-black in seat 6 and white-blue-red in seat 8. Each deck has 23 spells. Seat 6 has ten Islands and seven Swamps. Seat 8 has five Plains, six Islands, three Mountains, two Screened Observatories and one Sifting Station. The two lists together use 29 distinct nonbasic designs.
+
+- `manifest.json` records both 45-pick traces under `draft.seats`, main-deck flags, basic lands and the exported lists. The `cards` and `excluded` fields describe what was written. The `supported` list includes every matching reviewed design in this pool, even if neither seat plays it.
+- `draft-coverage.json` audits all eight main decks against that wider list. The reference pod has two complete decks. The other six need 53 additional designs.
+- [The translator](../generation/forge_draft.py) combines reviewed rules lines for 19 designs. Four come from the balance template and 15 from [the reference export](../design/forge_draft.json). They are checked against a fingerprint before translation. Pilot and pair scripts supply the other bindings.
+
+To play the two lists, provide the trusted local runtime described below. The draft seed fixes the picks, while `--seed` goes to Forge. This command schedules three games in each order.
+
+```bash
+python scripts/run_forge.py cards.json --profile profile.json --out checked-draft \
+  --suite draft --draft-seed 42 --seats 6 8 --games 3 --seed 42 \
+  --jar /path/to/forge.jar --jdk /path/to/jdk-21
+```
+
+The probe checks every loaded card and count. When the relevant designs are present, it also checks ward, the once-per-turn limit on Reclamation Clerk, stun counters on two targets, Ivory Angel’s separate draw and Soldier effects, and Forecast Broker’s blocking restriction after a scry. It resolves selected abilities directly. The games use Forge AI with the generated main decks and no sideboarding. This is a compatibility check for the chosen decks. Six games cannot establish draft balance.
 
 ## Optional isolated run
 
@@ -73,4 +100,4 @@ These checks directly resolve selected effects and inspect trigger conditions. T
 
 After the probe, Forge runs [command-line AI games](https://github.com/Card-Forge/forge/wiki/AI) in both seat orders. Keep `probe.log`, the log named for each first seat, the manifest and `matches.json` together. The runner rejects incomplete results, detected exceptions and clock expirations, including [timeouts Forge can report as draws](https://github.com/Card-Forge/forge/blob/forge-2.0.16/forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java). The runner writes the match report only after every scheduled run completes. Changing seat order does not force a specific starting player. Supplying a seed does not guarantee repeatable AI decisions.
 
-Run `python -m pytest -q tests/test_forge_adapter.py` for the Python checks without Java. The optional command above is the integration test against the real engine.
+Run `python -m pytest -q tests/test_forge_adapter.py tests/test_forge_draft.py` for the Python checks without Java. The optional command above is the integration test against the real engine.

@@ -1,0 +1,135 @@
+{
+  "cards": [
+    {
+      "name": "Aether Oracle",
+      "type_line": "Enchantment Creature — Sphinx",
+      "mana_cost": "{3}{U}",
+      "power": "3",
+      "toughness": "2",
+      "oracle_text": "Flying\nWhen this creature enters, scry 2.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Arcane Invoker",
+      "type_line": "Creature — Merfolk Wizard",
+      "mana_cost": "{2}{U}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "Ward {1}\nWhenever another creature enters under your control, tap target creature an opponent controls and put a stun counter on it.",
+      "rarity": "common"
+    },
+    {
+      "name": "Dread Assassin",
+      "type_line": "Artifact Creature — Human Assassin",
+      "mana_cost": "{1}{B}{B}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "{1}{B}, {T}: Each opponent loses 2 life.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Dusk Scourge",
+      "type_line": "Creature — Skeleton Warrior",
+      "mana_cost": "{3}{B}",
+      "power": "2",
+      "toughness": "6",
+      "oracle_text": "Defender\nWhen this creature enters, put a +1/+1 counter on this creature.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Fell Fiend",
+      "type_line": "Creature — Human Assassin",
+      "mana_cost": "{B}",
+      "power": "1",
+      "toughness": "1",
+      "oracle_text": "Deathtouch",
+      "rarity": "common"
+    },
+    {
+      "name": "Frost Weaver",
+      "type_line": "Creature — Bird",
+      "mana_cost": "{3}{U}",
+      "power": "4",
+      "toughness": "4",
+      "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it.\n{2}{U}, {T}: Tap target creature an opponent controls and put a stun counter on it.",
+      "rarity": "common"
+    },
+    {
+      "name": "Furious Berserker",
+      "type_line": "Creature — Human Shaman",
+      "mana_cost": "{1}{R}",
+      "power": "1",
+      "toughness": "2",
+      "oracle_text": "Menace",
+      "rarity": "common"
+    },
+    {
+      "name": "Ivory Angel",
+      "type_line": "Creature — Angel",
+      "mana_cost": "{1}{W}",
+      "power": "2",
+      "toughness": "2",
+      "oracle_text": "When this creature enters, draw a card.\nWhen this creature enters, create a 1/1 white Soldier creature token.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Radiant Sentinel",
+      "type_line": "Enchantment Creature — Human Soldier",
+      "mana_cost": "{4}{W}",
+      "power": "2",
+      "toughness": "3",
+      "oracle_text": "Flying\nWhen this creature enters, tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Rift Tempest",
+      "type_line": "Instant",
+      "mana_cost": "{3}{U}",
+      "oracle_text": "Return target nonland permanent to its owner's hand. Scry 1.",
+      "rarity": "common"
+    },
+    {
+      "name": "Sanctified Exemplar",
+      "type_line": "Creature — Human Cleric",
+      "mana_cost": "{1}{W}",
+      "power": "1",
+      "toughness": "2",
+      "oracle_text": "Flying\nWhen this creature enters, tap target creature an opponent controls.\n{1}{W}, {T}: Tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Seraphic Crusader",
+      "type_line": "Creature — Human Soldier",
+      "mana_cost": "{1}{W}{W}",
+      "power": "3",
+      "toughness": "2",
+      "oracle_text": "Lifelink\nWhen this creature enters, draw a card.\nWhen this creature enters, put a +1/+1 counter on this creature.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Steadfast Exemplar",
+      "type_line": "Creature — Human Cleric",
+      "mana_cost": "{1}{W}",
+      "power": "0",
+      "toughness": "1",
+      "oracle_text": "Flying\nWhen this creature dies, tap target creature an opponent controls.\n{1}{W}, {T}: Tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Tideborn Vortex",
+      "type_line": "Instant",
+      "mana_cost": "{U}",
+      "oracle_text": "Tap up to two target creatures. Put a stun counter on each of them.",
+      "rarity": "common"
+    },
+    {
+      "name": "Valiant Warden",
+      "type_line": "Creature — Human Knight",
+      "mana_cost": "{3}{W}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "When this creature enters, tap target creature an opponent controls.",
+      "rarity": "uncommon"
+    }
+  ]
+}
