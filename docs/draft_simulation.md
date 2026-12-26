@@ -58,3 +58,32 @@ The search checks each step and the cumulative change. Validation checks the cum
 Read `arrakis.feedback` in the profile. The `rounds` list records trials and proposed changes. Only `changes` lists applied swaps. The `stop` field describes the search. An accepted improvement can still fall short in fresh drafts. When a proposal reaches validation, check `validation.final_below_target` for remaining gaps in the exported set. An empty list means every pair cleared the target there. A null value means too few seats. The final rules audit is in `arrakis.balance.after`.
 
 To reproduce the validation, run the simulator with the recorded `validation.pods` and `validation.seed`. Use the same generator command without `--auto-balance` for the baseline. For an independent check after changing settings, compare both exports using a new simulator seed. Bot synergy scores and role detection share assumptions, so use human drafts to assess play quality and power.
+
+## Testing drafted decks against one another
+
+The **Expedition** model plays a simplified race using the actual 40-card decks. Its purpose is to find matchups worth testing with people. It uses original scoring and simultaneous combat. Its results do not estimate real match win probabilities. The generator never changes a card on the basis of an Expedition score.
+
+```bash
+python scripts/run_poc.py --theme arrakis --profile-seed 17 --seed 42 \
+  --auto-balance --export-json cards.json
+python scripts/simulate_matchups.py cards.json --pods 512 --seed 42 \
+  --compare --out matchups.json
+```
+
+For the same input, draft seed and pod count, both simulation scripts deal the same packs, make the same picks and build the same decks. Each of eight seats faces the other seven at its table. Each matchup gets a fresh shuffle, then two games with identical draw order and opposite starting initiative. The first side alternates each round. Each pod produces 56 games per policy.
+
+### Reading the report
+
+- `keep.pairs.GU` includes decks with green-blue as the primary pair, including splashes. `keep.matchups.GU/RG` reports just those games against red-green from green-blue's perspective. The reverse entry describes the same games. Pair totals count both participants. Same-pair matchups include both perspectives.
+- A win earns one point and a draw earns half. The score divides those points by the number of games. `initiative` gives the results for the side going first in round one. `example` includes starting draw orders and a round log for the first two seats.
+- The approximate 95% interval groups repeat observations by pod. It uses the variation across pods in points minus the overall score times games, with a finite-sample correction. Fewer than 30 contributing pods gives a null interval. Intervals describe draft and play sampling within this model. They omit model error and do not adjust for multiple comparisons.
+- `coverage` counts drafted nonland card copies by primary pair. `inert` counts cards without a body or modeled action. `inert_copies` ranks them by name. `partial` counts other spells with at least one unrecognized clause. The top-level `skipped` lists unrecognized text by design. Recognized text still uses approximations.
+- In `keep`, an unsupported spell takes up a draw and can be discarded. With `--compare`, `replace` also runs the same shuffled decks with fully unsupported cards filtered out before drawing. This changes effective deck size and land density. A large change signals sensitivity to missing rules. Neither policy corrects for partially modeled cards.
+
+### Expedition rules and limitations
+
+Both sides start with six cards and draw one per round. Each can deploy one land and spend its available sources on as many cards as it can afford. A dual can cover either color once. Lands that enter tapped and extra lands become available next round. Each bot prefers high mana values and breaks ties by combined strength and endurance, then hand order. The bot has no access to its opponent's hand or future draws.
+
+New units join the round immediately. Air units face each other in descending order of strength. Reach can cover excess air units. Remaining ground units face each other the same way. Opposing units wound each other simultaneously. Wounds persist, temporary guard absorbs wounds and defeated units leave the formation. Unopposed units advance by their strength unless they have defender. The higher total wins once either side reaches 18 progress at the end of a round. Equal totals at the goal and unfinished races after 16 rounds are draws.
+
+The [effect interpreter](../generation/expedition.py) handles a limited vocabulary. Examples include drawing, scouting the next card, tokens, land search, Spice, removal and the ten teaching cards. Stuns and bounce both sideline a unit for one clash. Life gain and direct drain give progress. A spare source can spend Spice to scout. Some triggered effects have simplified conditions and targets. There is no reaction window, mulligan strategy, voluntary blocking or full timing system. Equipment, counterspells, many activated abilities and complex permanents are often missed. Large creatures can gain an advantage under these rules. Inspect missing effects and compare multiple generated sets before changing a design.

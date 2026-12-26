@@ -397,9 +397,26 @@ def evaluate(pool, picks, contested, rng):
     return metrics, base, group, keep, lands, basics
 
 
-def run(pool, pods, seed, synergy=True, trace=False, fixed_packs=None):
+def draft_batches(pool, pods, seed, synergy=True, fixed_packs=None):
+    """Share identical deals and picks between draft reports and matchup runs."""
     if pods < 1 or seed < 0:
         raise ValueError("Choose a positive number of pods and a nonnegative seed")
+    for offset in range(0, pods, 64):
+        n = min(64, pods - offset)
+        deal_rng, pick_rng, draw_rng = map(
+            np.random.default_rng,
+            np.random.SeedSequence(seed, spawn_key=(offset,)).spawn(3),
+        )
+        packs = (
+            collate(pool, n, deal_rng)
+            if fixed_packs is None
+            else np.broadcast_to(fixed_packs, (n, 3, 8, 15))
+        )
+        picks, contested = draft(pool, packs, pick_rng, synergy)
+        yield offset, picks, contested, draw_rng
+
+
+def run(pool, pods, seed, synergy=True, trace=False, fixed_packs=None):
     groups = (
         *GUILD_PAIRS,
         "all",
@@ -414,18 +431,9 @@ def run(pool, pods, seed, synergy=True, trace=False, fixed_packs=None):
     picked = np.zeros((pool.n, 6), int)
     group_counts = Counter()
     sample = []
-    for offset in range(0, pods, 64):
-        n = min(64, pods - offset)
-        deal_rng, pick_rng, draw_rng = map(
-            np.random.default_rng,
-            np.random.SeedSequence(seed, spawn_key=(offset,)).spawn(3),
-        )
-        packs = (
-            collate(pool, n, deal_rng)
-            if fixed_packs is None
-            else np.broadcast_to(fixed_packs, (n, 3, 8, 15))
-        )
-        picks, contested = draft(pool, packs, pick_rng, synergy)
+    for offset, picks, contested, draw_rng in draft_batches(
+        pool, pods, seed, synergy, fixed_packs
+    ):
         metrics, base, group, keep, lands, basics = evaluate(
             pool, picks, contested, draw_rng
         )
