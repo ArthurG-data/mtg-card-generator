@@ -1,5 +1,7 @@
 # Structured card draw
 
+See the [follow-up selection audit](draw_selection.md) for current coverage and limits on price estimation. The historical figures below preserve the original baseline.
+
 The first shared mechanic represents a draw instruction as an event, an optional activation cost, a condition, an optional choice, a per-turn limit and an ordered sequence of effects. Each effect carries its amount and target. The [generator](../generation/text_synthesizer.py) now constructs this structure for creature draw payloads before rendering them. It preserves the previous sampling and wording. The [parser](../models/mechanics.py) also recognizes selected spell, artifact, enchantment and land lines.
 
 ## Inspect a generated card

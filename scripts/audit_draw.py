@@ -77,7 +77,7 @@ def historical(path):
             old = parse_line(line)
             if old and old.get("effect") == "draw":
                 stats["baseline"] += 1
-            item = parse_draw(line, spell=spell)
+            item = parse_draw(line, spell=spell, legacy=True)
             status = "unresolved"
             if item:
                 status = "matched"
@@ -87,7 +87,7 @@ def historical(path):
                 rendered = item.render()
                 if (
                     normalize(rendered) == line
-                    and parse_draw(rendered, spell=spell) == item
+                    and parse_draw(rendered, spell=spell, legacy=True) == item
                 ):
                     stats["roundtrip"] += 1
                 stats["reprints"] += int(card["reprint"])
