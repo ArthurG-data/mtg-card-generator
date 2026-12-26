@@ -178,6 +178,7 @@ def export(
     suite="pilot",
     draft_seed=None,
     seats=None,
+    translate=False,
 ):
     raw = cards_path.read_bytes()
     data = json.loads(raw)
@@ -185,6 +186,8 @@ def export(
     if profile["arrakis"]["spice"] != SPICE:
         raise ValueError("Unsupported Spice definition")
     expected = reviewed_cards(suite)
+    if translate and suite != "draft":
+        raise ValueError("Rule translation requires the draft suite")
     if suite != "draft" and seats is not None:
         raise ValueError("Seat selection requires the draft suite")
     if suite == "draft":
@@ -192,15 +195,23 @@ def export(
         labels = list(decks)
         matchups = [labels[i : i + 2] for i in range(0, len(labels), 2)]
         required = set().union(*decks.values()) - BASICS
+        generated = {}
+        if translate:
+            generated, translation = translate_pool(data["data"], expected)
+            # A recognized variant uses its own frame and rules. Never select
+            # a pinned script just because the generator reused a name.
+            expected = {name: expected[name] for name in translation["pinned"]}
+            expected.update(
+                {c["name"]: c for c in data["data"] if c["name"] in generated}
+            )
         if missing := required - expected.keys():
             raise ValueError(f"Unsupported draft designs: {sorted(missing)}")
-        known = {**SCRIPTS, **PAIR_SCRIPTS}
-        scripts = {
-            name: known[name]
-            if name in known
-            else forge_draft.translate(expected[name])
-            for name in required
-        }
+        known = {**SCRIPTS, **PAIR_SCRIPTS, **generated}
+        scripts = {}
+        for name in required:
+            scripts[name] = (
+                known[name] if name in known else forge_draft.translate(expected[name])
+            )
     elif suite == "pairs":
         scripts = PAIR_SCRIPTS
         decks = forge_pairs.decks()
@@ -237,10 +248,12 @@ def export(
     ]
     files = {f"custom/tokens/{token}.txt": TOKEN}
     tokens = {"@SPICE@": token}
-    for kind, body in (
-        ("soldier", forge_draft.SOLDIER),
-        ("thopter", forge_draft.THOPTER),
-    ):
+    token_types = {"soldier": forge_draft.SOLDIER, "thopter": forge_draft.THOPTER}
+    if translate:
+        from generation.forge_rules import GOBLIN
+
+        token_types["goblin"] = GOBLIN
+    for kind, body in token_types.items():
         marker = f"@{kind.upper()}@"
         if any(marker in line for script in scripts.values() for line in script):
             tokens[marker] = code.lower() + "_" + kind
@@ -277,8 +290,10 @@ def export(
     }
     if suite == "draft":
         manifest["draft"] = trace
-        # Coverage includes other reviewed cards in this pool, even when the
-        # selected seats did not play them. Never credit a same-name variant.
+        if translate:
+            manifest["translation"] = translation
+            manifest["translated"] = sorted(required & generated.keys())
+        # Count all supported designs in the pool, including unselected seats.
         manifest["supported"] = matching_designs(data["data"], expected)
     out.mkdir(parents=True, exist_ok=False)
     for filename, content in files.items():
@@ -298,15 +313,45 @@ def matching_designs(cards, expected):
     ]
 
 
-def audit_draft(cards_path, profile_path, seed):
+def translate_pool(cards, expected):
+    from generation.forge_rules import translate
+
+    pinned = set(matching_designs(cards, expected))
+    variants = sorted((expected.keys() & {c["name"] for c in cards}) - pinned)
+    translated, rejected = {}, {}
+    for card in cards:
+        name = card["name"]
+        if name in pinned:
+            continue
+        try:
+            translated[name] = translate(card)
+        except ValueError as e:
+            rejected[name] = str(e)
+    return translated, {
+        "pinned": sorted(pinned),
+        "variants": variants,
+        "recognized": sorted(translated),
+        "unsupported": rejected,
+    }
+
+
+def audit_draft(cards_path, profile_path, seed, *, translate=False):
     """Audit all bindings before committing to an export or an engine run."""
     if json.loads(profile_path.read_bytes())["arrakis"]["spice"] != SPICE:
         raise ValueError("Unsupported Spice definition")
     raw = cards_path.read_bytes()
     cards = json.loads(raw)["data"]
     expected = reviewed_cards("draft")
-    supported = matching_designs(cards, expected)
-    report = coverage(cards, seed, set(supported), digest(raw), "draft")
+    supported = set(matching_designs(cards, expected))
+    if translate:
+        generated, translation = translate_pool(cards, expected)
+        report = coverage(
+            cards, seed, supported | generated.keys(), digest(raw), "draft"
+        )
+        report["translation"] = translation
+        report["variants"] = translation["variants"]
+        return report
+    report = coverage(cards, seed, supported, digest(raw), "draft")
     report["variants"] = sorted(
         (expected.keys() & {c["name"] for c in cards}) - set(supported)
     )
@@ -319,13 +364,17 @@ def draft_coverage(cards_path, manifest, seed):
     if digest(raw) != manifest["source_sha256"]:
         raise ValueError("Draft source does not match the Forge export")
     supported = set(manifest.get("supported", manifest["cards"]))
-    return coverage(
+    report = coverage(
         json.loads(raw)["data"],
         seed,
         supported,
         manifest["source_sha256"],
         manifest["suite"],
     )
+    if "translation" in manifest:
+        report["translation"] = manifest["translation"]
+        report["variants"] = manifest["translation"]["variants"]
+    return report
 
 
 def coverage(cards, seed, supported, source_hash, suite):

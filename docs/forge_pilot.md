@@ -14,7 +14,7 @@ python scripts/run_forge.py cards.json --profile profile.json --out pilot
 
 The command writes a private layout under `pilot/.forge` and a `pilot/manifest.json`. It neither installs Forge nor changes the user's Forge settings. The manifest maps original names and collector numbers to version-specific names and records SHA-256 hashes of the input card file, decks and scripts. The edition code derives from the input file hash, so even reformatting the input can produce a different edition.
 
-[The adapter](../generation/forge_adapter.py) binds specific designs to hand-written scripts. It checks the rules, cost, type, stats, rarity and Spice definition. The manifest lists excluded names, the deck lists and the match schedule. A missing, duplicate or changed required design stops the export. For example, card seed 11 uses the name Mist Current for a different effect. It cannot use this pilot's counterspell. When editing the source designs, review their scripts and update the definition fingerprint together.
+By default, [the adapter](../generation/forge_adapter.py) binds specific designs to hand-written scripts. It checks the rules, cost, type, stats, rarity and Spice definition. The manifest lists excluded names, the deck lists and the match schedule. A missing, duplicate or changed required design stops the export. For example, card seed 11 uses the name Mist Current for a different effect. It cannot use this pilot's counterspell. When editing the source designs, review their scripts and update the definition fingerprint together.
 
 ## Ten colour pairs and draft coverage
 
@@ -63,6 +63,33 @@ python scripts/run_forge.py other/cards.json --profile other/profile.json --out 
 
 This writes only `draft-coverage.json`. The `variants` list covers the whole input and flags reviewed names with different definitions. The missing-copy counts cover only main decks. With card seed 11 and draft seed 42, the audit identified six same-name variants and 68 missing main-deck designs. None of those eight decks was fully covered. Use the audit before choosing a new pod to play.
 
+### Translate recurring rules across seeds
+
+The draft suite accepts `--translate` for audits, exports and offline games. Generate a second set with the same profile and draft settings, then audit it without Java.
+
+```bash
+python scripts/run_poc.py --theme arrakis --seed 11 --profile-seed 17 \
+  --auto-balance --profile-out profile11.json --export-json cards11.json
+python scripts/run_forge.py cards11.json --profile profile11.json --out audit11 \
+  --suite draft --draft-seed 42 --translate --audit-only
+```
+
+The [translator](../generation/forge_rules.py) preserves exact matches to reviewed designs. For every other card, it checks the name, cost, type, stats and rarity, then compiles the complete rules using a limited set of templates. For example, seed 11's Mist Current is an enchantment that draws and discards at upkeep. It gets its own script. A single unknown clause leaves a card unsupported. Any unsupported card in a selected main deck stops the export before Java runs.
+
+In `draft-coverage.json`, the `translation` section separates exact matches (`pinned`), new bindings (`recognized`) and rejections with reasons (`unsupported`) across the entire pool. The `variants` list flags changed definitions even when translation succeeds. In `manifest.json`, `translated` lists just the new bindings used by the exported decks.
+
+If all eight decks are covered, use a fresh directory to play them. Omit the options starting with `--games` for an export alone.
+
+```bash
+python scripts/run_forge.py cards11.json --profile profile11.json --out pod11 \
+  --suite draft --draft-seed 42 --translate --all-seats \
+  --games 2 --seed 42 --jar /path/to/forge.jar --jdk /path/to/jdk-21
+```
+
+With card seed 11, the adapter recognized 164 of 249 designs. The decks used 35 pinned and 68 translated designs. All 16 games finished. When the relevant cards are available, the probe also checks upkeep draw and discard, Goblin creation, Vehicle animation, play permission from exile, optional-cost effects, Aura removal and fight damage. These checks resolve selected effects directly and do not verify every interaction, payment or timing rule.
+
+For an independent coverage check, repeat the audit with card seed 73. Translation reduced the missing main-deck designs from 72 to 27 across the pod. The 51 remaining unsupported copies left every deck incomplete, so no games were scheduled.
+
 ## Play two drafted decks
 
 Use the reference `cards.json` and `profile.json` generated above. To inspect the decks without launching Java, run
@@ -72,11 +99,11 @@ python scripts/run_forge.py cards.json --profile profile.json --out drafted \
   --suite draft --draft-seed 42 --seats 6 8
 ```
 
-Use `--seats` to choose two distinct seats numbered 1 through 8. It runs the existing pick and deck-building heuristics on the whole input, then preserves every main-deck copy and the assigned basics. Sideboard picks stay in the trace. An unsupported or changed main-deck card stops the export before Java runs. The adapter never replaces a card or changes the mana base.
+Use `--seats` to choose two distinct seats numbered 1 through 8. It runs the existing pick and deck-building heuristics on the whole input, then preserves every main-deck copy and the assigned basics. Sideboard picks stay in the trace. An unsupported main-deck card stops the export before Java runs. The adapter never replaces a card or changes the mana base.
 
 The reference draft uses blue-black in seat 6 and white-blue-red in seat 8. Each deck has 23 spells. Seat 6 has ten Islands and seven Swamps. Seat 8 has five Plains, six Islands, three Mountains, two Screened Observatories and one Sifting Station. The two lists together use 29 distinct nonbasic designs.
 
-- `manifest.json` records both 45-pick traces under `draft.seats`, main-deck flags, basic lands and the exported lists. The `cards` and `excluded` fields describe what was written. The `supported` list includes every matching reviewed design in this pool, even if neither seat plays it.
+- `manifest.json` records both 45-pick traces under `draft.seats`, main-deck flags, basic lands and the exported lists. The `cards` and `excluded` fields describe what was written. The `supported` list includes every supported design in this pool, even if neither seat plays it.
 - `draft-coverage.json` audits all eight main decks against that wider list. All eight reference decks are covered, even when only two are exported.
 - [The translator](../generation/forge_draft.py) combines reviewed rules lines for 72 designs. Nineteen come from the faction and balance templates and 53 from [the reference export](../design/forge_draft.json). They are checked against a fingerprint before translation. Pilot and pair scripts supply the other bindings.
 
@@ -134,4 +161,4 @@ These checks directly resolve selected effects and inspect trigger conditions. T
 
 After the probe, Forge runs [command-line AI games](https://github.com/Card-Forge/forge/wiki/AI) in both seat orders. Keep `probe.log`, the log named for each first seat, the manifest and `matches.json` together. The runner rejects incomplete results, detected exceptions and clock expirations, including [timeouts Forge can report as draws](https://github.com/Card-Forge/forge/blob/forge-2.0.16/forge-gui-desktop/src/main/java/forge/view/SimulateMatch.java). The runner writes the match report only after every scheduled run completes. Changing seat order does not force a specific starting player. Supplying a seed does not guarantee repeatable AI decisions.
 
-Run `python -m pytest -q tests/test_forge_adapter.py tests/test_forge_draft.py` for the Python checks without Java. The optional command above is the integration test against the real engine.
+Run `python -m pytest -q tests/test_forge_adapter.py tests/test_forge_draft.py tests/test_forge_rules.py` for the Python checks without Java. The optional command above is the integration test against the real engine.

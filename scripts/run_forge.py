@@ -167,8 +167,15 @@ def execute(command, path, timeout):
 def run(home, manifest, jar, jdk, seed, games):
     verify(home, manifest)
     cmd = sandbox(home, jar, jdk)
+    # Only validated collector numbers reach the Java launcher. A translated
+    # variant must not run a probe intended for a pinned same-name design.
+    numbers = [
+        manifest["cards"][name]["number"] for name in manifest.get("translated", [])
+    ]
+    flags = ["-DtranslatedNumbers=" + ",".join(numbers)] if numbers else []
     log = execute(
         cmd
+        + flags
         + [
             "-cp",
             "forge.jar",
@@ -242,6 +249,11 @@ def main():
         type=int,
         help="Seed for one eight-seat pod. Required with --suite draft",
     )
+    p.add_argument(
+        "--translate",
+        action="store_true",
+        help="Allow complete rule-based translations in the draft suite",
+    )
     selection = p.add_mutually_exclusive_group()
     selection.add_argument(
         "--all-seats",
@@ -292,7 +304,9 @@ def main():
         )
     try:
         if args.audit_only:
-            audit = audit_draft(args.cards, args.profile, args.draft_seed)
+            audit = audit_draft(
+                args.cards, args.profile, args.draft_seed, translate=args.translate
+            )
             args.out.mkdir(parents=True, exist_ok=False)
             write_audit(args.out, audit)
             return
@@ -303,6 +317,7 @@ def main():
             suite=args.suite,
             draft_seed=args.draft_seed,
             seats=range(1, 9) if args.all_seats else args.seats,
+            translate=args.translate,
         )
         verify(args.out, manifest)
         print(
