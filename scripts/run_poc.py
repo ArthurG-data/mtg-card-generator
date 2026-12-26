@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 from data.data_loader import clean_creature_stats_df, load_offline_datasets
-from generation import arrakis, arrakis_balance
+from generation import arrakis, arrakis_balance, draft_feedback
 from generation.archetype_planner import (
     GUILD_PAIRS,
     SET_THEMES,
@@ -492,6 +492,10 @@ def main() -> int:
     )
     parser.add_argument("--three-color", nargs="+", metavar="WBG",
                         help="Limit three-color nonland draws to these combinations, e.g. WBG WUR")
+    parser.add_argument("--auto-balance", action="store_true", help="Test Arrakis support swaps in simulated drafts")
+    parser.add_argument("--balance-pods", type=int, help="Search pods per trial (default 1024, validation uses 4x)")
+    parser.add_argument("--balance-rounds", type=int, help="Maximum support swaps (default 5)")
+    parser.add_argument("--balance-target", type=float, help="Minimum desired independent plan rate (default 0.70)")
     parser.add_argument("--draft-plan", choices=["arrakis"], help="Use contemporary draft calibration and revise weak slots")
     parser.add_argument("--references", nargs="+", metavar="CODE",
                         help="Condition type and mana sampling on historical draft/play products")
@@ -516,6 +520,15 @@ def main() -> int:
     parser.add_argument("--run-report", action="store_true", help="Also run the full offline MTGCardAnalysisReport")
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
     args = parser.parse_args()
+
+    tuning = {k: v for k, v in (("pods", args.balance_pods), ("rounds", args.balance_rounds),
+                                ("target", args.balance_target)) if v is not None}
+    if tuning and not args.auto_balance:
+        parser.error("Balance settings require --auto-balance")
+    if args.auto_balance and (args.theme != "arrakis" or args.no_phase4):
+        parser.error("--auto-balance requires --theme arrakis with Phase 4 signposts")
+    if tuning.get("pods", 1) < 1 or tuning.get("rounds", 1) < 1 or not 0 < tuning.get("target", 1) <= 1:
+        parser.error("Choose positive pods and rounds and a target in (0, 1]")
 
     template = None
     theme = args.theme
@@ -607,6 +620,8 @@ def main() -> int:
             cards = refine(cards, plan, quality, report, args.seed, sampling)
             if template:
                 cards = arrakis_balance.balance(cards, template, profile["arrakis"], args.seed, report["review"])
+                if args.auto_balance:
+                    cards = draft_feedback.balance(cards, template, profile["arrakis"], args.seed, **tuning)
                 update_review(cards, plan, quality, report)
             return cards
         if args.no_phase4:
@@ -651,6 +666,22 @@ def main() -> int:
         final = summary["after"]
         print(f"Arrakis added {len(summary['changes'])} support designs. "
               f"Spice deviations {final['spice_deviation']}. Pair shortages {final['shortages']}.")
+    if args.auto_balance:
+        feedback = profile["arrakis"]["feedback"]
+        print(f"Draft search stopped at {feedback['stop']}. Applied {len(feedback['changes'])} swaps.")
+        if "validation" in feedback:
+            check = feedback["validation"]
+            if check["rejected"]:
+                print(f"Reverted proposed swaps due to {check['rejected']}.")
+            else:
+                for pair in sorted({c["pair"] for c in feedback["changes"]}):
+                    print(f"{pair} independent plans in {check['pods']} fresh pods "
+                          f"{check['before'][pair]['independent_plan']:.1%} → "
+                          f"{check['proposed'][pair]['independent_plan']:.1%}")
+            below = check["final_below_target"]
+            if below is not None:
+                print(f"Final pairs below {feedback['target']:.1%} in fresh drafts "
+                      f"({', '.join(below) or 'none'}).")
     if profile is not None and args.profile_out:
         profile["generated_synergy"] = generated_graph(generated_df, GUILD_PAIRS)
         profile["card_seed"] = args.seed

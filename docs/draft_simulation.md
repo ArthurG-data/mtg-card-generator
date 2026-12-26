@@ -36,3 +36,25 @@ Each policy contains a `summary` for all seats, primary pairs, mana configuratio
 Each mana estimate samples 48 spells per deck with replacement. Given that a spell is available by turn T on the play, the other T + 5 cards are drawn without replacement from the other 39. Each land can pay only one pip. The check considers all subsets of the spell's colors to avoid spending a dual land twice. It assumes lands are available immediately and ignores mulligans, sequencing, extra draws, ramp, land search and nonland mana. It measures source availability.
 
 Card ratings, role detectors and deck-building penalties are heuristics. The same role definitions guide picks and measure support, so that comparison measures how well a policy pursues its own goals. Games, opposing plays and match wins are outside this model. An apparent shortage can also come from a missing text pattern or how a bot values a card. Check the individual pools before adjusting the design.
+
+## Automatic draft balancing
+
+Generate an Arrakis set with the optional feedback pass and keep its decision record.
+
+```bash
+python scripts/run_poc.py --theme arrakis --seed 42 --profile-seed 17 \
+  --auto-balance --profile-out profile.json --export-json cards.json
+```
+
+The pass runs after [support selection](arrakis_factions.md#balance-and-draft-density) and uses the ten teaching cards from Phase 4. Generation without `--auto-balance` skips these simulations. The default search uses 1,024 eight-player tables per trial, up to five swaps and a 70% target for each pair's `independent_plan` rate. Set these with `--balance-pods`, `--balance-rounds` and `--balance-target` (a fraction). These thresholds are design choices for playtesting.
+
+1. Start with the lowest rate below the target. Frequent stranded payoffs favor adding an enabler. Frequent missing payoffs favor adding a payoff. Candidates come from unused [support designs](../design/arrakis_balance.json) and six [extra designs](../design/arrakis_feedback.json) reserved for this pass.
+2. Keep the core, earlier support choices, lands, legendaries, rares and mythics. Match color, rarity and primary type, stay within one mana value, preserve all audited roles and keep Spice counts unchanged. Prefer close curve matches and cards the bots seldom play. Each new card needs to add a role for the pair according to its rules text.
+3. Test up to four designs per pair on identical deals and pick noise. Take the swap that most reduces the sum of squared shortfalls across all ten pairs. If none qualify, try the next weak pair. Stop when all pairs reach the target, candidates run out or the round limit is reached.
+4. Compare the entire proposal with the original set once, using a separate seed and four times as many tables. If it fails, discard all swaps. The search never retries against those validation drafts.
+
+The search checks each step and the cumulative change. Validation checks the cumulative change. Every pair needs 100 seats and must retain at least 85% of its previous seat count. Targeted pairs must gain at least one percentage point each, no pair may lose more than four points and total squared shortfall must fall. Overall plan rate and mana readiness may each fall by at most half a point. The same limit applies to increases in stranded decks and short pools. These tolerances allow sampling noise and are heuristic.
+
+Read `arrakis.feedback` in the profile. The `rounds` list records trials and proposed changes. Only `changes` lists applied swaps. The `stop` field describes the search. An accepted improvement can still fall short in fresh drafts. When a proposal reaches validation, check `validation.final_below_target` for remaining gaps in the exported set. An empty list means every pair cleared the target there. A null value means too few seats. The final rules audit is in `arrakis.balance.after`.
+
+To reproduce the validation, run the simulator with the recorded `validation.pods` and `validation.seed`. Use the same generator command without `--auto-balance` for the baseline. For an independent check after changing settings, compare both exports using a new simulator seed. Bot synergy scores and role detection share assumptions, so use human drafts to assess play quality and power.
