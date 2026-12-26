@@ -5,7 +5,13 @@
 
 **Statistical Magic: The Gathering set and complete playable card generator trained on historical MTG set distributions.**
 
-Currently implemented through **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.
+The opt-in [Phase 5A historical model](docs/historical_profiles.md) uses one seeded draw from historical set profiles to shape card types and mana curves.
+
+Use [the Arrakis draft plan](docs/draft_quality.md) with `--draft-plan arrakis --profile-out profile.json` to inspect historical color and pair evidence, compare the set with recent expansions, and revise likely draft filler. The [synergy graph](docs/draft_quality.md#three-color-strategies) covers all ten pairs and ten three-color combinations. Add `--three-color WBG WUR` to guide three-color draws.
+
+Use [the Arrakis faction template](docs/arrakis_factions.md) with `--theme arrakis` to reserve ten two-color teaching cards, ten dual lands and five optional three-color faction rares. A seeded balance pass fills Spice and draft support needs, then reports remaining gaps for each pair.
+
+The base generator covers **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.
 
 ---
 
@@ -114,6 +120,16 @@ Generate a validated 249-card Phase 4 set completely offline with Limited format
 ```bash
 python scripts/run_poc.py --seed 42 --size 249 --theme classic_core --show-cards 6
 ```
+
+Generate a set with historical composition and save the sampled profile alongside it. Keep `--profile-seed` fixed and vary `--seed` to explore different cards with the same type and mana probabilities.
+
+```bash
+python scripts/run_poc.py --references MKM LTR HOU --reference-share 0.60 \
+  --profile-seed 17 --seed 42 --role-analogue MKM:Clues \
+  --profile-out out/profile.json --export-json out/cards.json
+```
+
+The optional Clue budget is a planning estimate. It does not add Clue rules to generated cards. See [historical profiles](docs/historical_profiles.md) for scope, data provenance and validation.
 
 Export printable card gallery PNG, Magic Set Editor 2 (`.mse-set`) archive, Scryfall-compatible JSON, and lossless CSV in one command:
 
@@ -334,6 +350,8 @@ pytest -v
 ---
 
 ## Roadmap
+
+- **Phase 5A (Implemented):** Optional historical priors for card types and mana curves, correlated set profiles, joint two-role budgets and leave-one-product-out evaluation.
 
 - **Phase 1 (Complete):** Data deduplication, fixed extractors, schema-validated models, Empirical Bayes stat smoothing, empirical CMC tail, end-to-end offline POC generator, validator, and test suite.
 - **Phase 2 (Complete):** Color-pie-aware evergreen keyword & ability sampling (`models/keywords_model.py`, `generation/keyword_sampler.py`), joint `RidgeCV` stat-cost modeling, mean-centered stat-budget tradeoffs, and color-pie validation.

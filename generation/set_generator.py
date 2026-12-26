@@ -1,4 +1,3 @@
-from typing import Optional
 import numpy as np
 import pandas as pd
 
@@ -58,7 +57,7 @@ def sample_set_with_cmc(
     primary_model: dict,
     combo_models: dict,
     cmc_model: dict,
-    mythic_ramp_weight: Optional[dict] = None,
+    mythic_ramp_weight: dict | None = None,
     set_name: str = "GENERATED_SET",
     rng=None,
     max_cmc: int = 10,
@@ -132,15 +131,18 @@ def sample_set_with_stats(
     combo_models: dict,
     cmc_model: dict,
     stats_model: dict,
-    power_share_config: Optional[dict] = None,
-    keyword_model: Optional[dict] = None,
-    cost_model: Optional[dict] = None,
-    color_model: Optional[dict] = None,
+    power_share_config: dict | None = None,
+    keyword_model: dict | None = None,
+    cost_model: dict | None = None,
+    color_model: dict | None = None,
     set_name: str = "GENERATED_SET",
     rng=None,
     max_cmc: int = 10,
-    mana_cost_model: Optional[dict] = None,
+    mana_cost_model: dict | None = None,
     synthesize_cards: bool = True,
+    fixed_slots: pd.DataFrame | None = None,
+    triple_weights: dict[str, float] | None = None,
+    color_caps: dict[str, int] | None = None,
 ) -> pd.DataFrame:
     """
     End-to-end Phase 1/2/2.5/3 generator: samples a full set skeleton plus
@@ -162,23 +164,33 @@ def sample_set_with_stats(
         sample_creature_keywords,
     )
     from generation.name_generator import synthesize_card_name
-    from generation.stats_sampler import sample_power_toughness_split, sample_stats_from_model
+    from generation.stats_sampler import (
+        sample_power_toughness_split,
+        sample_stats_from_model,
+    )
     from generation.text_synthesizer import synthesize_card_rules
     from models.color_model import parse_color_key, sample_card_colors
     from models.mana_cost_model import synthesize_mana_cost
-    from utils.constants import COMBAT_ABILITIES_REQUIRE_POWER, COMBAT_KEYWORDS_REQUIRE_POWER
+    from utils.constants import (
+        COMBAT_ABILITIES_REQUIRE_POWER,
+        COMBAT_KEYWORDS_REQUIRE_POWER,
+    )
 
     rng = rng or np.random.default_rng()
-    df = sample_set_with_cmc(
-        rarity_counts=rarity_counts,
-        primary_model=primary_model,
-        combo_models=combo_models,
-        cmc_model=cmc_model,
-        mythic_ramp_weight=None,
-        set_name=set_name,
-        rng=rng,
-        max_cmc=max_cmc,
-    )
+    if fixed_slots is not None:
+        # Redraw the creature kit or spell effect within an existing slot.
+        df = fixed_slots.reset_index(drop=True).copy()
+    else:
+        df = sample_set_with_cmc(
+            rarity_counts=rarity_counts,
+            primary_model=primary_model,
+            combo_models=combo_models,
+            cmc_model=cmc_model,
+            mythic_ramp_weight=None,
+            set_name=set_name,
+            rng=rng,
+            max_cmc=max_cmc,
+        )
 
     available_colors = (
         [c for c in ["W", "U", "B", "R", "G"] if c in power_share_config]
@@ -202,14 +214,17 @@ def sample_set_with_stats(
         is_creature = row["primary_type"] == "Creature" or "Creature" in row["type_tags"]
         cmc_val = int(row["cmc"])
 
-        if color_model is not None:
+        if fixed_slots is not None:
+            color, c_list = row["color"], list(row["colors"])
+        elif color_model is not None:
+            cap = (color_caps or {}).get(row["rarity_name"], cmc_val)
             color, c_list = sample_card_colors(
                 color_model=color_model,
                 primary_type=row["primary_type"],
                 type_tags=row["type_tags"],
                 rarity=row["rarity_name"],
                 rng=rng,
-                max_colors=None if is_land else cmc_val,
+                max_colors=None if is_land else min(cap, cmc_val),
                 cmc=None if is_land else cmc_val,
             )
         elif is_land or cmc_val == 0:
@@ -218,6 +233,11 @@ def sample_set_with_stats(
             color = str(rng.choice(available_colors))
             c_list = parse_color_key(color)
 
+        # Condition only the identity of an existing three-color nonland slot.
+        # Draw before the color pie, stat split, mana cost and rules are synthesized.
+        if triple_weights and fixed_slots is None and not is_land and len(c_list) == 3:
+            color = str(rng.choice(list(triple_weights), p=list(triple_weights.values())))
+            c_list = parse_color_key(color)
         color_strs.append(color)
         colors_lists.append(c_list)
 

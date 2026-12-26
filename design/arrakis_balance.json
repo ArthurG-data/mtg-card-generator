@@ -1,0 +1,1027 @@
+{
+  "spice": {
+    "common": {
+      "source": 14,
+      "use": 4,
+      "both": 1
+    },
+    "uncommon": {
+      "source": 10,
+      "use": 7,
+      "both": 2
+    },
+    "rare": {
+      "source": 7,
+      "use": 4,
+      "both": 1
+    },
+    "mythic": {
+      "source": 1,
+      "use": 1,
+      "both": 0
+    }
+  },
+  "minimum": {
+    "enabler": 4,
+    "common_enabler": 2,
+    "payoff": 2,
+    "common_payoff": 1,
+    "source": 6,
+    "early_creature": 5,
+    "interaction": 4,
+    "cheap_interaction": 2,
+    "fixing": 1
+  },
+  "mono_targets": {
+    "common": 16,
+    "uncommon": 12
+  },
+  "rarities": {
+    "common": 101,
+    "uncommon": 80,
+    "rare": 53,
+    "mythic": 15
+  },
+  "minimum_payoffs_per_color": 1,
+  "cards": [
+    {
+      "name": "Cartridge Hauler",
+      "rarity": "common",
+      "mana_cost": "{3}",
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "When this creature enters, create a Spice token.\nAs long as you control a permanent named Spice, this creature gets +1/+0.",
+      "pairs": [
+        "UB",
+        "BR"
+      ],
+      "art_prompt": "A brass courier balances a sealed vial in its open chest.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Cache Custodian",
+      "rarity": "common",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, create a Spice token.\nAs long as you control a permanent named Spice, this creature has vigilance.",
+      "pairs": [
+        "UB",
+        "WU"
+      ],
+      "art_prompt": "A sentry studies the reflection of a sealed cache in a steel wall.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Wind Trap Tender",
+      "rarity": "common",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Citizen",
+      "oracle_text": "When this creature enters, create a Spice token.",
+      "pairs": [
+        "WU",
+        "GW"
+      ],
+      "art_prompt": "A glass cup fills with orange grains under a wind trap.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Outpost Quartermaster",
+      "rarity": "common",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "When this creature dies, create a Spice token.",
+      "pairs": [
+        "WU",
+        "WB"
+      ],
+      "art_prompt": "A small packet passes from a fallen guard to a waiting hand.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Ledger Diver",
+      "rarity": "common",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, create a Spice token.",
+      "pairs": [
+        "UB",
+        "WU",
+        "UR"
+      ],
+      "art_prompt": "A diver fishes an account tablet from a flooded chamber.",
+      "power": "1",
+      "toughness": "3"
+    },
+    {
+      "name": "Trench Scavenger",
+      "rarity": "common",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature dies, create a Spice token.",
+      "pairs": [
+        "WB",
+        "BR",
+        "BG"
+      ],
+      "art_prompt": "A salvage worker marks the site of a buried drum.",
+      "power": "3",
+      "toughness": "1"
+    },
+    {
+      "name": "Claim Jumper",
+      "rarity": "common",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Rogue",
+      "oracle_text": "When this creature enters, if you attacked this turn, create a Spice token.",
+      "pairs": [
+        "RW",
+        "BR"
+      ],
+      "art_prompt": "A runner slips under the fence of an empty refinery.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Dustback Grazer",
+      "rarity": "common",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Beast",
+      "oracle_text": "When this creature enters, create a Spice token.",
+      "pairs": [
+        "RG",
+        "GU"
+      ],
+      "art_prompt": "A grazing beast shakes ochre grit from its plated hide.",
+      "power": "4",
+      "toughness": "3"
+    },
+    {
+      "name": "Scoop Drone",
+      "rarity": "common",
+      "mana_cost": "{2}",
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "When this creature dies, create a Spice token.",
+      "pairs": [
+        "UB",
+        "BR"
+      ],
+      "art_prompt": "A cracked drone drips grains into a waiting pan.",
+      "power": "1",
+      "toughness": "2"
+    },
+    {
+      "name": "Sift the Tailings",
+      "rarity": "common",
+      "mana_cost": "{1}{B}",
+      "type_line": "Sorcery",
+      "oracle_text": "Mill three cards. Return up to one target creature card from your graveyard to your hand. Create a Spice token.",
+      "pairs": [
+        "BG",
+        "UB"
+      ],
+      "art_prompt": "A salvager sifts fragments of a broken identity tag from the dust."
+    },
+    {
+      "name": "Plot a Safe Crossing",
+      "rarity": "common",
+      "mana_cost": "{2}{U}",
+      "type_line": "Sorcery",
+      "oracle_text": "Draw two cards, then discard a card. Create a Spice token.",
+      "pairs": [
+        "WU",
+        "UB",
+        "UR"
+      ],
+      "art_prompt": "A survey team scratches a new route into a wax tablet."
+    },
+    {
+      "name": "Disperse the Patrol",
+      "rarity": "common",
+      "mana_cost": "{2}{W}",
+      "type_line": "Sorcery",
+      "oracle_text": "Exile target tapped creature. Create a Spice token.",
+      "pairs": [
+        "WB",
+        "WU"
+      ],
+      "art_prompt": "Soldiers disappear in a burst of powdered ore."
+    },
+    {
+      "name": "Cut the Fuel Line",
+      "rarity": "common",
+      "mana_cost": "{2}{R}",
+      "type_line": "Sorcery",
+      "oracle_text": "This spell deals 3 damage to target creature. Create a Spice token.",
+      "pairs": [
+        "BR",
+        "RG",
+        "UR"
+      ],
+      "art_prompt": "A cut hose sends an arc of copper dust through the air."
+    },
+    {
+      "name": "Buried Water",
+      "rarity": "common",
+      "mana_cost": "{1}{G}",
+      "type_line": "Sorcery",
+      "oracle_text": "You may put a land card from your hand onto the battlefield tapped. Create a Spice token. Draw a card.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A green shoot breaks through the floor of an empty well."
+    },
+    {
+      "name": "Glare Spotter",
+      "rarity": "common",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever you scry for the first time each turn, this creature gets +1/+0 until end of turn.",
+      "pairs": [
+        "WU"
+      ],
+      "art_prompt": "A scout reads the sun flashing from a distant ridge.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Suspensor Cadet",
+      "rarity": "common",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever you scry for the first time each turn, this creature gains flying until end of turn.",
+      "pairs": [
+        "WU"
+      ],
+      "art_prompt": "A cadet lifts above the practice field on a thin belt of blue light.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Dune Shadow",
+      "rarity": "common",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "As long as you control a creature with power 4 or greater, this creature has menace.",
+      "pairs": [
+        "RG",
+        "RW"
+      ],
+      "art_prompt": "A runner follows the shadow of a huge shape under the dunes.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Basin Grazer",
+      "rarity": "common",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Beast",
+      "oracle_text": "Whenever another creature you control enters, this creature gets +0/+2 until end of turn. This ability triggers only once each turn.",
+      "pairs": [
+        "GW"
+      ],
+      "art_prompt": "A small herd closes ranks across a sheltered pool.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Barracks Cook",
+      "rarity": "common",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Citizen",
+      "oracle_text": "Whenever another creature you control enters, you gain 1 life. This ability triggers only once each turn.",
+      "pairs": [
+        "GW",
+        "WB"
+      ],
+      "art_prompt": "A cook ladles broth for a line of exhausted travelers.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Keeper of Names",
+      "rarity": "common",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "Whenever another creature you control dies, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+      "pairs": [
+        "WB",
+        "BG"
+      ],
+      "art_prompt": "A keeper cuts another line into a dark metal plate.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Last Rites Attendant",
+      "rarity": "common",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Cleric",
+      "oracle_text": "Whenever another creature you control dies, you gain 1 life. This ability triggers only once each turn.",
+      "pairs": [
+        "WB",
+        "GW"
+      ],
+      "art_prompt": "An attendant catches moisture in a white cloth.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Second Shift Pilot",
+      "rarity": "common",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Pilot",
+      "oracle_text": "Whenever you cast your second spell each turn, this creature gains flying until end of turn.",
+      "pairs": [
+        "UR"
+      ],
+      "art_prompt": "A pilot starts the second engine just above the sand.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Relay Sprinter",
+      "rarity": "common",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever you cast your second spell each turn, this creature gets +1/+0 until end of turn.",
+      "pairs": [
+        "UR",
+        "RW"
+      ],
+      "art_prompt": "A runner grabs a charged relay from a speeding vehicle.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Salt Bed Forager",
+      "rarity": "common",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Human Druid",
+      "oracle_text": "When this creature enters, mill two cards.",
+      "pairs": [
+        "BG",
+        "GW"
+      ],
+      "art_prompt": "A tracker turns over white slabs of salt.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Grave Sifter",
+      "rarity": "common",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, return up to one target creature card from your graveyard to your hand.",
+      "pairs": [
+        "BG",
+        "WB"
+      ],
+      "art_prompt": "A worker uncovers a still pulsing rescue beacon.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Rockface Guide",
+      "rarity": "common",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever you attack with two or more creatures, this creature gets +1/+0 until end of turn.",
+      "pairs": [
+        "RW"
+      ],
+      "art_prompt": "A climber signals an advance from the lip of a gorge.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Ridge Standard",
+      "rarity": "common",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "Whenever you attack with two or more creatures, target attacking creature gets +1/+0 until end of turn.",
+      "pairs": [
+        "RW",
+        "GW"
+      ],
+      "art_prompt": "Two patrols converge beneath a strip of white canvas.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Sand Plume Skater",
+      "rarity": "common",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever a land you control enters, this creature gains flying until end of turn.",
+      "pairs": [
+        "GU",
+        "WU"
+      ],
+      "art_prompt": "A scout rides the wind above a new dune.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Basin Prowler",
+      "rarity": "common",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Cat",
+      "oracle_text": "Whenever a land you control enters, this creature gets +1/+0 until end of turn.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A sand cat follows the moving edge of a shadow.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Reservoir Cartographer",
+      "rarity": "common",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, you may put a land card from your hand onto the battlefield tapped.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A scout plots reservoir sites in wet sand.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Return to Camp",
+      "rarity": "common",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant",
+      "oracle_text": "Return target nonland permanent to its owner’s hand.",
+      "pairs": [
+        "WU",
+        "GU",
+        "UR"
+      ],
+      "art_prompt": "A flare calls a scout back to the landing field."
+    },
+    {
+      "name": "Ground the Convoy",
+      "rarity": "common",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "oracle_text": "Exile target attacking creature.",
+      "pairs": [
+        "GW",
+        "WU",
+        "WB"
+      ],
+      "art_prompt": "A road collapses in front of the convoy."
+    },
+    {
+      "name": "Fight for Shade",
+      "rarity": "common",
+      "mana_cost": "{1}{G}",
+      "type_line": "Instant",
+      "oracle_text": "Target creature you control fights target creature you don’t control.",
+      "pairs": [
+        "GU",
+        "RG",
+        "BG"
+      ],
+      "art_prompt": "Two beasts circle the last shadow."
+    },
+    {
+      "name": "Recover the Fallen",
+      "rarity": "common",
+      "mana_cost": "{2}{G}",
+      "type_line": "Sorcery",
+      "oracle_text": "Mill three cards. Return up to one target permanent card from your graveyard to your hand.",
+      "pairs": [
+        "BG"
+      ],
+      "art_prompt": "A worker pulls a lost instrument out of the drift."
+    },
+    {
+      "name": "Forecast Broker",
+      "rarity": "uncommon",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "When this creature enters, create a Spice token.\nWhenever you scry for the first time each turn, this creature gets +1/+0 and can’t be blocked this turn.",
+      "pairs": [
+        "WU",
+        "UB"
+      ],
+      "art_prompt": "A broker maps faint tracks on a lens.",
+      "power": "2",
+      "toughness": "4"
+    },
+    {
+      "name": "Spice Taster",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "When this creature enters, create a Spice token.\nAs long as you control a permanent named Spice, this creature has ward {2}.",
+      "pairs": [
+        "UB",
+        "WU"
+      ],
+      "art_prompt": "A blue-gloved taster tips a sample into a glass tray.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Furnace Minder",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Human Artificer",
+      "oracle_text": "When this creature enters, create a Spice token.\nWhenever you sacrifice an artifact, this creature deals 1 damage to each opponent. This ability triggers only once each turn.",
+      "pairs": [
+        "BR",
+        "UR"
+      ],
+      "art_prompt": "A furnace crew feeds a crushed drum into white fire.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Gate Appraiser",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "When this creature enters, create a Spice token.\nAs long as you control a permanent named Spice, this creature has lifelink.",
+      "pairs": [
+        "UB",
+        "WB"
+      ],
+      "art_prompt": "An appraiser studies a packet against a black curtain.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Glassworks Artisan",
+      "rarity": "uncommon",
+      "mana_cost": "{3}",
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "{1}, Sacrifice an artifact: Put a +1/+1 counter on this creature. Activate only as a sorcery and only once each turn.",
+      "pairs": [
+        "BR",
+        "UB"
+      ],
+      "art_prompt": "An articulated kiln melts scrap into glass armor.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Cache Informant",
+      "rarity": "uncommon",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Rogue",
+      "oracle_text": "At the beginning of your end step, if you control a permanent named Spice, each opponent loses 1 life.",
+      "pairs": [
+        "UB",
+        "WB"
+      ],
+      "art_prompt": "An informant holds up a sealed bag before a locked window.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Survey Overseer",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "Whenever another creature you control enters, create a Spice token. This ability triggers only once each turn.",
+      "pairs": [
+        "GW",
+        "WU"
+      ],
+      "art_prompt": "A quartermaster records each new scout at the camp gate.",
+      "power": "3",
+      "toughness": "2"
+    },
+    {
+      "name": "Reclamation Clerk",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "Whenever another creature you control dies, create a Spice token. This ability triggers only once each turn.",
+      "pairs": [
+        "WB",
+        "BG"
+      ],
+      "art_prompt": "A clerk unseals the ration chest of a fallen soldier.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Salvage Skipper",
+      "rarity": "uncommon",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Pilot",
+      "oracle_text": "Whenever you attack with two or more creatures, create a Spice token. This ability triggers only once each turn.",
+      "pairs": [
+        "RW",
+        "BR"
+      ],
+      "art_prompt": "Two scavengers swing onto a passing truck.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Deep Core Driller",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Artificer",
+      "oracle_text": "Whenever a creature you control with power 4 or greater enters, create a Spice token. This ability triggers only once each turn.",
+      "pairs": [
+        "RG"
+      ],
+      "art_prompt": "A drill draws a wave of disturbed sand.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Seam Finder",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Druid",
+      "oracle_text": "Whenever a land you control enters, if it’s the second land you’ve had enter this turn, create a Spice token.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A prospector uncovers an orange seam along a dry river.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Manifest Clerk",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "Whenever you cast your second spell each turn, create a Spice token. Scry 1.",
+      "pairs": [
+        "UR",
+        "WU"
+      ],
+      "art_prompt": "A clerk matches two sets of shipping seals.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Drift Retriever",
+      "rarity": "uncommon",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, mill three cards. You may return a land card from your graveyard to your hand. Create a Spice token.",
+      "pairs": [
+        "BG",
+        "GU"
+      ],
+      "art_prompt": "A team hauls a surveying mast out of a sinkhole.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Ridge Prospector",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature enters, you may put a land card from your hand onto the battlefield tapped. Create a Spice token.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A surveyor follows a new seam into a rocky basin.",
+      "power": "2",
+      "toughness": "2"
+    },
+    {
+      "name": "Seize the Stockpile",
+      "rarity": "uncommon",
+      "mana_cost": "{3}{B}",
+      "type_line": "Sorcery",
+      "oracle_text": "Destroy target creature. Create a Spice token.",
+      "pairs": [
+        "BR",
+        "WB"
+      ],
+      "art_prompt": "A silhouette falls away from the lid of a sealed vault."
+    },
+    {
+      "name": "Open the Floodgates",
+      "rarity": "uncommon",
+      "mana_cost": "{3}{U}",
+      "type_line": "Sorcery",
+      "oracle_text": "Return up to two target creatures to their owners’ hands. Create a Spice token.",
+      "pairs": [
+        "WU",
+        "GU"
+      ],
+      "art_prompt": "A rush of water sweeps two soldiers from a channel."
+    },
+    {
+      "name": "Weigh the Offering",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{W}",
+      "type_line": "Sorcery",
+      "oracle_text": "Create two 1/1 white Soldier creature tokens. Create a Spice token.",
+      "pairs": [
+        "GW",
+        "RW"
+      ],
+      "art_prompt": "A pair of soldiers guards a single glittering measure."
+    },
+    {
+      "name": "Storm Skipper",
+      "rarity": "uncommon",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Human Pilot",
+      "oracle_text": "When this creature enters, create a Spice token. This creature gains haste until end of turn.",
+      "pairs": [
+        "RG",
+        "RW"
+      ],
+      "art_prompt": "A red scout skiff emerges from a dust wall.",
+      "power": "4",
+      "toughness": "2"
+    },
+    {
+      "name": "Farsight Adept",
+      "rarity": "uncommon",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "Whenever you scry for the first time each turn, draw a card, then discard a card.",
+      "pairs": [
+        "WU"
+      ],
+      "art_prompt": "A reader moves two glass beads around a model of the basin.",
+      "power": "1",
+      "toughness": "3"
+    },
+    {
+      "name": "Caravan Escort",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "Whenever a creature you control with power 4 or greater enters, put a +1/+1 counter on this creature.",
+      "pairs": [
+        "RG"
+      ],
+      "art_prompt": "An escort walks beside a giant carrier.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Salt Archivist",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "When this creature enters, mill two cards. You may return an artifact card from your graveyard to your hand.",
+      "pairs": [
+        "BG",
+        "BR"
+      ],
+      "art_prompt": "An archivist cleans the contacts of a broken relay.",
+      "power": "3",
+      "toughness": "2"
+    },
+    {
+      "name": "Turncoat Courier",
+      "rarity": "uncommon",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "When this creature dies, mill two cards. Draw a card.",
+      "pairs": [
+        "BG",
+        "WB"
+      ],
+      "art_prompt": "An abandoned satchel spills sealed letters.",
+      "power": "2",
+      "toughness": "1"
+    },
+    {
+      "name": "Daybreak Captain",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "Whenever you attack with two or more creatures, up to two target attacking creatures each get +1/+0 until end of turn.",
+      "pairs": [
+        "RW"
+      ],
+      "art_prompt": "The first light illuminates a pair of advancing fighters.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Generous Host",
+      "rarity": "uncommon",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Human Druid",
+      "oracle_text": "Whenever another creature you control enters, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+      "pairs": [
+        "GW"
+      ],
+      "art_prompt": "A host plants a seed for each new arrival.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Night Watch Commander",
+      "rarity": "rare",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "At the beginning of your end step, if you attacked with two or more creatures this turn, create a Spice token.",
+      "pairs": [
+        "RW",
+        "GW"
+      ],
+      "art_prompt": "A lantern illuminates a single ration at the return of a patrol.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Custodian of the Ledger",
+      "rarity": "rare",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "Whenever you draw your second card each turn, create a Spice token.",
+      "pairs": [
+        "WU",
+        "UB"
+      ],
+      "art_prompt": "A hidden compartment opens beneath a ledger.",
+      "power": "3",
+      "toughness": "4"
+    },
+    {
+      "name": "Deep Vein Tracker",
+      "rarity": "rare",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Human Scout",
+      "oracle_text": "Whenever a land you control enters, create a Spice token.",
+      "pairs": [
+        "GU",
+        "RG"
+      ],
+      "art_prompt": "A caravan follows a new road along a glittering seam.",
+      "power": "4",
+      "toughness": "4"
+    },
+    {
+      "name": "Silo Broker",
+      "rarity": "rare",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Rogue",
+      "oracle_text": "Whenever another nontoken creature you control dies, create a Spice token. This ability triggers only once each turn.",
+      "pairs": [
+        "WB",
+        "BR"
+      ],
+      "art_prompt": "A broker locks a salvaged canister in a vertical vault.",
+      "power": "3",
+      "toughness": "2"
+    },
+    {
+      "name": "Harvest Captain",
+      "rarity": "rare",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "When this creature enters, create a Spice token.\nWhenever you sacrifice an artifact, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+      "pairs": [
+        "BR",
+        "UR"
+      ],
+      "art_prompt": "A captain counts cracked vials beneath a bright red awning.",
+      "power": "4",
+      "toughness": "3"
+    },
+    {
+      "name": "Split the Spoils",
+      "rarity": "rare",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "oracle_text": "This spell deals 4 damage to target creature. Create a Spice token. Draw a card.",
+      "pairs": [
+        "BR",
+        "UR"
+      ],
+      "art_prompt": "A sabotaged refinery bursts above a crowd of scavengers."
+    },
+    {
+      "name": "Quiet Intermediary",
+      "rarity": "rare",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Advisor",
+      "oracle_text": "At the beginning of your upkeep, if you control a permanent named Spice, draw a card, then discard a card.",
+      "pairs": [
+        "UB",
+        "WU"
+      ],
+      "art_prompt": "An intermediary watches the stockpile through a sliver of blue glass.",
+      "power": "2",
+      "toughness": "3"
+    },
+    {
+      "name": "Toll Enforcer",
+      "rarity": "rare",
+      "mana_cost": "{3}{B}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "Whenever you sacrifice an artifact, each opponent loses 2 life and you gain 2 life. This ability triggers only once each turn.",
+      "pairs": [
+        "BR",
+        "WB"
+      ],
+      "art_prompt": "A gloved hand presses a brass counter into a ledger.",
+      "power": "3",
+      "toughness": "4"
+    },
+    {
+      "name": "Convoy Mechanic",
+      "rarity": "rare",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Human Artificer",
+      "oracle_text": "{1}, Sacrifice an artifact: Target creature gets +2/+0 and gains trample until end of turn. Activate only once each turn.",
+      "pairs": [
+        "BR",
+        "RG"
+      ],
+      "art_prompt": "A mechanic strips a panel for a running repair.",
+      "power": "3",
+      "toughness": "3"
+    },
+    {
+      "name": "Keeper of the Rations",
+      "rarity": "rare",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Human Soldier",
+      "oracle_text": "At the beginning of your end step, if you control a permanent named Spice, create a 1/1 white Soldier creature token.",
+      "pairs": [
+        "WU",
+        "WB",
+        "GW"
+      ],
+      "art_prompt": "A guard hands out rations at a long marble table.",
+      "power": "3",
+      "toughness": "4"
+    },
+    {
+      "name": "The Unbroken Caravan",
+      "rarity": "mythic",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Beast",
+      "oracle_text": "Whenever one or more creatures you control deal combat damage to a player, create a Spice token and draw a card.",
+      "pairs": [
+        "RG",
+        "GW"
+      ],
+      "art_prompt": "An immense caravan disappears over a ridge of moving sand.",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Master of the Sifting Hall",
+      "rarity": "mythic",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Human Artificer",
+      "oracle_text": "Whenever you cast your second spell each turn, create a Spice token and draw a card.",
+      "pairs": [
+        "UR",
+        "WU"
+      ],
+      "art_prompt": "The second sieve reveals a hidden layer of bright dust.",
+      "power": "3",
+      "toughness": "4"
+    },
+    {
+      "name": "The Hollow Engine",
+      "rarity": "mythic",
+      "mana_cost": "{5}",
+      "type_line": "Artifact Creature — Construct",
+      "oracle_text": "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and draw a card. This ability triggers only once each turn.",
+      "pairs": [
+        "BR",
+        "UB"
+      ],
+      "art_prompt": "Twin brass jaws close around a broken axle.",
+      "power": "4",
+      "toughness": "5"
+    },
+    {
+      "name": "Regent of the Wells",
+      "rarity": "mythic",
+      "mana_cost": "{3}{B}",
+      "type_line": "Creature — Human Noble",
+      "oracle_text": "At the beginning of your end step, if you control a permanent named Spice, return up to one target creature card with mana value 2 or less from your graveyard to the battlefield.",
+      "pairs": [
+        "UB",
+        "WB"
+      ],
+      "art_prompt": "A line of figures rises from a deep cistern into the gold light.",
+      "power": "3",
+      "toughness": "4"
+    }
+  ]
+}

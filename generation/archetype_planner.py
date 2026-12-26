@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
-from generation.art_prompt_synthesizer import synthesize_art_prompt, synthesize_flavor_text
+from generation.art_prompt_synthesizer import (
+    synthesize_art_prompt,
+    synthesize_flavor_text,
+)
 from generation.text_synthesizer import synthesize_card_rules, synthesize_type_line
-from models.color_model import parse_color_key
+from models.color_model import format_color_key, parse_color_key
 from models.subtype_model import sample_structural_subtype, sample_vehicle_stats
+from models.synergy import TRIPLES
 from utils.constants import MAX_TAGS_BY_RARITY
 from utils.feature_extraction_utils import parse_list_field
 
@@ -140,6 +145,10 @@ def _assign_archetype_tag(row: pd.Series, cfg: SetThemeConfig) -> str:
             return f"RW: {rw.name}"
         return "Colorless Utility"
 
+    if len(colors) == 3:
+        triple = format_color_key(colors)
+        return f"{triple}: {TRIPLES[triple]}"
+
     guild = _canonical_guild_key(colors)
     if guild is not None and guild in cfg.archetypes:
         arch = cfg.archetypes[guild]
@@ -193,6 +202,7 @@ def apply_phase4_enrichment(
     include_subtypes: bool = True,
     enforce_signposts: bool = True,
     max_tags_by_rarity: dict[str, int] | None = None,
+    refine_cards: Callable[[pd.DataFrame], pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
     """
     Enrich a Phase 3 synthesized set DataFrame with Phase 4 Limited set design metadata:
@@ -292,6 +302,9 @@ def apply_phase4_enrichment(
             df.at[idx, "type_line"] = new_tl
             df.at[idx, "oracle_text"] = oracle_text
 
+    if refine_cards is not None:
+        df = refine_cards(df)
+
     # 2. Assign archetype tags and mark 10-guild signpost uncommons
     archetype_tags: list[str] = []
     is_signpost: list[bool] = [False] * len(df)
@@ -380,7 +393,7 @@ def compute_limited_set_report(
     )
 
     signposts = (
-        enriched_df[enriched_df["is_signpost"] == True]  # noqa: E712
+        enriched_df[enriched_df["is_signpost"] == True]
         if "is_signpost" in enriched_df.columns
         else enriched_df.iloc[0:0]
     )
@@ -406,9 +419,9 @@ def compute_limited_set_report(
     return {
         "theme": cfg.key,
         "plane_name": cfg.plane_name,
-        "total_cards": int(len(enriched_df)),
+        "total_cards": len(enriched_df),
         "subtype_counts": subtype_counts,
-        "signpost_count": int(len(signposts)),
+        "signpost_count": len(signposts),
         "signpost_guilds_covered": signpost_guilds,
         "signpost_cards": [
             {
