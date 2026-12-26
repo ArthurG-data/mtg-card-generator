@@ -8,6 +8,7 @@ import forge.game.ability.AbilityKey;
 import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.card.CounterEnumType;
 import forge.game.combat.CombatUtil;
 import forge.game.player.*;
 import forge.game.trigger.Trigger;
@@ -97,7 +98,8 @@ class ForgeProbe {
                 if (!List.of("Plains","Island","Swamp","Mountain","Forest").contains(name)) {
                     require(pc.getRules().isCustom() && pc.getEdition().equals(edition), "Unexpected edition " + name);
                     number = pc.getCollectorNumber();
-                    if (pc.getRules().getType().isLand()) {
+                    if (args[2].equals("draft")) drafted.add(name.substring(0, name.length() - edition.length() - 1));
+                    if (args[2].equals("pairs") && pc.getRules().getType().isLand()) {
                         require(duals.put(deckName, name.substring(0, name.length() - edition.length() - 1)) == null,
                                 "More than one dual in " + deckName);
                     }
@@ -303,22 +305,114 @@ class ForgeProbe {
         require(player.getCardsIn(ZoneType.Hand).contains(cheap), "Reclaimer missed newly milled card");
     }
 
+    // A different pair of seats may omit any of these designs.
+    static final Set<String> drafted = new HashSet<>();
+
+    static Card opposingCreature(String name) {
+        Player opponent = game.getPlayers().get(1);
+        Card other = Card.fromPaperCard(FModel.getMagicDb().getCommonCards()
+            .getCard(name + " " + edition, edition), opponent);
+        opponent.getZone(ZoneType.Hand).add(other);
+        return game.getAction().moveToPlay(other, opponent, null, AbilityKey.newMap());
+    }
+
+    static void checkDraftStun() {
+        Card other = opposingCreature("Frost Weaver");
+        Card weaver = enter(card("Frost Weaver"));
+        var tap = watched(weaver, "Trigger0").ensureAbility();
+        tap.setActivatingPlayer(player);
+        require(tap.canTarget(other) && !tap.canTarget(weaver), "Weaver needs an opposing creature");
+        tap.getTargets().add(other);
+        AbilityUtils.resolve(tap);
+        require(other.isTapped() && other.getCounters(CounterEnumType.STUN) == 1, "Weaver tap and stun");
+        var vortex = card("Tideborn Vortex").getFirstSpellAbility();
+        vortex.setActivatingPlayer(player);
+        require(vortex.getMinTargets() == 0 && vortex.getMaxTargets() == 2, "Vortex target count");
+        require(vortex.canTarget(other) && vortex.canTarget(weaver), "Vortex creature targets");
+        vortex.getTargets().add(other);
+        vortex.getTargets().add(weaver);
+        AbilityUtils.resolve(vortex);
+        require(weaver.isTapped() && weaver.getCounters(CounterEnumType.STUN) == 1 &&
+                other.getCounters(CounterEnumType.STUN) == 2, "Vortex must stun both, including tapped creatures");
+        System.out.println("CHECK tap and stun");
+    }
+
+    static void checkDraftTokens() {
+        Card angel = enter(card("Ivory Angel"));
+        int hand = player.getCardsIn(ZoneType.Hand).size();
+        for (String action : List.of("Trigger0", "Trigger1")) {
+            var ability = watched(angel, action).ensureAbility();
+            ability.setActivatingPlayer(player);
+            AbilityUtils.resolve(ability);
+        }
+        require(player.getCardsIn(ZoneType.Hand).size() == hand + 1, "Angel draw");
+        Card token = player.getCardsIn(ZoneType.Battlefield).stream()
+            .filter(c -> c.isToken() && c.getName().equals("Soldier")).findFirst().orElseThrow();
+        require(token.isCreature() && token.getType().hasSubtype("Soldier") && token.getColor().hasWhite()
+                && token.getNetPower() == 1 && token.getNetToughness() == 1, "Angel Soldier");
+        System.out.println("CHECK separate draw and Soldier triggers");
+    }
+
+    static void checkDraftScry() {
+        Card broker = enter(card("Forecast Broker"));
+        Card blocker = opposingCreature("Manifest Clerk");
+        Trigger first = watched(broker, "Trigger1");
+        require(!first.requirementsCheck(game) && CombatUtil.canBlock(broker, blocker),
+                "Unexpected Broker bonus before scry");
+        var create = watched(enter(card("Manifest Clerk")), "Trigger0").ensureAbility();
+        create.setActivatingPlayer(player);
+        AbilityUtils.resolve(create);
+        require(player.getCardsIn(ZoneType.Battlefield).stream()
+                .anyMatch(c -> c.isToken() && c.getName().equals("Spice")), "Clerk Spice");
+        require(first.requirementsCheck(game), "Clerk scry did not enable Broker");
+        var reward = first.ensureAbility();
+        reward.setActivatingPlayer(player);
+        AbilityUtils.resolve(reward);
+        require(broker.getNetPower() == 3 && !CombatUtil.canBlock(broker, blocker),
+                "Broker power and evasion");
+        AbilityUtils.resolve(create);
+        require(!first.requirementsCheck(game), "Broker enabled twice");
+        System.out.println("CHECK Spice, scry and evasion");
+    }
+
+    static void checkDraft() {
+        for (int i = 0; i < 6; i++) player.getZone(ZoneType.Library).add(
+            Card.fromPaperCard(FModel.getMagicDb().getCommonCards().getCard("Island"), player));
+        if (drafted.contains("Arcane Invoker")) {
+            Card invoker = card("Arcane Invoker");
+            require(invoker.hasKeyword("Ward:1"), "Invoker ward cost");
+            watched(invoker, "Trigger1");
+        }
+        if (drafted.contains("Reclamation Clerk")) {
+            require(watched(card("Reclamation Clerk"), "Trigger0").limitByActivations(2) == 1,
+                    "Reclamation Clerk activation limit");
+        }
+        if (drafted.containsAll(List.of("Frost Weaver", "Tideborn Vortex"))) checkDraftStun();
+        if (drafted.contains("Ivory Angel")) checkDraftTokens();
+        if (drafted.containsAll(List.of("Forecast Broker", "Manifest Clerk"))) checkDraftScry();
+    }
+
+
     public static void main(String[] args) {
         try {
             checkDecks(args);
-            boolean pilot = args[2].equals("pilot");
-            checkLands(pilot);
-            checkScry();
-            checkSpice(args[1], pilot);
-            if (pilot) {
-                checkCounter(false);
-                checkCounter(true);
+            if (args[2].equals("draft")) {
+                checkDraft();
             } else {
-                checkDuals();
-                checkCombat();
-                checkSacrificeAndDeath();
-                checkRecovery();
-                checkSecondSpell();
+                boolean pilot = args[2].equals("pilot");
+                checkLands(pilot);
+                checkScry();
+                checkSpice(args[1], pilot);
+                if (pilot) {
+                    checkCounter(false);
+                    checkCounter(true);
+                } else {
+                    checkDuals();
+                    checkCombat();
+                    checkSacrificeAndDeath();
+                    checkRecovery();
+                    checkSecondSpell();
+                }
             }
             System.out.println("PROBE OK");
             System.exit(0);
