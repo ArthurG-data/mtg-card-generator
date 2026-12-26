@@ -28,7 +28,15 @@ python scripts/run_forge.py cards.json --profile profile.json --out checked-pilo
 
 The runner pins the desktop JAR SHA-256 to `16b954c64eeb8444e99b109d91ec9c57ca394a0a07041b01b83b268e92d81a75`. This is the inner executable observed in both release packages. GitHub publishes different digests for the outer installers. A match detects version changes. It cannot establish publisher identity or guarantee the absence of malicious code or vulnerabilities. The runner trusts the host's Bubblewrap, system libraries, supplied JDK and resource files. It does not scan them or download anything.
 
-Each Java process runs in a fresh Linux sandbox with a separate network namespace, a cleared environment, temporary home and read-only mounts for system libraries, JDK, engine files, probe source and test fixtures. The parent saves stdout and stderr to logs. There is no fallback to running Java directly. The sandbox shares the host kernel. Re-evaluate the dependencies and checks before changing the pinned version.
+Every Java process, including the card probe, runs offline. Bubblewrap creates a private network namespace with only loopback, drops all Linux capabilities and clears the environment. The runner closes inherited file descriptors except for standard streams. Standard input is disconnected and output goes to local logs. The sandbox has a temporary home and read-only mounts for system libraries, JDK, engine files, probe source and test fixtures. It shares the host kernel.
+
+The runner refuses direct launches and requests to share the host network. If Bubblewrap or user namespaces are unavailable, execution stops. Keep the engine offline when changing versions and re-evaluate its dependencies before updating the pin.
+
+On the target Linux host, run the following test to verify isolation using the system Python interpreter as a stand-in for Java. It checks the network namespace, available interfaces, capabilities and environment without opening a connection or requiring Forge.
+
+```bash
+FORGE_TEST_SANDBOX=1 python -m pytest -q tests/test_forge_adapter.py::test_live_sandbox_is_offline
+```
 
 ## What the checks establish
 
