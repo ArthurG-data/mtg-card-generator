@@ -191,6 +191,8 @@ def compute_kit_stat_cost(
     abilities: list[str],
     cost_model: dict,
     cmc: int | None = None,
+    *,
+    terms: list | None = None,
 ) -> float:
     """
     Total estimated descriptive stat association of a creature's keywords and abilities
@@ -201,18 +203,28 @@ def compute_kit_stat_cost(
     ab_lookup = cost_model.get("ability_cost_lookup", {})
     interactions = cost_model.get("cmc_interaction_costs", {})
 
-    kw_cost = 0.0
-    for kw in keywords:
-        if cmc is not None and kw in interactions:
-            inter = interactions[kw]
-            if int(cmc) <= int(inter["low_cmc_max"]):
-                kw_cost += float(inter["low_cmc_cost"])
-            else:
-                kw_cost += float(inter["high_cmc_cost"])
-        else:
-            kw_cost += float(kw_lookup.get(kw, 0.0))
+    def cost(kind, name, table):
+        source = kind
+        value = table.get(name)
+        if kind == "keyword" and cmc is not None and name in interactions:
+            inter = interactions[name]
+            source = "low_cmc_cost" if int(cmc) <= int(inter["low_cmc_max"]) else "high_cmc_cost"
+            value = inter[source]
+        if terms is not None:
+            interval = cost_model.get(f"{kind}_ci", {}).get(name) if source == kind else None
+            terms.append({
+                "kind": kind,
+                "name": name,
+                "source": source,
+                "cost": float(value) if value is not None else None,
+                "interval": list(interval) if value is not None and interval is not None else None,
+            })
+        return float(value) if value is not None else 0.0
 
-    ab_cost = sum(float(ab_lookup.get(ab, 0.0)) for ab in abilities)
+    kw_cost = 0.0
+    for k in keywords:
+        kw_cost += cost("keyword", k, kw_lookup)
+    ab_cost = sum(cost("ability", a, ab_lookup) for a in abilities)
     return round(kw_cost + ab_cost, 3)
 
 
@@ -225,6 +237,8 @@ def apply_stat_budget(
     cmc: int,
     max_delta: int = 3,
     rng: np.random.Generator | None = None,
+    *,
+    trace: dict | None = None,
 ) -> tuple[int, float]:
     """
     Adjust a sampled creature's total P+T stats relative to the average feature load
@@ -235,7 +249,8 @@ def apply_stat_budget(
     Returns (adjusted_total_stats, kit_stat_cost).
     """
     rng = rng if rng is not None else np.random.default_rng()
-    kit_cost = compute_kit_stat_cost(keywords, abilities, cost_model, cmc=cmc)
+    terms = [] if trace is not None else None
+    kit_cost = compute_kit_stat_cost(keywords, abilities, cost_model, cmc=cmc, terms=terms)
     rarity_l = str(rarity).lower()
 
     expected_by_rc = cost_model.get("expected_feature_cost_by_rarity_cmc", {})
@@ -248,7 +263,8 @@ def apply_stat_budget(
 
     # Mean-centered unbiased stochastic rounding: E[floor(x + U)] == x
     raw_delta = expected_cost - kit_cost
-    stochastic_delta = int(np.floor(raw_delta + float(rng.random())))
+    draw = float(rng.random())
+    stochastic_delta = int(np.floor(raw_delta + draw))
     delta = int(np.clip(stochastic_delta, -max_delta, max_delta))
 
     # Guardrail bounds: toughness >= 1 implies total_stats >= 1;
@@ -257,7 +273,7 @@ def apply_stat_budget(
         baseline_map = cost_model.get("baseline_by_cmc", {})
         cmc_key = min(max(1, int(cmc)), 7)
         if cmc_key in baseline_map:
-            lower_bound = max(2, int(round(float(baseline_map[cmc_key]))) - 1)
+            lower_bound = max(2, round(float(baseline_map[cmc_key])) - 1)
         else:
             lower_bound = max(2, min(max(1, int(cmc)), 6))
     else:
@@ -265,4 +281,13 @@ def apply_stat_budget(
 
     upper_bound = max(4, round(max(1, int(cmc)) * 2.5 + 5))
     adjusted = int(np.clip(int(base_stats) + delta, lower_bound, upper_bound))
+    if trace is not None:
+        trace.update(
+            base=int(base_stats), terms=terms, kit_cost=kit_cost, expected=expected_cost,
+            bucket=bucket, mana_value=int(cmc),
+            reference="rarity_mv" if (rarity_l, bucket) in expected_by_rc else
+                      "rarity" if rarity_l in expected_by_r else "missing",
+            draw=draw, raw_delta=raw_delta, rounded_delta=stochastic_delta,
+            limit=max_delta, limited_delta=delta, bounds=[lower_bound, upper_bound], adjusted=adjusted,
+        )
     return adjusted, kit_cost

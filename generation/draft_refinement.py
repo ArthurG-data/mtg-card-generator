@@ -293,6 +293,7 @@ def refine(df, plan, data, report, seed, sampling):
                     "keywords",
                     "kit_stat_cost",
                     "oracle_text",
+                    *(["_stat_trace"] if "_stat_trace" in df else []),
                 ]:
                     df.at[df.index[i], col] = option[col]
                     cards[i][col] = option[col]
