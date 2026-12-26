@@ -62,6 +62,6 @@ python -m pytest -q tests/test_component_audit.py
 
 The source normalizes case, removes parenthesized text and substitutes a self-reference marker for many card names. It can concatenate face text, so the audit excludes multi-face records and linked layouts. Primary type follows the generator’s priority. Coloured pips count cost symbols containing W, U, B, R or G, counting hybrid symbols once. Printed colour can differ from colour identity. The summary includes parsed field examples, the most frequent unmatched lines and counts of overlapping markers. For example, Scholar of Stars supplies an entry trigger, an artifact condition and a draw amount of one.
 
-## What to model next
+## Structured mechanics
 
-Represent triggers, frequency limits, conditions, targets, costs, duration and effects together. Start with draw on entry versus repeatable draw, compare within similar mana, colour, rarity and product groups, and keep confidence intervals for sparse groups. Check the model on reserved expansions. Gameplay and draft outcomes need their own validation before they can inform a power adjustment.
+The [card draw review](draw_mechanics.md) covers the first shared representation, including activation costs and per-turn limits. Future price estimates should compare similar mana, colour, rarity and product groups, and keep confidence intervals for sparse groups. Check the model on reserved expansions. Gameplay and draft outcomes need their own validation before they can inform a power adjustment.

@@ -1,0 +1,97 @@
+{
+  "examples": {
+    "other_unresolved": {
+      "mechanic": null,
+      "name": "Razormane Masticore",
+      "set": "10E",
+      "text": "at the beginning of your draw step, you may have this creature deal 3 damage to target creature."
+    },
+    "repeatable_matched": {
+      "mechanic": {
+        "condition": null,
+        "cost": {
+          "mana": "",
+          "sacrifice": null,
+          "tap": true
+        },
+        "effects": [
+          {
+            "amount": 3,
+            "kind": "draw",
+            "target": "you"
+          }
+        ],
+        "event": "activated",
+        "frequency": "repeatable",
+        "once_per_turn": false,
+        "optional": false
+      },
+      "name": "Arcanis the Omnipotent",
+      "set": "10E",
+      "text": "{t}: draw three cards."
+    },
+    "repeatable_unresolved": {
+      "mechanic": null,
+      "name": "Graveborn Muse",
+      "set": "10E",
+      "text": "at the beginning of your upkeep, you draw x cards and lose x life, where x is the number of zombies you control."
+    },
+    "single_matched": {
+      "mechanic": {
+        "condition": null,
+        "cost": null,
+        "effects": [
+          {
+            "amount": 1,
+            "kind": "draw",
+            "target": "you"
+          }
+        ],
+        "event": "spell",
+        "frequency": "single",
+        "once_per_turn": false,
+        "optional": false
+      },
+      "name": "Afflict",
+      "set": "10E",
+      "text": "draw a card."
+    },
+    "single_unresolved": {
+      "mechanic": null,
+      "name": "Chromatic Star",
+      "set": "10E",
+      "text": "when this artifact is put into a graveyard from the battlefield, draw a card."
+    },
+    "uncertain_unresolved": {
+      "mechanic": null,
+      "name": "Abundance",
+      "set": "10E",
+      "text": "if you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. put that card into your hand and put all other cards revealed this way on the bottom of your library in any order."
+    }
+  },
+  "groups": {
+    "other": {
+      "mentions": 146
+    },
+    "repeatable": {
+      "baseline": 51,
+      "matched": 169,
+      "mentions": 1069,
+      "reprints": 66,
+      "roundtrip": 169
+    },
+    "single": {
+      "baseline": 680,
+      "matched": 867,
+      "mentions": 1677,
+      "reprints": 314,
+      "roundtrip": 867
+    },
+    "uncertain": {
+      "mentions": 517
+    }
+  },
+  "observations": 33079,
+  "products": 139,
+  "source": "a96805e6afbda935d80a922f18e9d50e057d25d1b4b486645b78afe7e5f4a7be"
+}

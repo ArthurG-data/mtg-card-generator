@@ -8,6 +8,7 @@ import re
 
 from generation import forge_draft as d
 from generation.text_synthesizer import CREATURE_SUBTYPES_BY_COLOR
+from models.mechanics import Effect, Mechanic
 
 GOBLIN = """Name:Goblin
 ManaCost:no cost
@@ -45,7 +46,6 @@ EVENTS = {
     "When this creature dies": d.DIES,
 }
 EFFECTS = {
-    "draw a card.": "DB$ Draw | NumCards$ 1",
     "tap target creature an opponent controls.": "DB$ " + d.TAP,
     "create a 1/1 red Goblin creature token.": GOBLIN_EFFECT,
     "create a 1/1 white Soldier creature token.": d.SOLDIER_EFFECT,
@@ -57,9 +57,22 @@ EFFECTS = {
         for n in (1, 2)
     },
 }
-UPKEEP_LOOT = "At the beginning of your upkeep, draw a card, then discard a card."
+# Only exact reviewed mechanics get engine bindings. A parsed modifier
+# (such as an optional effect or a cap) cannot inherit the simpler script.
+DRAW_EVENTS = {
+    "self_etb": d.ENTER,
+    "other_etb": OTHER,
+    "attack": d.ATTACK,
+    "dies": d.DIES,
+}
+LOOT_EFFECTS = (Effect("draw"), Effect("discard"))
+UPKEEP_LOOT = Mechanic("your_upkeep", LOOT_EFFECTS).render()
 TRIGGERS = {
     **d.TRIGGERS,
+    **{
+        Mechanic(event, (Effect("draw"),)).render(): (mode, "DB$ Draw | NumCards$ 1")
+        for event, mode in DRAW_EVENTS.items()
+    },
     **{
         f"{prefix}, {text}": (event, effect)
         for prefix, event in EVENTS.items()
@@ -93,7 +106,7 @@ TRIGGERS = {
         UPKEEP,
         LOOT,
     ),
-    "At the beginning of your upkeep, if you control a permanent named Spice, draw a card, then discard a card.": (
+    Mechanic("your_upkeep", LOOT_EFFECTS, condition="spice").render(): (
         UPKEEP + RESERVE,
         LOOT,
     ),

@@ -163,11 +163,8 @@ def dimensions(card, product):
     }
 
 
-def audit_history(pool, catalog, split):
-    groups = defaultdict(lambda: defaultdict(Counter))
-    counts, statuses, signals, unknown, lines = (Counter() for _ in range(5))
-    body = defaultdict(Counter)
-    examples = {}
+def development_cards(pool, catalog, split, counts):
+    """Apply the same product split and row filters in every component study."""
     seen = set()
     if not set(split["development"]) <= set(catalog):
         raise ValueError("Missing atlas products")
@@ -197,33 +194,43 @@ def audit_history(pool, catalog, split):
                 counts["multiple_faces"] += 1
                 continue
             counts["included"] += 1
-            axes = dimensions(card, product)
-            status, parsed, residual, markers = inspect_rules(card["text"])
-            for axis, key in axes.items():
-                groups[axis][key][status] += 1
-            statuses[status] += 1
-            signals.update(markers)
-            lines.update(matched=len(parsed), unmatched=len(residual))
-            unknown.update(residual)
-            for item in parsed:
-                for field in sorted(item):
-                    examples.setdefault(
-                        field, {"set": code, "name": card["name"], "component": item}
-                    )
-            # One observation per original printing. Keep reprints in coverage only.
-            if (
-                not card["reprint"]
-                and axes["type"] == "Creature"
-                and card["rarity"] == "common"
-                and card["mv"] == 3
-                and str(card["power"]).isdigit()
-                and str(card["toughness"]).isdigit()
-            ):
-                size = int(card["power"]) + int(card["toughness"])
-                flying = "Flying" in card["kw"]
-                for group in ("All", card["color"]):
-                    body[group]["flying" if flying else "other"] += 1
-                    body[group][f"{'flying' if flying else 'other'}_{size}"] += 1
+            yield product, card
+
+
+def audit_history(pool, catalog, split):
+    groups = defaultdict(lambda: defaultdict(Counter))
+    counts, statuses, signals, unknown, lines = (Counter() for _ in range(5))
+    body = defaultdict(Counter)
+    examples = {}
+    for product, card in development_cards(pool, catalog, split, counts):
+        code = card["code"]
+        axes = dimensions(card, product)
+        status, parsed, residual, markers = inspect_rules(card["text"])
+        for axis, key in axes.items():
+            groups[axis][key][status] += 1
+        statuses[status] += 1
+        signals.update(markers)
+        lines.update(matched=len(parsed), unmatched=len(residual))
+        unknown.update(residual)
+        for item in parsed:
+            for field in sorted(item):
+                examples.setdefault(
+                    field, {"set": code, "name": card["name"], "component": item}
+                )
+        # One observation per original printing. Keep reprints in coverage only.
+        if (
+            not card["reprint"]
+            and axes["type"] == "Creature"
+            and card["rarity"] == "common"
+            and card["mv"] == 3
+            and str(card["power"]).isdigit()
+            and str(card["toughness"]).isdigit()
+        ):
+            size = int(card["power"]) + int(card["toughness"])
+            flying = "Flying" in card["kw"]
+            for group in ("All", card["color"]):
+                body[group]["flying" if flying else "other"] += 1
+                body[group][f"{'flying' if flying else 'other'}_{size}"] += 1
     return {
         "split": split,
         "counts": counts,

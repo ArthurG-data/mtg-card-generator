@@ -74,6 +74,7 @@ summary{cursor:pointer}
 <div id="detail" aria-live="polite">
 <header><strong id="identity"></strong><select id="step" aria-label="Select design revision"></select></header>
 <p id="rules"></p>
+<div id="mechanics"></div>
 <div id="termchart"></div><p id="math"></p><p id="warning"></p>
 </div>
 </section>
@@ -191,6 +192,19 @@ function showStep(){
   const d=h[Number($("step").value)].design, t=d.stat_model;
   put("identity",d.name+" "+d.mana+(d.power==null?"":" · "+d.power+"/"+d.toughness));
   put("rules",d.rarity+" · "+d.type+"\n"+(d.rules||"No rules text"));
+  $("mechanics").replaceChildren();
+  for (const line of d.draw_lines || []) {
+    const m=line.mechanic;
+    if(!m){
+      node($("mechanics"),"p",line.status==="draw_trigger"?"Watches a draw. No draw effect on this line.":"Draw reference with unresolved rules. No price assigned.");
+      continue;
+    }
+    const cost=m.cost?[m.cost.mana,m.cost.tap?"tap":"",m.cost.sacrifice?"sacrifice "+m.cost.sacrifice:""].filter(Boolean).join(", "):"";
+    const event=({self_etb:"On entry",other_etb:"When another creature enters",large_etb:"When a creature with power 4+ enters",your_upkeep:"Your upkeep",your_end:"Your end step"})[m.event]||m.event.replaceAll("_"," ");
+    const limits=[m.frequency==="single"?"One-time":"Repeatable",event,cost,m.condition?"requires "+m.condition.replaceAll("_"," "):"",m.optional?"optional":"",m.once_per_turn?"once per turn":""];
+    const effects=m.effects.map(e=>e.kind.replaceAll("_"," ")+" "+e.amount+(e.target==="you"?"":" · "+e.target.replaceAll("_"," ")));
+    node($("mechanics"),"p",limits.filter(Boolean).join(" · ")+" → "+effects.join(" → "));
+  }
   $("termchart").replaceChildren();
   if(!t){
     put("math",d.authored?"This authored design replaced an earlier draw. Its price is unknown.":"This design has no creature stat calculation.");
