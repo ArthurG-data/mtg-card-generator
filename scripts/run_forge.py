@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from generation.forge_adapter import BASICS, digest, draft_coverage, export
+from generation.forge_adapter import BASICS, audit_draft, digest, draft_coverage, export
 
 # Observed in both official 2.0.16 distribution formats. Pinning prevents
 # accidental version drift, it does not authenticate an unsigned release.
@@ -225,6 +225,14 @@ def run(home, manifest, jar, jdk, seed, games):
     (home / "matches.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
+def write_audit(out, audit):
+    (out / "draft-coverage.json").write_text(json.dumps(audit, indent=2) + "\n")
+    print(
+        f"All cards covered in {audit['fully_covered_decks']} of {len(audit['seats'])} drafted decks",
+        flush=True,
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cards", type=Path)
@@ -234,7 +242,18 @@ def main():
         type=int,
         help="Seed for one eight-seat pod. Required with --suite draft",
     )
-    p.add_argument(
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument(
+        "--all-seats",
+        action="store_true",
+        help="Export all eight draft decks in four adjacent pairings",
+    )
+    selection.add_argument(
+        "--audit-only",
+        action="store_true",
+        help="Report draft coverage without exporting or playing decks",
+    )
+    selection.add_argument(
         "--seats",
         nargs=2,
         type=int,
@@ -265,14 +284,25 @@ def main():
         p.error(
             "Supply --jar and --jdk together, positive games and a nonnegative signed-long seed"
         )
+    if args.audit_only and (
+        args.jar or args.suite != "draft" or args.draft_seed is None
+    ):
+        p.error(
+            "--audit-only requires --suite draft and --draft-seed without a runtime"
+        )
     try:
+        if args.audit_only:
+            audit = audit_draft(args.cards, args.profile, args.draft_seed)
+            args.out.mkdir(parents=True, exist_ok=False)
+            write_audit(args.out, audit)
+            return
         manifest = export(
             args.cards,
             args.profile,
             args.out,
             suite=args.suite,
             draft_seed=args.draft_seed,
-            seats=args.seats,
+            seats=range(1, 9) if args.all_seats else args.seats,
         )
         verify(args.out, manifest)
         print(
@@ -281,13 +311,7 @@ def main():
         )
         if args.draft_seed is not None:
             audit = draft_coverage(args.cards, manifest, args.draft_seed)
-            (args.out / "draft-coverage.json").write_text(
-                json.dumps(audit, indent=2) + "\n"
-            )
-            print(
-                f"All cards covered in {audit['fully_covered_decks']} of {len(audit['seats'])} drafted decks",
-                flush=True,
-            )
+            write_audit(args.out, audit)
         if args.jar:
             run(args.out, manifest, args.jar, args.jdk, args.seed, args.games)
             print(
