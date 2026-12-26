@@ -19,6 +19,8 @@ Inspect [time-aware price distributions](docs/temporal_prices.md) with `python s
 
 Try the [joint affordability pilot](docs/joint_affordability.md) with `python scripts/audit_affordability.py --cost '{1}{G}'`. It chooses a creature's body and ability from one P+T budget, itemizes the ledger and records failed combinations. The generator does not use it.
 
+The [budget distribution](docs/budget_curve.md) forecasts how much power and toughness a mana cost buys, including costs with no vanilla card. Try `python scripts/audit_budget.py --cost '{1}{G}'`.
+
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.
 
 The base generator covers **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.
