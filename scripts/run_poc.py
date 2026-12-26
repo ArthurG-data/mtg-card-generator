@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import pickle
 import sys
 from pathlib import Path
@@ -35,10 +36,20 @@ import numpy as np
 import pandas as pd
 
 from data.data_loader import clean_creature_stats_df, load_offline_datasets
+from generation import arrakis, arrakis_balance
 from generation.archetype_planner import (
+    GUILD_PAIRS,
     SET_THEMES,
     apply_phase4_enrichment,
     compute_limited_set_report,
+)
+from generation.draft_refinement import (
+    benchmarks,
+    color_evidence,
+    corrected_pool,
+    load_plan,
+    refine,
+    update_review,
 )
 from generation.exporters import (
     export_mse_set,
@@ -54,11 +65,23 @@ from models.keywords_model import (
     fit_keyword_model,
     fit_power_level_cost_model,
 )
+from models.limited_atlas import (
+    REFERENCE_SHARE,
+    condition_models,
+    draw_profile,
+    load_atlas,
+    sample_roles,
+)
 from models.mana_cost_model import fit_mana_cost_model
-from models.model_utils import _atomic_write_bytes, load_model_from_disk, save_model_to_disk
+from models.model_utils import (
+    _atomic_write_bytes,
+    load_model_from_disk,
+    save_model_to_disk,
+)
 from models.rarity_model import RarityModel
 from models.stats_model import fit_power_share_models, fit_stats_model
 from models.subtype_model import fit_subtype_model
+from models.synergy import color_weights, describe_graph, generated_graph, load_graph
 from models.type_model import fit_combo_model, fit_primary_model
 from mtg_dataclasses.card_models import GeneratedCard
 from utils.constants import (
@@ -458,15 +481,25 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run the MTG Card Generator (Phase 1 + 2 + 2.5 + 3 + 4).")
     parser.add_argument("--size", type=int, default=249, help="Number of cards to generate (default: 249)")
     parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
-    parser.add_argument("--set-name", type=str, default="POC_SET", help="Generated set name")
-    parser.add_argument("--set-code", type=str, default="POC", help="3-letter set code for exports & frames")
+    parser.add_argument("--set-name", type=str, default=None, help="Generated set name")
+    parser.add_argument("--set-code", type=str, default=None, help="3-letter set code for exports & frames")
     parser.add_argument(
         "--theme",
         type=str,
         default="classic_core",
-        choices=sorted(SET_THEMES.keys()),
+        choices=sorted([*SET_THEMES, "arrakis"]),
         help="Phase 4 Limited set theme (default: classic_core)",
     )
+    parser.add_argument("--three-color", nargs="+", metavar="WBG",
+                        help="Limit three-color nonland draws to these combinations, e.g. WBG WUR")
+    parser.add_argument("--draft-plan", choices=["arrakis"], help="Use contemporary draft calibration and revise weak slots")
+    parser.add_argument("--references", nargs="+", metavar="CODE",
+                        help="Condition type and mana sampling on historical draft/play products")
+    parser.add_argument("--reference-share", type=float, help="Fraction assigned directly to references (0–1, default 0.60)")
+    parser.add_argument("--profile-seed", type=int, help="Historical profile seed (defaults to --seed)")
+    parser.add_argument("--profile-out", type=Path, help="Save sampled historical weights, features and model probabilities")
+    parser.add_argument("--role-analogue", metavar="CODE:LINK",
+                        help="Include an advisory two-role budget in --profile-out, e.g. MKM:Clues")
     parser.add_argument("--no-phase4", action="store_true", help="Skip Phase 4 enrichment (archetypes/subtypes/flavor)")
     parser.add_argument(
         "--models-dir",
@@ -484,6 +517,49 @@ def main() -> int:
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
     args = parser.parse_args()
 
+    template = None
+    theme = args.theme
+    if theme == "arrakis":
+        args.draft_plan = "arrakis"
+        try:
+            template = arrakis.load_template(RarityModel().calculate_rarity_counts(args.size), args.three_color)
+        except ValueError as exc:
+            parser.error(str(exc))
+        theme = arrakis.theme_config(template)
+    args.set_name = args.set_name or ("Arrakis" if template else "POC_SET")
+    args.set_code = args.set_code or ("ARX" if template else "POC")
+    if args.three_color and not (args.references or args.draft_plan):
+        parser.error("--three-color requires --references or --draft-plan")
+    if args.draft_plan:
+        plan, quality = load_plan(args.draft_plan)
+        args.references = args.references or plan["references"]
+    if not args.references and any(
+        opt is not None for opt in (args.profile_out, args.profile_seed, args.reference_share, args.role_analogue)
+    ):
+        parser.error("Profile options require --references")
+    if args.role_analogue and not args.profile_out:
+        parser.error("--role-analogue requires --profile-out")
+    rarity_counts = RarityModel().calculate_rarity_counts(args.size)
+    profile = None
+    triple_weights = None
+    if args.references:
+        atlas = load_atlas()
+        seed = args.profile_seed if args.profile_seed is not None else args.seed
+        try:
+            share = REFERENCE_SHARE if args.reference_share is None else args.reference_share
+            profile = draw_profile(atlas, args.references, seed, share)
+            if args.profile_out or args.three_color:
+                graph = load_graph()
+                if args.profile_out:
+                    profile["synergy"] = describe_graph(graph, profile["references"], GUILD_PAIRS)
+                if args.three_color and not template:
+                    triple_weights = color_weights(graph, profile, args.three_color)
+                    profile["three_color_probabilities"] = triple_weights
+            if args.role_analogue:
+                profile["roles"] = sample_roles(atlas, args.role_analogue, rarity_counts, seed)
+        except ValueError as e:
+            parser.error(str(e))
+
     if args.refit:
         bundle = refit_offline_models(models_dir=args.models_dir)
         training_cards = bundle["training_cards"]
@@ -491,24 +567,50 @@ def main() -> int:
         bundle = load_poc_models(models_dir=args.models_dir)
         training_cards = bundle["primary_model"].get("_training_data")
 
-    rarity_model = RarityModel()
-    rarity_counts = rarity_model.calculate_rarity_counts(args.size)
+    if args.draft_plan:
+        report = {"plan": plan, "benchmarks": benchmarks(atlas, plan, quality),
+                  "historical_evidence": quality["metrics"]}
+        report["color_evidence"] = color_evidence(profile["references"])
+        profile["draft_quality"] = report
+        atlas = corrected_pool(atlas, plan, quality)
+    if profile is not None:
+        bundle["primary_model"], bundle["cmc_model"] = condition_models(
+            atlas, profile, bundle["primary_model"], bundle["cmc_model"]
+        )
+        print(f"Historical references {', '.join(profile['references'])} · profile seed {profile['profile_seed']}")
+        if args.role_analogue:
+            print(f"Advisory role budget {args.role_analogue} (does not change card text)")
     rng = np.random.default_rng(args.seed)
 
-    generated_df = sample_set_with_stats(
-        rarity_counts=rarity_counts,
-        primary_model=bundle["primary_model"],
-        combo_models=bundle["combo_model"],
-        cmc_model=bundle["cmc_model"],
-        stats_model=bundle["stat_model"],
-        power_share_config=bundle["power_share_model"],
-        keyword_model=bundle["keyword_model"],
-        cost_model=bundle["cost_model"],
-        color_model=bundle["color_model"],
-        mana_cost_model=bundle["mana_cost_model"],
-        set_name=args.set_name,
-        rng=rng,
-    )
+    sampling = {
+        "rarity_counts": rarity_counts,
+        "primary_model": bundle["primary_model"],
+        "combo_models": bundle["combo_model"],
+        "cmc_model": bundle["cmc_model"],
+        "stats_model": bundle["stat_model"],
+        "power_share_config": bundle["power_share_model"],
+        "keyword_model": bundle["keyword_model"],
+        "cost_model": bundle["cost_model"],
+        "color_model": bundle["color_model"],
+        "mana_cost_model": bundle["mana_cost_model"],
+        "set_name": args.set_name,
+    }
+    if template:
+        profile["arrakis"] = arrakis.describe(template)
+        sampling["color_caps"] = {"common": 1, "uncommon": 1, "rare": 2, "mythic": 2}
+    generated_df = sample_set_with_stats(**sampling, rng=rng, triple_weights=triple_weights)
+    refinement = None
+    if args.draft_plan:
+        def refinement(cards):
+            if template:
+                cards = arrakis.reserve(cards, template)
+            cards = refine(cards, plan, quality, report, args.seed, sampling)
+            if template:
+                cards = arrakis_balance.balance(cards, template, profile["arrakis"], args.seed, report["review"])
+                update_review(cards, plan, quality, report)
+            return cards
+        if args.no_phase4:
+            generated_df = refinement(generated_df)
 
     limited_report = None
     if not args.no_phase4:
@@ -517,12 +619,15 @@ def main() -> int:
             subtype_model = fit_subtype_model(training_cards)
         generated_df = apply_phase4_enrichment(
             generated_df,
-            theme=args.theme,
+            theme=theme,
+            refine_cards=refinement,
             subtype_model=subtype_model,
             rng=rng,
             max_tags_by_rarity=MAX_TAGS_BY_RARITY,
         )
-        limited_report = compute_limited_set_report(generated_df, theme=args.theme)
+        if template:
+            generated_df = arrakis.finish(generated_df, template)
+        limited_report = compute_limited_set_report(generated_df, theme=theme)
 
     validation = validate_generated_set(
         generated_df,
@@ -538,6 +643,28 @@ def main() -> int:
         show_cards=args.show_cards,
         limited_report=limited_report,
     )
+
+    if args.draft_plan:
+        print(f"Draft refinement changed {len(report['changes'])} slots. Review flags on {len(report['review'])} cards.")
+    if template:
+        summary = profile["arrakis"]["balance"]
+        final = summary["after"]
+        print(f"Arrakis added {len(summary['changes'])} support designs. "
+              f"Spice deviations {final['spice_deviation']}. Pair shortages {final['shortages']}.")
+    if profile is not None and args.profile_out:
+        profile["generated_synergy"] = generated_graph(generated_df, GUILD_PAIRS)
+        profile["card_seed"] = args.seed
+        profile["rarities"] = rarity_counts
+        profile["type_probabilities"] = bundle["primary_model"]["posterior_mean"].to_dict("index")
+        profile["mana_probabilities"] = {
+            f"{rarity}/{primary}": row.to_dict()
+            for (rarity, primary), row in bundle["cmc_model"]["posterior_mean"].iterrows()
+        }
+        profile["generated_type_counts"] = pd.crosstab(
+            generated_df["rarity_name"], generated_df["primary_type"]
+        ).to_dict("index")
+        profile["valid"] = bool(validation.is_valid)
+        _atomic_write_bytes(args.profile_out, (json.dumps(profile, indent=2, allow_nan=False) + "\n").encode())
 
     if args.output:
         out_path = Path(args.output)

@@ -1,0 +1,35 @@
+{
+  "name": "Arrakis",
+  "references": [
+    "MKM",
+    "LTR",
+    "HOU"
+  ],
+  "audience": "Experienced Limited players",
+  "pace": "balanced",
+  "power_environment": "Contemporary expansion",
+  "intent_100": {
+    "power": 65,
+    "comprehension": 45,
+    "board": 55,
+    "strategy": 85,
+    "draft": 80,
+    "memory": 40,
+    "aggression": 50,
+    "synergy": 70,
+    "bomb_dominance": 35
+  },
+  "comparison_family": "expansion",
+  "since": 2020,
+  "discount": 0.75,
+  "risk_threshold": 0.2,
+  "tries": 8,
+  "protect": [
+    "mana",
+    "synergy",
+    "repeat",
+    "activated",
+    "modal"
+  ],
+  "avoid_draft_filler": true
+}
