@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Catchment Delver",
+    "rarity": "common",
+    "mana_cost": "{3}{G}",
+    "type_line": "Creature — Human Scout",
+    "power": "3",
+    "toughness": "3",
+    "oracle_text": "When this creature enters, mill two cards. You may put a land card from your graveyard onto the battlefield tapped.",
+    "pairs": ["GU", "BG"],
+    "art_prompt": "A surveyor brushes sand from a buried ceramic pipe as water seeps into the trench."
+  },
+  {
+    "name": "Orchard Sandback",
+    "rarity": "common",
+    "mana_cost": "{4}{G}",
+    "type_line": "Creature — Beast",
+    "power": "4",
+    "toughness": "4",
+    "oracle_text": "When this creature enters, you may put a land card from your hand onto the battlefield. If you do, you gain 3 life.",
+    "pairs": ["GU", "RG"],
+    "art_prompt": "A broad-backed pack beast carries a terrace of young fruit trees through a dry valley."
+  },
+  {
+    "name": "Cistern Glider",
+    "rarity": "common",
+    "mana_cost": "{2}{U}",
+    "type_line": "Creature — Bird",
+    "power": "2",
+    "toughness": "3",
+    "oracle_text": "Whenever a land you control enters, this creature gains flying until end of turn. If it’s the second land you’ve had enter this turn, scry 1.",
+    "pairs": ["GU", "WU"],
+    "art_prompt": "A long-winged blue bird catches an updraft over a row of open water tanks."
+  },
+  {
+    "name": "Floodplain Ranger",
+    "rarity": "uncommon",
+    "mana_cost": "{3}{G}",
+    "type_line": "Creature — Human Ranger",
+    "power": "4",
+    "toughness": "3",
+    "oracle_text": "When this creature enters, look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.",
+    "pairs": ["GU", "RG"],
+    "art_prompt": "A ranger marks the old shoreline in white chalk beneath a cliff of rust-red stone."
+  },
+  {
+    "name": "Tunnel Reclaimer",
+    "rarity": "common",
+    "mana_cost": "{3}{B}",
+    "type_line": "Creature — Human Worker",
+    "power": "3",
+    "toughness": "3",
+    "oracle_text": "When this creature enters, mill two cards. You may return a land card from your graveyard to your hand.",
+    "pairs": ["BG"],
+    "art_prompt": "A miner in a dust mask lifts a folded terrain map from the wreckage of an old drilling camp."
+  },
+  {
+    "name": "Cliffside Outrider",
+    "rarity": "common",
+    "mana_cost": "{2}{R}",
+    "type_line": "Creature — Human Scout",
+    "power": "3",
+    "toughness": "2",
+    "oracle_text": "Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gains first strike until end of turn.",
+    "pairs": ["RG"],
+    "art_prompt": "A rider with a brass lance signals to a heavy caravan from a narrow ledge."
+  }
+]
