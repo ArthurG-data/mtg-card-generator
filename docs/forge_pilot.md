@@ -1,6 +1,6 @@
 # Arrakis compatibility checks for Forge
 
-The draft suite exports two decks built by the generator’s simulated drafters. The default pilot checks ten original designs, a Spice token and two decks. The optional pairs suite covers all ten colour pairs. Each hand-built test deck has 23 spells and 17 lands. The generator does not use game results to adjust cards, measure draft balance or predict win rates.
+The draft suite exports two or eight decks built by the generator’s simulated drafters. The default pilot checks ten original designs, a Spice token and two decks. The optional pairs suite covers all ten colour pairs. Each hand-built test deck has 23 spells and 17 lands. The generator does not use game results to adjust cards, measure draft balance or predict win rates.
 
 ## Export without running Java
 
@@ -29,6 +29,40 @@ The optional `--draft-seed` runs one eight-seat pod using the generator's existi
 
 With the pilot or pairs suite, the draft seed only requests an audit. Forge still plays the hand-built fixtures. A fully covered list indicates that every design has a binding in the selected suite.
 
+## Replay an eight-seat draft
+
+Use the reference export above with card seed 42, profile seed 17, auto-balance and draft seed 42. To export every main deck without launching Java, run
+
+```bash
+python scripts/run_forge.py cards.json --profile profile.json --out pod \
+  --suite draft --draft-seed 42 --all-seats
+```
+
+This pod uses 103 distinct nonbasic designs across 320 cards. The adapter preserves the 45 picks per seat, sideboard decisions, duplicate cards and basic land counts. An unsupported main-deck design stops the whole export. No deck is partially filled or silently skipped.
+
+To play one round with the offline runtime described below, run
+
+```bash
+python scripts/run_forge.py cards.json --profile profile.json --out checked-pod \
+  --suite draft --draft-seed 42 --all-seats --games 2 --seed 42 \
+  --jar /path/to/forge.jar --jdk /path/to/jdk-21
+```
+
+Seats 1 and 2 play each other, followed by 3 and 4, 5 and 6, then 7 and 8. Each pairing plays twice in each order for 16 games total. Each deck faces one opponent. This checks that the engine can play the lists. It does not measure balance or cover all possible matchups.
+
+The probe verifies every deck through Forge before the games start. When the relevant designs are present, controlled positions also check conditional tapped lands, temporary exile, Thopter properties, sacrifice rewards, top-four land selection, graveyard recovery, damage targets and mana-value restrictions. The checks resolve selected abilities directly. They do not exercise every rules interaction or AI choice.
+
+### Audit another card seed
+
+For a new export, use a separate output directory and run
+
+```bash
+python scripts/run_forge.py other/cards.json --profile other/profile.json --out audit \
+  --suite draft --draft-seed 42 --audit-only
+```
+
+This writes only `draft-coverage.json`. The `variants` list covers the whole input and flags reviewed names with different definitions. The missing-copy counts cover only main decks. With card seed 11 and draft seed 42, the audit identified six same-name variants and 68 missing main-deck designs. None of those eight decks was fully covered. Use the audit before choosing a new pod to play.
+
 ## Play two drafted decks
 
 Use the reference `cards.json` and `profile.json` generated above. To inspect the decks without launching Java, run
@@ -38,13 +72,13 @@ python scripts/run_forge.py cards.json --profile profile.json --out drafted \
   --suite draft --draft-seed 42 --seats 6 8
 ```
 
-The draft suite uses two distinct seats numbered 1 through 8. It runs the existing pick and deck-building heuristics on the whole input, then preserves every main-deck copy and the assigned basics. Sideboard picks stay in the trace. An unsupported or changed main-deck card stops the export before Java runs. The adapter never replaces a card or changes the mana base.
+Use `--seats` to choose two distinct seats numbered 1 through 8. It runs the existing pick and deck-building heuristics on the whole input, then preserves every main-deck copy and the assigned basics. Sideboard picks stay in the trace. An unsupported or changed main-deck card stops the export before Java runs. The adapter never replaces a card or changes the mana base.
 
 The reference draft uses blue-black in seat 6 and white-blue-red in seat 8. Each deck has 23 spells. Seat 6 has ten Islands and seven Swamps. Seat 8 has five Plains, six Islands, three Mountains, two Screened Observatories and one Sifting Station. The two lists together use 29 distinct nonbasic designs.
 
 - `manifest.json` records both 45-pick traces under `draft.seats`, main-deck flags, basic lands and the exported lists. The `cards` and `excluded` fields describe what was written. The `supported` list includes every matching reviewed design in this pool, even if neither seat plays it.
-- `draft-coverage.json` audits all eight main decks against that wider list. The reference pod has two complete decks. The other six need 53 additional designs.
-- [The translator](../generation/forge_draft.py) combines reviewed rules lines for 19 designs. Four come from the balance template and 15 from [the reference export](../design/forge_draft.json). They are checked against a fingerprint before translation. Pilot and pair scripts supply the other bindings.
+- `draft-coverage.json` audits all eight main decks against that wider list. All eight reference decks are covered, even when only two are exported.
+- [The translator](../generation/forge_draft.py) combines reviewed rules lines for 72 designs. Nineteen come from the faction and balance templates and 53 from [the reference export](../design/forge_draft.json). They are checked against a fingerprint before translation. Pilot and pair scripts supply the other bindings.
 
 To play the two lists, provide the trusted local runtime described below. The draft seed fixes the picks, while `--seed` goes to Forge. This command schedules three games in each order.
 

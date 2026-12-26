@@ -1,6 +1,15 @@
 {
   "cards": [
     {
+      "name": "Aegis Warden",
+      "type_line": "Creature — Human Soldier",
+      "mana_cost": "{2}{W}{W}",
+      "power": "3",
+      "toughness": "4",
+      "oracle_text": "",
+      "rarity": "uncommon"
+    },
+    {
       "name": "Aether Oracle",
       "type_line": "Enchantment Creature — Sphinx",
       "mana_cost": "{3}{U}",
@@ -16,6 +25,54 @@
       "power": "3",
       "toughness": "3",
       "oracle_text": "Ward {1}\nWhenever another creature enters under your control, tap target creature an opponent controls and put a stun counter on it.",
+      "rarity": "common"
+    },
+    {
+      "name": "Azure Scourge",
+      "type_line": "Artifact Creature — Human Wizard",
+      "mana_cost": "{4}{U}{B}",
+      "power": "8",
+      "toughness": "4",
+      "oracle_text": "Flying, deathtouch\nWhenever this creature attacks, tap target creature an opponent controls and put a stun counter on it.\n{3}{U}, {T}: Tap target creature an opponent controls and put a stun counter on it.",
+      "rarity": "mythic"
+    },
+    {
+      "name": "Bless the Sanctuary",
+      "type_line": "Instant",
+      "mana_cost": "{W}",
+      "oracle_text": "Exile target creature with mana value 2 or less.",
+      "rarity": "common"
+    },
+    {
+      "name": "Blessed Decree",
+      "type_line": "Enchantment",
+      "mana_cost": "{2}{W}{W}",
+      "oracle_text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Blessed Warrior",
+      "type_line": "Creature — Cat Warrior",
+      "mana_cost": "{3}{W}",
+      "power": "2",
+      "toughness": "3",
+      "oracle_text": "When this creature enters, exile target tapped creature an opponent controls.\nWhen this creature enters, create a 1/1 white Soldier creature token.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Chromatic Nexus",
+      "type_line": "Land",
+      "mana_cost": "",
+      "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {G} or {W}.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Dawn Sentinel",
+      "type_line": "Creature — Human Knight",
+      "mana_cost": "{1}{W}",
+      "power": "2",
+      "toughness": "1",
+      "oracle_text": "Whenever this creature attacks, scry 1.",
       "rarity": "common"
     },
     {
@@ -46,6 +103,40 @@
       "rarity": "common"
     },
     {
+      "name": "Feral Colossus",
+      "type_line": "Creature — Spider",
+      "mana_cost": "{2}{G}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "Flash\n{1}{G}, {T}: Draw a card.",
+      "rarity": "common"
+    },
+    {
+      "name": "Feral Harmony",
+      "type_line": "Enchantment",
+      "mana_cost": "{1}{G}{G}",
+      "oracle_text": "Whenever a creature with power 4 or greater enters under your control, draw a card.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Feral Prowler",
+      "type_line": "Creature — Spider",
+      "mana_cost": "{3}{G}",
+      "power": "4",
+      "toughness": "3",
+      "oracle_text": "Reach\n{T}: Add {G}.",
+      "rarity": "common"
+    },
+    {
+      "name": "Floodplain Ranger",
+      "type_line": "Creature — Human Ranger",
+      "mana_cost": "{3}{G}",
+      "power": "4",
+      "toughness": "3",
+      "oracle_text": "When this creature enters, look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest on the bottom of your library in a random order.",
+      "rarity": "uncommon"
+    },
+    {
       "name": "Frost Weaver",
       "type_line": "Creature — Bird",
       "mana_cost": "{3}{U}",
@@ -64,6 +155,29 @@
       "rarity": "common"
     },
     {
+      "name": "Grim Stalker",
+      "type_line": "Creature — Vampire Warlock",
+      "mana_cost": "{2}{B}",
+      "power": "2",
+      "toughness": "2",
+      "oracle_text": "Menace\nWhen this creature dies, destroy target creature an opponent controls.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Grove Instinct",
+      "type_line": "Instant",
+      "mana_cost": "{1}{G}",
+      "oracle_text": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+      "rarity": "common"
+    },
+    {
+      "name": "Hallowed Sanctuary",
+      "type_line": "Instant",
+      "mana_cost": "{4}{W}",
+      "oracle_text": "Exile target creature with mana value 6 or less.",
+      "rarity": "common"
+    },
+    {
       "name": "Ivory Angel",
       "type_line": "Creature — Angel",
       "mana_cost": "{1}{W}",
@@ -71,6 +185,36 @@
       "toughness": "2",
       "oracle_text": "When this creature enters, draw a card.\nWhen this creature enters, create a 1/1 white Soldier creature token.",
       "rarity": "uncommon"
+    },
+    {
+      "name": "Moss Idol",
+      "type_line": "Artifact",
+      "mana_cost": "{G}",
+      "oracle_text": "{2}, {T}: Tap target creature with power 2 or less.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Pyre Outrider",
+      "type_line": "Creature — Goblin Warrior",
+      "mana_cost": "{1}{R}",
+      "power": "2",
+      "toughness": "3",
+      "oracle_text": "",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Radiant Inferno",
+      "type_line": "Instant",
+      "mana_cost": "{1}{R}{W}",
+      "oracle_text": "Exile target creature with mana value 4 or less.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Radiant Oath",
+      "type_line": "Sorcery",
+      "mana_cost": "{2}{W}",
+      "oracle_text": "Exile target creature with mana value 4 or less.",
+      "rarity": "common"
     },
     {
       "name": "Radiant Sentinel",
@@ -89,12 +233,53 @@
       "rarity": "common"
     },
     {
+      "name": "Roaring Pyromancer",
+      "type_line": "Creature — Dragon",
+      "mana_cost": "{2}{R}",
+      "power": "0",
+      "toughness": "4",
+      "oracle_text": "Haste, flying",
+      "rarity": "rare"
+    },
+    {
+      "name": "Roaring Surge",
+      "type_line": "Instant",
+      "mana_cost": "{1}{R}",
+      "oracle_text": "This spell deals 3 damage to target creature or planeswalker.",
+      "rarity": "common"
+    },
+    {
+      "name": "Roaring Wrath",
+      "type_line": "Instant",
+      "mana_cost": "{3}{R}",
+      "oracle_text": "This spell deals 4 damage to any target. Scry 1.",
+      "rarity": "common"
+    },
+    {
+      "name": "Rootbound Guardian",
+      "type_line": "Artifact Creature — Wurm",
+      "mana_cost": "{3}{G}{G}",
+      "power": "5",
+      "toughness": "5",
+      "oracle_text": "When this creature dies, target creature you control gets +2/+2 until end of turn.",
+      "rarity": "uncommon"
+    },
+    {
       "name": "Sanctified Exemplar",
       "type_line": "Creature — Human Cleric",
       "mana_cost": "{1}{W}",
       "power": "1",
       "toughness": "2",
       "oracle_text": "Flying\nWhen this creature enters, tap target creature an opponent controls.\n{1}{W}, {T}: Tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Scorched Striker",
+      "type_line": "Creature — Dwarf Berserker",
+      "mana_cost": "{3}{R}",
+      "power": "5",
+      "toughness": "4",
+      "oracle_text": "Whenever this creature attacks, put a +1/+1 counter on this creature.",
       "rarity": "common"
     },
     {
@@ -107,6 +292,38 @@
       "rarity": "rare"
     },
     {
+      "name": "Shattered Automaton",
+      "type_line": "Artifact Creature — Construct",
+      "mana_cost": "{3}",
+      "power": "2",
+      "toughness": "2",
+      "oracle_text": "When this creature enters, untap another target artifact you control.",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Solemn Grace",
+      "type_line": "Instant",
+      "mana_cost": "{1}{W}{W}",
+      "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Spark Fury",
+      "type_line": "Instant",
+      "mana_cost": "{1}{R}",
+      "oracle_text": "This spell deals 3 damage to target creature or planeswalker.",
+      "rarity": "common"
+    },
+    {
+      "name": "Stalwart Stalker",
+      "type_line": "Enchantment Creature — Spider",
+      "mana_cost": "{G}",
+      "power": "1",
+      "toughness": "1",
+      "oracle_text": "Vigilance\nWhen this creature enters, you gain 2 life.",
+      "rarity": "common"
+    },
+    {
       "name": "Steadfast Exemplar",
       "type_line": "Creature — Human Cleric",
       "mana_cost": "{1}{W}",
@@ -116,11 +333,72 @@
       "rarity": "common"
     },
     {
+      "name": "Storm Striker",
+      "type_line": "Creature — Phoenix",
+      "mana_cost": "{1}{R}",
+      "power": "2",
+      "toughness": "3",
+      "oracle_text": "{1}{R}, {T}: You may discard a card. If you do, draw a card.",
+      "rarity": "common"
+    },
+    {
+      "name": "Sunlit Crusader",
+      "type_line": "Creature — Human Soldier",
+      "mana_cost": "{3}{W}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "Lifelink\n{2}{W}, {T}: Tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Sunlit Warden",
+      "type_line": "Creature — Human Soldier",
+      "mana_cost": "{2}{W}",
+      "power": "3",
+      "toughness": "2",
+      "oracle_text": "When this creature enters, tap target creature an opponent controls.",
+      "rarity": "common"
+    },
+    {
+      "name": "Tangle the Vigor",
+      "type_line": "Sorcery",
+      "mana_cost": "{2}{G}",
+      "oracle_text": "Target creature you control gets +4/+4 and gains trample until end of turn.",
+      "rarity": "uncommon"
+    },
+    {
       "name": "Tideborn Vortex",
       "type_line": "Instant",
       "mana_cost": "{U}",
       "oracle_text": "Tap up to two target creatures. Put a stun counter on each of them.",
       "rarity": "common"
+    },
+    {
+      "name": "Timber Forager",
+      "type_line": "Creature — Wolf",
+      "mana_cost": "{G}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "{1}{G}, {T}: Put a +1/+1 counter on this creature.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Untamed Behemoth",
+      "type_line": "Creature — Human Ranger",
+      "mana_cost": "{3}{G}",
+      "power": "4",
+      "toughness": "3",
+      "oracle_text": "When this creature enters, draw a card.",
+      "rarity": "common"
+    },
+    {
+      "name": "Valiant Archon",
+      "type_line": "Creature — Human Soldier",
+      "mana_cost": "{3}{W}{W}{W}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "Flying\nWhen this creature enters, create two 1/1 white Soldier creature tokens.",
+      "rarity": "mythic"
     },
     {
       "name": "Valiant Warden",
@@ -130,6 +408,59 @@
       "toughness": "3",
       "oracle_text": "When this creature enters, tap target creature an opponent controls.",
       "rarity": "uncommon"
+    },
+    {
+      "name": "Vigil of the White Keep",
+      "type_line": "Enchantment",
+      "mana_cost": "{3}{W}",
+      "oracle_text": "At the beginning of combat on your turn, target creature you control gains vigilance until end of turn.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Vigilant Warden",
+      "type_line": "Creature — Bird Scout",
+      "mana_cost": "{3}{W}",
+      "power": "3",
+      "toughness": "3",
+      "oracle_text": "Flying",
+      "rarity": "uncommon"
+    },
+    {
+      "name": "Volcanic Astrolabe",
+      "type_line": "Artifact",
+      "mana_cost": "{2}{R}",
+      "oracle_text": "{3}, {T}: Create a 1/1 colorless Thopter artifact creature token with flying.",
+      "rarity": "rare"
+    },
+    {
+      "name": "Wild Igniter",
+      "type_line": "Creature — Dwarf Berserker",
+      "mana_cost": "{2}{R}",
+      "power": "4",
+      "toughness": "2",
+      "oracle_text": "When this creature enters, this creature deals 1 damage to each opponent.\n{1}{R}, {T}: This creature deals 1 damage to each opponent.",
+      "rarity": "common"
     }
+  ],
+  "templates": [
+    "Basin Grazer",
+    "Convoy Raider",
+    "Deep Vein Tracker",
+    "Drift Retriever",
+    "Dune Shadow",
+    "Forecast Broker",
+    "Furnace Minder",
+    "Keeper of the Rations",
+    "Last Rites Attendant",
+    "Ledger Diver",
+    "Manifest Clerk",
+    "Reclamation Clerk",
+    "Relay Sprinter",
+    "Salvage Skipper",
+    "Scoop Drone",
+    "Seam Finder",
+    "Shelter Detail",
+    "Sift the Tailings",
+    "Slag Runner"
   ]
 }

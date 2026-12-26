@@ -361,9 +361,9 @@ class ForgeProbe {
                 "Unexpected Broker bonus before scry");
         var create = watched(enter(card("Manifest Clerk")), "Trigger0").ensureAbility();
         create.setActivatingPlayer(player);
+        int spicesBefore = countSpice();
         AbilityUtils.resolve(create);
-        require(player.getCardsIn(ZoneType.Battlefield).stream()
-                .anyMatch(c -> c.isToken() && c.getName().equals("Spice")), "Clerk Spice");
+        require(countSpice() == spicesBefore + 1, "Clerk Spice");
         require(first.requirementsCheck(game), "Clerk scry did not enable Broker");
         var reward = first.ensureAbility();
         reward.setActivatingPlayer(player);
@@ -375,9 +375,153 @@ class ForgeProbe {
         System.out.println("CHECK Spice, scry and evasion");
     }
 
+    static void checkNexus() {
+        for (int i = 0; i < 2; i++) enter(Card.fromPaperCard(
+            FModel.getMagicDb().getCommonCards().getCard("Forest"), player));
+        // Replacement effects inspect the state immediately before each zone change.
+        game.copyLastState();
+        Card third = enter(card("Chromatic Nexus"));
+        game.copyLastState();
+        Card fourth = enter(card("Chromatic Nexus"));
+        require(!third.isTapped() && fourth.isTapped(), "Nexus tapped status, third and fourth: " + third.isTapped() + ", " + fourth.isTapped());
+        System.out.println("CHECK conditional tapped land");
+    }
+
+    static void checkTemporaryExile() {
+        Player opponent = game.getPlayers().get(1);
+        Card target = opposingCreature("Aegis Warden");
+        Card decree = enter(card("Blessed Decree"));
+        var exile = watched(decree, "Trigger0").ensureAbility();
+        exile.setActivatingPlayer(player);
+        require(exile.canTarget(target) && !exile.canTarget(decree), "Decree target restriction");
+        exile.getTargets().add(target);
+        AbilityUtils.resolve(exile);
+        require(opponent.getCardsIn(ZoneType.Exile).contains(target), "Decree did not exile its target");
+        game.getAction().moveToGraveyard(decree, null);
+        require(opponent.getCardsIn(ZoneType.Battlefield).contains(target), "Decree did not return the exiled creature");
+        System.out.println("CHECK temporary exile and return");
+    }
+
+    static void checkThopter() {
+        Card source = enter(card("Volcanic Astrolabe"));
+        var make = source.getSpellAbilities().stream()
+            .filter(a -> a.isActivatedAbility() && a.hasParam("TokenScript")).findFirst().orElseThrow();
+        make.setActivatingPlayer(player);
+        AbilityUtils.resolve(make);
+        Card token = player.getCardsIn(ZoneType.Battlefield).stream()
+            .filter(c -> c.isToken() && c.getName().equals("Thopter")).findFirst().orElseThrow();
+        require(token.isCreature() && token.isArtifact() && token.getType().hasSubtype("Thopter")
+                && token.getColor().isColorless() && token.hasKeyword("Flying")
+                && token.getNetPower() == 1 && token.getNetToughness() == 1, "Thopter properties");
+        System.out.println("CHECK colorless flying Thopter artifact creature");
+    }
+
+    static void checkPodRecovery() {
+        var library = player.getZone(ZoneType.Library);
+        Card creature = card("Pyre Outrider");
+        player.getZone(ZoneType.Graveyard).add(creature);
+        var sift = card("Sift the Tailings").getFirstSpellAbility();
+        sift.setActivatingPlayer(player);
+        var recover = sift.getSubAbility();
+        require(recover.getMinTargets() == 0 && recover.getMaxTargets() == 1 &&
+                recover.canTarget(creature), "Sift must target up to one creature before milling");
+        recover.getTargets().add(creature);
+        int before = library.size();
+        AbilityUtils.resolve(sift);
+        require(library.size() == before - 3 && player.getCardsIn(ZoneType.Hand).contains(creature),
+                "Sift must return the original target");
+        int spices = countSpice();
+        require(spices > 0, "Sift Spice");
+        Card land = Card.fromPaperCard(FModel.getMagicDb().getCommonCards().getCard("Forest"), player);
+        library.add(land, 0);
+        var retrieve = watched(enter(card("Drift Retriever")), "Trigger0").ensureAbility();
+        retrieve.setActivatingPlayer(player);
+        require(!retrieve.getSubAbility().usesTargeting() && retrieve.getSubAbility().hasParam("Optional"),
+                "Retriever must allow an optional choice after milling");
+        int hand = player.getCardsIn(ZoneType.Hand).size();
+        before = library.size();
+        AbilityUtils.resolve(retrieve);
+        require(library.size() == before - 3 && player.getCardsIn(ZoneType.Hand).size() == hand + 1 &&
+                countSpice() == spices + 1, "Retriever mill, land and Spice");
+        System.out.println("CHECK targeted and optional graveyard recovery");
+    }
+
+    static int countSpice() {
+        return (int) player.getCardsIn(ZoneType.Battlefield).stream()
+            .filter(c -> c.isToken() && c.getName().equals("Spice")).count();
+    }
+
+    static void checkRanger() {
+        var library = player.getZone(ZoneType.Library);
+        Card land = Card.fromPaperCard(FModel.getMagicDb().getCommonCards().getCard("Forest"), player);
+        library.add(land, 0);
+        for (int i = 0; i < 3; i++) library.add(card("Pyre Outrider"), 0);
+        int before = library.size();
+        var choose = watched(enter(card("Floodplain Ranger")), "Trigger0").ensureAbility();
+        choose.setActivatingPlayer(player);
+        AbilityUtils.resolve(choose);
+        require(player.getCardsIn(ZoneType.Battlefield).stream().anyMatch(c -> c.equals(land) && c.isTapped()),
+                "Ranger missed the fourth card or failed to tap it");
+        require(library.size() == before - 1 && library.get(0).getName().equals("Island"),
+                "Ranger failed to put the other three on the bottom");
+        System.out.println("CHECK top four and tapped land");
+    }
+
+    static void checkPodRemoval() {
+        Card small = opposingCreature("Fell Fiend");
+        Card large = opposingCreature("Frost Weaver");
+        var exile = card("Bless the Sanctuary").getFirstSpellAbility();
+        exile.setActivatingPlayer(player);
+        require(exile.canTarget(small) && !exile.canTarget(large), "Two-mana exile limit");
+        var damage = card("Roaring Surge").getFirstSpellAbility();
+        damage.setActivatingPlayer(player);
+        Player opponent = game.getPlayers().get(1);
+        require(damage.canTarget(large) && !damage.canTarget(opponent), "Surge must exclude players");
+        var wrath = card("Roaring Wrath").getFirstSpellAbility();
+        wrath.setActivatingPlayer(player);
+        require(wrath.canTarget(large) && wrath.canTarget(opponent), "Wrath damage targets");
+        int life = opponent.getLife();
+        int scry = player.getScryThisTurn();
+        wrath.getTargets().add(opponent);
+        AbilityUtils.resolve(wrath);
+        require(opponent.getLife() == life - 4 && player.getScryThisTurn() == scry + 1, "Wrath damage and scry");
+        System.out.println("CHECK exile and damage targets");
+    }
+
+    static void checkPodSacrifice() {
+        Card runner = enter(card("Slag Runner"));
+        Card minder = enter(card("Furnace Minder"));
+        Trigger pump = watched(runner, "Trigger0");
+        Trigger burn = watched(minder, "Trigger1");
+        var event = AbilityKey.newMap();
+        event.put(AbilityKey.Card, enter(card("Scoop Drone")));
+        Player opponent = game.getPlayers().get(1);
+        event.put(AbilityKey.Player, opponent);
+        require(!pump.performTest(event) && !burn.performTest(event), "Opponent's sacrifice counted");
+        event.put(AbilityKey.Player, player);
+        require(pump.performTest(event) && burn.performTest(event), "Missing artifact sacrifice");
+        int life = opponent.getLife();
+        int power = runner.getNetPower();
+        for (Trigger t : List.of(pump, burn)) {
+            require(t.limitByActivations(2) == 1, "Missing once-per-turn limit");
+            var ability = t.ensureAbility();
+            ability.setActivatingPlayer(player);
+            AbilityUtils.resolve(ability);
+        }
+        require(opponent.getLife() == life - 1 && runner.getNetPower() == power + 2,
+                "Artifact sacrifice damage and pump");
+        System.out.println("CHECK sacrifice controller, limits and rewards");
+    }
+
     static void checkDraft() {
-        for (int i = 0; i < 6; i++) player.getZone(ZoneType.Library).add(
+        for (int i = 0; i < 18; i++) player.getZone(ZoneType.Library).add(
             Card.fromPaperCard(FModel.getMagicDb().getCommonCards().getCard("Island"), player));
+        if (drafted.contains("Chromatic Nexus")) checkNexus();
+        if (drafted.containsAll(List.of("Blessed Decree", "Aegis Warden"))) checkTemporaryExile();
+        if (drafted.contains("Volcanic Astrolabe")) checkThopter();
+        if (drafted.containsAll(List.of("Slag Runner", "Furnace Minder", "Scoop Drone"))) checkPodSacrifice();
+        if (drafted.containsAll(List.of("Floodplain Ranger", "Pyre Outrider"))) checkRanger();
+        if (drafted.containsAll(List.of("Sift the Tailings", "Drift Retriever", "Pyre Outrider"))) checkPodRecovery();
         if (drafted.contains("Arcane Invoker")) {
             Card invoker = card("Arcane Invoker");
             require(invoker.hasKeyword("Ward:1"), "Invoker ward cost");
@@ -390,6 +534,8 @@ class ForgeProbe {
         if (drafted.containsAll(List.of("Frost Weaver", "Tideborn Vortex"))) checkDraftStun();
         if (drafted.contains("Ivory Angel")) checkDraftTokens();
         if (drafted.containsAll(List.of("Forecast Broker", "Manifest Clerk"))) checkDraftScry();
+        if (drafted.containsAll(List.of("Fell Fiend", "Frost Weaver", "Bless the Sanctuary", "Roaring Surge", "Roaring Wrath")))
+            checkPodRemoval();
     }
 
 

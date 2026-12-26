@@ -24,8 +24,7 @@ from scripts import run_forge
 @pytest.fixture
 def pool_files(tmp_path):
     rows = list(reviewed_cards("draft").values())
-    # The reviewed cards have no mythic. Seats that pick this unbound design
-    # can play only if the builder leaves it in their sideboard.
+    # Include one unreviewed design to distinguish picks from main-deck cards.
     rows.append({**rows[0], "name": "Untranslated", "rarity": "mythic"})
     for i, card in enumerate(rows, 1):
         slot = as_slot(card)
@@ -178,7 +177,7 @@ def test_new_design_lines_and_shared_effects():
         for k, c in designs.items()
         if k not in SCRIPTS and k not in PAIR_SCRIPTS
     }
-    assert len(scripts) == 19
+    assert len(scripts) == 72
     assert sum(line.startswith("T:") for line in scripts["Ivory Angel"]) == 2
     assert sum("SubAbility$ Stun" in line for line in scripts["Frost Weaver"]) == 2
     assert scripts["Frost Weaver"].count(forge_draft.STUN) == 1
@@ -194,3 +193,167 @@ def test_results_cannot_swap_numbered_seats():
     assert run_forge.parse_results(log, ["Seat6", "Seat8"], 1) == ["Seat8"]
     with pytest.raises(ValueError, match="Unexpected"):
         run_forge.parse_results(log, ["Seat8", "Seat6"], 1)
+
+
+def test_full_pod_preserves_eight_decks_and_schedule(pool_files, monkeypatch):
+    cards, profile, out = pool_files
+    rows = json.loads(cards.read_text())["data"]
+    rows = [c for c in rows if c["name"] != "Untranslated"]
+    cards.write_text(json.dumps({"data": rows}))
+    original = forge_draft.pod(rows, 42)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_forge",
+            str(cards),
+            "--profile",
+            str(profile),
+            "--out",
+            str(out),
+            "--suite",
+            "draft",
+            "--draft-seed",
+            "42",
+            "--all-seats",
+        ],
+    )
+    run_forge.main()
+    m = json.loads((out / "manifest.json").read_text())
+    assert m["matchups"] == [[f"Seat{i}", f"Seat{i + 1}"] for i in range(1, 9, 2)]
+    assert len(m["decks"]) == 8
+    for seat in original:
+        label = f"Seat{seat['seat']}"
+        assert m["draft"]["seats"][label] == seat
+        counts = Counter(p["name"] for p in seat["picks"] if p["main"])
+        counts.update({LANDS[c]: n for c, n in seat["basics"].items()})
+        assert counts.total() == 40 and m["decks"][label] == counts
+    audit = json.loads((out / "draft-coverage.json").read_text())
+    assert audit["fully_covered_decks"] == 8 and not audit["missing_copies"]
+    run_forge.verify(out, m)
+    assert not (out / "matches.json").exists()
+
+
+def test_all_seats_require_every_main_deck_and_register_tokens(pool_files, monkeypatch):
+    def draft(rows, seed):
+        return [
+            {
+                "seat": i,
+                "basics": {"W": 17},
+                "picks": [{"name": "Shelter Detail", "main": True}] * 22
+                + [
+                    {
+                        "name": "Volcanic Astrolabe"
+                        if i < 8 or seed == 1
+                        else "Untranslated",
+                        "main": True,
+                    }
+                ],
+            }
+            for i in range(1, 9)
+        ]
+
+    monkeypatch.setattr(forge_draft, "pod", draft)
+    with pytest.raises(ValueError, match="Untranslated"):
+        export(*pool_files, suite="draft", draft_seed=0, seats=range(1, 9))
+    out = pool_files[2]
+    assert not out.exists()
+    m = export(*pool_files, suite="draft", draft_seed=1, seats=range(1, 9))
+    custom = out / ".forge/custom"
+    edition = (custom / "editions" / (m["edition"] + ".txt")).read_text()
+    scripts = "\n".join(f.read_text() for f in (custom / "cards").glob("*.txt"))
+    for kind in ("thopter", "soldier"):
+        key = m["edition"].lower() + "_" + kind
+        assert key in edition and key in scripts
+        assert (custom / "tokens" / (key + ".txt")).is_file()
+    assert "@" not in scripts
+
+
+def test_audit_variants_without_export_or_java(pool_files, monkeypatch):
+    cards, profile, out = pool_files
+    data = json.loads(cards.read_text())
+    next(row for row in data["data"] if row["name"] == "Mist Current")[
+        "oracle_text"
+    ] = "Draw a card."
+    cards.write_text(json.dumps(data))
+    monkeypatch.setattr(run_forge, "run", lambda *args: pytest.fail("launched engine"))
+    monkeypatch.setattr(
+        run_forge, "export", lambda *args, **kwargs: pytest.fail("exported decks")
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_forge",
+            str(cards),
+            "--profile",
+            str(profile),
+            "--out",
+            str(out),
+            "--suite",
+            "draft",
+            "--draft-seed",
+            "0",
+            "--audit-only",
+        ],
+    )
+    run_forge.main()
+    report = json.loads((out / "draft-coverage.json").read_text())
+    assert report["variants"] == ["Mist Current"]
+    assert set(report["missing_copies"]) <= {"Mist Current", "Untranslated"}
+    assert not (out / ".forge").exists()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--seats", "1", "2", "--all-seats"],
+        ["--audit-only", "--all-seats"],
+        ["--audit-only", "--jar", "fake.jar", "--jdk", "fake"],
+    ],
+)
+def test_reject_conflicting_draft_modes(pool_files, monkeypatch, extra):
+    cards, profile, out = pool_files
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_forge",
+            str(cards),
+            "--profile",
+            str(profile),
+            "--out",
+            str(out),
+            "--suite",
+            "draft",
+            "--draft-seed",
+            "42",
+            *extra,
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        run_forge.main()
+    assert exc.value.code == 2 and not out.exists()
+
+
+def test_composed_effects_resolve_references():
+    translated = {
+        name: forge_draft.translate(card)
+        for name, card in reviewed_cards("draft").items()
+        if name not in SCRIPTS and name not in PAIR_SCRIPTS
+    }
+    assert {name for name, script in translated.items() if not script} == {
+        "Aegis Warden",
+        "Pyre Outrider",
+    }
+    assert translated["Azure Scourge"][:2] == ["K:Flying", "K:Deathtouch"]
+    assert translated["Azure Scourge"].count(forge_draft.STUN) == 1
+    for name, script in translated.items():
+        defined = [s.split(":")[1] for s in script if s.startswith("SVar:")]
+        assert len(defined) == len(set(defined)), name
+        for line in script:
+            for part in line.split(" | "):
+                if part.startswith(
+                    ("SubAbility$ ", "Execute$ ", "CheckSVar$ ", "StaticAbilities$ ")
+                ):
+                    assert part.split("$ ")[1] in defined, (name, part)
