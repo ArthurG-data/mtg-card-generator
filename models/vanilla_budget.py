@@ -18,6 +18,16 @@ def era(year):
 
 RARITIES = ("common", "uncommon", "rare", "mythic")
 KEYWORDS = ("flying", "reach", "haste", "vigilance", "lifelink", "trample", "defender")
+PACKAGE_KEYWORDS = frozenset(KEYWORDS) | {
+    "first strike",
+    "double strike",
+    "deathtouch",
+    "menace",
+    "hexproof",
+    "flash",
+    "indestructible",
+    "prowess",
+}
 DRAW = Mechanic("self_etb", (Effect("draw"),))
 DRAW_LOSS = Mechanic("self_etb", (Effect("draw"), Effect("lose_life")))
 COST = re.compile(r"(?:\{(\d+)\})?((?:\{[WUBRG]\})*)")
@@ -52,7 +62,23 @@ class Card:
         return f"{self.code} {self.name}"
 
 
-def classify(product, c):
+def package_kind(rules, keywords):
+    """Require exact keyword metadata and complete, independently understood lines."""
+    parts = []
+    for line in rules.splitlines():
+        if parse_draw(line) == DRAW:
+            parts.append("draw")
+        else:
+            names = line.split(", ")
+            if not set(names) <= PACKAGE_KEYWORDS:
+                return None
+            parts.extend(names)
+    if not parts or len(set(parts)) != len(parts) or set(parts) - {"draw"} != keywords:
+        return None
+    return "+".join(sorted(parts))
+
+
+def classify(product, c, *, packages=False):
     """Accept complete cards only. Never strip an unmatched line from a treatment."""
     if c["reprint"] or c["layout"] != "normal" or c["supers"]:
         return None
@@ -75,6 +101,10 @@ def classify(product, c):
         keywords = {k.lower() for k in c["kw"]}
         if not rules and not keywords:
             kind = "vanilla"
+        elif packages:
+            kind = package_kind(rules, keywords)
+            if kind is None:
+                return None
         elif rules in KEYWORDS and keywords == {rules}:
             kind = rules
         elif (

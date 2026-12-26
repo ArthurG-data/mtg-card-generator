@@ -16,7 +16,7 @@ from models.rarity_history import rarity_history
 from models.vanilla_budget import classify, study
 
 
-def historical(path):
+def development_sample(path):
     base = json.loads((ROOT / "data/component_audit_v1.json").read_bytes())
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != base["source"]["catalog_sha256"]:
@@ -32,8 +32,15 @@ def historical(path):
             training_pool(load_atlas()), json.loads(raw), base["split"], counts
         )
     )
+    if counts != base["counts"]:
+        raise ValueError("Check the development sample before estimating")
+    return base, rows
+
+
+def historical(path):
+    base, rows = development_sample(path)
     cards = [card for p, c in rows if (card := classify(p, c))]
-    if counts != base["counts"] or len({c.name for c in cards}) != len(cards):
+    if len({c.name for c in cards}) != len(cards):
         raise ValueError("Check the sample or repeated names before estimating")
     return {
         "version": 1,
