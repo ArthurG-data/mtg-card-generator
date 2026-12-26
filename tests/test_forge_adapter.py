@@ -2,14 +2,19 @@ import json
 import os
 import shutil
 import sys
+from collections import Counter
+from itertools import combinations
 
 import pytest
 
+from generation import forge_pairs
+from generation.arrakis import TEMPLATE, as_slot
 from generation.forge_adapter import (
     BASICS,
     DECKS,
     SCRIPTS,
     SPICE,
+    draft_coverage,
     export,
     reviewed_cards,
 )
@@ -106,7 +111,7 @@ def test_reject_broken_profile(inputs, mode):
 
 def loaded(manifest):
     lines = []
-    for label, counts in DECKS.items():
+    for label, counts in manifest["decks"].items():
         for name, count in counts.items():
             entry = manifest["cards"].get(name, {"engine_name": name, "number": "-"})
             lines.append(
@@ -251,3 +256,138 @@ print(json.dumps([os.stat('/proc/self/ns/net').st_ino,interfaces,caps,os.getenv(
     assert interfaces == ["lo"]
     assert caps == {"CapEff": 0, "CapBnd": 0}
     assert inherited is None and user_home == "/home/sim"
+
+
+@pytest.fixture
+def pair_inputs(inputs):
+    cards, profile, out = inputs
+    rows = json.loads(TEMPLATE.read_bytes())["cards"]
+    rows.append({**rows[0], "name": "Test mythic", "rarity": "mythic"})
+    for i, row in enumerate(rows, 1):
+        slot = as_slot(row)
+        row.update(
+            collector_number=f"{i:03}",
+            colors=slot["colors"],
+            cmc=slot["cmc"],
+            is_signpost=len(slot["colors"]) == 2,
+        )
+    cards.write_text(json.dumps({"data": rows}))
+    return cards, profile, out
+
+
+def test_all_colour_pairs_and_script_coverage(pair_inputs):
+    m = export(*pair_inputs, suite="pairs")
+    run_forge.verify(pair_inputs[2], m)
+    designs = reviewed_cards("pairs")
+    assert len(m["cards"]) == 38
+    assert set(m["cards"]) == set().union(*m["decks"].values()) - BASICS
+    assert len(m["excluded"]) + len(m["cards"]) == m["input_count"] == 52
+    assert "Test mythic" in m["excluded"]
+    pairs = m["decks"].keys()
+    assert {frozenset(p) for p in pairs} == set(
+        map(frozenset, combinations("WUBRG", 2))
+    )
+    assert Counter(p for matchup in m["matchups"] for p in matchup) == Counter(pairs)
+    for pair, counts in m["decks"].items():
+        assert sum(counts.values()) == 40
+        dual, signpost, *_ = forge_pairs.PAIRS[pair]
+        assert counts[dual] == 4 and counts[signpost] == 3
+        assert set(counts) & BASICS == {forge_pairs.LANDS[c] for c in pair}
+        assert sum(counts[c] for c in set(counts) & BASICS) == 13
+        assert set(as_slot(designs[signpost])["colors"]) == set(pair)
+        for name in counts.keys() - BASICS:
+            assert set(as_slot(designs[name])["colors"]) <= set(pair)
+        a, b = pair
+        assert f"Add {{{a}}} or {{{b}}}" in designs[dual]["oracle_text"]
+        path = (
+            pair_inputs[2]
+            / ".forge/custom/cards"
+            / (m["edition"].lower() + "_" + m["cards"][dual]["number"] + ".txt")
+        )
+        assert f"Produced$ Combo {a} {b}" in path.read_text()
+    run_forge.check_loaded(loaded(m), m)
+    with pytest.raises(ValueError):
+        run_forge.check_loaded(loaded(m).replace("LOADED\tRW", "LOADED\tGU"), m)
+
+
+@pytest.mark.parametrize("field", ["mana_cost", "oracle_text", "power", "type_line"])
+def test_reject_signpost_variants(pair_inputs, field):
+    cards, _, out = pair_inputs
+    data = json.loads(cards.read_text())
+    next(c for c in data["data"] if c["name"] == "Vault Listener")[field] = "changed"
+    cards.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="Vault Listener"):
+        export(*pair_inputs, suite="pairs")
+    assert not out.exists()
+
+
+@pytest.mark.parametrize("fail_last", [False, True])
+def test_pair_schedule_requires_every_order(pair_inputs, monkeypatch, fail_last):
+    m = export(*pair_inputs, suite="pairs")
+    out = pair_inputs[2]
+    orders = []
+
+    def simulate(cmd, path, timeout):
+        if path.name == "probe.log":
+            assert cmd[-10:] == list(m["decks"])
+            return loaded(m)
+        start = cmd.index("-d") + 1
+        orders.append([d.removesuffix(".dck") for d in cmd[start : start + 2]])
+        if fail_last and len(orders) == 10:
+            return ""
+        return f"Game Result: Game 1 ended in 102 ms. Ai(1)-{orders[-1][0]} has won!"
+
+    monkeypatch.setattr(run_forge, "sandbox", lambda *args: ["test"])
+    monkeypatch.setattr(run_forge, "execute", simulate)
+    report = out / "matches.json"
+    if fail_last:
+        with pytest.raises(ValueError, match="Incomplete"):
+            run_forge.run(out, m, None, None, 11, 1)
+        assert not report.exists()
+    else:
+        run_forge.run(out, m, None, None, 11, 1)
+        assert [r["order"] for r in json.loads(report.read_text())["runs"]] == orders
+    assert orders == [order for pair in m["matchups"] for order in (pair, pair[::-1])]
+
+
+def test_draft_coverage_uses_exact_export_and_counts_main_copies(
+    pair_inputs, monkeypatch
+):
+    cards, profile, out = pair_inputs
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "run_forge",
+            str(cards),
+            "--profile",
+            str(profile),
+            "--suite",
+            "pairs",
+            "--out",
+            str(out),
+            "--draft-seed",
+            "0",
+        ],
+    )
+    run_forge.main()
+    m = json.loads((out / "manifest.json").read_text())
+    audit = json.loads((out / "draft-coverage.json").read_text())
+    assert audit == draft_coverage(cards, m, 0)
+    assert len(audit["seats"]) == 8
+    missing = Counter()
+    for seat in audit["seats"]:
+        missing.update(seat["missing"])
+        assert (
+            seat["basic_lands"]
+            + seat["supported_copies"]
+            + sum(seat["missing"].values())
+            == 40
+        )
+    assert missing == audit["missing_copies"] and max(missing.values()) > 1
+    assert set(missing) <= set(m["excluded"])
+    assert audit["fully_covered_decks"] == sum(not s["missing"] for s in audit["seats"])
+    assert not (out / "matches.json").exists()
+    cards.write_text(cards.read_text() + "\n")
+    with pytest.raises(ValueError, match="source"):
+        draft_coverage(cards, m, 0)

@@ -1,4 +1,4 @@
-"""Export the Arrakis pilot and optionally run isolated Forge compatibility checks."""
+"""Export Arrakis fixtures and optionally run isolated Forge compatibility checks."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from generation.forge_adapter import BASICS, digest, export
+from generation.forge_adapter import BASICS, digest, draft_coverage, export
 
 # Observed in both official 2.0.16 distribution formats. Pinning prevents
 # accidental version drift, it does not authenticate an unsigned release.
@@ -175,12 +175,15 @@ def run(home, manifest, jar, jdk, seed, games):
             "ForgeProbe.java",
             manifest["edition"],
             manifest["token"],
+            manifest["suite"],
+            *manifest["decks"],
         ],
         home / "probe.log",
         90,
     )
     check_loaded(log, manifest)
     report = {
+        "suite": manifest["suite"],
         "forge_sha256": JAR_SHA256,
         "seed": seed,
         "games_per_order": games,
@@ -188,7 +191,8 @@ def run(home, manifest, jar, jdk, seed, games):
         "source_sha256": manifest["source_sha256"],
         "runs": [],
     }
-    for order in (["Basin", "Caravan"], ["Caravan", "Basin"]):
+    orders = [order for pair in manifest["matchups"] for order in (pair, pair[::-1])]
+    for order in orders:
         filename = order[0] + ".log"
         log = execute(
             cmd
@@ -221,6 +225,12 @@ def run(home, manifest, jar, jdk, seed, games):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cards", type=Path)
+    p.add_argument("--suite", choices=("pilot", "pairs"), default="pilot")
+    p.add_argument(
+        "--draft-seed",
+        type=int,
+        help="Audit one eight-seat draft against this suite without playing it",
+    )
     p.add_argument("--profile", type=Path, required=True)
     p.add_argument(
         "--out",
@@ -239,17 +249,33 @@ def main():
     p.add_argument("--games", type=int, default=2, help="Games per seat order")
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args()
+    if args.draft_seed is not None and args.draft_seed < 0:
+        p.error("Choose a nonnegative draft seed")
     if bool(args.jar) != bool(args.jdk) or args.games < 1 or not 0 <= args.seed < 2**63:
         p.error(
             "Supply --jar and --jdk together, positive games and a nonnegative signed-long seed"
         )
     try:
-        manifest = export(args.cards, args.profile, args.out)
+        manifest = export(args.cards, args.profile, args.out, suite=args.suite)
         verify(args.out, manifest)
-        print(f"Exported {manifest['edition']} to {args.out}", flush=True)
+        print(
+            f"Exported {len(manifest['cards'])} of {manifest['input_count']} designs to {args.out}",
+            flush=True,
+        )
+        if args.draft_seed is not None:
+            audit = draft_coverage(args.cards, manifest, args.draft_seed)
+            (args.out / "draft-coverage.json").write_text(
+                json.dumps(audit, indent=2) + "\n"
+            )
+            print(
+                f"All cards covered in {audit['fully_covered_decks']} of {len(audit['seats'])} drafted decks",
+                flush=True,
+            )
         if args.jar:
             run(args.out, manifest, args.jar, args.jdk, args.seed, args.games)
-            print(f"Checked both decks and completed {2 * args.games} smoke-test games")
+            print(
+                f"Checked {len(manifest['decks'])} decks and completed {2 * len(manifest['matchups']) * args.games} smoke-test games"
+            )
     except (OSError, KeyError, ValueError, subprocess.TimeoutExpired) as e:
         p.error(str(e))
 
