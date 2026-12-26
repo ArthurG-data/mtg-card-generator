@@ -16,6 +16,19 @@ from generation.forge_adapter import BASICS, digest, export
 # accidental version drift, it does not authenticate an unsigned release.
 JAR_SHA256 = "16b954c64eeb8444e99b109d91ec9c57ca394a0a07041b01b83b268e92d81a75"
 PROBE = Path(__file__).with_name("ForgeProbe.java").resolve()
+# Every Java invocation, including the card probe, must use this prefix.
+OFFLINE = (
+    "/usr/bin/bwrap",
+    "--unshare-all",
+    "--unshare-net",
+    "--unshare-user",
+    "--disable-userns",
+    "--cap-drop",
+    "ALL",
+    "--die-with-parent",
+    "--new-session",
+    "--clearenv",
+)
 
 
 def verify(home, manifest):
@@ -40,13 +53,7 @@ def sandbox(home, jar, jdk):
         )
     profile = home / ".forge"
     cmd = [
-        "/usr/bin/bwrap",
-        "--unshare-all",
-        "--unshare-user",
-        "--disable-userns",
-        "--die-with-parent",
-        "--new-session",
-        "--clearenv",
+        *OFFLINE,
         "--setenv",
         "HOME",
         "/home/sim",
@@ -135,10 +142,13 @@ def parse_results(log, order, games):
 
 
 def execute(command, path, timeout):
+    if tuple(command[: len(OFFLINE)]) != OFFLINE or "--share-net" in command:
+        raise ValueError("Refusing to start Forge without offline isolation")
     with path.open("xb") as log:
         result = subprocess.run(
             command,
             check=False,
+            close_fds=True,
             stdin=subprocess.DEVNULL,
             stdout=log,
             stderr=subprocess.STDOUT,

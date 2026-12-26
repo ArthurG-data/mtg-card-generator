@@ -1,4 +1,6 @@
 import json
+import os
+import shutil
 import sys
 
 import pytest
@@ -138,6 +140,8 @@ def test_runner_fails_closed(inputs, monkeypatch):
     monkeypatch.setattr(run_forge, "JAR_SHA256", run_forge.digest(b""))
     cmd = run_forge.sandbox(out, fake, out)
     assert cmd[0] == "/usr/bin/bwrap" and "--unshare-all" in cmd and "--clearenv" in cmd
+    assert "--unshare-net" in cmd and "--share-net" not in cmd
+    assert cmd[cmd.index("--cap-drop") + 1] == "ALL"
     assert "--bind" not in cmd
     monkeypatch.setattr(run_forge, "execute", lambda *args: "PROBE OK")
     with pytest.raises(ValueError):
@@ -165,6 +169,7 @@ def test_results_cannot_hide_a_clock_or_partial_run():
 def test_reject_execution_errors(monkeypatch, tmp_path, mode):
     def launch(cmd, **opts):
         assert opts["env"] == {"PATH": "/usr/bin:/bin"}
+        assert opts["close_fds"] is True
         if mode == "timeout":
             raise run_forge.subprocess.TimeoutExpired(cmd, 1)
         if mode == "clock":
@@ -175,7 +180,7 @@ def test_reject_execution_errors(monkeypatch, tmp_path, mode):
 
     monkeypatch.setattr(run_forge.subprocess, "run", launch)
     with pytest.raises((ValueError, run_forge.subprocess.TimeoutExpired)):
-        run_forge.execute(["test"], tmp_path / "run.log", 1)
+        run_forge.execute([*run_forge.OFFLINE, "test"], tmp_path / "run.log", 1)
 
 
 def test_success_requires_both_orders(inputs, monkeypatch):
@@ -194,3 +199,55 @@ def test_success_requires_both_orders(inputs, monkeypatch):
     report = json.loads((out / "matches.json").read_text())
     assert [r["outcomes"] for r in report["runs"]] == [["Basin"], ["Caravan"]]
     assert report["seed"] == 11 and report["games_per_order"] == 1
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["java", "-jar", "forge.jar"],
+        [*run_forge.OFFLINE, "--share-net", "java"],
+        [flag for flag in run_forge.OFFLINE if flag != "--unshare-net"],
+    ],
+)
+def test_no_direct_or_networked_execution(command, tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        run_forge.subprocess, "run", lambda *a, **kw: pytest.fail("unsafe launch")
+    )
+    with pytest.raises(ValueError, match="offline isolation"):
+        run_forge.execute(command, tmp_path / "unexpected.log", 1)
+
+
+@pytest.mark.skipif(
+    os.environ.get("FORGE_TEST_SANDBOX") != "1",
+    reason="Opt in on a Linux host with Bubblewrap and user namespaces",
+)
+def test_live_sandbox_is_offline(inputs, monkeypatch):
+    """Run a local interpreter in place of Java. Never open a network connection."""
+    _, _, home = inputs
+    export(*inputs)
+    runtime = home / "runtime"
+    (runtime / "bin").mkdir(parents=True)
+    shutil.copyfile("/usr/bin/python3", runtime / "bin/java")
+    (runtime / "bin/java").chmod(0o755)
+    jar = home / "stub.jar"
+    jar.write_bytes(b"offline test")
+    (home / "res").mkdir()
+    monkeypatch.setattr(run_forge, "JAR_SHA256", run_forge.digest(jar.read_bytes()))
+    monkeypatch.setenv("FORGE_TEST_HOST", "host-only")
+    cmd = run_forge.sandbox(home, jar, runtime)
+    cmd = cmd[: cmd.index("/jdk/bin/java") + 1]
+    # The sandbox has its own procfs. Inspect only its namespace and capabilities.
+    code = """
+import os, json
+with open('/proc/net/dev') as f:
+    interfaces = [line.partition(':')[0].strip() for line in f if ':' in line]
+with open('/proc/self/status') as f:
+    caps = {k: int(v, 16) for k,v in (line.split(':') for line in f if line.startswith(('CapEff:', 'CapBnd:')))}
+print(json.dumps([os.stat('/proc/self/ns/net').st_ino,interfaces,caps,os.getenv('FORGE_TEST_HOST'),os.getenv('HOME')]))
+"""
+    output = run_forge.execute(cmd + ["-I", "-S", "-c", code], home / "sandbox.log", 10)
+    namespace, interfaces, caps, inherited, user_home = json.loads(output)
+    assert namespace != os.stat("/proc/self/ns/net").st_ino
+    assert interfaces == ["lo"]
+    assert caps == {"CapEff": 0, "CapBnd": 0}
+    assert inherited is None and user_home == "/home/sim"
