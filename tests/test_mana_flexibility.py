@@ -103,3 +103,28 @@ def test_exiling_the_card_after_death_is_not_a_graveyard_option():
     text = "When this creature dies, you gain 1 life. If you do, exile this card from your graveyard."
     assert not flags(text)["graveyard"]
     assert flags("{2}, exile this card from your graveyard: Draw a card.")["graveyard"]
+
+
+def test_exact_pairs_require_same_context_and_give_each_group_one_vote():
+    from scripts.audit_mana_flexibility import matched
+
+    def card(code, cost, color, text=""):
+        return {
+            "set": code,
+            "mv": cost,
+            "pips": color,
+            "frame": "Creature",
+            "rarity": "common",
+            "routes": classify(text, cost),
+        }
+
+    rows = [card("A", 4, "R")] * 8 + [
+        card("A", 6, "R", "Cycling {1}"),
+        card("B", 5, "G"),
+        card("B", 7, "G"),
+        card("B", 6, "GG", "Convoke"),
+    ]
+    result = matched(rows)
+    assert (result["groups"], result["cards"]) == (2, 11)
+    assert result["any"]["gap"] == pytest.approx(0.5)
+    assert result["other"]["gap"] == 0

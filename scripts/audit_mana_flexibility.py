@@ -3,12 +3,13 @@
 import argparse
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
 from models.mana_layers import example
+from scripts.audit_mana_layers import paired_interval
 from scripts.audit_mana_stats import fit_contrasts
 from scripts.audit_mana_tiers import context
 from scripts.audit_vanilla import development_sample
@@ -98,8 +99,8 @@ def classify(text, mv):
     return options
 
 
-def compare(rows):
-    high = np.array([r["mv"] >= 6 for r in rows])
+def compare(rows, threshold=6):
+    high = np.array([r["mv"] >= threshold for r in rows])
     slots = np.column_stack((~high, high)).astype(float)
     covariates = [context(r, "body", True) for r in rows]
     out = {
@@ -123,6 +124,30 @@ def counts(rows):
         "cards": len(rows),
         **{name: sum(r["routes"][name] for r in rows) for name in ROUTES},
     }
+
+
+def matched(rows):
+    """One vote per design context represented on both sides of six mana."""
+    groups = defaultdict(lambda: ([], []))
+    for r in rows:
+        key = (r["set"], r["pips"], r["rarity"], r["frame"])
+        groups[key][r["mv"] >= 6].append([r["routes"][k] for k in ROUTES])
+    sets, differences = [], []
+    cards = 0
+    for key, (low, high) in groups.items():
+        if not low or not high:
+            continue
+        cards += len(low) + len(high)
+        sets.append(key[0])
+        differences.append(np.mean(high, axis=0) - np.mean(low, axis=0))
+    result = {"cards": cards, "groups": len(sets), "sets": len(set(sets))}
+    if differences:
+        for name, delta in zip(ROUTES, np.array(differences).T, strict=True):
+            result[name] = {
+                "gap": float(delta.mean()),
+                "range_90": paired_interval(sets, delta),
+            }
+    return result
 
 
 def study(catalog):
@@ -152,6 +177,7 @@ def study(catalog):
         "2010s": compare([r for r in rows if r["year"] < 2020 and 4 <= r["mv"] <= 7]),
         "2020_23": compare([r for r in main if r["year"] < 2024]),
         "2024_25": compare([r for r in main if r["year"] >= 2024]),
+        "seven_vs_six": compare([r for r in main if r["mv"] in (6, 7)], threshold=7),
         "six_vs_five": compare([r for r in main if r["mv"] in (5, 6)]),
         "no_cyclers": compare(
             [
@@ -161,6 +187,7 @@ def study(catalog):
             ]
         ),
     }
+    land_sets = {r["set"] for r in main if r["routes"]["landcycling"]}
     omissions = {
         s: compare([r for r in main if r["set"] != s])
         for s in sorted({r["set"] for r in main})
@@ -169,6 +196,8 @@ def study(catalog):
         "source": base["source"],
         "checks": checks,
         "by_cost": by_cost,
+        "matched": matched(main),
+        "no_landcycling_sets": compare([r for r in main if r["set"] not in land_sets]),
         "comparisons": comparisons,
         "leave_one_set_out": {
             k: [

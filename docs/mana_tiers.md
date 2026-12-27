@@ -68,3 +68,5 @@ The comparison plan and models were committed in `675240f` before scoring. The f
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_mana_tiers --catalog /path/to/atlas/input/tagged.json --opened --out /tmp/mana-tiers.json
 python -m pytest -q tests/test_mana_tiers.py
 ```
+
+The [alternative uses study](mana_flexibility.md) separates landcycling from ordinary cycling and tests how often expensive creatures can reduce their casting costs or offer an earlier play.
