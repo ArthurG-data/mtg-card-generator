@@ -70,7 +70,7 @@ The basic hybrid's advantage over neighbors is uncertain (90% paired range for t
 
 **Release year matters.** The hybrid's mean overestimate dropped from 0.365 to 0.159 mana when it could see the year. A separate descriptive fit replacing set indicators with product family and year found a decline of 0.30 mana per decade for comparable designs (95% interval 0.25–0.36). This is consistent with stronger bodies for the same mana over time. It does not identify a single cause or explain the remaining bias.
 
-The next comparison should test whether a smaller green adjustment learned from recent, comparable designs survives on fresh sets. All seven reserved sets remain closed.
+The [recent mana study](recent_mana.md) tests the green discount separately for three body sizes and compares the hybrid with empirical neighbors. All seven reserved sets remain closed.
 
 ## Reproduce
 

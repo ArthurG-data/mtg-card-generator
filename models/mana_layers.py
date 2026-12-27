@@ -258,6 +258,11 @@ def forecast(method, train, test, *, body=None, era=None):
     layers = (
         ("student", "gaussian", "neighbors") if method == "hybrid" else (method,) * 3
     )
+    return forecast_layers(layers, train, test, body=body, era=era)
+
+
+def forecast_layers(layers, train, test, *, body, era=True):
+    """Run a staged forecast with fixed choices of estimators."""
     rows = train + test
     y = np.array([r["mv"] for r in train])
     low = np.array([max(1, len(r["pips"])) for r in rows])

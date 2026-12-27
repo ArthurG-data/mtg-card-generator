@@ -172,16 +172,9 @@ def controls(r, by_set):
     return out
 
 
-def prices(rows, *, by_set=True):
-    """Color-specific local linear associations, with errors clustered by set."""
-    colors = np.array([r["pips"][0] for r in rows])
-    p, t = np.array([r["pt"] for r in rows]).T
+def adjusted_contrasts(rows, body, *, by_set=True):
+    """Fit a supplied body design after adjustment and cluster errors by set."""
     y = np.array([r["mv"] for r in rows])
-    body = np.column_stack(
-        [(colors == c) * v for c in COLORS for v in (1, p - 2, t - 2)]
-    )
-    if not by_set:
-        body = np.column_stack((body, [(r["year"] - 2010) / 10 for r in rows]))
     # Drop rare rule facts, but retain each set indicator and structural control.
     vec = DictVectorizer()
     z = vec.fit_transform(controls(r, by_set) for r in rows)
@@ -213,6 +206,20 @@ def prices(rows, *, by_set=True):
             "range_95": [estimate - margin, estimate + margin],
         }
 
+    return contrast, g
+
+
+def prices(rows, *, by_set=True, sizes=(2, 3)):
+    """Color-specific local linear associations, with errors clustered by set."""
+    colors = np.array([r["pips"][0] for r in rows])
+    p, t = np.array([r["pt"] for r in rows]).T
+    body = np.column_stack(
+        [(colors == c) * v for c in COLORS for v in (1, p - 2, t - 2)]
+    )
+    if not by_set:
+        body = np.column_stack((body, [(r["year"] - 2010) / 10 for r in rows]))
+    contrast, g = adjusted_contrasts(rows, body, by_set=by_set)
+    n_params = body.shape[1]
     result = {"cards": len(rows), "sets": g, "counts": dict(Counter(colors.tolist()))}
     for c in [*COLORS, "green_difference", "mean"]:
         weights = np.array([1 if c == color else 0 for color in COLORS], dtype=float)
@@ -227,15 +234,17 @@ def prices(rows, *, by_set=True):
         result[c] = {
             name: contrast(v)
             for name, v in {
-                "body_2_2": base,
-                "body_3_3": base + power + toughness,
+                **{
+                    f"body_{n}_{n}": base + (n - 2) * power + (n - 2) * toughness
+                    for n in sizes
+                },
                 "power": power,
                 "toughness": toughness,
                 "swap": power - toughness,
             }.items()
         }
     if not by_set:
-        result["per_decade"] = contrast(np.eye(len(beta))[-1])
+        result["per_decade"] = contrast(np.eye(n_params)[-1])
     return result
 
 
