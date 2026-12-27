@@ -97,3 +97,53 @@ def test_reserve_only_changes_the_choice_and_leaves_quoted_designs_intact():
     card["keywords"] = ["Trample"]
     card["oracle_text"] = "Trample\n" + card["oracle_text"]
     assert builder.build(card, 7)["selection"]["text"] == "Trample"
+
+
+def test_credit_only_counts_fixed_entry_tokens_and_does_not_round_up():
+    from scripts.audit_body_reserve import token_credit
+
+    soldier = "When this creature enters, create a 1/1 white Soldier creature token."
+    assert token_credit(soldier, 0.25) == 0.5
+    assert token_credit(soldier, 0.5) == 1
+    assert token_credit(soldier.replace("1/1", "2/2"), 0.5) == 2
+    assert token_credit(soldier.replace("enters", "dies"), 1) == 0
+    assert (
+        token_credit(soldier.replace("create", "if you control a land, create"), 1) == 0
+    )
+    assert token_credit("This creature enters with a +1/+1 counter on it.", 1) == 0
+
+
+def test_token_credit_only_changes_the_reserve_check():
+    sizes = [1, 2, 3]
+    assert shortlist(sizes, 3, protect=True, credit=[0, 0.5, 0]) == [2]
+    assert shortlist(sizes, 3, protect=True, credit=[0, 1, 0]) == [1, 2]
+    # When nothing reaches the target, protect the largest actual body.
+    assert shortlist(sizes, 5, protect=True, credit=[3, 0, 0]) == [2]
+    assert shortlist(sizes, 5, protect=False, credit=[3, 0, 0]) == []
+
+
+def test_half_credit_admits_a_token_without_subsidizing_its_price():
+    from scripts.audit_body_reserve import ReserveAudit
+
+    card = {
+        "rarity_name": "common",
+        "mana_cost": "{2}{G}",
+        "colors": ["G"],
+        "oracle_text": "When this creature enters, draw a card.",
+        "abilities": ["draw"],
+        "keywords": [],
+    }
+    # This fixture sets a five-point reserve. The token option leaves a 2/2.
+    builder = ReserveAudit({(3, "G", "common"): [5] * 20}, 25, keep_text=True)
+    baseline = builder.build(card, 6)
+    builder.credit = 0.5
+    result = builder.build(card, 6)
+    before, after = baseline["selection"], result["selection"]
+    assert before["chosen"] == "draw/dies"
+    assert after["chosen"] == "tokens/self_etb"
+    assert before["candidates"] == after["candidates"]
+    assert after["allowance"] == before["allowance"] == 6
+    assert after["effective_body"] == [2, 2]
+    assert result["ledger"]["ability_costs"] == {"rules_text": 2}
+    assert result["ledger"]["remainder"] == 0
+    assert builder.counts["newly_eligible_won"] == 1

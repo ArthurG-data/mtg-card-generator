@@ -25,7 +25,18 @@ The average creature shortfall shrank from 0.143 to 0.125 combined power and tou
 | 121–160 | 2,785 | 0.4062 → 0.3997 | 0.3889 → 0.3890 |
 | 161–200 | 2,813 | 0.4149 → 0.4022 | 0.3829 → 0.3822 |
 
-**Next test.** Give a token maker credit for some of the token's immediate stats when checking the reserve. Hold the actual price and allowance fixed. Check whether that improves board size without erasing gains in body size or pushing the entry token rate back up. Even the guarded lower reserve produces immediate tokens on 5.65% of creatures, against 1.63% in the printed reference.
+## Follow-up on token credit
+
+Across 200 paired sets (the four batches below plus seeds 201–240), 19,580 eligible designs included 3,055 choices and 14,061 matched creatures. We let a fraction of the fixed entry token's P+T count toward the guarded lower quartile. The price, starting allowance and fallback to the largest feasible body stayed fixed. Credit never changes whether the creature can survive. We reproduced all four saved controls.
+
+| Credit | Body distance | Board distance | Entry token makers | Changed choices | Newly eligible choice won |
+|---|---:|---:|---:|---:|---:|
+| None | 0.39471 | 0.38981 | 1,096 | 0 | 0 |
+| 25% | 0.39384 | 0.38886 | 1,115 | 34 | 19 |
+| 50% | 0.39888 | 0.38884 | 1,264 | 272 | 168 |
+| 100% | 0.40243 | 0.38916 | 1,307 | 315 | 211 |
+
+Quarter credit is only half a point for a 1/1 token. It cannot bridge a one-point deficit. It can do so for a 2/2. The 25% policy improved both original-group distances slightly in all five batches. Regrouping by final text reversed the board improvement (0.39878 to 0.39914). Half and full credit increased the body distance in every batch. No policy changed the 2,597 blank cards or the build failure counts. Keep the experiment local. The observed change is small and entry tokens were already too frequent compared with the 1.63% printed reference.
 
 ## What the reserve does
 
@@ -49,6 +60,7 @@ Use the same generator models and the pinned development catalogue.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python scripts/audit_body_reserve.py --catalog /path/to/atlas/input/tagged.json --out /tmp/body-reserve.json
+OPENBLAS_NUM_THREADS=1 python scripts/audit_body_reserve.py --token-credit --catalog /path/to/atlas/input/tagged.json --out /tmp/token-credit.json
 python -m pytest -q tests/test_body_reserve.py tests/test_effect_budget.py
 ```
 
