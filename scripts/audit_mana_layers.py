@@ -57,14 +57,14 @@ def probes():
     return rows
 
 
-def run_method(method, rows):
+def run_method(method, rows, **options):
     predictions = []
     examples = []
     for start, stop in FOLDS:
         train = [r for r in rows if r["year"] < start]
         test = [r for r in rows if start <= r["year"] < stop]
         probes_here = probes() if start == 2024 else []
-        values = forecast(method, train, test + probes_here)
+        values = forecast(method, train, test + probes_here, **options)
         if (
             not np.isfinite(values).all()
             or values.min() < -1e-10

@@ -107,21 +107,35 @@ def matched(rows, *, add_draw=False):
     return out
 
 
-def features(r, stage, method):
+def features(r, stage, method, *, body="split", era=True):
     p, t = r["pt"]
     size = (p + t - 5) / 5
     colors = set(r["pips"]) or {"C"}
+    time = {"era": (r["year"] - 2010) / 10} if era else {}
     if stage == 0:
         # Log-link counts use a log size covariate to avoid exponential growth.
-        body = (
+        stats = (
             {"power": p, "toughness": t}
             if method != "poisson"
             else {"size": np.log1p(p + t), "shape": (p - t) / (1 + p + t)}
         )
+        if body == "equal":
+            # Preserve the scale of the common direction under ridge shrinkage.
+            stats = {"total": (p + t) / np.sqrt(2)}
+        elif body == "color":
+            for c in sorted(colors):
+                stats["power " + c] = (p - 2) / len(colors)
+                stats["toughness " + c] = (t - 2) / len(colors)
+        elif body == "green_power":
+            stats["power G"] = (p - 2) * ("G" in colors) / len(colors)
+        elif body == "no_color":
+            colors = set()
+        elif body != "split":
+            raise ValueError(body)
         return {
-            **body,
+            **stats,
             "base": 1,
-            "era": (r["year"] - 2010) / 10,
+            **time,
             "pips": len(r["pips"]),
             "uncommon": float(r["rarity"] == "uncommon"),
             "frame": r["frame"],
@@ -140,7 +154,7 @@ def features(r, stage, method):
         "other": 1,
         "combination": max(0, len(r["keys"]) - 1),
         "other size": size,
-        "era": (r["year"] - 2010) / 10,
+        **time,
         "unread length": np.log1p(r["words"]) if "unread" in r["facts"] else 0,
     }
     for k, v in r["facts"].items():
@@ -228,10 +242,13 @@ def _location(method, x, y, low, offset, penalty, thresholds, stage):
     return beta, thresholds, scale
 
 
-def forecast(method, train, test):
+def forecast(method, train, test, *, body="split", era=True):
     """Freeze each stage before learning the next. Test labels are never read."""
-    if method not in METHODS:
+    if method not in (*METHODS, "hybrid"):
         raise ValueError(method)
+    layers = (
+        ("student", "gaussian", "neighbors") if method == "hybrid" else (method,) * 3
+    )
     rows = train + test
     y = np.array([r["mv"] for r in train])
     low = np.array([max(1, len(r["pips"])) for r in rows])
@@ -240,7 +257,11 @@ def forecast(method, train, test):
     thresholds = CUTS + 0.5
     probs = np.zeros((len(rows), len(SUPPORT)))
     forecasts = []
-    for stage in range(3):
+    for stage, layer in enumerate(layers):
+        if stage and layer == "neighbors" and layers[stage - 1] != "neighbors":
+            # Use the legal expected mana value for empirical residuals.
+            # The first two layers share a continuous location in mana units.
+            location = probs @ SUPPORT
         fit = np.flatnonzero(stages[: len(train)] == stage)
         if not len(fit):
             raise ValueError("Missing training tier")
@@ -254,16 +275,21 @@ def forecast(method, train, test):
         if stage == 2:
             use[: len(train)] = False
         vec = DictVectorizer(sparse=False)
-        x = vec.fit_transform(features(rows[i], stage, method) for i in fit)
+        x = vec.fit_transform(
+            features(rows[i], stage, layer, body=body, era=era) for i in fit
+        )
         query = (
-            vec.transform(features(rows[i], stage, method) for i in np.flatnonzero(use))
+            vec.transform(
+                features(rows[i], stage, layer, body=body, era=era)
+                for i in np.flatnonzero(use)
+            )
             if use.any()
             else None
         )
         if query is None:
             forecasts.append(probs[len(train) :].copy())
             continue
-        if method == "neighbors":
+        if layer == "neighbors":
             mass = _neighbors(x, y[fit], location[fit], query, location[use], low[use])
             location[use] = mass @ SUPPORT
         else:
@@ -271,17 +297,17 @@ def forecast(method, train, test):
             if stage == 0:
                 penalty[vec.vocabulary_["base"]] = 0.01
             beta, thresholds, scale = _location(
-                method, x, y[fit], low[fit], location[fit], penalty, thresholds, stage
+                layer, x, y[fit], low[fit], location[fit], penalty, thresholds, stage
             )
             location[use] += query @ beta
             z = thresholds - location[use, None]
-            if method == "ordinal":
+            if layer == "ordinal":
                 cdf = expit(2 * z)
-            elif method == "poisson":
+            elif layer == "poisson":
                 cdf = pdtr(
                     np.maximum(0, CUTS - low[use, None]), np.exp(location[use, None])
                 )
-            elif method == "student":
+            elif layer == "student":
                 cdf = stdtr(4, z / scale)
             else:
                 cdf = ndtr(z / scale)

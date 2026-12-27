@@ -1,6 +1,6 @@
 # What does a creature cost, one ability at a time?
 
-**Use the printed comparisons to explain a price and keep the five forecasts as checks.** The best method depended on the card. Student's t led on vanilla creatures, Gaussian regression led narrowly on single keywords, and empirical neighbors led on the remaining cards. The last group represented 94% of evaluation cards. We have not tested a model that combines the three winners.
+**Use the printed comparisons to explain a price and keep the five forecasts as checks.** The best method depended on the card. Student's t led on vanilla creatures, Gaussian regression led narrowly on single keywords, and empirical neighbors led on the remaining cards. The last group represented 94% of evaluation cards. The [hybrid and color study](mana_stats.md) combines the three winners and tests separate prices for power and toughness.
 
 We followed the [comparison plan](bottom_up_plan.md) and held colored mana symbols fixed. A difference of one means one extra generic mana for the same starting body. This estimates historical design choices. It cannot establish how much an ability contributes to winning a game. The [body reserve](body_reserve.md) asks the reverse question of how much body a fixed cost buys. Do not charge both differences.
 
