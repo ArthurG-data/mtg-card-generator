@@ -57,3 +57,5 @@ The audit checks the original model's saved counts and scores across all 5,289 d
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_mana_curves --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-curves.json
 python -m pytest -q tests/test_mana_curves.py tests/test_mana_layers.py
 ```
+
+The [mana availability study](mana_access.md) estimates how starting size, colored symbols and abilities change the price of an extra stat point and checks whether land availability explains forecast errors.

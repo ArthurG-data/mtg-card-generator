@@ -101,3 +101,17 @@ def test_adjusted_slope_and_interactions_on_known_prices():
         ("payment", -0.02),
     ]:
         assert fit[key]["estimate"] == pytest.approx(expected)
+
+
+def test_fractional_shift_splits_mass_and_appending_later_cards_cannot_change_outputs():
+    dist = np.eye(len(SUPPORT))[[1, 1, 1, 2, 1, 2]]
+    years = np.array([2011, 2012, 2020, 2022, 2024, 2025])
+    y = np.array([2, 3, 2, 3, 3, 4])
+    low = np.ones(len(years))
+    x = np.column_stack((low, [0, 0, 1, 2, 3, 99]))
+    pred = adjust(dist, x, years, y, low)
+    np.testing.assert_allclose(pred[2, 1:3], [0.5, 0.5])
+    np.testing.assert_allclose(pred.sum(axis=1), 1)
+    np.testing.assert_allclose(
+        pred[:-1], adjust(dist[:-1], x[:-1], years[:-1], y[:-1], low[:-1])
+    )
