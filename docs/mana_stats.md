@@ -2,6 +2,14 @@
 
 **Power usually costs more. Green's clearest discount is on extra power.** The discount grows with body size. In the 2020–June 2025 sample, a green 2/2 was only 0.02 mana cheaper than the average of the other colors after adjustment (95% interval −0.12 to +0.07 for green minus others). A green 3/3 was 0.27 cheaper (−0.36 to −0.19). These are differences between designs, not a recommendation to subtract a flat amount from every green card.
 
+## Experimental baseline for Epic #21
+
+Use `green_power_v1` for future mana-cost comparisons. It keeps the release year, separate power and toughness weights, and a learned adjustment for green power. It uses Student’s t for vanilla bodies, Gaussian keyword adjustments and empirical neighbors for other abilities. The fitted weights come from cards before each cutoff. The descriptive estimates in the tables below explain the decision and are never hard-coded as prices.
+
+Call `forecast(MANA_BASELINE, train, test)` from [models.mana_layers](../models/mana_layers.py) with examples prepared by `example` and training cards from earlier years. The preset rejects body or year overrides. Use `hybrid` for variants. The generator remains unchanged because the previous neighbor model still leads on the two most recent periods.
+
+The [saved baseline](../data/mana_baseline_v1.json) records the input fingerprints, counts and scores. Run the check below before comparing a new model. It verifies exact counts plus ranked probability score, mean absolute error and signed bias within an absolute tolerance of 0.000001, overall and by time window, card group and color.
+
 ## Start with direct comparisons
 
 We compared vanilla bodies at the same power, toughness, colored symbol count, rarity, card type and product family. In 14 groups with a green and a non-green monocolor example, green was cheaper in six, tied in eight and cost more in none. The mean difference was −0.35 mana. Comparing printings at most five years apart gave −0.22 mana over ten groups. Each group counts once.
@@ -58,13 +66,14 @@ The basic hybrid's advantage over neighbors is uncertain (90% paired range for t
 
 **Release year matters.** The hybrid's mean overestimate dropped from 0.365 to 0.159 mana when it could see the year. A separate descriptive fit replacing set indicators with product family and year found a decline of 0.30 mana per decade for comparable designs (95% interval 0.25–0.36). This is consistent with stronger bodies for the same mana over time. It does not identify a single cause or explain the remaining bias.
 
-Keep the adjustment experimental. The existing neighbor model still wins both recent periods. The next comparison should test whether a smaller green adjustment learned from recent, comparable designs survives on fresh sets. None of the seven reserved sets were opened. No generator prices changed.
+The next comparison should test whether a smaller green adjustment learned from recent, comparable designs survives on fresh sets. All seven reserved sets remain closed.
 
 ## Reproduce
 
 Use the pinned development catalogue. The JSON includes per-color and per-period scores, paired differences, direct matches and sensitivity estimates.
 
 ```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/audit_mana_stats.py --catalog /path/to/atlas/input/tagged.json --check-baseline
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/audit_mana_stats.py --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-stats.json
 python -m pytest -q tests/test_mana_layers.py
 ```

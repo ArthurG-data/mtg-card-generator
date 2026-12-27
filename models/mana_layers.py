@@ -15,6 +15,7 @@ from models.starting_size import counters
 from models.vanilla_budget import PACKAGE_KEYWORDS, classify
 
 METHODS = ("neighbors", "gaussian", "student", "poisson", "ordinal")
+MANA_BASELINE = "green_power_v1"
 STAGES = ("vanilla", "keyword", "other")
 SUPPORT = np.arange(1, 21)
 CUTS = SUPPORT[:-1]
@@ -242,8 +243,16 @@ def _location(method, x, y, low, offset, penalty, thresholds, stage):
     return beta, thresholds, scale
 
 
-def forecast(method, train, test, *, body="split", era=True):
+def forecast(method, train, test, *, body=None, era=None):
     """Freeze each stage before learning the next. Test labels are never read."""
+    if method == MANA_BASELINE:
+        if body is not None or era is not None:
+            raise ValueError(
+                "The baseline has fixed settings. Use hybrid for variants."
+            )
+        method, body, era = "hybrid", "green_power", True
+    body = "split" if body is None else body
+    era = True if era is None else era
     if method not in (*METHODS, "hybrid"):
         raise ValueError(method)
     layers = (

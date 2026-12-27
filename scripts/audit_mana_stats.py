@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 from sklearn.feature_extraction import DictVectorizer
 
-from models.mana_layers import STAGES, example, score
+from models.mana_layers import MANA_BASELINE, STAGES, example, score
 from scripts.audit_mana_layers import FOLDS, metrics, paired_interval, run_method
 from scripts.audit_vanilla import development_sample
 
@@ -23,7 +23,7 @@ TRIALS = {
     "hybrid": ("hybrid", {}),
     "equal": ("hybrid", {"body": "equal"}),
     "no_color": ("hybrid", {"body": "no_color"}),
-    "green_power": ("hybrid", {"body": "green_power"}),
+    "green_power": (MANA_BASELINE, {}),
     "color": ("hybrid", {"body": "color"}),
     "no_year": ("hybrid", {"era": False}),
     "neighbors_no_year": ("neighbors", {"era": False}),
@@ -32,12 +32,23 @@ TRIALS = {
 }
 
 
-def evaluate(rows, workers):
+def evaluation_sample(rows):
     test = [r for a, b in FOLDS for r in rows if a <= r["year"] < b]
     years = np.array([r["year"] for r in test])
     actual = np.array([r["mv"] for r in test])
     sets = np.array([r["set"] for r in test])
     tier = np.array([r["stage"] for r in test])
+    groups = {
+        "all": years >= 2010,
+        **{str(a): (years >= a) & (years < b) for a, b in FOLDS},
+        **{k: tier == i for i, k in enumerate(STAGES)},
+        **{c: np.array([set(r["pips"]) == {c} for r in test]) for c in COLORS},
+    }
+    return actual, sets, tier, groups
+
+
+def evaluate(rows, workers):
+    actual, sets, tier, groups = evaluation_sample(rows)
     with ProcessPoolExecutor(max_workers=workers) as pool:
         jobs = {
             k: pool.submit(run_method, method, rows, **kw)
@@ -49,12 +60,6 @@ def evaluate(rows, workers):
         [predictions[k] for k in ("student", "gaussian", "neighbors")]
     )[tier, np.arange(len(tier))]
     scores = {k: score(p, actual) for k, p in predictions.items()}
-    groups = {
-        "all": years >= 2010,
-        **{str(a): (years >= a) & (years < b) for a, b in FOLDS},
-        **{k: tier == i for i, k in enumerate(STAGES)},
-        **{c: np.array([set(r["pips"]) == {c} for r in test]) for c in COLORS},
-    }
     results = {}
     for group, mask in groups.items():
         summary = {
@@ -234,6 +239,36 @@ def prices(rows, *, by_set=True):
     return result
 
 
+def check_baseline(actual, expected):
+    if actual.keys() != expected.keys():
+        raise ValueError("Baseline groups changed")
+    for name, ref in expected.items():
+        row = actual[name]
+        if row["cards"] != ref["cards"] or any(
+            not np.isclose(row[key], ref[key], atol=1e-6, rtol=0)
+            for key in ("rps", "mae", "bias")
+        ):
+            raise ValueError(f"Baseline changed for {name}: {row} vs {ref}")
+
+
+def replay_baseline(catalog):
+    """Rebuild only the selected forecast against the original chronological tests."""
+    saved = json.loads((ROOT / "data/mana_baseline_v1.json").read_bytes())
+    base, cards = development_sample(catalog)
+    if saved["model"] != MANA_BASELINE or saved["source"] != base["source"]:
+        raise ValueError("Baseline model or catalogue changed")
+    rows = [r for p, c in cards if (r := example(p, c))]
+    actual, _, _, groups = evaluation_sample(rows)
+    predictions, _ = run_method(MANA_BASELINE, rows)
+    scores = score(predictions[-1], actual)
+    results = {
+        name: {"cards": int(mask.sum()), **metrics(scores[mask])}
+        for name, mask in groups.items()
+    }
+    check_baseline(results, saved["scores"])
+    return {"model": MANA_BASELINE, "source": base["source"], "scores": results}
+
+
 def study(catalog, workers):
     base, cards = development_sample(catalog)
     rows = [r for p, c in cards if (r := example(p, c))]
@@ -261,11 +296,23 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--out", type=Path, required=True)
-    args = parser.parse_args()
-    args.out.write_text(
-        json.dumps(
-            study(args.catalog, args.workers), indent=2, sort_keys=True, allow_nan=False
-        )
-        + "\n"
+    parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--check-baseline",
+        action="store_true",
+        help="Replay green_power_v1 and check the saved scores",
     )
+    args = parser.parse_args()
+    if not args.check_baseline and args.out is None:
+        parser.error("--out is required for a full study")
+    report = (
+        replay_baseline(args.catalog)
+        if args.check_baseline
+        else study(args.catalog, args.workers)
+    )
+    if args.out:
+        args.out.write_text(
+            json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        )
+    if args.check_baseline:
+        print(f"{MANA_BASELINE} verified on {report['scores']['all']['cards']} cards")

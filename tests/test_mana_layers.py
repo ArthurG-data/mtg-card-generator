@@ -223,3 +223,37 @@ def test_green_power_adjustment_only_changes_green_feature():
         x = features(r, 0, "student", body="green_power")
         assert x.pop("power G") == expected
         assert x == features(r, 0, "student")
+
+
+def test_experimental_baseline_pins_the_year_aware_green_hybrid():
+    from models.mana_layers import MANA_BASELINE
+
+    rows = [
+        creature(2011 + i, cost="{" + str(i) + "}{G}", pt=(i + 1, i + 1))
+        for i in range(5)
+    ]
+    rows += [
+        creature(2012, "Flying", ["Flying"]),
+        creature(2013, "When this creature enters, draw a card."),
+    ]
+    test = [creature(2021, pt=(4, 2)), creature(2021, "Flying", ["Flying"])]
+    assert MANA_BASELINE == "green_power_v1"
+    np.testing.assert_allclose(
+        forecast(MANA_BASELINE, rows, test),
+        forecast("hybrid", rows, test, body="green_power", era=True),
+    )
+    with pytest.raises(ValueError, match="fixed"):
+        forecast(MANA_BASELINE, rows, test, era=False)
+    with pytest.raises(ValueError, match="fixed"):
+        forecast(MANA_BASELINE, rows, test, body="equal")
+
+
+def test_baseline_check_detects_score_and_sample_drift():
+    from scripts.audit_mana_stats import check_baseline
+
+    expected = {"all": {"cards": 2, "rps": 0.4, "mae": 0.5, "bias": -0.1}}
+    check_baseline(expected, expected)
+    for key in ("cards", "rps", "bias", "mae"):
+        changed = {"all": {**expected["all"], key: 1}}
+        with pytest.raises(ValueError, match="all"):
+            check_baseline(changed, expected)
