@@ -515,12 +515,28 @@ def main() -> int:
     parser.add_argument("--output", type=str, default=None, help="Optional CSV output path for the generated set")
     parser.add_argument("--export-mse", type=str, default=None, help="Optional path to export a Magic Set Editor (.mse-set) archive")
     parser.add_argument("--budget-out", type=Path, help="Write a separate per-slot design history and creature stat audit")
+    parser.add_argument("--creature-budget", action="store_true",
+                        help="Build common and uncommon creature bodies from one year-aware P+T budget")
+    parser.add_argument("--budget-premium", nargs="+", metavar="RARITY=POINTS",
+                        help="Also build rare or mythic creatures, from a common budget plus these points, e.g. rare=1")
     parser.add_argument("--export-json", type=str, default=None, help="Optional path to export a Scryfall-compatible JSON file")
     parser.add_argument("--render-gallery", type=str, default=None, help="Optional path to render a printable PNG card showcase gallery")
     parser.add_argument("--show-cards", type=int, default=4, help="Number of rendered card previews to display")
     parser.add_argument("--run-report", action="store_true", help="Also run the full offline MTGCardAnalysisReport")
     parser.add_argument("--report-dir", type=str, default="poc_report", help="Output directory when --run-report is set")
     args = parser.parse_args()
+
+    builder = None
+    if args.budget_premium and not args.creature_budget:
+        parser.error("--budget-premium requires --creature-budget")
+    if args.creature_budget:
+        from generation.budget_builder import BudgetBuilder
+
+        try:
+            premiums = {k: float(v) for k, v in (p.split("=") for p in args.budget_premium or [])}
+            builder = BudgetBuilder(premiums=premiums)
+        except ValueError as exc:
+            parser.error(f"Budget: {exc}")
 
     audit = None
     if args.budget_out:
@@ -623,7 +639,10 @@ def main() -> int:
         sampling["color_caps"] = {"common": 1, "uncommon": 1, "rare": 2, "mythic": 2}
     if audit:
         sampling["trace_budget"] = True
+    if builder:
+        sampling["budget_builder"] = builder
     generated_df = sample_set_with_stats(**sampling, rng=rng, triple_weights=triple_weights)
+    budgeted = generated_df.attrs.pop("creature_budget", {})
     if audit:
         audit.capture("sample", generated_df)
     refinement = None
@@ -678,6 +697,8 @@ def main() -> int:
             "reference_share": profile["reference_share"] if args.references else None,
             "draft_plan": args.draft_plan, "three_color": args.three_color,
             "phase4": not args.no_phase4, "set_code": args.set_code, "size": args.size,
+            **({"creature_budget": {"year": builder.year, "premiums": builder.premiums,
+                                    "setting": builder.sizes.setting}} if builder else {}),
         })
         generated_df = generated_df.drop(columns="_stat_trace")
 
@@ -696,6 +717,9 @@ def main() -> int:
         limited_report=limited_report,
     )
 
+    if builder:
+        kept = ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in sorted(budgeted.items()) if k != "built")
+        print(f"Creature budgets built {budgeted.get('built', 0)} first-draft bodies. Kept the usual body for {kept or 'none'}.")
     if args.draft_plan:
         print(f"Draft refinement changed {len(report['changes'])} slots. Review flags on {len(report['review'])} cards.")
     if template:

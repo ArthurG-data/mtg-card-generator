@@ -66,7 +66,7 @@ def invalid_body(feature, body):
     )
 
 
-def settle(allowance, feature, price, body, *, bonus=0, draw=0):
+def settle(allowance, feature, price, body, *, bonus=0, draw=0, text=0):
     """Post each item once. Only a declared drawback can raise the budget."""
     raw = allowance + bonus
     whole = floor(raw + draw)
@@ -76,6 +76,8 @@ def settle(allowance, feature, price, body, *, bonus=0, draw=0):
     costs = (
         {} if feature == "vanilla" or (drawback and not charge) else {feature: charge}
     )
+    if text:
+        costs["rules_text"] = text
     return {
         "starting_allowance": allowance,
         "designer_bonus": bonus,
@@ -84,7 +86,7 @@ def settle(allowance, feature, price, body, *, bonus=0, draw=0):
         "toughness": body[1],
         "ability_costs": costs,
         "rounding": raw - whole,
-        "remainder": whole + credit - sum(body) - charge,
+        "remainder": whole + credit - sum(body) - charge - text,
         "uncredited": {feature: -price} if price < 0 and not drawback else {},
     }
 

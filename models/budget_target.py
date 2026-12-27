@@ -200,22 +200,22 @@ def shape_weights(cards, feature, pips, total, setting):
     ]
 
 
-def _options(context, feature, total):
+def bodies(cards, feature, pips, total, setting=SHAPE, min_power=0):
     """Legal bodies worth exactly this total, with the printed card behind each."""
     if total < 1:
         return []
-    weights = shape_weights(
-        context["shapes"],
-        feature,
-        context["inputs"]["pips"],
-        total,
-        context["inputs"]["shape"],
-    )
+    weights = shape_weights(cards, feature, pips, total, setting)
     return [
         (c["source"], body, w)
-        for c, w in zip(context["shapes"], weights, strict=True)
+        for c, w in zip(cards, weights, strict=True)
         if not invalid_body(feature, body := share_power(c["pt"], total))
+        and body[0] >= min_power
     ]
+
+
+def _options(context, feature, total):
+    inputs = context["inputs"]
+    return bodies(context["shapes"], feature, inputs["pips"], total, inputs["shape"])
 
 
 def build(context, seed):

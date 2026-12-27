@@ -144,6 +144,7 @@ def sample_set_with_stats(
     triple_weights: dict[str, float] | None = None,
     color_caps: dict[str, int] | None = None,
     trace_budget: bool = False,
+    budget_builder=None,
 ) -> pd.DataFrame:
     """
     End-to-end Phase 1/2/2.5/3 generator: samples a full set skeleton plus
@@ -157,6 +158,9 @@ def sample_set_with_stats(
     the Phase 2.5 positional signature for backward compatibility, and Phase 3
     text/cost synthesis runs on a separate derived RNG stream so toggling
     `synthesize_cards` never perturbs skeleton, color, or stat sampling.
+
+    An optional `budget_builder` replaces creature bodies once costs and rules text
+    exist. It draws from its own stream, so the rest of the set is unchanged.
     """
     from generation.keyword_sampler import (
         apply_stat_budget,
@@ -400,5 +404,9 @@ def sample_set_with_stats(
         df["type_line"] = type_lines
         df["oracle_text"] = oracle_texts
         df["loyalty"] = pd.Series(loyalties, dtype="Int64")
+        if budget_builder is not None:
+            df = budget_builder.apply(df, synth_seed, trace=trace_budget)
+    elif budget_builder is not None:
+        raise ValueError("A budget needs synthesized costs and rules text")
 
     return df

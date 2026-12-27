@@ -21,9 +21,11 @@ Try the [joint affordability pilot](docs/joint_affordability.md) with `python sc
 
 The [budget distribution](docs/budget_curve.md) forecasts how much power and toughness a mana cost buys, including costs with no vanilla card. Try `python scripts/audit_budget.py --cost '{1}{G}'`.
 
-To build cards from that budget, choose an ability mix and run `python scripts/audit_target.py --cost '{1}{G}' --count 8`. The [target budget pilot](docs/budget_target.md) picks the ability first, pays for it and spends the rest on the body. It is offline and separate from the generator.
+To build cards from that budget, choose an ability mix and run `python scripts/audit_target.py --cost '{1}{G}' --count 8`. The [target budget pilot](docs/budget_target.md) picks the ability first, pays for it and spends the rest on the body.
 
 Ability prices and budgets change over time. The [year-aware size model](docs/creature_size.md) learns both from 8,196 creatures. Add `--yearly` to the command above, or run `python scripts/audit_size.py --cost '{2}{G}'` to list the price of every ability. With `--yearly`, a mix can also contain pairs such as `--mix flying+vigilance=1`. See [two abilities on one card](docs/ability_pairs.md). The [gap study](docs/size_gap.md) compares forecast sizes with printed ones.
+
+Add `--creature-budget` to `run_poc.py` to build common and uncommon creature bodies from these budgets. It is off by default. See [how it compares with the current method](docs/generator_budget.md).
 
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.
 
