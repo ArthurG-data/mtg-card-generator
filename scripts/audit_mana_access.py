@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from math import comb
@@ -9,7 +10,9 @@ from pathlib import Path
 
 import numpy as np
 
-from models.mana_layers import MANA_BASELINE, SUPPORT, example, score
+from models.component_audit import development_cards
+from models.limited_atlas import load_atlas, training_pool
+from models.mana_layers import MANA_BASELINE, SUPPORT, example, forecast, score
 from scripts.audit_mana_layers import FOLDS, metrics, paired_interval, run_method
 from scripts.audit_mana_stats import (
     COLORS,
@@ -18,6 +21,7 @@ from scripts.audit_mana_stats import (
     evaluation_sample,
 )
 from scripts.audit_vanilla import development_sample
+from scripts.validate_mana_blend import EXPANSIONS, check_split
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ("double", "split", "keyword", "entry", "payment")
@@ -136,7 +140,14 @@ def predictors(rows, dist):
     needed = 1 + flags[:, 0].astype(int) + 2 * flags[:, 1].astype(int)
     lands = np.column_stack((body, dist @ ready[0]))
     sources = np.column_stack((lands, (dist * ready[needed]).sum(axis=1)))
-    return {"basic": basic, "body": body, "lands": lands, "sources": sources}
+    return {
+        "mean": basic[:, :2],
+        "basic": basic,
+        "size": body[:, : basic.shape[1] + 2],
+        "body": body,
+        "lands": lands,
+        "sources": sources,
+    }
 
 
 def adjust(dist, x, years, actual, low):
@@ -172,7 +183,20 @@ def adjust(dist, x, years, actual, low):
     return result
 
 
-def compare(rows, workers):
+def opened_examples(catalog, split):
+    """Reuse only the three opened expansion sets, never the final seven."""
+    pool = training_pool(load_atlas())
+    check_split(split, pool)
+    cards = development_cards(
+        pool,
+        json.loads(catalog.read_bytes()),
+        {"development": list(EXPANSIONS)},
+        Counter(),
+    )
+    return [r for p, c in cards if (r := example(p, c))]
+
+
+def compare(rows, workers, later=()):
     y, sets, _, groups = evaluation_sample(rows)
     test = [r for a, b in FOLDS for r in rows if a <= r["year"] < b]
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -187,6 +211,17 @@ def compare(rows, workers):
         {k: {"cards": int(m.sum()), **metrics(ref[m])} for k, m in groups.items()},
         saved["scores"],
     )
+    if later:
+        if {r["set"] for r in later} != set(EXPANSIONS) or {r["name"] for r in rows} & {
+            r["name"] for r in later
+        }:
+            raise ValueError("Unexpected or overlapping evaluation designs")
+        queries = [{k: v for k, v in r.items() if k != "mv"} for r in later]
+        for key, model in [("locked", MANA_BASELINE), ("neighbors", "neighbors")]:
+            pred[key] = np.vstack([pred[key], forecast(model, rows, queries)[-1]])
+        y = np.concatenate([y, [r["mv"] for r in later]])
+        sets = np.concatenate([sets, [r["set"] for r in later]])
+        test.extend(later)
     keep = np.array([len(r["pips"]) in (1, 2) for r in test])
     y, sets = y[keep], sets[keep]
     test = [r for r, m in zip(test, keep, strict=True) if m]
@@ -196,20 +231,34 @@ def compare(rows, workers):
     pred = {k: v[keep] for k, v in pred.items()}
     for k, x in predictors(test, pred["locked"]).items():
         pred[k] = adjust(pred["locked"], x, years, y, low)
+    for k, x in predictors(test, pred["neighbors"]).items():
+        if k in ("basic", "body", "sources"):
+            pred["neighbors_" + k] = adjust(pred["neighbors"], x, years, y, low)
     scored = {k: score(v, y) for k, v in pred.items()}
     result = {}
-    for name, mask in {
+    opened = np.isin(sets, EXPANSIONS)
+    recent = (years >= 2020) & ~opened
+    samples = {
         "2020": (years >= 2020) & (years < 2024),
-        "2024": years >= 2024,
-        "recent": years >= 2020,
-        "recent_above_ten": (years >= 2020) & (size > 10),
-        "recent_through_ten": (years >= 2020) & (size <= 10),
-    }.items():
+        "2024": (years >= 2024) & ~opened,
+        "recent": recent,
+        "recent_above_ten": recent & (size > 10),
+        "recent_through_ten": recent & (size <= 10),
+    }
+    if later:
+        samples["opened"] = opened
+        samples.update({k: sets == k for k in EXPANSIONS})
+    for name, mask in samples.items():
         out = {"cards": int(mask.sum()), "sets": len(set(sets[mask]))}
         for k, v in scored.items():
             out[k] = metrics(v[mask])
         for k, reference in [
             ("body", "basic"),
+            ("size", "basic"),
+            ("body", "size"),
+            ("body", "neighbors_body"),
+            ("neighbors_body", "neighbors"),
+            ("neighbors_sources", "neighbors_body"),
             ("lands", "body"),
             ("sources", "lands"),
             ("sources", "body"),
@@ -220,13 +269,15 @@ def compare(rows, workers):
             diff = scored[k][mask, 0] - scored[reference][mask, 0]
             out[k + "_minus_" + reference] = {
                 "rps": float(diff.mean()),
-                "range_90": paired_interval(sets[mask], diff),
+                "range_90": paired_interval(sets[mask], diff)
+                if out["sets"] > 1
+                else None,
             }
         result[name] = out
     return result
 
 
-def study(catalog, workers):
+def study(catalog, workers, opened=False):
     base, cards = development_sample(catalog)
     rows = [r for p, c in cards if (r := example(p, c))]
     selected = [r for r in rows if len(r["pips"]) in (1, 2)]
@@ -264,7 +315,9 @@ def study(catalog, workers):
         "model": MANA_BASELINE,
         "availability": availability,
         "slopes": prices,
-        "scores": compare(rows, workers),
+        "scores": compare(
+            rows, workers, opened_examples(catalog, base["split"]) if opened else ()
+        ),
     }
 
 
@@ -273,10 +326,18 @@ if __name__ == "__main__":
     parser.add_argument("--catalog", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument(
+        "--opened",
+        action="store_true",
+        help="Include EOE, SPM and TLA as separate checks",
+    )
     args = parser.parse_args()
     args.out.write_text(
         json.dumps(
-            study(args.catalog, args.workers), indent=2, sort_keys=True, allow_nan=False
+            study(args.catalog, args.workers, args.opened),
+            indent=2,
+            sort_keys=True,
+            allow_nan=False,
         )
         + "\n"
     )
