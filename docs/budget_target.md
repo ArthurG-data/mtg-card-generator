@@ -35,7 +35,7 @@ Over all 25 common costs, 96% of cards are finished. The rest return no card and
 | `unpriced` | No matched pair prices the ability at this rarity |
 | `no_budget` | A rare or mythic without `--premium` |
 
-Uncommon budgets exist, but most uncommon abilities have no price. Only 15% of uncommon cards can be finished. With `--yearly` it is 99.7%.
+Uncommon budgets exist, but most uncommon abilities have no price. Only 15% of uncommon cards can be finished. With `--yearly` it is 99.1%.
 
 `cannot_pay` still removes a few expensive quotes. Trample's average price is 1.81 when quoted and 1.42 on finished cards, because one matched pair prices it at 6.
 
@@ -67,7 +67,7 @@ Defenders copy only other defenders. This is a design rule, since a creature tha
 
 ## Limits
 
-- One ability per card, from eight supported abilities.
+- One ability per card, from eight supported abilities. `--yearly` supports pairs from fifteen.
 - The default mix describes simple printed cards, so vanilla creatures are far more common than in a real set. Use `--mix` for a set's own plan.
 - Budget and price are drawn separately. The 80% range held 97% of cards from 2010–19, so built cards vary more than printed ones.
 - The ten reserved sets were not used. Draft strength was not measured.
@@ -75,7 +75,7 @@ Defenders copy only other defenders. This is a design rule, since a creature tha
 ## Next
 
 1. **Done:** the [year-aware model](creature_size.md) lets budget and prices follow recent sets. Add `--yearly` to use it here.
-2. **Price two-ability cards**, starting with flying and entry draw.
+2. **Done:** `--yearly` also prices [two abilities on one card](ability_pairs.md).
 3. **Connect it to the generator behind a flag** once recent cards are predicted at least as well as copying a card at the same cost.
 
 ## Reproduce

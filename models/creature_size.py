@@ -11,13 +11,25 @@ from math import floor, log1p, sqrt
 import numpy as np
 
 from models.budget_curve import HALF_LIFE, RARITIES, _exact, mass
+from models.joint_affordability import DRAWBACKS, parts
 from models.mechanics import normalize, parse_draw
 from models.price_backtest import TEST_YEAR, TUNE_YEAR, score
 from models.vanilla_budget import DRAW, PACKAGE_KEYWORDS, mana
 
 # "Indestructible" appears on four cards, too few to price.
 ABILITIES = (*sorted(PACKAGE_KEYWORDS - {"indestructible"}), "draw")
-FIELDS = ("set", "year", "mv", "pips", "uncommon", "words", "abilities", "pt")
+FIELDS = (
+    "set",
+    "name",
+    "year",
+    "mv",
+    "pips",
+    "uncommon",
+    "words",
+    "abilities",
+    "pt",
+    "power",
+)
 SPREAD = 0.25
 RECENT = 10
 RIDGE, BASE_RIDGE, FROZEN = 0.5, 5, 1e7
@@ -51,6 +63,7 @@ def describe(product, c):
             words += len(line.split())
     return {
         "set": c["code"],
+        "name": c["name"],
         "year": int(product["release"][:4]),
         "mv": price[0],
         "pips": price[1],
@@ -58,6 +71,7 @@ def describe(product, c):
         "words": words,
         "abilities": sorted(abilities),
         "pt": int(c["power"]) + int(c["toughness"]),
+        "power": int(c["power"]),
     }
 
 
@@ -153,14 +167,40 @@ def _card(slot, year, abilities=()):
     }
 
 
-def price(coef, slot, year, ability):
-    """P+T a plain body gives up for one ability. Negative means it gains P+T."""
-    if ability not in ABILITIES:
-        raise ValueError(f"Unknown ability: {ability}")
+def price(coef, slot, year, feature):
+    """P+T a plain body gives up for one ability, or for two such as "flying+haste".
+
+    Part of the price is for having any ability at all. A pair pays that part once,
+    so it costs less than its two single prices. Negative means the body grows.
+    """
+    abilities = parts(feature)
+    if unknown := set(abilities) - set(ABILITIES):
+        raise ValueError(f"Unknown ability: {', '.join(sorted(unknown))}")
+    if len(set(abilities)) != len(abilities) or len(abilities) > 2:
+        raise ValueError("Use one ability, or two different ones")
     plain, bought = (
-        np.array(row(_card(slot, year, a)), float) for a in ((), (ability,))
+        np.array(row(_card(slot, year, a)), float) for a in ((), abilities)
     )
     return float((plain - bought) @ coef)
+
+
+def pair_price(coef, slot, year, feature):
+    """Itemize a pair. Only a drawback may make the second ability pay you.
+
+    Without one, a pair costs at least its dearer ability. With defender, the pair
+    can never return more than defender returns alone.
+    """
+    alone = {a: price(coef, slot, year, a) for a in parts(feature)}
+    alone = {a: p if a in DRAWBACKS else max(0.0, p) for a, p in alone.items()}
+    together = price(coef, slot, year, feature)
+    drawbacks = [alone[a] for a in alone if a in DRAWBACKS]
+    charged = max(together, min(drawbacks) if drawbacks else max(alone.values()))
+    return {
+        "alone": alone,
+        "discount": sum(alone.values()) - charged,
+        "raised_by_rule": charged - together,
+        "price": charged,
+    }
 
 
 def whole_points(value):
@@ -207,13 +247,23 @@ class Payment:
 
 
 def quote(sizes, slot, year, ability, setting):
-    """A price in the same form as a matched historical quote."""
+    """A price in the same form as a matched historical quote.
+
+    A pair needs evidence for each ability, not for the exact combination.
+    """
     known = sizes.year < year
-    has = sizes.x[:, sizes.start + ABILITIES.index(ability)] > 0
-    if not (known & has).any():
+    abilities = parts(ability)
+    columns = [sizes.start + ABILITIES.index(a) for a in abilities]
+    printed = sizes.x[:, columns] > 0
+    if not (known[:, None] & printed).any(axis=0).all():
         return None
+    has = printed.all(axis=1)
     coef = sizes.fit(year, setting["half_life"], setting["shrink"])
     mean = price(coef, slot, year, ability)
+    extra = {}
+    if len(abilities) > 1:
+        extra = pair_price(coef, slot, year, ability)
+        mean = extra.pop("price")
     odds = whole_points(mean)
     summary = {
         "axis": "stats",
@@ -222,9 +272,10 @@ def quote(sizes, slot, year, ability, setting):
         "rarity": slot["rarity"],
         "half_life": setting["half_life"],
         "cards": int((known & has).sum()),
-        "latest_year": int(sizes.year[known & has].max()),
+        "latest_year": max(sizes.year[known & has].tolist(), default=None),
         "probabilities": odds,
         "mean": mean,
+        **extra,
     }
     payments = [Payment("stats", ability, year, v) for v in odds]
     return summary, payments, list(odds.values())
