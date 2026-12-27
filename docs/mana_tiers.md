@@ -70,3 +70,5 @@ python -m pytest -q tests/test_mana_tiers.py
 ```
 
 The [alternative uses study](mana_flexibility.md) separates landcycling from ordinary cycling and tests how often expensive creatures can reduce their casting costs or offer an earlier play.
+
+The [four-mana study](mana_threshold.md) separates changes in the power and toughness budgets from the price of an extra point of power.
