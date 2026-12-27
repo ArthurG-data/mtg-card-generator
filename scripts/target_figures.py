@@ -127,7 +127,7 @@ def forecast(data):
     text(
         4,
         13,
-        f"Recent cards are {miss:.1f} points larger than budget minus price. Their abilities cost less than older cards suggest.",
+        f"Recent cards are {miss:.1f} points larger than budget minus price. The year-aware model halves this miss.",
         10,
         INK,
     )

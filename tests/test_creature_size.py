@@ -241,3 +241,15 @@ def test_study_replays_from_the_bundled_rows(sizes):
         last, abs=1e-3
     )
     assert set(FEATURES) <= set(ABILITIES)
+
+
+def test_reserved_result_used_the_locked_model():
+    tested = json.loads((ROOT / "data/creature_size_reserved_v1.json").read_bytes())
+    assert tested["setting"] == SIZE
+    assert tested["sets"] == list(RESERVED)
+    assert tested["source"] == DATA["source"]
+    assert tested["passed"] == {
+        "ability_prices_move": tested["gains"]["ability_prices_fixed"]["gain"] > 0,
+        "year_weights_help": tested["gains"]["everything_fixed"]["gain"] > 0,
+        "average_miss": abs(tested["mean_miss"]) <= 0.3,
+    }
