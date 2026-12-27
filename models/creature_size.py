@@ -30,6 +30,11 @@ FIELDS = (
     "pt",
     "power",
 )
+# Settings chosen on 2010-19. Version 2 lets expensive creatures grow faster than
+# cheap ones, bends the effect of long rules text and updates old vanillas.
+FIRST = {"half_life": 5, "shrink": 1, "matches": 8, "scale": 0.7}
+CURRENT = {"version": 2, "half_life": 5, "shrink": 1, "matches": 2, "scale": 0.85}
+LATER = 2
 SPREAD = 0.25
 RECENT = 10
 RIDGE, BASE_RIDGE, FROZEN = 0.5, 5, 1e7
@@ -98,6 +103,9 @@ def _base(r):
         plain,
         plain * mv / 5,
         any_ability * mv / 5,
+        # The last LATER columns are new in version 2.
+        decade * (mv - 3) / 5,
+        words * words / 5,
     ]
 
 
@@ -108,7 +116,8 @@ def row(r):
 class Sizes:
     """Fitted coefficients by year. `before` hides every card from that year on."""
 
-    def __init__(self, creatures):
+    def __init__(self, creatures, setting=CURRENT):
+        self.setting = setting
         self.creatures = creatures
         self.x = np.array([row(r) for r in creatures], float)
         self.y = np.array([r["pt"] for r in creatures], float)
@@ -117,6 +126,9 @@ class Sizes:
         mv = np.array([r["mv"] for r in creatures], float)
         self.weight = np.maximum(1.5, 1 + 1.3 * mv) ** (-2 * SPREAD)
         self.start = self.x.shape[1] - len(ABILITIES)
+        # An empty column earns a coefficient of zero, so the term has no effect.
+        if setting.get("version", 1) < 2:
+            self.x[:, self.start - LATER : self.start] = 0
         self.memo = {}
 
     def _solve(self, known, weight, target, ridge):
@@ -210,13 +222,22 @@ def whole_points(value):
     return {low: 1 - part, low + 1: part} if part > 1e-9 else {low: 1.0}
 
 
+def _centre(sizes, slot, year, fitted, at):
+    """Expected plain body in the year `at`, using cards before `year` only."""
+    coef = sizes.fit(year, *fitted, at)
+    return max(1, float(np.array(row(_card(slot, at)), float) @ coef))
+
+
 def forecast(sizes, plain, slot, year, setting):
-    """Budget for a plain body. Printed vanillas at the same cost pull it closer."""
+    """Budget for a plain body. Printed vanillas at the same cost pull it closer.
+
+    In version 2, an old vanilla first grows as much as the model says plain
+    bodies at this cost have grown since it was printed.
+    """
     if slot["rarity"] not in RARITIES:
         return None
     fitted = setting["half_life"], setting["shrink"]
-    centre = float(np.array(row(_card(slot, year)), float) @ sizes.fit(year, *fitted))
-    centre = max(1, centre)
+    centre = _centre(sizes, slot, year, fitted, year)
     sd = setting["scale"] * sizes.spread(year, *fitted) * centre**SPREAD
     matches = _exact(plain, slot, year)
     weights = [2 ** ((c["year"] - year) / HALF_LIFE) for c in matches]
@@ -224,7 +245,11 @@ def forecast(sizes, plain, slot, year, setting):
     share = total / (total + setting["matches"]) if total else 0
     blend = Counter({k: p * (1 - share) for k, p in mass(centre, sd, "t5").items()})
     for c, w in zip(matches, weights, strict=True):
-        blend[sum(c["pt"])] += share * w / total
+        size = sum(c["pt"])
+        if setting.get("version", 1) >= 2:
+            size += centre - _centre(sizes, slot, year, fitted, c["year"])
+        for k, p in whole_points(max(1, size)).items():
+            blend[k] += share * w / total * p
     return {
         "probabilities": {k: p for k, p in sorted(blend.items()) if p},
         "mean": sum(k * p for k, p in blend.items()),
@@ -296,6 +321,7 @@ def errors(sizes, half_life, shrink, start, stop):
 
 def tune(sizes, simple):
     """Choose on 2010–19 only. `simple(setting, start, stop)` scores finished cards."""
+    version = {k: v for k, v in sizes.setting.items() if k == "version"}
     tried = []
     for half in HALF_LIVES:
         for shrink in SHRINKS if half else (SHRINKS[0],):
@@ -308,7 +334,7 @@ def tune(sizes, simple):
     finished = []
     for matches in MATCHES:
         for scale in SCALES:
-            setting = {**fitted, "matches": matches, "scale": scale}
+            setting = {**version, **fitted, "matches": matches, "scale": scale}
             finished.append(
                 {
                     "matches": matches,
@@ -318,7 +344,12 @@ def tune(sizes, simple):
             )
     last = min(finished, key=lambda r: round(r["crps"], 10))
     return {
-        "chosen": {**fitted, "matches": last["matches"], "scale": last["scale"]},
+        "chosen": {
+            **version,
+            **fitted,
+            "matches": last["matches"],
+            "scale": last["scale"],
+        },
         "years": tried,
         "finish": finished,
     }

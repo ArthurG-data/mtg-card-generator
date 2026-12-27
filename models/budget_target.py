@@ -25,7 +25,6 @@ from models.joint_affordability import (
 
 MODEL = "budget-target-v1"
 BUDGET = {"shape": "t5", "spread": 0.25, "matches": 2}
-SIZE = {"half_life": 5, "shrink": 1, "matches": 8, "scale": 0.7}
 SHAPE = {"matches": 1, "colour": 3, "size": 1}
 STATUSES = ("built", "cannot_pay", "unpriced", "unsupported")
 
@@ -133,8 +132,10 @@ def plan(
             "family": family,
             "frame": frame,
         }
-        context["budget"] = forecast(sizes, vanillas(designs), slot, year, SIZE)
-        context["inputs"] |= {"budget": SIZE, "prices": "yearly"}
+        context["budget"] = forecast(
+            sizes, vanillas(designs), slot, year, sizes.setting
+        )
+        context["inputs"] |= {"budget": sizes.setting, "prices": "yearly"}
         printed = simple_creatures(sizes, year)
         context["features"] = _printed_mix(printed, slot)
     if mix is not None:
@@ -147,7 +148,7 @@ def plan(
         context["features"] = {f: w / total for f, w in merged.items() if w}
     if sizes:
         context["stats"] = {
-            f: context["budget"] and quote(sizes, slot, year, f, SIZE)
+            f: context["budget"] and quote(sizes, slot, year, f, sizes.setting)
             for f in context["features"]
             if f != "vanilla"
         }

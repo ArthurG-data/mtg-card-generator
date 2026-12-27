@@ -4,9 +4,10 @@ from pathlib import Path
 import pytest
 
 from models.budget_curve import vanillas
-from models.budget_target import SIZE, build, outlook, plan
+from models.budget_target import build, outlook, plan
 from models.creature_size import (
     ABILITIES,
+    FIRST,
     FROZEN,
     Sizes,
     describe,
@@ -36,7 +37,7 @@ BEAR = {
 
 @pytest.fixture(scope="module")
 def sizes():
-    return Sizes(CREATURES)
+    return Sizes(CREATURES, FIRST)
 
 
 def invented(change=0.0, start=2000, stop=2020):
@@ -142,18 +143,19 @@ def test_a_steady_price_stays_put():
 
 
 def test_later_cards_never_change_an_earlier_forecast(sizes):
-    known = Sizes([r for r in CREATURES if r["year"] < 2022])
+    known = Sizes([r for r in CREATURES if r["year"] < 2022], FIRST)
     for f in ("flying", "lifelink"):
         assert (
-            quote(sizes, BEAR, 2022, f, SIZE)[0] == quote(known, BEAR, 2022, f, SIZE)[0]
+            quote(sizes, BEAR, 2022, f, FIRST)[0]
+            == quote(known, BEAR, 2022, f, FIRST)[0]
         )
-    assert forecast(sizes, PLAIN, BEAR, 2022, SIZE) == forecast(
-        known, PLAIN, BEAR, 2022, SIZE
+    assert forecast(sizes, PLAIN, BEAR, 2022, FIRST) == forecast(
+        known, PLAIN, BEAR, 2022, FIRST
     )
 
 
 def test_an_ability_nobody_has_printed_stays_unpriced():
-    assert quote(invented(), BEAR, 2020, "reach", SIZE) is None
+    assert quote(invented(), BEAR, 2020, "reach", FIRST) is None
     with pytest.raises(ValueError, match="Unknown ability"):
         price(invented().fit(2020, 5, 1), BEAR, 2020, "banding")
     with pytest.raises(ValueError, match="predates"):
@@ -169,12 +171,12 @@ def test_whole_points_keep_the_average(value):
 
 
 def test_budget_is_a_distribution_that_exact_matches_pull(sizes):
-    f = forecast(sizes, PLAIN, BEAR, 2026, SIZE)
+    f = forecast(sizes, PLAIN, BEAR, 2026, FIRST)
     assert sum(f["probabilities"].values()) == pytest.approx(1)
     assert min(f["probabilities"]) >= 1
     assert 0 < f["match_weight"] < 1
-    assert forecast(sizes, [], BEAR, 2026, SIZE)["match_weight"] == 0
-    assert forecast(sizes, PLAIN, {**BEAR, "rarity": "rare"}, 2026, SIZE) is None
+    assert forecast(sizes, [], BEAR, 2026, FIRST)["match_weight"] == 0
+    assert forecast(sizes, PLAIN, {**BEAR, "rarity": "rare"}, 2026, FIRST) is None
 
 
 # Building cards
@@ -220,11 +222,11 @@ def test_a_premium_uses_the_common_price(sizes):
 
 def test_settings_come_from_the_earlier_decade(sizes):
     tuning = STUDY["tuning"]
-    assert tuning["chosen"] == SIZE
+    assert tuning["chosen"] == FIRST
     assert min(tuning["years"], key=lambda r: r["error"])["half_life"] == 5
     assert min(tuning["finish"], key=lambda r: r["crps"])["matches"] == 8
     best = min(r["crps"] for r in tuning["finish"])
-    assert scorer(sizes, DESIGNS)(SIZE, 2010, 2020) == pytest.approx(best)
+    assert scorer(sizes, DESIGNS)(FIRST, 2010, 2020) == pytest.approx(best)
 
 
 def test_study_replays_from_the_bundled_rows(sizes):
@@ -246,7 +248,7 @@ def test_study_replays_from_the_bundled_rows(sizes):
 
 def test_reserved_result_used_the_locked_model():
     tested = json.loads((ROOT / "data/creature_size_reserved_v1.json").read_bytes())
-    assert tested["setting"] == SIZE
+    assert tested["setting"] == FIRST
     assert tested["sets"] == list(RESERVED)
     assert tested["source"] == DATA["source"]
     assert tested["passed"] == {

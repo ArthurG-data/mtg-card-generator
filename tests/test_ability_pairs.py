@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from models.budget_target import SIZE, build, likeness, outlook, plan, shape_weights
-from models.creature_size import Sizes, pair_price, price, quote
+from models.budget_target import build, likeness, outlook, plan, shape_weights
+from models.creature_size import CURRENT, Sizes, pair_price, price, quote
 from models.joint_affordability import allowed, compatible, reconcile, settle
 from scripts.audit_pairs import compare
 from scripts.audit_size import load
@@ -15,7 +15,7 @@ DESIGNS = json.loads((ROOT / "data/vanilla_budget_v1.json").read_bytes())
 STUDY = json.loads((ROOT / "data/ability_pairs_v1.json").read_bytes())
 SLOT = {"mv": 3, "pips": "W", "rarity": "common"}
 SIZES = Sizes(load()[1])
-NOW = SIZES.fit(2026, SIZE["half_life"], SIZE["shrink"])
+NOW = SIZES.fit(2026, CURRENT["half_life"], CURRENT["shrink"])
 
 
 def slot(cost="{2}{W}", sizes=SIZES, **kwargs):
@@ -98,10 +98,10 @@ def test_defender_never_returns_more_in_a_pair():
 def test_a_pair_needs_evidence_for_both_abilities():
     known = Sizes([r for r in SIZES.creatures if "prowess" not in r["abilities"]])
     blue = {**SLOT, "pips": "U"}
-    assert quote(known, blue, 2026, "flying+prowess", SIZE) is None
-    assert quote(known, blue, 2026, "flying", SIZE)
+    assert quote(known, blue, 2026, "flying+prowess", CURRENT) is None
+    assert quote(known, blue, 2026, "flying", CURRENT)
     # The exact pair may be new as long as each ability is known.
-    new = quote(SIZES, blue, 2026, "defender+prowess", SIZE)[0]
+    new = quote(SIZES, blue, 2026, "defender+prowess", CURRENT)[0]
     assert new["cards"] == 0
     assert new["latest_year"] is None
     with pytest.raises(ValueError, match="two different"):
