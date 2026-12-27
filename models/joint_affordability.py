@@ -10,7 +10,9 @@ from dataclasses import asdict
 from math import floor, isclose, isfinite
 from random import Random
 
-from models.temporal_prices import Evidence, lookup, pick
+from models.budget_curve import forecast as budget_forecast
+from models.budget_curve import vanillas
+from models.temporal_prices import Evidence, lookup, pick, quantile
 from models.vanilla_budget import KEYWORDS, mana
 from utils.constants import (
     COLOR_PIE_ABILITIES,
@@ -96,8 +98,13 @@ def prepare(
     year,
     frame="Creature",
     premium=None,
+    budget=None,
 ):
-    """Gather dated evidence for one slot. A premium replaces the slot's own rarity."""
+    """Gather dated evidence for one slot. A premium replaces the slot's own rarity.
+
+    By default one sampled vanilla sets the budget. Pass budget curve settings to
+    draw it from a pooled distribution instead.
+    """
     if year < prices["test_start"]:
         raise ValueError("Forecast year predates model selection")
     if premium is not None and not (isfinite(premium) and premium >= 0):
@@ -143,6 +150,18 @@ def prepare(
     counts = {f: seen[f] + 1 for f in FEATURES if allowed(f, pips)}
     counts |= {k: n for k, n in sorted(seen.items()) if k not in FEATURES}
     total = sum(counts.values())
+    curve = budget and budget_forecast(
+        vanillas(designs),
+        {
+            "mv": mv,
+            "pips": pips,
+            "rarity": evidence_rarity,
+            "family": family,
+            "frame": frame,
+        },
+        year,
+        budget,
+    )
     return {
         "inputs": {
             "model": MODEL,
@@ -158,8 +177,10 @@ def prepare(
             "frame": frame,
             "year": year,
             "premium": premium,
+            "budget": budget,
         },
-        "body": find("body", "vanilla", cost),
+        "budget": curve,
+        "body": None if budget else find("body", "vanilla", cost),
         "stats": {f: find("stats", f) for f in counts if f in FEATURES},
         "mana": {f: find("mana", f) for f in counts if f in FEATURES},
         "features": {k: n / total for k, n in counts.items()},
@@ -172,10 +193,32 @@ def prepare(
     }
 
 
+def _allowance(context, seed):
+    if context["budget"]:
+        odds = context["budget"]["probabilities"]
+        return Random(seed).choices(list(odds), weights=odds.values())[0]
+    return sum(pick(context["body"], seed).body)
+
+
+def _reference(context, seed):
+    if context["budget"]:
+        return {**context["budget"], "seed": seed, "draw": _allowance(context, seed)}
+    return _quoted(context["body"], seed)
+
+
+def _top(context, ceiling):
+    """The largest budget inside the chosen range, before any designer bonus."""
+    if ceiling is None:
+        return None
+    if not context["inputs"]["budget"] or not 0 < ceiling < 1:
+        raise ValueError("A ceiling between 0 and 1 needs a budget distribution")
+    return context["budget"] and quantile(context["budget"]["probabilities"], ceiling)
+
+
 def _fix(context, seed):
     """Set the budget and every price before looking at any combination."""
     return (
-        sum(pick(context["body"], seed).body),
+        _allowance(context, seed),
         Random(f"{seed}:rounding").random(),
         {
             f: pick(found, f"{seed}:{f}").value if found else None
@@ -184,7 +227,7 @@ def _fix(context, seed):
     )
 
 
-def _judge(context, fixed, feature, body, max_remainder):
+def _judge(context, fixed, feature, body, max_remainder, top=None):
     allowance, draw, prices = fixed
     if feature != "vanilla" and feature not in FEATURES:
         return "unsupported", None
@@ -201,19 +244,19 @@ def _judge(context, fixed, feature, body, max_remainder):
     )
     if invalid_body(feature, body):
         return "invalid_body", ledger
-    if ledger["remainder"] < 0:
+    if ledger["remainder"] + (0 if top is None else top - allowance) < 0:
         return "overspend", ledger
     if max_remainder is not None and ledger["remainder"] > max_remainder:
         return "underspend", ledger
     return None, ledger
 
 
-def _grid(context, fixed, max_remainder):
+def _grid(context, fixed, max_remainder, top=None):
     """Every combination for one card with its probability under independent draws."""
     bodies = Counter(tuple(b["pt"]) for b in context["bodies"])
     for feature, p in context["features"].items():
         for body, n in bodies.items():
-            reason, ledger = _judge(context, fixed, feature, body, max_remainder)
+            reason, ledger = _judge(context, fixed, feature, body, max_remainder, top)
             yield feature, body, p * n / bodies.total(), reason, ledger
 
 
@@ -223,19 +266,33 @@ def _quoted(found, seed):
     return {**found[0], "seed": seed, "draw": asdict(pick(found, seed))}
 
 
-def design(context, seed, *, max_remainder=None):
-    """Return both methods for one card, including every failed joint attempt."""
+def design(context, seed, *, max_remainder=None, ceiling=None):
+    """Return both methods for one card, including every failed joint attempt.
+
+    A ceiling such as 0.9 compares spending with that quantile of the budget
+    distribution. The ledger still shows the sampled budget.
+    """
+    top = _top(context, ceiling)
+    supported = bool(context["budget"] or context["body"])
     record = {
-        "inputs": {**context["inputs"], "seed": seed, "max_remainder": max_remainder},
+        "inputs": {
+            **context["inputs"],
+            "seed": seed,
+            "max_remainder": max_remainder,
+            "ceiling": ceiling,
+        },
         "status": "no_reference",
-        "reference": _quoted(context["body"], seed),
+        "reference": _reference(context, seed) if supported else None,
         "quotes": {f: _quoted(q, f"{seed}:{f}") for f, q in context["stats"].items()},
         "attempts": [],
         "independent": None,
         "joint": None,
         "extra_mana_comparison": None,
     }
-    if context["body"] is None:
+    if not supported:
+        return record
+    if not context["bodies"]:
+        record["status"] = "no_body"
         return record
     fixed = _fix(context, seed)
     rng = Random(f"{seed}:proposals")
@@ -246,7 +303,7 @@ def design(context, seed, *, max_remainder=None):
         )[0]
         body = rng.choice(context["bodies"])
         reason, ledger = _judge(
-            context, fixed, feature, tuple(body["pt"]), max_remainder
+            context, fixed, feature, tuple(body["pt"]), max_remainder, top
         )
         return {
             "feature": feature,
@@ -259,7 +316,7 @@ def design(context, seed, *, max_remainder=None):
     attempts = record["attempts"]
     attempts.append(propose())
     record["independent"] = attempts[0]
-    if all(reason for *_, reason, _ in _grid(context, fixed, max_remainder)):
+    if all(reason for *_, reason, _ in _grid(context, fixed, max_remainder, top)):
         record["status"] = "nothing_affordable"
         return record
     while attempts[-1]["reason"]:
@@ -274,8 +331,15 @@ def design(context, seed, *, max_remainder=None):
     return record
 
 
-def outlook(context, seeds, *, max_remainder=None):
+def judge(context, seed, feature, body, *, ceiling=None):
+    """Give the reason one named design fails, or None if it fits."""
+    top = _top(context, ceiling)
+    return _judge(context, _fix(context, seed), feature, tuple(body), None, top)[0]
+
+
+def outlook(context, seeds, *, max_remainder=None, ceiling=None):
     """Average exact choice probabilities over many seeded budgets and price lists."""
+    top = _top(context, ceiling)
     names = ("features", "stats", "remainder")
     joint = {name: Counter() for name in names}
     outcomes, paid, quoted = Counter(), Counter(), Counter()
@@ -287,10 +351,12 @@ def outlook(context, seeds, *, max_remainder=None):
         fixed = _fix(context, seed)
         quoted.update({f: max(0, v) for f, v in fixed[2].items() if v is not None})
         for (feature, body), n in originals.items():
-            reason, _ = _judge(context, fixed, feature, body, max_remainder)
+            reason, _ = _judge(context, fixed, feature, body, max_remainder, top)
             printed[reason or "accepted"] += n
         accepted = []
-        for feature, body, p, reason, ledger in _grid(context, fixed, max_remainder):
+        for feature, body, p, reason, ledger in _grid(
+            context, fixed, max_remainder, top
+        ):
             outcomes[reason or "accepted"] += p
             if reason is None:
                 accepted.append((feature, body, p, ledger))
