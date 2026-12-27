@@ -108,6 +108,28 @@ def matched(rows, *, add_draw=False):
     return out
 
 
+BODY_CURVES = ("bend_power", "bend_toughness", "bend_both", "bend_color", "log_tail")
+
+
+def _curve_stats(body, p, t, colors):
+    """Experimental vanilla features with a shared threshold at three."""
+    if body == "log_tail":
+        p, t = (x if x <= 3 else 3 + np.log1p(x - 3) for x in (p, t))
+    stats = {
+        "power": p,
+        "toughness": t,
+        "power G": (p - 2) * ("G" in colors) / len(colors),
+    }
+    for name, value in (("power", p), ("toughness", t)):
+        if body in ("bend_" + name, "bend_both", "bend_color"):
+            extra = max(0, value - 3)
+            stats["extra " + name] = extra
+            if body == "bend_color":
+                for c in sorted(colors):
+                    stats[f"extra {name} {c}"] = extra / len(colors)
+    return stats
+
+
 def features(r, stage, method, *, body="split", era=True):
     p, t = r["pt"]
     size = (p + t - 5) / 5
@@ -129,6 +151,10 @@ def features(r, stage, method, *, body="split", era=True):
                 stats["toughness " + c] = (t - 2) / len(colors)
         elif body == "green_power":
             stats["power G"] = (p - 2) * ("G" in colors) / len(colors)
+        elif body in BODY_CURVES:
+            if method != "student":
+                raise ValueError("Body curves require the Student vanilla estimator")
+            stats = _curve_stats(body, p, t, colors)
         elif body == "no_color":
             colors = set()
         elif body != "split":
