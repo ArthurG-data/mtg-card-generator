@@ -23,6 +23,8 @@ The [budget distribution](docs/budget_curve.md) forecasts how much power and tou
 
 To build cards from that budget, choose an ability mix and run `python scripts/audit_target.py --cost '{1}{G}' --count 8`. The [target budget pilot](docs/budget_target.md) picks the ability first, pays for it and spends the rest on the body. It is offline and separate from the generator.
 
+Ability prices and budgets change over time. The [year-aware size model](docs/creature_size.md) learns both from 8,196 creatures. Add `--yearly` to the command above, or run `python scripts/audit_size.py --cost '{2}{G}'` to list the price of every ability.
+
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.
 
 The base generator covers **Phase 4** (Set Composition + Creature Statlines + Color Identity + Color-Pie Keywords/Abilities + RidgeCV Stat Budgeting & Calibration + Colored Mana Cost, Type Line, Rules Text, Loyalty & Card Naming Synthesis + **Limited Set Archetypes, Empirical Aura/Saga/Equipment/Vehicle Subtypes, Art & Flavor Synthesis, Printable Card PNGs & MSE / Scryfall JSON Export**), running completely offline from bundled training snapshots or directly against PostgreSQL.

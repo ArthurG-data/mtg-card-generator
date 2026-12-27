@@ -1,6 +1,6 @@
 # Can the budget build the card instead of rejecting it?
 
-**Yes. The set keeps the abilities it asked for, and every finished card spends its whole budget.** The weak point is price. Small abilities cost less in recent sets than older cards suggest, so cards with abilities come out about 0.7 points too small. This is an offline pilot. The generator does not use it.
+**Yes. The set keeps the abilities it asked for, and every finished card spends its whole budget.** The weak point is recent cards. Those with an ability come out about 0.7 points too small. The [year-aware model](creature_size.md) halves that miss. This is an offline pilot. The generator does not use it.
 
 ## How a card is built
 
@@ -35,7 +35,7 @@ Over all 25 common costs, 96% of cards are finished. The rest return no card and
 | `unpriced` | No matched pair prices the ability at this rarity |
 | `no_budget` | A rare or mythic without `--premium` |
 
-Uncommon budgets exist, but most uncommon abilities have no price. Only 15% of uncommon cards can be finished.
+Uncommon budgets exist, but most uncommon abilities have no price. Only 15% of uncommon cards can be finished. With `--yearly` it is 99.7%.
 
 `cannot_pay` still removes a few expensive quotes. Trample's average price is 1.81 when quoted and 1.42 on finished cards, because one matched pair prices it at 6.
 
@@ -53,7 +53,7 @@ Each printed card with one ability is forecast from earlier years only. Error is
 | Budget minus ability price | **0.40** | 0.49 |
 | Average miss of budget minus price | +0.04 | +0.66 |
 
-**On 2010–19 cards the method is clearly best. On recent cards it is not.** Lifelink, reach and vigilance now cost little or nothing. Steadfast Paladin is a 2/2 with lifelink for `{1}{W}`, the same size as a vanilla, while the model expects 3.2 points. The price model gives every past year equal weight, so it cannot follow the change.
+**On 2010–19 cards the method is clearly best. On recent cards it is not.** Steadfast Paladin is a 2/2 with lifelink for `{1}{W}`, while the model expects 3.2 points. An earlier version of this page blamed falling ability prices. A [larger study](creature_size.md) shows that lifelink, reach and vigilance have no clear price change. Budgets learned only from vanilla creatures explain more of the miss, because few recent vanillas exist.
 
 The 2010–19 cards also shaped the budget settings. The recent cards had already been inspected in the budget study. Neither column is an untouched test.
 
@@ -74,7 +74,7 @@ Defenders copy only other defenders. This is a design rule, since a creature tha
 
 ## Next
 
-1. **Let ability prices follow recent sets**, as the vanilla budget already does. Choose the weighting on earlier years and test it on sets not used here.
+1. **Done:** the [year-aware model](creature_size.md) lets budget and prices follow recent sets. Add `--yearly` to use it here.
 2. **Price two-ability cards**, starting with flying and entry draw.
 3. **Connect it to the generator behind a flag** once recent cards are predicted at least as well as copying a card at the same cost.
 
