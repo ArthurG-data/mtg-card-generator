@@ -36,6 +36,23 @@ def snapshot(row):
     p, t = (None if pd.isna(row[k]) else int(row[k]) for k in ("power", "toughness"))
     if trace is not None and "ledger" in trace:
         reconcile_ledger(trace["ledger"])
+        if selection := trace.get("selection"):
+            from models.starting_size import counters
+
+            start = counters(row["oracle_text"])
+            ledger = trace["ledger"]
+            if (
+                selection["text"] != row["oracle_text"]
+                or selection["tags"] != list(row["abilities"])
+                or selection["printed_body"] != [p, t]
+                or selection["effective_body"] != [ledger["power"], ledger["toughness"]]
+                or selection["entry_counters"] != start.at_entry
+                or start.on_entry(p, t) != (ledger["power"], ledger["toughness"])
+                or selection["allowance"] != ledger["starting_allowance"]
+            ):
+                raise ValueError(
+                    "Selected effect disagrees with the funded starting body"
+                )
         if trace["body"] != [p, t] or trace["ledger"]["remainder"]:
             raise ValueError("Budget ledger disagrees with the printed body")
     elif trace is not None:

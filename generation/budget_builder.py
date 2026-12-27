@@ -96,6 +96,14 @@ class BudgetBuilder:
             "family": "expansion",
             "frame": "Creature",
         }
+        return self._build_slot(card, seed, slot)
+
+    def _build_slot(self, card, seed, slot):
+        return self._spend(card, slot, Random(seed))
+
+    def _spend(self, card, slot, rng, *, funded=None, min_power=0):
+        """When given an allowance, try only that draw. Keep ordinary retries otherwise."""
+        rarity = card["rarity_name"]
         text = card["oracle_text"] if isinstance(card["oracle_text"], str) else ""
         details = {}
         if isinstance(self.sizes, RuleSizes):
@@ -111,9 +119,11 @@ class BudgetBuilder:
         feature = "+".join(abilities) or "vanilla"
         budget = self._budget(slot)
         needs_power = COMBAT_ABILITIES_REQUIRE_POWER & set(card["abilities"])
-        rng = Random(seed)
-        for attempt in range(1, ATTEMPTS + 1):
-            allowance = choose(budget["probabilities"], rng)
+        limit = ATTEMPTS if funded is None else 1
+        for attempt in range(1, limit + 1):
+            allowance = (
+                choose(budget["probabilities"], rng) if funded is None else funded
+            )
             paid = {k: choose(whole_points(v), rng) for k, v in prices.items()}
             terms = {
                 "bonus": self.premiums.get(rarity, 0),
@@ -125,9 +135,9 @@ class BudgetBuilder:
             options = bodies(
                 self.shapes,
                 feature,
-                price[1],
+                slot["pips"],
                 total,
-                min_power=1 if needs_power else 0,
+                min_power=max(min_power, int(bool(needs_power))),
             )
             if options:
                 source, body, _ = rng.choices(
@@ -150,7 +160,7 @@ class BudgetBuilder:
             **details,
             "status": "cannot_pay",
             "prices": prices,
-            "attempts": ATTEMPTS,
+            "attempts": limit,
         }
 
     def apply(self, frame, seed, trace=False):
@@ -164,6 +174,9 @@ class BudgetBuilder:
             result = self.build(card, f"{seed}:{pos}:body")
             reports[result["status"]] += 1
             if result["status"] == "built":
+                if selection := result.get("selection"):
+                    frame.at[idx, "oracle_text"] = selection["text"]
+                    frame.at[idx, "abilities"] = selection["tags"]
                 power, toughness = result["body"]
                 frame.at[idx, "power"], frame.at[idx, "toughness"] = power, toughness
                 frame.at[idx, "stats"] = power + toughness
@@ -178,6 +191,11 @@ class BudgetBuilder:
                 frame.at[idx, "_stat_trace"] = {
                     **card["_stat_trace"],
                     "kept_because": result["status"],
+                    **(
+                        {"declined_selection": result["selection"]}
+                        if "selection" in result
+                        else {}
+                    ),
                 }
         frame.attrs["creature_budget"] = dict(reports)
         return frame
