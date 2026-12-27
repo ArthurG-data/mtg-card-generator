@@ -82,7 +82,7 @@ The average miss on recent one-ability cards falls from +0.66 to +0.33. The rece
 
 ![Share of cards the builder can finish by rarity](distributions/size-finished.png)
 
-Most uncommon abilities had no exact matched pair, so the [target builder](budget_target.md) could finish only 15% of uncommon creatures. It now finishes 99.7%.
+Most uncommon abilities had no exact matched pair, so the [target builder](budget_target.md) could finish only 15% of uncommon creatures. It now finishes 99.1%, including cards with [two abilities](ability_pairs.md).
 
 ```sh
 python scripts/audit_size.py --cost '{2}{G}'
@@ -96,11 +96,11 @@ python scripts/audit_target.py --cost '{1}{W}' --rarity uncommon --mix lifelink=
 - Recent simple cards are still about 0.3 to 0.5 points larger than forecast.
 - The 80% range held 94% to 95% of simple cards from 2010–19, so it is too wide.
 - An uncommon costs the same per ability as a common. Only its budget differs.
-- One ability per built card. Draft strength was not measured.
+- Draft strength was not measured.
 
 ## Next
 
-1. **Price two abilities on one card**, now that prices no longer need an exact match.
+1. **Done:** [two abilities on one card](ability_pairs.md).
 2. **Connect the builder to the generator behind a flag.**
 3. Keep the seven remaining reserved sets for the complete model.
 
@@ -111,4 +111,4 @@ python scripts/audit_size.py --rebuild --graphs docs/distributions
 python -m pytest -q tests/test_creature_size.py
 ```
 
-The [creature rows](../data/creature_size_v1.json) hold development products only. The [study](../data/creature_size_study_v1.json) stores every setting tried. The [reserved result](../data/creature_size_reserved_v1.json) is stored as summary figures. `--catalog` and `--reserved` need the pinned catalogue.
+The [creature rows](../data/creature_size_v1.json) hold development products only. The [study](../data/creature_size_study_v1.json) stores every setting tried. The [reserved result](../data/creature_size_reserved_v1.json) is stored as summary figures. The rows also keep each card's name and power, which the builder uses to copy body shapes. `--catalog` and `--reserved` need the pinned catalogue.

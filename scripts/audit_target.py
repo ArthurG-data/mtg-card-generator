@@ -268,7 +268,8 @@ def main():
         "--mix",
         nargs="+",
         metavar="ABILITY=WEIGHT",
-        help=f"Your ability mix. Choose from vanilla, {', '.join(FEATURES)}",
+        help=f"Your ability mix. Choose from vanilla, {', '.join(FEATURES)}. "
+        "With --yearly, join two abilities with a plus sign",
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1, help="Consecutive seeds")

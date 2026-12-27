@@ -18,6 +18,7 @@ from utils.constants import (
     COLOR_PIE_ABILITIES,
     COLOR_PIE_KEYWORDS,
     COMBAT_KEYWORDS_REQUIRE_POWER,
+    INCOMPATIBLE_KEYWORD_PAIRS,
 )
 
 MODEL = "joint-affordability-v1"
@@ -26,8 +27,22 @@ DRAWBACKS = frozenset({"defender"})
 REASONS = ("overspend", "underspend", "invalid_body", "unpriced", "unsupported")
 
 
+def parts(feature):
+    """Split "flying+vigilance" into its abilities."""
+    return tuple(feature.split("+"))
+
+
+def compatible(feature):
+    names = [p.capitalize() for p in parts(feature)]
+    return len(set(names)) == len(names) and not any(
+        pair <= set(names) for pair in INCOMPATIBLE_KEYWORD_PAIRS
+    )
+
+
 def allowed(feature, pips):
     """Entry draw needs both an entry trigger and card draw in a card's colours."""
+    if len(parts(feature)) > 1:
+        return compatible(feature) and all(allowed(p, pips) for p in parts(feature))
     for colour in set(pips) or {"C"}:
         if feature == "draw":
             if {"self_etb", "draw"} <= COLOR_PIE_ABILITIES[colour]:
@@ -42,7 +57,12 @@ def invalid_body(feature, body):
     return (
         power < 0
         or toughness < 1
-        or (power == 0 and feature.capitalize() in COMBAT_KEYWORDS_REQUIRE_POWER)
+        or (
+            power == 0
+            and any(
+                p.capitalize() in COMBAT_KEYWORDS_REQUIRE_POWER for p in parts(feature)
+            )
+        )
     )
 
 
@@ -50,7 +70,7 @@ def settle(allowance, feature, price, body, *, bonus=0, draw=0):
     """Post each item once. Only a declared drawback can raise the budget."""
     raw = allowance + bonus
     whole = floor(raw + draw)
-    drawback = feature in DRAWBACKS
+    drawback = next((p for p in parts(feature) if p in DRAWBACKS), None)
     credit = max(0, -price) if drawback else 0
     charge = max(0, price)
     costs = (
@@ -59,7 +79,7 @@ def settle(allowance, feature, price, body, *, bonus=0, draw=0):
     return {
         "starting_allowance": allowance,
         "designer_bonus": bonus,
-        "drawback_credits": {feature: credit} if credit else {},
+        "drawback_credits": {drawback: credit} if credit else {},
         "power": body[0],
         "toughness": body[1],
         "ability_costs": costs,

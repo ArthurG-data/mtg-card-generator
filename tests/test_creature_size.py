@@ -69,6 +69,7 @@ def catalogue(**change):
         "kw": [],
         "layout": "normal",
         "mv": 2,
+        "name": "Test Bear",
         "power": "2",
         "rarity": "common",
         "reprint": False,
