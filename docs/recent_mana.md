@@ -40,7 +40,7 @@ The recent green discount grew by **0.57 mana** from 2/2 to 4/4 (95% interval 0.
 
 ## Decision and reproduction
 
-Keep `green_power_v1` locked and leave generation unchanged. Compare both blends on fresh sets with the bands frozen. All seven reserved sets remain closed.
+Keep `green_power_v1` locked and leave generation unchanged. See the [frozen comparison](#validation-result) for the follow-up on later sets. All seven reserved sets remain closed.
 
 The audit verifies the saved baseline counts and scores before reporting results. Its JSON includes stage scores, size and color breakdowns, paired intervals and sensitivity fits.
 
@@ -54,3 +54,29 @@ python -m pytest -q tests/test_recent_mana.py tests/test_mana_layers.py
 Use the last development fold's exact shares from the [validation script](../scripts/validate_mana_blend.py). Fit both component models on development cards through June 2025. Never update either fit or the shares between sets. Score the same eligible designs with the lock, neighbors, a 50/50 probability blend and the frozen size blend.
 
 The primary comparison pools cards from EOE, SPM and TLA. These are new to the mana forecast but earlier studies opened them. Compare ranked probability scores, report absolute error and bias, and repeat after omitting each expansion to show sensitivity to a single set. Only prefer the size blend if it beats all three alternatives overall and after each omission. Check large creatures separately. Report MBC, a later draft innovation product, separately if eligible cards exist. Keep the seven untouched expansions for Epic #21's final evaluation. This test cannot authorize a change to generation.
+
+## Validation result
+
+**Keep the lock and use neighbors as the benchmark to beat on recent expansions.** The size blend failed the comparison frozen in `0f855b7`. It reduced ranked probability score by 12.7% relative to the lock but scored 3.5% worse than neighbors. Neighbors led on every expansion and every pair of expansions. The 50/50 blend also beat the size blend on each expansion.
+
+| Sample | Cards | Locked | Neighbors | 50/50 | By size |
+|---|---:|---:|---:|---:|---:|
+| EOE | 97 | 0.3761 | 0.3052 | 0.3133 | 0.3167 |
+| SPM | 27 | 0.2586 | 0.2305 | 0.2327 | 0.2399 |
+| TLA | 65 | 0.4221 | 0.3686 | 0.3709 | 0.3801 |
+| **Three expansions** | **189** | **0.3751** | **0.3164** | **0.3216** | **0.3275** |
+| P + T ≤ 4 | 90 | 0.3021 | 0.2847 | 0.2774 | 0.2993 |
+| P + T 5–7 | 66 | 0.3533 | 0.3150 | 0.3172 | 0.3185 |
+| P + T ≥ 8 | 33 | 0.6179 | 0.4055 | 0.4509 | 0.4225 |
+| MBC separately | 6 | 0.4975 | 0.3083 | 0.3903 | 0.4252 |
+
+The key reversal was on small creatures. The lock had beaten neighbors there during development, so it received 96.4% of the weight. Here neighbors beat the lock even on those cards. On large creatures, adding the locked forecast still hurt neighbors' accuracy. Only ten expansion cards exceeded ten combined stats.
+
+The size blend had the lowest mean signed error (+0.034 mana versus +0.099 for neighbors). Opposite misses can cancel. The mean absolute error of the median favored neighbors (0.429 versus 0.460 mana). With just three expansions and six eligible MBC cards, this is limited evidence about future releases. We made no changes to the weights or generator.
+
+The [saved scores](../data/mana_blend_validation_v1.json) include each omission, the 8,253-card training count, input hashes and exact weights. To reproduce from the repository root, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.validate_mana_blend --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-validation.json
+python -m pytest -q tests/test_mana_validation.py
+```
