@@ -60,3 +60,5 @@ The plan and first tests were committed in `41e28d0`. The broader control pool f
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_flex_cost --catalog /path/to/atlas/input/tagged.json --out /tmp/flex-cost.json
 python -m pytest -q tests/test_flex_cost.py
 ```
+
+The [follow-up study](reduction_cost.md) tests whether the affinity adjustment transfers to other cost reductions.

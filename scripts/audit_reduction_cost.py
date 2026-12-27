@@ -11,6 +11,7 @@ from models.mana_layers import example
 from scripts.audit_flex_cost import (
     OFFSETS,
     choose,
+    matched,
     quotes,
     summarize,
 )
@@ -138,36 +139,37 @@ def scores(e, sets):
     return out
 
 
+def periods(years):
+    return {
+        "early": years < 2020,
+        "recent": years >= 2020,
+        "2020_23": (years >= 2020) & (years < 2024),
+        "2024_25": years >= 2024,
+    }
+
+
 def report(rows, errors):
     years = np.array([r["year"] for r in rows])
     sets = np.array([r["set"] for r in rows])
     groups = np.array([r["group"] for r in rows])
     choices = evaluate(errors, years, groups)
     result = {}
-    for period, mask in {
-        "early": years < 2020,
-        "recent": years >= 2020,
-        "2020_23": (years >= 2020) & (years < 2024),
-        "2024_25": years >= 2024,
-    }.items():
+    for period, mask in periods(years).items():
         part = {}
-        for g in (*MECHANISMS, "non_affinity", "all"):
-            take = mask & (
-                (groups != "affinity")
-                if g == "non_affinity"
-                else (groups == g)
-                if g != "all"
-                else True
-            )
+        masks = {g: mask & (groups == g) for g in MECHANISMS}
+        masks["non_affinity"] = mask & (groups != "affinity")
+        masks["all"] = mask
+        for g, take in masks.items():
             if not take.any():
                 continue
             entry = scores(errors[take], sets[take])
             if period != "early":
-                models = {}
+                models, loss = {}, {}
                 for k, values in choices.items():
                     idx = np.array(values, dtype=object)[take].astype(int)
                     error = errors[take, idx]
-                    diff = error**2 - errors[take, 0] ** 2
+                    loss[k] = error**2
+                    diff = loss[k] - errors[take, 0] ** 2
                     models[k] = {
                         "offsets": sorted(set(idx.tolist())),
                         "mse": float(np.mean(error**2)),
@@ -179,11 +181,6 @@ def report(rows, errors):
                     }
                 entry["models"] = models
                 if g in ("all", "non_affinity") and entry["sets"] > 1:
-                    loss = {
-                        k: errors[take, np.array(v, dtype=object)[take].astype(int)]
-                        ** 2
-                        for k, v in choices.items()
-                    }
                     entry["vs_shared_90"] = {
                         k: paired_interval(sets[take], loss[k] - loss["shared"])
                         for k in ("separate", "partial")
@@ -197,6 +194,40 @@ def report(rows, errors):
             part[g] = entry
         result[period] = part
     return result
+
+
+def exploratory(rows, errors):
+    """Post hoc checks kept separate from the preselected integer policies."""
+    groups = np.array([r["group"] for r in rows])
+    sets = np.array([r["set"] for r in rows])
+    years = np.array([r["year"] for r in rows])
+    mv = np.array([r["mv"] for r in rows])
+    other = ~np.isin(groups, ["control", "affinity"])
+    seven = (years >= 2020) & (mv == 7)
+    ordinary = seven & (groups == "control")
+    grave = seven & (groups == "graveyard")
+    result = {
+        "seven_controls": scores(errors[ordinary], sets[ordinary]),
+        "seven_other_reductions": scores(
+            errors[seven & other & ~grave], sets[seven & other & ~grave]
+        ),
+        "seven_match": matched([rows[i] for i in np.flatnonzero(ordinary | grave)]),
+    }
+    main = other & (mv >= 4) & (mv <= 7)
+    midpoint = {}
+    for period, period_mask in periods(years).items():
+        take = main & period_mask
+        e = errors[take, :2]
+        mid = e.mean(axis=1)
+        midpoint[period] = {
+            "cards": len(e),
+            "mse": float(np.mean(mid**2)),
+            "mae": float(np.mean(abs(mid))),
+            "bias": float(mid.mean()),
+            "vs_printed_90": paired_interval(sets[take], mid**2 - e[:, 0] ** 2),
+            "vs_one_90": paired_interval(sets[take], mid**2 - e[:, 1] ** 2),
+        }
+    return dict(result, midpoint=midpoint)
 
 
 def study(path):
@@ -223,6 +254,7 @@ def study(path):
             output["controls"][name] = scores(
                 e[m], np.array([r["set"] for r in test])[m]
             )
+        output["exploratory"] = exploratory(test, e)
         result[model] = output
     result["examples"] = [
         {
