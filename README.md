@@ -27,6 +27,8 @@ Ability prices and budgets change over time. The [year-aware size model](docs/cr
 
 Add `--creature-budget` to `run_poc.py` to build common and uncommon creature bodies from these budgets. It is off by default. See [how it compares with the current method](docs/generator_budget.md).
 
+Try the experimental [rules reader](docs/rules_budget.md) with `python scripts/run_poc.py --seed 42 --rules-budget --budget-out rules.json`. It prices amounts, activation costs and flying by color. It improves historical forecasts but produces smaller bodies than expected in generated sets.
+
 The price of a keyword depends on the creature's mana cost. See [classic keywords](docs/keyword_prices.md).
 
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.

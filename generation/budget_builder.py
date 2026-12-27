@@ -24,6 +24,7 @@ from models.creature_size import (
     whole_points,
 )
 from models.joint_affordability import settle
+from models.rules_budget import RuleSizes, load_rules
 from models.vanilla_budget import mana
 from utils.constants import COMBAT_ABILITIES_REQUIRE_POWER
 
@@ -57,9 +58,11 @@ class BudgetBuilder:
         if data["source"] != designs["source"]:
             raise ValueError("Creatures and designs come from different catalogues")
         self.year = year
-        self.sizes = Sizes(
-            [dict(zip(data["fields"], r, strict=True)) for r in data["rows"]], setting
-        )
+        creatures = [dict(zip(data["fields"], r, strict=True)) for r in data["rows"]]
+        if setting.get("version", 1) == 4:
+            self.sizes = RuleSizes(load_rules(data, creatures), setting)
+        else:
+            self.sizes = Sizes(creatures, setting)
         self.plain = vanillas(designs)
         self.shapes = simple_creatures(self.sizes, year)
         self.budgets = {}
@@ -94,9 +97,18 @@ class BudgetBuilder:
             "frame": "Creature",
         }
         text = card["oracle_text"] if isinstance(card["oracle_text"], str) else ""
-        abilities, words = read_text(text, mixed=self.sizes.setting["version"] >= 3)
+        details = {}
+        if isinstance(self.sizes, RuleSizes):
+            abilities, prices, details["rules"] = self.sizes.price_rules(
+                slot, self.year, text
+            )
+            words = details["rules"]["other_words"]
+        else:
+            abilities, words = read_text(
+                text, mixed=self.sizes.setting.get("version", 1) >= 3
+            )
+            prices = text_price(self.coef, slot, self.year, abilities, words)
         feature = "+".join(abilities) or "vanilla"
-        prices = text_price(self.coef, slot, self.year, abilities, words)
         budget = self._budget(slot)
         needs_power = COMBAT_ABILITIES_REQUIRE_POWER & set(card["abilities"])
         rng = Random(seed)
@@ -122,6 +134,7 @@ class BudgetBuilder:
                     options, weights=[w for *_, w in options]
                 )[0]
                 return {
+                    **details,
                     "status": "built",
                     "year": self.year,
                     "abilities": abilities,
@@ -133,7 +146,12 @@ class BudgetBuilder:
                     "shape_source": source,
                     "ledger": settle(allowance, feature, cost, body, **terms),
                 }
-        return {"status": "cannot_pay", "prices": prices, "attempts": ATTEMPTS}
+        return {
+            **details,
+            "status": "cannot_pay",
+            "prices": prices,
+            "attempts": ATTEMPTS,
+        }
 
     def apply(self, frame, seed, trace=False):
         """Give a new body to every creature that can be priced."""
