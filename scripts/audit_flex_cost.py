@@ -97,6 +97,7 @@ def describe(rows):
     return {
         "target_cards": len(targets),
         "target_sets": len(sets),
+        "shared_sets": len(set(sets) & {r["set"] for r in control}),
         "comparison_cards": len(control),
         "target_mean": float(np.mean([sum(r["pt"]) for r in targets])),
         "comparison_mean": float(np.mean([sum(r["pt"]) for r in control])),
@@ -138,6 +139,33 @@ def summarize(errors):
     ]
 
 
+def evaluate_offsets(past, later, sets):
+    """Freeze the earlier choice and compare with printed on each later set."""
+    selected = choose(past)
+    delta = later[:, selected] ** 2 - later[:, 0] ** 2
+    one = later[:, 1] ** 2 - later[:, 0] ** 2
+    return {
+        "selected": selected,
+        "earlier_cards": len(past),
+        "later_cards": len(later),
+        "later_sets": len(set(sets)),
+        "earlier": summarize(past),
+        "later": summarize(later),
+        "mse_change": float(delta.mean()),
+        "range_90": paired_interval(sets, delta),
+        "improved": int((delta < 0).sum()),
+        "worse": int((delta > 0).sum()),
+        "one_lower_vs_printed": {
+            "range_90": paired_interval(sets, one),
+            "omit_later_set": {
+                s: float(one[np.asarray(sets) != s].mean())
+                for s in sorted(set(sets))
+                if len(set(sets)) > 1
+            },
+        },
+    }
+
+
 def backtest(rows):
     errors = defaultdict(dict)
     later_sets = {}
@@ -146,8 +174,18 @@ def backtest(rows):
         test = [r for r in rows if start <= r["year"] < stop and 4 <= r["mv"] <= 7]
         actual = np.array([sum(r["pt"]) for r in test])
         pred = forecast(train, quotes(test), "adjusted", start)
-        for group in ("affinity", "landcycling", "control"):
-            mask = np.array([r["group"] == group for r in test])
+        for group in ("affinity", "landcycling", "control", "land_six_common"):
+            if group == "land_six_common":
+                mask = np.array(
+                    [
+                        r["group"] == "landcycling"
+                        and r["mv"] == 6
+                        and r["rarity"] == "common"
+                        for r in test
+                    ]
+                )
+            else:
+                mask = np.array([r["group"] == group for r in test])
             for method in ("quadratic", "slots"):
                 errors[group, method][start] = (
                     pred[method].reshape(-1, len(OFFSETS)) - actual[:, None]
@@ -159,20 +197,9 @@ def backtest(rows):
     result = {}
     for (group, method), periods in errors.items():
         past, later = periods[2020], periods[2024]
-        selected = choose(past)
-        delta = later[:, selected] ** 2 - later[:, 0] ** 2
-        result.setdefault(group, {})[method] = {
-            "selected": selected,
-            "earlier_cards": len(past),
-            "later_cards": len(later),
-            "later_sets": len(set(later_sets[group])),
-            "earlier": summarize(past),
-            "later": summarize(later),
-            "mse_change": float(delta.mean()),
-            "range_90": paired_interval(later_sets[group], delta),
-            "improved": int((delta < 0).sum()),
-            "worse": int((delta > 0).sum()),
-        }
+        result.setdefault(group, {})[method] = evaluate_offsets(
+            past, later, later_sets[group]
+        )
     return result
 
 
@@ -188,6 +215,17 @@ def study(catalog):
         "source": base["source"],
         "land_six_common": describe(
             [r for r in land if r["mv"] == 6 and r["rarity"] == "common"]
+        ),
+        "land_six_broader_controls": describe(
+            [
+                r
+                for r in land
+                if r["mv"] <= 7
+                and (
+                    r["group"] == "control"
+                    or (r["mv"] == 6 and r["rarity"] == "common")
+                )
+            ]
         ),
         "land_all": describe([r for r in land if r["mv"] <= 7]),
         "affinity": describe([r for r in affinity if r["mv"] <= 7]),

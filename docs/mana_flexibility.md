@@ -71,3 +71,5 @@ The [audit](../scripts/audit_mana_flexibility.py) outputs the raw counts, adjust
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_mana_flexibility --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-flexibility.json
 python -m pytest -q tests/test_mana_flexibility.py
 ```
+
+The [starting-body comparison](flex_cost.md) checks what landcyclers and affinity creatures give up and tests lower mana budgets against printed costs.

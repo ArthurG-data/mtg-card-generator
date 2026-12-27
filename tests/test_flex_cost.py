@@ -98,3 +98,33 @@ def test_shift_only_generic_cost_and_freeze_selection_on_earlier_cards():
     assert r["mv"] == 4
     assert choose(np.array([[2, 0, 0, 4], [1, 0, 0, -1]])) == 1
     assert choose(np.array([[0, 0, 1, 2]])) == 0
+
+
+def test_freeze_choice_when_every_later_card_prefers_printed():
+    from scripts.audit_flex_cost import evaluate_offsets
+
+    past = np.array([[1, 0, 2, 3], [2, 0, 1, 2]])
+    later = np.array([[0, 1, 2, 3], [0, 2, 3, 4], [0, 3, 4, 5]])
+    result = evaluate_offsets(past, later, ["A", "B", "B"])
+    assert result["selected"] == 1 and result["worse"] == 3
+    assert result["one_lower_vs_printed"]["omit_later_set"] == {"A": 6.5, "B": 1.0}
+
+
+def test_counter_body_survives_removal_and_counts_once():
+    product = {"family": "expansion", "release": "2020-01-01"}
+    c = {
+        "text": "Affinity for artifacts\nThis creature enters with two +1/+1 counters on it.",
+        "kw": ["Affinity"],
+        "cost": "{5}{U}",
+        "mv": 6,
+        "code": "SET",
+        "name": "Test",
+        "power": 0,
+        "toughness": 0,
+        "front": ["Creature"],
+        "rarity": "common",
+        "layout": "normal",
+        "reprint": False,
+        "supers": [],
+    }
+    assert prepare(product, c)["pt"] == (2, 2)
