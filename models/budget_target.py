@@ -8,7 +8,8 @@ from collections import Counter
 from math import exp, floor, isfinite
 from random import Random
 
-from models.budget_curve import RARITIES
+from models.budget_curve import RARITIES, vanillas
+from models.creature_size import forecast, quote
 from models.joint_affordability import (
     DRAWBACKS,
     FEATURES,
@@ -22,6 +23,7 @@ from models.joint_affordability import (
 
 MODEL = "budget-target-v1"
 BUDGET = {"shape": "t5", "spread": 0.25, "matches": 2}
+SIZE = {"half_life": 5, "shrink": 1, "matches": 8, "scale": 0.7}
 SHAPE = {"matches": 1, "colour": 3, "size": 1}
 STATUSES = ("built", "cannot_pay", "unpriced", "unsupported")
 
@@ -62,8 +64,14 @@ def plan(
     mix=None,
     budget=None,
     shape=None,
+    sizes=None,
 ):
-    """Gather evidence for one slot. Without a mix, use abilities seen in its colours."""
+    """Gather evidence for one slot. Without a mix, use abilities seen in its colours.
+
+    Pass `sizes` to take the budget and every price from the year-aware model.
+    """
+    if sizes and budget:
+        raise ValueError("Choose a budget curve or the year-aware model, not both")
     context = prepare(
         prices,
         designs,
@@ -75,6 +83,20 @@ def plan(
         premium=premium,
         budget=budget or BUDGET,
     )
+    if sizes:
+        slot = {
+            "mv": context["inputs"]["mana_value"],
+            "pips": context["inputs"]["pips"],
+            "rarity": context["inputs"]["evidence_rarity"],
+            "family": family,
+            "frame": frame,
+        }
+        context["budget"] = forecast(sizes, vanillas(designs), slot, year, SIZE)
+        context["stats"] = {
+            f: context["budget"] and quote(sizes, slot, year, f, SIZE)
+            for f in context["stats"]
+        }
+        context["inputs"] |= {"budget": SIZE, "prices": "yearly"}
     if mix is not None:
         _check_mix(mix, context["inputs"]["pips"])
         total = sum(mix.values())

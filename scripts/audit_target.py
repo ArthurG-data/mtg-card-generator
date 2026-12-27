@@ -23,6 +23,7 @@ from models.budget_target import (
     share_power,
     subtract,
 )
+from models.creature_size import Sizes
 from models.joint_affordability import FEATURES, invalid_body
 from models.price_backtest import TEST_YEAR, TUNE_YEAR, crps, score
 from models.temporal_prices import Evidence, lookup
@@ -271,6 +272,11 @@ def main():
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--count", type=int, default=1, help="Consecutive seeds")
+    parser.add_argument(
+        "--yearly",
+        action="store_true",
+        help="Take the budget and prices from the year-aware model",
+    )
     parser.add_argument("--full", action="store_true", help="Print complete records")
     args = parser.parse_args()
     prices, designs = (json.loads(p.read_bytes()) for p in (PRICES, DESIGNS))
@@ -281,6 +287,11 @@ def main():
 
         figures(json.loads(SUMMARY.read_bytes()), args.graphs)
     if args.cost:
+        sizes = None
+        if args.yearly:
+            from scripts.audit_size import load
+
+            sizes = Sizes(load()[1])
         context = plan(
             prices,
             designs,
@@ -290,6 +301,7 @@ def main():
             year=args.year,
             premium=args.premium,
             mix=parse_mix(args.mix) if args.mix else None,
+            sizes=sizes,
         )
         for seed in range(args.seed, args.seed + args.count):
             r = build(context, seed)

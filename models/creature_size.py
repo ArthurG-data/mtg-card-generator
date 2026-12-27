@@ -1,0 +1,283 @@
+"""One year-aware model for a plain body's P+T and for the price of each ability.
+
+Every common and uncommon creature teaches it, including those with other rules
+text. Cards near the target year count more, so budget and prices move together.
+"""
+
+from collections import Counter
+from dataclasses import dataclass
+from math import floor, log1p, sqrt
+
+import numpy as np
+
+from models.budget_curve import HALF_LIFE, RARITIES, _exact, mass
+from models.mechanics import normalize, parse_draw
+from models.price_backtest import TEST_YEAR, TUNE_YEAR, score
+from models.vanilla_budget import DRAW, PACKAGE_KEYWORDS, mana
+
+# "Indestructible" appears on four cards, too few to price.
+ABILITIES = (*sorted(PACKAGE_KEYWORDS - {"indestructible"}), "draw")
+FIELDS = ("set", "year", "mv", "pips", "uncommon", "words", "abilities", "pt")
+SPREAD = 0.25
+RECENT = 10
+RIDGE, BASE_RIDGE, FROZEN = 0.5, 5, 1e7
+HALF_LIVES = (None, 15, 10, 7, 5, 3)
+SHRINKS = (1, 2, 5, 20)
+MATCHES = (0, 1, 2, 4, 8, 16, 32)
+SCALES = (0.4, 0.55, 0.7, 0.85, 1)
+
+
+def describe(product, c):
+    """Reduce one catalogue creature to what the model uses, or None."""
+    if "Creature" not in c["front"] or c["rarity"] not in RARITIES:
+        return None
+    if c["reprint"] or c["layout"] != "normal" or c["supers"]:
+        return None
+    price = mana(c["cost"])
+    if not price or price[0] <= 0 or price[0] != c["mv"]:
+        return None
+    if not all(str(c[k]).isdigit() for k in ("power", "toughness")):
+        return None
+    if not int(c["toughness"]):
+        return None
+    abilities, words = set(), 0
+    for line in normalize(c["text"].strip()).splitlines():
+        names = {s.strip() for s in line.split(",")}
+        if names <= set(ABILITIES) - {"draw"}:
+            abilities |= names
+        elif parse_draw(line) == DRAW:
+            abilities.add("draw")
+        else:
+            words += len(line.split())
+    return {
+        "set": c["code"],
+        "year": int(product["release"][:4]),
+        "mv": price[0],
+        "pips": price[1],
+        "uncommon": c["rarity"] == "uncommon",
+        "words": words,
+        "abilities": sorted(abilities),
+        "pt": int(c["power"]) + int(c["toughness"]),
+    }
+
+
+def _base(r):
+    mv, pips, words = r["mv"], r["pips"], log1p(r["words"])
+    decade = (r["year"] - 2015) / 10
+    text, any_ability = r["words"] > 0, bool(r["abilities"])
+    plain = not text and not any_ability
+    return [
+        1,
+        mv,
+        mv * mv / 10,
+        mv == 1,
+        mv == 2,
+        len(pips),
+        r["uncommon"],
+        r["uncommon"] * mv / 5,
+        *((c in pips) / max(1, len(set(pips))) for c in "WUBRG"),
+        decade,
+        text,
+        text * decade,
+        words,
+        words * mv / 5,
+        plain,
+        plain * mv / 5,
+        any_ability * mv / 5,
+    ]
+
+
+def row(r):
+    return [*_base(r), *(a in r["abilities"] for a in ABILITIES)]
+
+
+class Sizes:
+    """Fitted coefficients by year. `before` hides every card from that year on."""
+
+    def __init__(self, creatures):
+        self.creatures = creatures
+        self.x = np.array([row(r) for r in creatures], float)
+        self.y = np.array([r["pt"] for r in creatures], float)
+        self.year = np.array([r["year"] for r in creatures])
+        self.simple = np.array([not r["words"] for r in creatures])
+        mv = np.array([r["mv"] for r in creatures], float)
+        self.weight = np.maximum(1.5, 1 + 1.3 * mv) ** (-2 * SPREAD)
+        self.start = self.x.shape[1] - len(ABILITIES)
+        self.memo = {}
+
+    def _solve(self, known, weight, target, ridge):
+        x = self.x[known]
+        return np.linalg.solve(
+            x.T @ (x * weight[:, None]) + np.diag(ridge), x.T @ (weight * target)
+        )
+
+    def fit(self, before, half_life, shrink, year=None):
+        """Effects around `year`. Sparse evidence falls back to the all-years effect."""
+        year = before if year is None else year
+        key = before, half_life, shrink, year
+        if key not in self.memo:
+            known = self.year < before
+            if not known.any():
+                raise ValueError("No creature predates the forecast year")
+            columns = self.x.shape[1]
+            w, y = self.weight[known], self.y[known]
+            whole = self._solve(known, w, y, [RIDGE] * columns)
+            if half_life:
+                near = w * 2.0 ** (-abs(self.year[known] - year) / half_life)
+                ridge = [BASE_RIDGE] * self.start + [shrink] * len(ABILITIES)
+                whole = whole + self._solve(
+                    known, near, y - self.x[known] @ whole, ridge
+                )
+            self.memo[key] = whole
+        return self.memo[key]
+
+    def spread(self, before, half_life, shrink):
+        """Typical miss on recent cards with no other rules text, in curve units."""
+        key = "spread", before, half_life, shrink
+        if key not in self.memo:
+            pick = (self.year < before) & (self.year >= before - RECENT) & self.simple
+            centre = np.maximum(1, self.x[pick] @ self.fit(before, half_life, shrink))
+            gap = (self.y[pick] - centre) / centre**SPREAD
+            self.memo[key] = sqrt(float(np.mean(gap**2)))
+        return self.memo[key]
+
+
+def _card(slot, year, abilities=()):
+    return {
+        "mv": slot["mv"],
+        "pips": slot["pips"],
+        "uncommon": slot["rarity"] == "uncommon",
+        "year": year,
+        "words": 0,
+        "abilities": list(abilities),
+    }
+
+
+def price(coef, slot, year, ability):
+    """P+T a plain body gives up for one ability. Negative means it gains P+T."""
+    if ability not in ABILITIES:
+        raise ValueError(f"Unknown ability: {ability}")
+    plain, bought = (
+        np.array(row(_card(slot, year, a)), float) for a in ((), (ability,))
+    )
+    return float((plain - bought) @ coef)
+
+
+def whole_points(value):
+    """The two nearest whole prices, weighted so that their average is unchanged."""
+    low = floor(value)
+    part = value - low
+    return {low: 1 - part, low + 1: part} if part > 1e-9 else {low: 1.0}
+
+
+def forecast(sizes, plain, slot, year, setting):
+    """Budget for a plain body. Printed vanillas at the same cost pull it closer."""
+    if slot["rarity"] not in RARITIES:
+        return None
+    fitted = setting["half_life"], setting["shrink"]
+    centre = float(np.array(row(_card(slot, year)), float) @ sizes.fit(year, *fitted))
+    centre = max(1, centre)
+    sd = setting["scale"] * sizes.spread(year, *fitted) * centre**SPREAD
+    matches = _exact(plain, slot, year)
+    weights = [2 ** ((c["year"] - year) / HALF_LIFE) for c in matches]
+    total = sum(weights)
+    share = total / (total + setting["matches"]) if total else 0
+    blend = Counter({k: p * (1 - share) for k, p in mass(centre, sd, "t5").items()})
+    for c, w in zip(matches, weights, strict=True):
+        blend[sum(c["pt"])] += share * w / total
+    return {
+        "probabilities": {k: p for k, p in sorted(blend.items()) if p},
+        "mean": sum(k * p for k, p in blend.items()),
+        "curve_mean": centre,
+        "curve_sd": sd,
+        "curve_cards": int((sizes.year < year).sum()),
+        "match_weight": share,
+        "matches": [
+            {"source": c["source"], "year": c["year"], "pt": c["pt"]} for c in matches
+        ],
+    }
+
+
+@dataclass(frozen=True)
+class Payment:
+    axis: str
+    feature: str
+    year: int
+    value: int
+
+
+def quote(sizes, slot, year, ability, setting):
+    """A price in the same form as a matched historical quote."""
+    known = sizes.year < year
+    has = sizes.x[:, sizes.start + ABILITIES.index(ability)] > 0
+    if not (known & has).any():
+        return None
+    coef = sizes.fit(year, setting["half_life"], setting["shrink"])
+    mean = price(coef, slot, year, ability)
+    odds = whole_points(mean)
+    summary = {
+        "axis": "stats",
+        "feature": ability,
+        "before": year,
+        "rarity": slot["rarity"],
+        "half_life": setting["half_life"],
+        "cards": int((known & has).sum()),
+        "latest_year": int(sizes.year[known & has].max()),
+        "probabilities": odds,
+        "mean": mean,
+    }
+    payments = [Payment("stats", ability, year, v) for v in odds]
+    return summary, payments, list(odds.values())
+
+
+def errors(sizes, half_life, shrink, start, stop):
+    """Squared miss, in variance units, on creatures with at least one ability."""
+    out = []
+    has = sizes.x[:, sizes.start :].any(axis=1)
+    for year in range(start, stop):
+        due = np.flatnonzero((sizes.year == year) & has)
+        if len(due):
+            coef = sizes.fit(year, half_life, shrink)
+            gap = sizes.y[due] - sizes.x[due] @ coef
+            out += zip(due.tolist(), (sizes.weight[due] * gap**2).tolist(), strict=True)
+    return out
+
+
+def tune(sizes, simple):
+    """Choose on 2010–19 only. `simple(setting, start, stop)` scores finished cards."""
+    tried = []
+    for half in HALF_LIVES:
+        for shrink in SHRINKS if half else (SHRINKS[0],):
+            loss = [e for _, e in errors(sizes, half, shrink, TUNE_YEAR, TEST_YEAR)]
+            tried.append(
+                {"half_life": half, "shrink": shrink, "error": float(np.mean(loss))}
+            )
+    best = min(tried, key=lambda r: round(r["error"], 10))
+    fitted = {k: best[k] for k in ("half_life", "shrink")}
+    finished = []
+    for matches in MATCHES:
+        for scale in SCALES:
+            setting = {**fitted, "matches": matches, "scale": scale}
+            finished.append(
+                {
+                    "matches": matches,
+                    "scale": scale,
+                    "crps": simple(setting, TUNE_YEAR, TEST_YEAR),
+                }
+            )
+    last = min(finished, key=lambda r: round(r["crps"], 10))
+    return {
+        "chosen": {**fitted, "matches": last["matches"], "scale": last["scale"]},
+        "years": tried,
+        "finish": finished,
+    }
+
+
+def finished_score(odds, actual):
+    result = score(odds, [actual])
+    mean = sum(k * p for k, p in odds.items())
+    return {
+        "crps": result["crps"],
+        "coverage": result["coverage"],
+        "error": actual - mean,
+    }
