@@ -44,6 +44,20 @@ MATCHES = (0, 1, 2, 4, 8, 16, 32)
 SCALES = (0.4, 0.55, 0.7, 0.85, 1)
 
 
+def read_text(text):
+    """Return priced abilities and the number of words in all other rules text."""
+    abilities, words = set(), 0
+    for line in normalize(text.strip()).splitlines():
+        names = {s.strip() for s in line.split(",")}
+        if names <= set(ABILITIES) - {"draw"}:
+            abilities |= names
+        elif parse_draw(line) == DRAW:
+            abilities.add("draw")
+        else:
+            words += len(line.split())
+    return sorted(abilities), words
+
+
 def describe(product, c):
     """Reduce one catalogue creature to what the model uses, or None."""
     if "Creature" not in c["front"] or c["rarity"] not in RARITIES:
@@ -57,15 +71,7 @@ def describe(product, c):
         return None
     if not int(c["toughness"]):
         return None
-    abilities, words = set(), 0
-    for line in normalize(c["text"].strip()).splitlines():
-        names = {s.strip() for s in line.split(",")}
-        if names <= set(ABILITIES) - {"draw"}:
-            abilities |= names
-        elif parse_draw(line) == DRAW:
-            abilities.add("draw")
-        else:
-            words += len(line.split())
+    abilities, words = read_text(c["text"])
     return {
         "set": c["code"],
         "name": c["name"],
@@ -74,7 +80,7 @@ def describe(product, c):
         "pips": price[1],
         "uncommon": c["rarity"] == "uncommon",
         "words": words,
-        "abilities": sorted(abilities),
+        "abilities": abilities,
         "pt": int(c["power"]) + int(c["toughness"]),
         "power": int(c["power"]),
     }
@@ -168,13 +174,13 @@ class Sizes:
         return self.memo[key]
 
 
-def _card(slot, year, abilities=()):
+def _card(slot, year, abilities=(), words=0):
     return {
         "mv": slot["mv"],
         "pips": slot["pips"],
         "uncommon": slot["rarity"] == "uncommon",
         "year": year,
-        "words": 0,
+        "words": words,
         "abilities": list(abilities),
     }
 
@@ -213,6 +219,26 @@ def pair_price(coef, slot, year, feature):
         "raised_by_rule": charged - together,
         "price": charged,
     }
+
+
+def text_price(coef, slot, year, abilities, words):
+    """Price everything a card says: its abilities, then its other rules text.
+
+    The rules for a pair apply to any number of abilities. Other text never pays.
+    """
+
+    def size(some, count=0):
+        return float(np.array(row(_card(slot, year, some, count)), float) @ coef)
+
+    out, plain = {}, size(())
+    if abilities:
+        alone = [plain - size((a,)) for a in abilities if a in DRAWBACKS] or [
+            max(0.0, *(plain - size((a,)) for a in abilities))
+        ]
+        out["abilities"] = max(plain - size(abilities), min(alone))
+    if words:
+        out["rules_text"] = max(0.0, size(abilities) - size(abilities, words))
+    return out
 
 
 def whole_points(value):

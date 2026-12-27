@@ -5,6 +5,7 @@ from math import floor, isclose
 
 import pandas as pd
 
+from models.joint_affordability import reconcile as reconcile_ledger
 from models.mechanics import draw_lines
 
 
@@ -33,7 +34,11 @@ def reconcile(trace, body):
 def snapshot(row):
     trace = row["_stat_trace"] if pd.notna(row.get("kit_stat_cost")) else None
     p, t = (None if pd.isna(row[k]) else int(row[k]) for k in ("power", "toughness"))
-    if trace is not None:
+    if trace is not None and "ledger" in trace:
+        reconcile_ledger(trace["ledger"])
+        if trace["body"] != [p, t] or trace["ledger"]["remainder"]:
+            raise ValueError("Budget ledger disagrees with the printed body")
+    elif trace is not None:
         if not isclose(trace["kit_cost"], row["kit_stat_cost"]):
             raise ValueError("Stat trace disagrees with the selected feature cost")
         reconcile(trace, p + t)
@@ -87,18 +92,34 @@ class BudgetTrace:
                 if "collector_number" in frame
                 else f"{pos:03}"
             )
+            stat = final["stat_model"]
+            ledger = (stat or {}).get("ledger")
+            budget = dict.fromkeys(("available_budget", "spent", "remaining"))
+            if ledger:
+                # Rounding is settled before anything is bought.
+                available = (
+                    ledger["starting_allowance"]
+                    + ledger["designer_bonus"]
+                    - ledger["rounding"]
+                    + sum(ledger["drawback_credits"].values())
+                )
+                budget = {
+                    "available_budget": available,
+                    "spent": available - ledger["remainder"],
+                    "remaining": ledger["remainder"],
+                }
             cards.append(
                 {
                     "slot": int(idx),
                     "collector_number": number,
                     "name": final["name"],
                     "history": history,
-                    "coverage": "creature_stats_only"
-                    if final["stat_model"]
+                    "coverage": "whole_card"
+                    if ledger
+                    else "creature_stats_only"
+                    if stat
                     else "unpriced",
-                    "available_budget": None,
-                    "spent": None,
-                    "remaining": None,
+                    **budget,
                 }
             )
         return {
