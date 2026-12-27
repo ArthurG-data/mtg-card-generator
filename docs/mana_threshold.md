@@ -84,3 +84,5 @@ The plan was committed in `47759d3`. Independent stat levels and the fixed-three
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_mana_threshold --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-threshold.json
 python -m pytest -q tests/test_mana_threshold.py tests/test_mana_tiers.py
 ```
+
+The [power pricing comparison](power_prices.md) tests five decreasing marginal prices with linear toughness on later designs.
