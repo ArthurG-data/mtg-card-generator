@@ -193,7 +193,7 @@ def prepare(
     }
 
 
-def _allowance(context, seed):
+def allowance(context, seed):
     if context["budget"]:
         odds = context["budget"]["probabilities"]
         return Random(seed).choices(list(odds), weights=odds.values())[0]
@@ -202,8 +202,8 @@ def _allowance(context, seed):
 
 def _reference(context, seed):
     if context["budget"]:
-        return {**context["budget"], "seed": seed, "draw": _allowance(context, seed)}
-    return _quoted(context["body"], seed)
+        return {**context["budget"], "seed": seed, "draw": allowance(context, seed)}
+    return quoted(context["body"], seed)
 
 
 def _top(context, ceiling):
@@ -218,7 +218,7 @@ def _top(context, ceiling):
 def _fix(context, seed):
     """Set the budget and every price before looking at any combination."""
     return (
-        _allowance(context, seed),
+        allowance(context, seed),
         Random(f"{seed}:rounding").random(),
         {
             f: pick(found, f"{seed}:{f}").value if found else None
@@ -260,7 +260,7 @@ def _grid(context, fixed, max_remainder, top=None):
             yield feature, body, p * n / bodies.total(), reason, ledger
 
 
-def _quoted(found, seed):
+def quoted(found, seed):
     if found is None:
         return None
     return {**found[0], "seed": seed, "draw": asdict(pick(found, seed))}
@@ -283,7 +283,7 @@ def design(context, seed, *, max_remainder=None, ceiling=None):
         },
         "status": "no_reference",
         "reference": _reference(context, seed) if supported else None,
-        "quotes": {f: _quoted(q, f"{seed}:{f}") for f, q in context["stats"].items()},
+        "quotes": {f: quoted(q, f"{seed}:{f}") for f, q in context["stats"].items()},
         "attempts": [],
         "independent": None,
         "joint": None,
@@ -325,7 +325,7 @@ def design(context, seed, *, max_remainder=None, ceiling=None):
     record["joint"] = attempts[-1]
     feature = attempts[-1]["feature"]
     if feature != "vanilla":
-        record["extra_mana_comparison"] = _quoted(
+        record["extra_mana_comparison"] = quoted(
             context["mana"][feature], f"{seed}:{feature}"
         )
     return record
