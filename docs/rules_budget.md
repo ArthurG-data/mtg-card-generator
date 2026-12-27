@@ -68,7 +68,7 @@ The [study](../data/rules_study_v1.json) matches by mana, flying and original te
 | 1–12 | 1,728 | 134 | 1,628 | −0.13 | −0.33 |
 | 13 or more | 1,237 | 587 | 1,223 | −0.15 | −0.32 |
 
-The new bodies are too small in both matched groups. The comparison also leaves many simple creatures unmatched. The next experiment should compare the mix of effects within each group and measure how much rounding and price floors contribute before changing the existing budget.
+The new bodies are too small in both matched groups. The comparison also leaves many simple creatures unmatched. The [follow-up analysis](rules_gap.md) traces the difference to creatures that make tokens or gain counters on entry. It also tests mana composition, creature types, rounding and price floors.
 
 ## Reproduce
 
