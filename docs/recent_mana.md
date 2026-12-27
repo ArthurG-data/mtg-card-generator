@@ -48,3 +48,9 @@ The audit verifies the saved baseline counts and scores before reporting results
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/audit_recent_mana.py --catalog /path/to/atlas/input/tagged.json --out /tmp/recent-mana.json
 python -m pytest -q tests/test_recent_mana.py tests/test_mana_layers.py
 ```
+
+## Frozen comparison plan
+
+Use the last development fold's exact shares from the [validation script](../scripts/validate_mana_blend.py). Fit both component models on development cards through June 2025. Never update either fit or the shares between sets. Score the same eligible designs with the lock, neighbors, a 50/50 probability blend and the frozen size blend.
+
+The primary comparison pools cards from EOE, SPM and TLA. These are new to the mana forecast but earlier studies opened them. Compare ranked probability scores, report absolute error and bias, and repeat after omitting each expansion to show sensitivity to a single set. Only prefer the size blend if it beats all three alternatives overall and after each omission. Check large creatures separately. Report MBC, a later draft innovation product, separately if eligible cards exist. Keep the seven untouched expansions for Epic #21's final evaluation. This test cannot authorize a change to generation.
