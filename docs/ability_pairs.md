@@ -1,5 +1,7 @@
 # What do two abilities cost together?
 
+> **Later change:** keyword prices now depend on mana cost. The numbers on this page use the earlier flat prices. See [classic keywords](keyword_prices.md).
+
 **Usually less than two single prices.** At three mana, flying and lifelink cost 1.9 points together and 2.8 when priced separately. The [year-aware model](creature_size.md) already predicted this, so no setting was tuned for pairs. The [target builder](budget_target.md) can now make two-ability creatures. It is offline and opt-in. The generator does not use it.
 
 ![Six four-mana white creatures with their budget split between a pair of abilities and the body](distributions/pairs-cards.png)

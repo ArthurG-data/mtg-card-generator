@@ -1,5 +1,7 @@
 # Why are printed creatures larger than forecast?
 
+> **Later change:** keyword prices now depend on mana cost. The numbers on this page use the earlier flat prices. See [classic keywords](keyword_prices.md).
+
 **Mostly because the model was wrong about expensive creatures, and it has been improved.** It assumed that every mana cost grew at the same speed. Creatures costing five or more have grown faster, so they came out 0.41 points too small. That gap is now 0.22 on sets from 2020 to June 2025. It is reduced, not solved.
 
 ![Average gap by mana cost before and after the change](distributions/gap-mana.png)

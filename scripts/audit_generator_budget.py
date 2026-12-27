@@ -18,7 +18,7 @@ from generation.budget_builder import YEAR, BudgetBuilder
 from generation.set_generator import sample_set_with_stats
 from generation.validators import validate_generated_set
 from models.budget_curve import RARITIES
-from models.creature_size import read_text
+from models.creature_size import SECOND, read_text
 from models.rarity_model import RarityModel
 from models.vanilla_budget import mana
 from scripts.audit_size import load
@@ -60,11 +60,13 @@ def printed(creatures, start):
     ]
 
 
-def generate(seeds, size=SIZE):
+def generate(seeds, size=SIZE, builders=None):
     bundle = load_poc_models()
     counts = RarityModel().calculate_rarity_counts(size)
-    builders = {k: BudgetBuilder(y) if y else None for k, y in BUILDERS.items()}
-    rows, status, same = {k: [] for k in METHODS}, Counter(), True
+    builders = builders or {
+        k: BudgetBuilder(y, setting=SECOND) if y else None for k, y in BUILDERS.items()
+    }
+    rows, status, same = {k: [] for k in builders}, Counter(), True
     for seed in seeds:
         frames = {}
         for name, builder in builders.items():
@@ -96,7 +98,7 @@ def generate(seeds, size=SIZE):
                     continue
                 if not price[0]:
                     continue
-                abilities, words = read_text(r["oracle_text"] or "")
+                abilities, words = read_text(r["oracle_text"] or "", mixed=False)
                 rows[name].append(
                     {
                         "mv": price[0],
@@ -108,7 +110,7 @@ def generate(seeds, size=SIZE):
                     }
                 )
         fixed = ["card_name", "mana_cost", "type_line", "oracle_text", "keywords"]
-        same &= all(frames["current"][fixed].equals(frames[k][fixed]) for k in METHODS)
+        same &= all(frames["current"][fixed].equals(frames[k][fixed]) for k in builders)
     return rows, dict(status), bool(same)
 
 

@@ -14,7 +14,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from models.creature_size import CURRENT, FIRST, Sizes, tune
+from models.creature_size import FIRST, SECOND, Sizes, tune
 from scripts.audit_size import (
     DESIGNS,
     PERIODS,
@@ -28,7 +28,7 @@ from scripts.audit_size import (
 
 SUMMARY = ROOT / "data/size_gap_v1.json"
 REUSED = ROOT / "data/size_gap_reused_v1.json"
-VERSIONS = {"first": FIRST, "current": CURRENT}
+VERSIONS = {"first": FIRST, "current": SECOND}
 MANA = {"1": (1, 1), "2": (2, 2), "3": (3, 3), "4": (4, 4), "5+": (5, 99)}
 NEAR = 5
 
