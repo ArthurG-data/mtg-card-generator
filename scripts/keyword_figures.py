@@ -55,7 +55,7 @@ def curves(data, table):
     text(
         4,
         5,
-        "Blue is the fitted price for 2026 with its 90% range. Numbers below each panel are mana cost.",
+        "Blue is the price for 2026 with its 90% range. Dots average all years since 2005. Below: mana cost.",
         10,
         MUTED,
     )

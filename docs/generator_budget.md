@@ -1,5 +1,7 @@
 # Creature budgets in the generator
 
+> **Later change:** keyword prices now depend on mana cost. The numbers on this page use the earlier flat prices. See [classic keywords](keyword_prices.md).
+
 **`--creature-budget` builds each common and uncommon creature body from one P+T budget. It is off by default.** Similar cards get bodies closer to printed ones, and flying costs about what it should. Average sizes are not clearly better than with the current method.
 
 ```bash
