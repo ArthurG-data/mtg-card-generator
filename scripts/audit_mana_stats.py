@@ -175,9 +175,14 @@ def controls(r, by_set):
 def adjusted_contrasts(rows, body, *, by_set=True):
     """Fit a supplied body design after adjustment and cluster errors by set."""
     y = np.array([r["mv"] for r in rows])
+    return fit_contrasts(rows, body, y, (controls(r, by_set) for r in rows))
+
+
+def fit_contrasts(rows, body, y, covariates):
+    """Project out nuisance terms and estimate contrasts clustered by set."""
     # Drop rare rule facts, but retain each set indicator and structural control.
     vec = DictVectorizer()
-    z = vec.fit_transform(controls(r, by_set) for r in rows)
+    z = vec.fit_transform(covariates)
     mask = [
         n >= 10 or not name.startswith(("keyword ", "rule "))
         for n, name in zip(z.getnnz(axis=0), vec.feature_names_, strict=True)
