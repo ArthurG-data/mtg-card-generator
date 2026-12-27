@@ -20,6 +20,8 @@ The budget export records candidates, historical counts, unrounded prices, affor
 
 ## Paired study
 
+![Entry stats for the rules budget, pilot and printed cards](distributions/mana-stats-entry.png)
+
 [Results](../data/effect_budget_v1.json) cover 120 first drafts of 249 cards each. Each method receives identical designs and body seeds. We used seeds 1–40 and 81–120 during development, then froze the choice policy before running 121–160. The budgets and effect counts use pre-2024 data. The rest of the generator has seen newer designs. All batches use the same 735 printed development creatures from 2024 through June 2025. The seven reserved sets remain closed.
 
 Each pair below shows rules budget → pilot. Rates include all eligible common and uncommon creatures with positive, supported mana syntax, including unchanged fallback designs. Entry stats count fixed self-counters and fixed creature tokens, assuming entry triggers resolve. They exclude conditional and later effects.

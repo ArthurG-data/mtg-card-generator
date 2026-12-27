@@ -18,6 +18,8 @@ Next, keep the actual colored symbols and the entire ability package fixed, allo
 
 ## Adjust for what the cards do
 
+![Estimated mana costs of power and toughness by color](distributions/mana-stats-color.png)
+
 The [analysis](../scripts/audit_mana_stats.py) fits separate power and toughness slopes by color on 7,095 monocolor commons and uncommons from 116 sets in the development catalogue. We use the color of the casting symbols. We count fixed starting counters once, including viable printed 0/0s. Triggers that resolve afterward remain abilities.
 
 The table shows changes in total mana value at fixed colored symbol count. The last column exchanges a point of toughness for a point of power, as in going from 2/3 to 3/2. Approximate 95% intervals account for cards from the same set moving together.
@@ -45,6 +47,8 @@ Two differences matter. Within green, the power versus toughness gap is small en
 These linear estimates adjust for set, rarity, number of colored symbols, card type, complexity group, keywords, parsed effects and unread text length. Keywords and rule facts need ten observations in each sample for a separate control. The two smallest samples use product family and a linear year term in place of set indicators. Differences in body ranges, creature roles and unmeasured abilities can still influence the slopes. Avoid extrapolating to extreme stats. The descriptive fits use the entire indicated sample. Their coefficients never enter the historical forecast tests.
 
 ## Does the hybrid predict later cards?
+
+![Green power hybrid and empirical neighbor scores across three test periods](distributions/mana-stats-forecast.png)
 
 We kept the [five-method study](mana_layers.md) cutoffs, cards and scoring. The hybrid learns a Student's t distribution for vanilla bodies and fits Gaussian keyword adjustments to the frozen vanilla location. For remaining abilities it adds differences from empirical neighbors to the earlier expected legal mana value. The original neighbors, Gaussian and Student's t controls reproduce their earlier scores.
 
@@ -75,5 +79,6 @@ Use the pinned development catalogue. The JSON includes per-color and per-period
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/audit_mana_stats.py --catalog /path/to/atlas/input/tagged.json --check-baseline
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/audit_mana_stats.py --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-stats.json
+python -m scripts.mana_stats_figures --stats /tmp/mana-stats.json
 python -m pytest -q tests/test_mana_layers.py
 ```
