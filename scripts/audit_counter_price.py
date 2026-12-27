@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from generation.budget_builder import BudgetBuilder
 from models.creature_size import CURRENT, describe, read_text
 from models.rules_budget import RULES, RuleSizes
-from models.starting_size import counters
+from models.starting_size import counters, starting_bodies
 from scripts import audit_generator_budget as sets
 from scripts.audit_rules_gap import REPORT, entry_stats, generated_rows
 from scripts.audit_vanilla import development_sample
@@ -114,6 +114,13 @@ def reference(catalog):
     return rows
 
 
+def entry_choices(control):
+    """Use the funded control body before choosing any starting counters."""
+    if control["status"] != "built":
+        return ()
+    return starting_bodies(*control["body"])
+
+
 def can_split(card, body):
     """Would printing one less power and toughness pass the body constraints?"""
     p, t = body
@@ -168,6 +175,9 @@ def replay(designs, year):
         )
         if extra:
             control = run(rule, {**c, "oracle_text": state.remaining})
+            choices = entry_choices(control)
+            info["entry_possible"] = len(choices) > 1
+            info["entry_zero"] = bool(choices and choices[-1].printed == (0, 0))
             info["split"] = control["status"] == "built" and can_split(
                 c, control["body"]
             )
@@ -277,6 +287,13 @@ def analyze(made, real):
         for k in sorted({r["group"] for r in real})
     }
     active = [r for r in made if r["extra"]]
+    out["entry_options"] = {
+        "one_or_more": sum(r["entry_possible"] for r in active),
+        "zero_zero": sum(r["entry_zero"] for r in active),
+        "additional_over_trigger": sum(
+            r["entry_possible"] and not r["split"] for r in active
+        ),
+    }
     out["paired"] = paired(active)
     out["by_cost"] = {k: paired(group) for k, group in by_key(active, "mana").items()}
     out["by_context"] = {

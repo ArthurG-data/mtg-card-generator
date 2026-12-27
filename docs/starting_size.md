@@ -1,8 +1,12 @@
 # What does a +1/+1 counter cost the creature?
 
-**Keep the existing rules price for now.** It leaves the creature about half a point larger after its fixed counter resolves than the same design without the counter. Charging two points removes most of that difference, but more designs fail to fit and the overall size distribution does not consistently improve. The next place to intervene is the choice of effect and timing on cheap creatures.
+## Decision for Epic #21
 
-This local analysis replays existing designs. It changes no generator settings or saved models. All sizes and distances below are in power plus toughness (P+T). A positive gap means the generated creatures are larger.
+**Budget the effective starting power and toughness once, then choose how the card represents them.** After paying for the other effects, use the funded pair (P, T) as the target. For a fixed number N of +1/+1 counters present as the creature enters, print (P − N, T − N). Only use nonnegative printed values. Both dimensions must match the target on entry. The starting counter line consumes no second rules charge.
+
+The [local model](../models/starting_size.py) enumerates all such representations. A funded 3/3 can be a printed 3/3, a 2/2 with one counter, a 1/1 with two or a 0/0 with three. They have the same starting stats. Their gameplay can differ when effects care about counters. Price the ability to move, spend, multiply or later add counters separately. Track tokens outside the creature's own stats.
+
+This applies to fixed **enters with** instructions. Keep existing triggered and conditional abilities distinct. A trigger has to resolve before it grants the counter. The audit examines alternative designs without rewriting any existing card. Live generation, validation and fitted prices are unchanged.
 
 ## Three distinct quantities
 
@@ -51,7 +55,11 @@ The fixed two-point charge reduces the recent excess to +0.085. A failed initial
 
 An alternative is to build the control body first and subtract one power and one toughness for the counter only if the printed body remains legal. Otherwise keep the rules budget outcome. This preserves the control's final dimensions on 627 of 849 cards. It works for only 23 of 78 one-mana designs, 128 of 229 at two mana, 174 of 218 at three mana and 145 of 156 at four mana. It keeps the original trigger wording and applies the generator's current combat and toughness constraints.
 
-**Next experiment.** When an unpaired effect would become an automatic counter, test whether the chosen body can fund it before assigning the trigger. If it cannot, compare alternative effects or timing without increasing the allowance. Track both size measures, the number of unaffordable cards, and how many lose all other rules text. The counter experiment gives no evidence for making every creature larger.
+## What fits and what comes next
+
+On the same 849 designs, the audit first removes the fixed self-counter trigger and builds the control using the original seed. With the pre-2024 fit, 813 bodies can represent at least one counter as they enter. Of these, 207 can use a printed 0/0. Thirty controls have no power to exchange and six lack historical support. The 813 includes 186 more candidates than the original trigger test. The pre-2020 fit gives 810 candidates, including 197 possible 0/0s. These counts establish feasibility only.
+
+**Next experiment.** Test a generator option that pairs counters with a use for them, starting with the automatic fallback on cheap creatures. Keep the plain body available. Preserve sampled triggers, avoid increasing the allowance and validate survival at the correct time. Export printed stats, counters and effective stats in the same ledger. Compare entry-effect frequency, missing rules text, failed builds, body size and total immediate stats against the current generator on paired seeds. A larger pool of feasible counter designs alone does not warrant increasing their frequency.
 
 ## Reproduce locally
 

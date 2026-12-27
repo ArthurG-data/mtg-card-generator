@@ -133,3 +133,31 @@ def test_token_accounting_adds_stats_on_both_sides_without_changing_card_match()
     assert result["pooled"]["n"] == result["including_tokens"]["n"] == 1
     assert result["family_by_batch"]["1"]["token"]["n"] == 1
     assert len(result["drop_set"]) == 6
+
+
+def test_entry_alternatives_keep_the_paid_ledger_and_other_effects():
+    from models.joint_affordability import reconcile
+    from models.starting_size import counters
+
+    builder = audit.BudgetBuilder(2024, setting=RULES)
+    card = {
+        "oracle_text": "Flying",
+        "abilities": [],
+        "mana_cost": "{4}{U}",
+        "rarity_name": "common",
+    }
+    control = builder.build(card, "entry")
+    assert control["status"] == "built"
+    ledger = control["ledger"].copy()
+    choices = audit.entry_choices(control)
+    assert len(choices) > 1
+    for v in choices:
+        assert counters(v.text).on_entry(*v.printed) == tuple(control["body"])
+        assert (
+            sum(v.printed) + 2 * v.counter_count
+            == ledger["power"] + ledger["toughness"]
+        )
+    assert ledger == control["ledger"]
+    assert "flying" in control["abilities"]
+    reconcile(ledger)
+    assert audit.entry_choices({"status": "cannot_pay"}) == ()
