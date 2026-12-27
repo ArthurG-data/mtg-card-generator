@@ -63,3 +63,5 @@ The wider sample covers 84 designs after excluding nine assist cards and two wit
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_reduction_cost --catalog /path/to/atlas/input/tagged.json --out /tmp/reduction-cost.json
 python -m pytest -q tests/test_reduction_cost.py
 ```
+
+The [setup and payment study](reduction_drivers.md) tests whether timing, available resources and maximum savings explain these differences.
