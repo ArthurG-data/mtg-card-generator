@@ -1,6 +1,6 @@
 # Choosing effects within a creature budget
 
-**Keep this pilot opt-in.** It reduces automatic entry bonuses, but the generated creatures still get them about five times as often as the printed reference. Body sizes move further from the reference. The next experiment should test how much of the budget to reserve for the creature itself.
+**Keep this pilot opt-in.** It reduces automatic entry bonuses, but the generated creatures still get them about five times as often as the printed reference. Body sizes move further from the reference. The [body reserve study](body_reserve.md) tests how much of the budget to reserve for the creature itself.
 
 ## Try it
 
@@ -46,7 +46,7 @@ Match on the original mana value (7+ pooled), flying and other text length (0, 1
 
 The average board gap moved closer to zero in every batch. Distribution distance worsened on the fresh batch, including when regrouping by final text (0.387 for the pilot). A better average alone would hide that regression.
 
-**Next test.** Hold the menu and proposed cards fixed. Compare today's minimum legal body with a reserve based on historical body sizes at the same mana cost and rarity. Measure which effects that reserve displaces, how often the body alone wins and whether both size distributions improve without increasing blank designs. Include a control with the same sampling weights and only the legal minimum.
+**[Follow-up study](body_reserve.md).** Reserving the historical lower quartile for the body and protecting against blank cards improved the body distribution on all four batches. Immediate board stats still need work.
 
 ## Reproduce
 

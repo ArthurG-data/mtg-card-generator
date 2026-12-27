@@ -168,6 +168,26 @@ class EffectBudget(BudgetBuilder):
                     "allowance": allowance,
                 },
             }
+        option, trial, result, prior = self._select(slot, seed, lines, effects, plain)
+        variant = starting_bodies(*result["body"])[int(option.starting_counter)]
+        effective = result["body"]
+        result["body"] = list(variant.printed)
+        result["selection"] = {
+            "allowance": allowance,
+            "proposed": proposed,
+            "chosen": option.name,
+            "extra_action_probability": prior,
+            "tags": trial["abilities"],
+            "candidates": candidates,
+            "entry_counters": variant.counter_count,
+            "effective_body": effective,
+            "printed_body": list(variant.printed),
+            "text": "\n".join([*lines, *filter(None, [variant.text, option.text])]),
+        }
+        return result
+
+    def _select(self, slot, seed, lines, effects, plain):
+        """Select among funded choices before converting stats to counters."""
         # Once an action is already present, let the historical frequency of
         # multiple actions at this mana and rarity inform whether to add one.
         selector = Random(f"{seed}:effect")
@@ -181,19 +201,4 @@ class EffectBudget(BudgetBuilder):
         _, option, trial, result = selector.choices(
             pool, weights=[1 + item[0] for item in pool], k=1
         )[0]
-        variant = starting_bodies(*result["body"])[int(option.starting_counter)]
-        effective = result["body"]
-        result["body"] = list(variant.printed)
-        result["selection"] = {
-            "allowance": allowance,
-            "proposed": proposed,
-            "chosen": option.name,
-            "extra_action_probability": prior if has_action else None,
-            "tags": trial["abilities"],
-            "candidates": candidates,
-            "entry_counters": variant.counter_count,
-            "effective_body": effective,
-            "printed_body": list(variant.printed),
-            "text": "\n".join([*lines, *filter(None, [variant.text, option.text])]),
-        }
-        return result
+        return option, trial, result, prior if has_action else None
