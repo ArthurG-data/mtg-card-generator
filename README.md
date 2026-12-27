@@ -29,6 +29,10 @@ Add `--creature-budget` to `run_poc.py` to build common and uncommon creature bo
 
 Try the experimental [rules reader](docs/rules_budget.md) with `python scripts/run_poc.py --seed 42 --rules-budget --budget-out rules.json`. It prices amounts, activation costs and flying by color. It improves historical forecasts but produces smaller bodies than expected in generated sets.
 
+Use `--effect-budget` to try [budgeted choices for counters, tokens and card draw](docs/effect_budget.md). It includes the rules reader and keeps explicit trigger pairs intact.
+
+For the reverse question, [compare five forecasts of mana cost](docs/mana_layers.md) starting with vanilla creatures, adding one keyword and then other abilities. The [experimental mana baseline](docs/mana_stats.md#experimental-baseline-for-epic-21) uses separate power and toughness prices and a year-aware green power adjustment.
+
 The price of a keyword depends on the creature's mana cost. See [classic keywords](docs/keyword_prices.md).
 
 The optional [Forge adapter](docs/forge_pilot.md) can replay a simulated draft and export two seats or all eight main decks with their original mana bases. Run the coverage audit first for new card seeds. Add [`--translate`](docs/forge_pilot.md#translate-recurring-rules-across-seeds) to recognize recurring rules on new designs. Unknown main-deck effects block export. A separate offline Linux sandbox checks the deck lists and plays headless games. The ten-card pilot and ten colour-pair fixtures remain available.

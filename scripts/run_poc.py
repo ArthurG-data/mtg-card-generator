@@ -519,6 +519,8 @@ def main() -> int:
                         help="Build common and uncommon creature bodies from one year-aware P+T budget")
     parser.add_argument("--rules-budget", action="store_true",
                         help="Enable creature budgets with experimental rules, quantity and flying color prices")
+    parser.add_argument("--effect-budget", action="store_true",
+                        help="Choose affordable draw, token and counter effects for unpaired creature abilities")
     parser.add_argument("--budget-premium", nargs="+", metavar="RARITY=POINTS",
                         help="Also build rare or mythic creatures, from a common budget plus these points, e.g. rare=1")
     parser.add_argument("--export-json", type=str, default=None, help="Optional path to export a Scryfall-compatible JSON file")
@@ -529,6 +531,8 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = None
+    if args.effect_budget:
+        args.rules_budget = True
     if args.rules_budget:
         args.creature_budget = True
     if args.budget_premium and not args.creature_budget:
@@ -540,7 +544,11 @@ def main() -> int:
 
         try:
             premiums = {k: float(v) for k, v in (p.split("=") for p in args.budget_premium or [])}
-            builder = BudgetBuilder(premiums=premiums, setting=RULES if args.rules_budget else CURRENT)
+            if args.effect_budget:
+                from generation.effect_budget import EffectBudget
+                builder = EffectBudget(premiums=premiums)
+            else:
+                builder = BudgetBuilder(premiums=premiums, setting=RULES if args.rules_budget else CURRENT)
         except ValueError as exc:
             parser.error(f"Budget: {exc}")
 
@@ -704,7 +712,8 @@ def main() -> int:
             "draft_plan": args.draft_plan, "three_color": args.three_color,
             "phase4": not args.no_phase4, "set_code": args.set_code, "size": args.size,
             **({"creature_budget": {"year": builder.year, "premiums": builder.premiums,
-                                    "setting": builder.sizes.setting}} if builder else {}),
+                                    "setting": builder.sizes.setting,
+                                    **({"effect_selection": True} if args.effect_budget else {})}} if builder else {}),
         })
         generated_df = generated_df.drop(columns="_stat_trace")
 

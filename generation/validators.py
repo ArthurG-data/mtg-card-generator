@@ -160,6 +160,7 @@ def validate_generated_set(
         is_creature = is_creature | generated_df["type_tags"].apply(lambda t: "Creature" in parse_list_field(t))
     creature_count = int(is_creature.sum())
 
+    starting_delta = {}
     if has_pt:
         is_vehicle = (
             generated_df["type_tags"].apply(lambda t: "Vehicle" in parse_list_field(t))
@@ -179,7 +180,19 @@ def validate_generated_set(
             bad_power = valid_creatures[valid_creatures["power"] < 0]
             if len(bad_power) > 0:
                 errors.append(f"Found {len(bad_power)} Creature cards with negative power.")
-            bad_toughness = valid_creatures[valid_creatures["toughness"] < 1]
+            # Only stats present as the creature enters can save a printed 0/0.
+            # Later triggers cannot supply missing toughness or combat power.
+            if "oracle_text" in valid_creatures:
+                from models.starting_size import counters
+
+                for idx, text in valid_creatures["oracle_text"].items():
+                    text = _scalar_str(text)
+                    if "enters with" in text.lower():
+                        starting_delta[idx] = counters(text).at_entry
+            delta = valid_creatures.index.to_series().map(starting_delta).fillna(0)
+            bad_toughness = valid_creatures[
+                (valid_creatures["toughness"] < 0) | (valid_creatures["toughness"] + delta < 1)
+            ]
             if len(bad_toughness) > 0:
                 errors.append(f"Found {len(bad_toughness)} Creature cards with toughness < 1.")
             if "stats" in valid_creatures.columns:
@@ -246,7 +259,7 @@ def validate_generated_set(
             if any(a not in allowed_abs for a in abs_tags):
                 off_pie_ab += 1
 
-            if has_pt and pd.notna(row["power"]) and int(row["power"]) == 0:
+            if has_pt and pd.notna(row["power"]) and int(row["power"]) + starting_delta.get(idx, 0) <= 0:
                 if any(k in COMBAT_KEYWORDS_REQUIRE_POWER for k in kws) or any(
                     a in COMBAT_ABILITIES_REQUIRE_POWER for a in abs_tags
                 ):

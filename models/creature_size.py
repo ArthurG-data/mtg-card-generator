@@ -73,7 +73,7 @@ def read_text(text, mixed=True):
     return sorted(abilities), words
 
 
-def describe(product, c):
+def describe(product, c, *, include_zero=False):
     """Reduce one catalogue creature to what the model uses, or None."""
     if "Creature" not in c["front"] or c["rarity"] not in RARITIES:
         return None
@@ -84,7 +84,8 @@ def describe(product, c):
         return None
     if not all(str(c[k]).isdigit() for k in ("power", "toughness")):
         return None
-    if not int(c["toughness"]):
+    # Counter-aware audits can inspect 0/0s before deciding which survive.
+    if not int(c["toughness"]) and not (include_zero and not int(c["power"])):
         return None
     abilities, words = read_text(c["text"], mixed=False)
     return {

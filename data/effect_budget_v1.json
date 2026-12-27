@@ -1,0 +1,347 @@
+{
+  "1": {
+    "pilot": {
+      "cards": 3950,
+      "final_groups": {
+        "board": {
+          "bias": -0.006996820740630911,
+          "distance": 0.37909778403095323
+        },
+        "body": {
+          "bias": -0.11848021236292745,
+          "distance": 0.3834998241294406
+        },
+        "matched": 2843
+      },
+      "original_groups": {
+        "board": {
+          "bias": -0.02045362444388038,
+          "distance": 0.3680971588916169
+        },
+        "body": {
+          "bias": -0.12237363973283956,
+          "distance": 0.37738512802525437
+        },
+        "matched": 2851
+      },
+      "outcomes": {
+        "built": 3923,
+        "cannot_pay": 3,
+        "changed_family": 293,
+        "changed_text": 539,
+        "declined_affordable": 97,
+        "no_compatible_effect": 0,
+        "none_affordable": 1,
+        "proposals": 615,
+        "retried": 19,
+        "some_unaffordable": 30,
+        "starting_zero": 0,
+        "too_few_printed": 24
+      },
+      "rates": {
+        "activated_draw": 0.03721518987341772,
+        "activated_growth": 0.03645569620253165,
+        "attack_growth": 0.008860759493670886,
+        "counter": 0.03645569620253165,
+        "death_counter": 0.00810126582278481,
+        "empty": 0.13443037974683544,
+        "entry_draw": 0.05240506329113924,
+        "instant_stats": 0.10050632911392406,
+        "no_words": 0.2521518987341772,
+        "token": 0.0640506329113924
+      },
+      "selected": {
+        "body": 98,
+        "counters/activated": 64,
+        "counters/attack": 12,
+        "counters/dies": 13,
+        "draw/activated": 94,
+        "draw/dies": 33,
+        "draw/self_etb": 92,
+        "tokens/dies": 48,
+        "tokens/self_etb": 157
+      },
+      "sets": 40
+    },
+    "rules": {
+      "cards": 3950,
+      "final_groups": {
+        "board": {
+          "bias": 0.13598271368309256,
+          "distance": 0.37381269729919325
+        },
+        "body": {
+          "bias": -0.04871527424704512,
+          "distance": 0.36803753069098566
+        },
+        "matched": 2851
+      },
+      "original_groups": {
+        "board": {
+          "bias": 0.13598271368309256,
+          "distance": 0.37381269729919325
+        },
+        "body": {
+          "bias": -0.04871527424704512,
+          "distance": 0.36803753069098566
+        },
+        "matched": 2851
+      },
+      "outcomes": {
+        "built": 3919,
+        "cannot_pay": 7,
+        "proposals": 615,
+        "retried": 35,
+        "too_few_printed": 24
+      },
+      "rates": {
+        "activated_draw": 0.013417721518987341,
+        "activated_growth": 0.020253164556962026,
+        "attack_growth": 0.005822784810126582,
+        "counter": 0.10962025316455697,
+        "death_counter": 0.004810126582278481,
+        "empty": 0.13443037974683544,
+        "entry_draw": 0.07063291139240506,
+        "instant_stats": 0.18151898734177216,
+        "no_words": 0.24936708860759493,
+        "token": 0.08506329113924051
+      },
+      "selected": {},
+      "sets": 40
+    }
+  },
+  "121": {
+    "pilot": {
+      "cards": 3932,
+      "final_groups": {
+        "board": {
+          "bias": -0.02931013336944931,
+          "distance": 0.3866012954300108
+        },
+        "body": {
+          "bias": -0.1749475495323534,
+          "distance": 0.40779956818999635
+        },
+        "matched": 2779
+      },
+      "original_groups": {
+        "board": {
+          "bias": -0.03939264866402847,
+          "distance": 0.3889245960502693
+        },
+        "body": {
+          "bias": -0.17404990121015693,
+          "distance": 0.4062154398563733
+        },
+        "matched": 2785
+      },
+      "outcomes": {
+        "built": 3906,
+        "cannot_pay": 2,
+        "changed_family": 300,
+        "changed_text": 534,
+        "declined_affordable": 94,
+        "no_compatible_effect": 0,
+        "none_affordable": 3,
+        "proposals": 605,
+        "retried": 18,
+        "some_unaffordable": 20,
+        "starting_zero": 2,
+        "too_few_printed": 24
+      },
+      "rates": {
+        "activated_draw": 0.029247202441505596,
+        "activated_growth": 0.03967446592065107,
+        "attack_growth": 0.014750762970498474,
+        "counter": 0.032807731434384535,
+        "death_counter": 0.009409969481180062,
+        "empty": 0.13657171922685657,
+        "entry_draw": 0.04781281790437437,
+        "instant_stats": 0.10122075279755849,
+        "no_words": 0.2596642929806714,
+        "token": 0.06841302136317395
+      },
+      "selected": {
+        "body": 97,
+        "counters/activated": 67,
+        "counters/attack": 22,
+        "counters/dies": 16,
+        "draw/activated": 67,
+        "draw/dies": 34,
+        "draw/self_etb": 72,
+        "tokens/dies": 49,
+        "tokens/self_etb": 177
+      },
+      "sets": 40
+    },
+    "rules": {
+      "cards": 3932,
+      "final_groups": {
+        "board": {
+          "bias": 0.09561632799665383,
+          "distance": 0.3769748653500898
+        },
+        "body": {
+          "bias": -0.10151848289776914,
+          "distance": 0.39326211849192094
+        },
+        "matched": 2785
+      },
+      "original_groups": {
+        "board": {
+          "bias": 0.09561632799665383,
+          "distance": 0.3769748653500898
+        },
+        "body": {
+          "bias": -0.10151848289776914,
+          "distance": 0.39326211849192094
+        },
+        "matched": 2785
+      },
+      "outcomes": {
+        "built": 3905,
+        "cannot_pay": 3,
+        "proposals": 605,
+        "retried": 31,
+        "too_few_printed": 24
+      },
+      "rates": {
+        "activated_draw": 0.012207527975584944,
+        "activated_growth": 0.022634791454730418,
+        "attack_growth": 0.009155645981688708,
+        "counter": 0.10274669379450661,
+        "death_counter": 0.005340793489318413,
+        "empty": 0.13657171922685657,
+        "entry_draw": 0.06841302136317395,
+        "instant_stats": 0.17675483214649035,
+        "no_words": 0.2599186164801628,
+        "token": 0.0839267548321465
+      },
+      "selected": {},
+      "sets": 40
+    }
+  },
+  "81": {
+    "pilot": {
+      "cards": 3935,
+      "final_groups": {
+        "board": {
+          "bias": -0.004468153840624162,
+          "distance": 0.427900601344181
+        },
+        "body": {
+          "bias": -0.12345593012036603,
+          "distance": 0.39674212946586485
+        },
+        "matched": 2827
+      },
+      "original_groups": {
+        "board": {
+          "bias": -0.014057992619820712,
+          "distance": 0.41702485124256206
+        },
+        "body": {
+          "bias": -0.1251274425129809,
+          "distance": 0.3983076653832691
+        },
+        "matched": 2857
+      },
+      "outcomes": {
+        "built": 3906,
+        "changed_family": 293,
+        "changed_text": 546,
+        "declined_affordable": 106,
+        "no_compatible_effect": 0,
+        "none_affordable": 2,
+        "proposals": 611,
+        "retried": 15,
+        "some_unaffordable": 27,
+        "starting_zero": 3,
+        "too_few_printed": 29
+      },
+      "rates": {
+        "activated_draw": 0.02820838627700127,
+        "activated_growth": 0.030241423125794156,
+        "attack_growth": 0.014739517153748412,
+        "counter": 0.03659466327827192,
+        "death_counter": 0.010419313850063533,
+        "empty": 0.13392630241423126,
+        "entry_draw": 0.0554002541296061,
+        "instant_stats": 0.10266836086404066,
+        "no_words": 0.25260482846251586,
+        "token": 0.06607369758576874
+      },
+      "selected": {
+        "body": 108,
+        "counters/activated": 53,
+        "counters/attack": 20,
+        "counters/dies": 18,
+        "draw/activated": 77,
+        "draw/dies": 32,
+        "draw/self_etb": 86,
+        "tokens/dies": 56,
+        "tokens/self_etb": 158
+      },
+      "sets": 40
+    },
+    "rules": {
+      "cards": 3935,
+      "final_groups": {
+        "board": {
+          "bias": 0.16270084532207643,
+          "distance": 0.43526776338816947
+        },
+        "body": {
+          "bias": -0.044273399810845646,
+          "distance": 0.39195309765488273
+        },
+        "matched": 2857
+      },
+      "original_groups": {
+        "board": {
+          "bias": 0.16270084532207643,
+          "distance": 0.43526776338816947
+        },
+        "body": {
+          "bias": -0.044273399810845646,
+          "distance": 0.39195309765488273
+        },
+        "matched": 2857
+      },
+      "outcomes": {
+        "built": 3903,
+        "cannot_pay": 3,
+        "proposals": 611,
+        "retried": 40,
+        "too_few_printed": 29
+      },
+      "rates": {
+        "activated_draw": 0.008640406607369758,
+        "activated_growth": 0.016772554002541296,
+        "attack_growth": 0.009656925031766201,
+        "counter": 0.11181702668360864,
+        "death_counter": 0.005844980940279542,
+        "empty": 0.13392630241423126,
+        "entry_draw": 0.06581956797966963,
+        "instant_stats": 0.19186785260482847,
+        "no_words": 0.24574332909783989,
+        "token": 0.09174078780177891
+      },
+      "selected": {},
+      "sets": 40
+    }
+  },
+  "printed": 735,
+  "rates": {
+    "activated_draw": 0.0326530612244898,
+    "activated_growth": 0.024489795918367346,
+    "attack_growth": 0.006802721088435374,
+    "counter": 0.004081632653061225,
+    "death_counter": 0.0013605442176870747,
+    "empty": 0.0027210884353741495,
+    "entry_draw": 0.029931972789115645,
+    "instant_stats": 0.02040816326530612,
+    "no_words": 0.0163265306122449,
+    "token": 0.0163265306122449
+  }
+}
