@@ -16,7 +16,6 @@ sys.path.insert(0, str(ROOT))
 from models.budget_curve import vanillas
 from models.budget_target import (
     SHAPE,
-    SIZE,
     build,
     outlook,
     plan,
@@ -26,6 +25,7 @@ from models.budget_target import (
     subtract,
 )
 from models.creature_size import (
+    CURRENT,
     Sizes,
     finished_score,
     forecast,
@@ -38,7 +38,7 @@ from models.price_backtest import crps
 from scripts.audit_size import DESIGNS, PERIODS, PRICES, YEAR, load, normal
 
 SUMMARY = ROOT / "data/ability_pairs_v1.json"
-FITTED = SIZE["half_life"], SIZE["shrink"]
+FITTED = CURRENT["half_life"], CURRENT["shrink"]
 SHOWN = {
     "flying+vigilance": "{2}{W}",
     "flash+flying": "{2}{U}",
@@ -103,7 +103,7 @@ def compare(sizes, designs, start, stop):
         if not peers:
             alone += 1
             continue
-        budget = forecast(sizes, plain, slot, year, SIZE)["probabilities"]
+        budget = forecast(sizes, plain, slot, year, CURRENT)["probabilities"]
         coef = sizes.fit(year, *FITTED)
         itemized = pair_price(coef, slot, year, feature)
 

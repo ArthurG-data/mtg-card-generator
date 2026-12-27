@@ -2,6 +2,8 @@
 
 **Yes, but the change is small, and the budget changes more.** Since 2005, drawing a card on entry has become about 0.6 P+T dearer and flying about 0.3. The other six abilities show no clear change. A model that follows the year for both budget and price made smaller errors on three reserved sets it had never seen. It is offline and opt-in. The generator does not use it.
 
+This page describes the first version. The builder now uses version 2, which the [gap study](size_gap.md) explains.
+
 ## Price by year
 
 ![Price of eight abilities from 2000 to 2025](distributions/size-prices.png)
@@ -93,7 +95,7 @@ python scripts/audit_target.py --cost '{1}{W}' --rarity uncommon --mix lifelink=
 
 - Prices describe what was printed, not strength. Trample looks free because designers put it on large creatures.
 - Other rules text is measured only by its length. A powerful line and a weak line of equal length look the same.
-- Recent simple cards are still about 0.3 to 0.5 points larger than forecast.
+- Recent simple cards are still about 0.3 to 0.5 points larger than forecast. The [gap study](size_gap.md) looks at why.
 - The 80% range held 94% to 95% of simple cards from 2010–19, so it is too wide.
 - An uncommon costs the same per ability as a common. Only its budget differs.
 - Draft strength was not measured.

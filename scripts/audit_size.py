@@ -15,10 +15,12 @@ sys.path.insert(0, str(ROOT))
 
 from models.budget_curve import forecast as curve_forecast
 from models.budget_curve import vanillas
-from models.budget_target import BUDGET, SIZE, outlook, plan, shapes, subtract
+from models.budget_target import BUDGET, outlook, plan, shapes, subtract
 from models.creature_size import (
     ABILITIES,
+    CURRENT,
     FIELDS,
+    FIRST,
     FROZEN,
     Sizes,
     describe,
@@ -68,13 +70,8 @@ def extract(path):
     }
 
 
-def reserved_test(path, creatures):
-    """Run once, after the model is committed. Report the result without retuning.
-
-    1. Moving ability prices should beat fixed ones on creatures with an ability.
-    2. The year-aware model should beat the same model without year weights.
-    3. The average miss should stay within 0.3 P+T.
-    """
+def reserved_rows(path):
+    """Read the three opened sets with the same filters as the development sets."""
     import hashlib
 
     from models.component_audit import development_cards
@@ -93,22 +90,33 @@ def reserved_test(path, creatures):
         Counter(),
     )
     new = [r for p, c in sample if (r := describe(p, c))]
+    return base, new
+
+
+def reserved_test(path, creatures, setting=FIRST):
+    """Run once, after the model is committed. Report the result without retuning.
+
+    1. Moving ability prices should beat fixed ones on creatures with an ability.
+    2. The year-aware model should beat the same model without year weights.
+    3. The average miss should stay within 0.3 P+T.
+    """
+    base, new = reserved_rows(path)
     years = {r["year"] for r in new}
-    sizes = Sizes(creatures + new)
+    sizes = Sizes(creatures + new, setting)
     start, stop = min(years), max(years) + 1
-    result = gains(sizes, SIZE, start, stop, RESERVED)
+    result = gains(sizes, setting, start, stop, RESERVED)
     misses = defaultdict(list)
     for i in range(len(creatures), len(sizes.creatures)):
         r = sizes.creatures[i]
         if r["abilities"]:
-            coef = sizes.fit(r["year"], SIZE["half_life"], SIZE["shrink"])
+            coef = sizes.fit(r["year"], setting["half_life"], setting["shrink"])
             misses[r["set"]].append(float(sizes.y[i] - sizes.x[i] @ coef))
     every = [m for v in misses.values() for m in v]
     return {
         "version": 1,
         "source": base["source"],
         "sets": list(RESERVED),
-        "setting": SIZE,
+        "setting": setting,
         "creatures": len(new),
         "without_other_text": sum(not r["words"] for r in new),
         "gains": result,
@@ -294,7 +302,12 @@ def price_paths(sizes, setting):
     codes, rng = sorted(sets), random.Random(1)
     draws = np.array(
         [
-            path(Sizes([r for s in rng.choices(codes, k=len(codes)) for r in sets[s]]))
+            path(
+                Sizes(
+                    [r for s in rng.choices(codes, k=len(codes)) for r in sets[s]],
+                    FIRST,
+                )
+            )
             for _ in range(200)
         ]
     )
@@ -337,7 +350,7 @@ def coverage(prices, designs, sizes):
 def study(prices, designs, data, creatures):
     if not data["source"] == prices["source"] == designs["source"]:
         raise ValueError("Creatures, prices and designs come from different catalogues")
-    sizes = Sizes(creatures)
+    sizes = Sizes(creatures, FIRST)
     tuned = tune(sizes, scorer(sizes, designs))
     setting = tuned["chosen"]
     recent = [r for r in creatures if r["year"] >= 2023]
@@ -410,10 +423,10 @@ def main():
             "frame": "Creature",
         }
         sizes = Sizes(creatures)
-        budget = forecast(sizes, vanillas(designs), slot, args.year, SIZE)
+        budget = forecast(sizes, vanillas(designs), slot, args.year, CURRENT)
         print(f"Plain body: {budget['mean']:.1f} P+T")
         for a in ABILITIES:
-            q = quote(sizes, slot, args.year, a, SIZE)
+            q = quote(sizes, slot, args.year, a, CURRENT)
             if q:
                 print(f"{a}: {q[0]['mean']:+.2f} ({q[0]['cards']} cards)")
     elif not (args.catalog or args.reserved or args.rebuild or args.graphs):
