@@ -15,7 +15,14 @@ import pandas as pd
 
 from models.budget_curve import RARITIES, vanillas
 from models.budget_target import bodies, simple_creatures
-from models.creature_size import Sizes, forecast, read_text, text_price, whole_points
+from models.creature_size import (
+    CURRENT,
+    Sizes,
+    forecast,
+    read_text,
+    text_price,
+    whole_points,
+)
 from models.joint_affordability import settle
 from models.vanilla_budget import mana
 from utils.constants import COMBAT_ABILITIES_REQUIRE_POWER
@@ -38,7 +45,7 @@ class BudgetBuilder:
     keeps the body from the existing model, because its budget has no evidence.
     """
 
-    def __init__(self, year=YEAR, premiums=None):
+    def __init__(self, year=YEAR, premiums=None, setting=CURRENT):
         self.premiums = dict(premiums or {})
         for rarity, bonus in self.premiums.items():
             if rarity not in ("rare", "mythic"):
@@ -51,7 +58,7 @@ class BudgetBuilder:
             raise ValueError("Creatures and designs come from different catalogues")
         self.year = year
         self.sizes = Sizes(
-            [dict(zip(data["fields"], r, strict=True)) for r in data["rows"]]
+            [dict(zip(data["fields"], r, strict=True)) for r in data["rows"]], setting
         )
         self.plain = vanillas(designs)
         self.shapes = simple_creatures(self.sizes, year)
@@ -59,7 +66,6 @@ class BudgetBuilder:
         self.printed = Counter(
             r["mv"] for r in self.sizes.creatures if r["year"] < year
         )
-        setting = self.sizes.setting
         self.coef = self.sizes.fit(year, setting["half_life"], setting["shrink"])
 
     def _budget(self, slot):
@@ -88,7 +94,7 @@ class BudgetBuilder:
             "frame": "Creature",
         }
         text = card["oracle_text"] if isinstance(card["oracle_text"], str) else ""
-        abilities, words = read_text(text)
+        abilities, words = read_text(text, mixed=self.sizes.setting["version"] >= 3)
         feature = "+".join(abilities) or "vanilla"
         prices = text_price(self.coef, slot, self.year, abilities, words)
         budget = self._budget(slot)

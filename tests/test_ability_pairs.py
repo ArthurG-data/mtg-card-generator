@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from models.budget_target import build, likeness, outlook, plan, shape_weights
-from models.creature_size import CURRENT, Sizes, pair_price, price, quote
+from models.creature_size import CURRENT, SECOND, Sizes, pair_price, price, quote
 from models.joint_affordability import allowed, compatible, reconcile, settle
 from scripts.audit_pairs import compare
 from scripts.audit_size import load
@@ -80,11 +80,11 @@ def test_a_pair_costs_less_than_two_prices_but_not_less_than_one():
 
 
 def test_a_free_ability_never_pays_for_another():
-    red = {**SLOT, "pips": "R"}
-    assert price(NOW, red, 2026, "trample") < 0
-    p = pair_price(NOW, red, 2026, "haste+trample")
-    assert p["alone"]["trample"] == 0
-    assert p["price"] == p["alone"]["haste"]
+    blue = {**SLOT, "mv": 1, "pips": "U"}
+    assert price(NOW, blue, 2026, "flash") < 0
+    p = pair_price(NOW, blue, 2026, "flash+flying")
+    assert p["alone"]["flash"] == 0
+    assert p["price"] == p["alone"]["flying"]
     assert p["raised_by_rule"] > 0
 
 
@@ -181,7 +181,7 @@ def test_shapes_prefer_cards_that_share_abilities():
 
 def test_study_replays_from_the_bundled_rows():
     assert STUDY["source"] == PRICES["source"]
-    replay = compare(SIZES, DESIGNS, 2020, 2026)
+    replay = compare(Sizes(load()[1], SECOND), DESIGNS, 2020, 2026)
     saved = STUDY["comparison"]["2020_onward"]
     assert replay["n"] == saved["n"]
     for method in ("copy", "sum", "pair"):

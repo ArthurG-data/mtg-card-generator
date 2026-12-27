@@ -4,6 +4,7 @@ Every common and uncommon creature teaches it, including those with other rules
 text. Cards near the target year count more, so budget and prices move together.
 """
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from math import floor, log1p, sqrt
@@ -29,12 +30,17 @@ FIELDS = (
     "abilities",
     "pt",
     "power",
+    "mixed",
 )
 # Settings chosen on 2010-19. Version 2 lets expensive creatures grow faster than
 # cheap ones, bends the effect of long rules text and updates old vanillas.
 FIRST = {"half_life": 5, "shrink": 1, "matches": 8, "scale": 0.7}
-CURRENT = {"version": 2, "half_life": 5, "shrink": 1, "matches": 2, "scale": 0.85}
+SECOND = {"version": 2, "half_life": 5, "shrink": 1, "matches": 2, "scale": 0.85}
+# Version 3 lets the price of each ability change with mana cost. It also finds
+# keywords that share a line with others, such as "flying, protection from red".
+CURRENT = {"version": 3, "half_life": 7, "shrink": 1, "matches": 4, "scale": 0.7}
 LATER = 2
+UNUSED = {1: LATER + len(ABILITIES), 2: len(ABILITIES)}
 SPREAD = 0.25
 RECENT = 10
 RIDGE, BASE_RIDGE, FROZEN = 0.5, 5, 1e7
@@ -44,7 +50,14 @@ MATCHES = (0, 1, 2, 4, 8, 16, 32)
 SCALES = (0.4, 0.55, 0.7, 0.85, 1)
 
 
-def read_text(text):
+def mixed_keywords(line):
+    """Priced keywords on a line that also holds keywords without a price."""
+    if line.endswith(".") or ":" in line or '"' in line:
+        return set()
+    return {s.strip() for s in re.split("[,;]", line)} & (set(ABILITIES) - {"draw"})
+
+
+def read_text(text, mixed=True):
     """Return priced abilities and the number of words in all other rules text."""
     abilities, words = set(), 0
     for line in normalize(text.strip()).splitlines():
@@ -55,6 +68,8 @@ def read_text(text):
             abilities.add("draw")
         else:
             words += len(line.split())
+            if mixed:
+                abilities |= mixed_keywords(line.strip())
     return sorted(abilities), words
 
 
@@ -71,7 +86,7 @@ def describe(product, c):
         return None
     if not int(c["toughness"]):
         return None
-    abilities, words = read_text(c["text"])
+    abilities, words = read_text(c["text"], mixed=False)
     return {
         "set": c["code"],
         "name": c["name"],
@@ -83,6 +98,7 @@ def describe(product, c):
         "abilities": abilities,
         "pt": int(c["power"]) + int(c["toughness"]),
         "power": int(c["power"]),
+        "mixed": sorted(set(read_text(c["text"])[0]) - set(abilities)),
     }
 
 
@@ -116,7 +132,8 @@ def _base(r):
 
 
 def row(r):
-    return [*_base(r), *(a in r["abilities"] for a in ABILITIES)]
+    has = [a in r["abilities"] for a in ABILITIES]
+    return [*_base(r), *(h * (r["mv"] - 3) / 2 for h in has), *has]
 
 
 class Sizes:
@@ -124,6 +141,12 @@ class Sizes:
 
     def __init__(self, creatures, setting=CURRENT):
         self.setting = setting
+        version = setting.get("version", 1)
+        if version >= 3:
+            creatures = [
+                {**r, "abilities": sorted({*r["abilities"], *r.get("mixed", ())})}
+                for r in creatures
+            ]
         self.creatures = creatures
         self.x = np.array([row(r) for r in creatures], float)
         self.y = np.array([r["pt"] for r in creatures], float)
@@ -133,8 +156,8 @@ class Sizes:
         self.weight = np.maximum(1.5, 1 + 1.3 * mv) ** (-2 * SPREAD)
         self.start = self.x.shape[1] - len(ABILITIES)
         # An empty column earns a coefficient of zero, so the term has no effect.
-        if setting.get("version", 1) < 2:
-            self.x[:, self.start - LATER : self.start] = 0
+        if unused := UNUSED.get(version):
+            self.x[:, self.start - unused : self.start] = 0
         self.memo = {}
 
     def _solve(self, known, weight, target, ridge):
@@ -209,7 +232,10 @@ def pair_price(coef, slot, year, feature):
     can never return more than defender returns alone.
     """
     alone = {a: price(coef, slot, year, a) for a in parts(feature)}
-    alone = {a: p if a in DRAWBACKS else max(0.0, p) for a, p in alone.items()}
+    # A drawback never costs anything, and nothing else ever pays.
+    alone = {
+        a: min(0.0, p) if a in DRAWBACKS else max(0.0, p) for a, p in alone.items()
+    }
     together = price(coef, slot, year, feature)
     drawbacks = [alone[a] for a in alone if a in DRAWBACKS]
     charged = max(together, min(drawbacks) if drawbacks else max(alone.values()))
@@ -232,10 +258,11 @@ def text_price(coef, slot, year, abilities, words):
 
     out, plain = {}, size(())
     if abilities:
-        alone = [plain - size((a,)) for a in abilities if a in DRAWBACKS] or [
+        alone = [min(0.0, plain - size((a,))) for a in abilities if a in DRAWBACKS] or [
             max(0.0, *(plain - size((a,)) for a in abilities))
         ]
-        out["abilities"] = max(plain - size(abilities), min(alone))
+        cost = max(plain - size(abilities), min(alone))
+        out["abilities"] = min(0.0, cost) if set(abilities) <= DRAWBACKS else cost
     if words:
         out["rules_text"] = max(0.0, size(abilities) - size(abilities, words))
     return out
@@ -311,6 +338,8 @@ def quote(sizes, slot, year, ability, setting):
     has = printed.all(axis=1)
     coef = sizes.fit(year, setting["half_life"], setting["shrink"])
     mean = price(coef, slot, year, ability)
+    if ability in DRAWBACKS:
+        mean = min(0.0, mean)
     extra = {}
     if len(abilities) > 1:
         extra = pair_price(coef, slot, year, ability)

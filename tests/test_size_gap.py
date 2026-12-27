@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from models.budget_curve import vanillas
-from models.creature_size import CURRENT, FIRST, LATER, Sizes, forecast
+from models.creature_size import FIRST, LATER, SECOND, Sizes, forecast
 from scripts.audit_gap import average, misses, squared, twins
 from scripts.audit_size import RESERVED, load
 
@@ -51,7 +51,7 @@ def test_expensive_creatures_may_grow_faster():
         return average(gaps)(ids)
 
     for mv in (1, 6):
-        assert abs(gap(CURRENT, mv)) < abs(gap(FIRST, mv)) / 2
+        assert abs(gap(SECOND, mv)) < abs(gap(FIRST, mv)) / 2
 
 
 def test_first_version_ignores_the_later_terms():
@@ -70,9 +70,9 @@ def test_an_old_vanilla_is_updated_before_it_counts():
         "frame": "Creature",
     }
     old = {**slot, "source": "OLD Giant", "year": 2004, "pt": [6, 7], "kind": "vanilla"}
-    sizes = growing(CURRENT)
+    sizes = growing(SECOND)
     alone, pulled = (
-        forecast(sizes, cards, slot, 2020, {**CURRENT, "matches": 0})["mean"]
+        forecast(sizes, cards, slot, 2020, {**SECOND, "matches": 0})["mean"]
         for cards in ([], [old])
     )
     # The printed 13 has grown towards the forecast instead of dragging it down.
@@ -91,8 +91,8 @@ def test_later_cards_never_change_an_earlier_forecast():
     }
     known = Sizes([r for r in CREATURES if r["year"] < 2022])
     plain = vanillas(DESIGNS)
-    assert forecast(Sizes(CREATURES), plain, slot, 2022, CURRENT) == forecast(
-        known, plain, slot, 2022, CURRENT
+    assert forecast(Sizes(CREATURES), plain, slot, 2022, SECOND) == forecast(
+        known, plain, slot, 2022, SECOND
     )
 
 
@@ -104,8 +104,8 @@ def test_twins_measure_only_the_spread_between_equal_cards():
 
 
 def test_study_replays_from_the_bundled_rows():
-    assert STUDY["settings"] == {"first": FIRST, "current": CURRENT}
-    assert STUDY["tuning"]["chosen"] == CURRENT
+    assert STUDY["settings"] == {"first": FIRST, "current": SECOND}
+    assert STUDY["tuning"]["chosen"] == SECOND
     saved = STUDY["periods"]["2020_onward"]
     gaps = {
         k: misses(Sizes(CREATURES, v), 2020, 2026) for k, v in STUDY["settings"].items()
@@ -118,9 +118,7 @@ def test_study_replays_from_the_bundled_rows():
     assert removed == pytest.approx(saved["error_removed"]["value"])
     dear = [i for i in ids if CREATURES[i]["mv"] >= 5]
     for k, found in gaps.items():
-        assert average(found)(dear) == pytest.approx(
-            saved["by_mana"]["5+"][k]["value"]
-        )
+        assert average(found)(dear) == pytest.approx(saved["by_mana"]["5+"][k]["value"])
 
 
 def test_reused_sets_are_the_ones_already_opened():

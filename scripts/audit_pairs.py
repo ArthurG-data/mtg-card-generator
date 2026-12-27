@@ -25,7 +25,7 @@ from models.budget_target import (
     subtract,
 )
 from models.creature_size import (
-    CURRENT,
+    SECOND,
     Sizes,
     finished_score,
     forecast,
@@ -38,7 +38,6 @@ from models.price_backtest import crps
 from scripts.audit_size import DESIGNS, PERIODS, PRICES, YEAR, load, normal
 
 SUMMARY = ROOT / "data/ability_pairs_v1.json"
-FITTED = CURRENT["half_life"], CURRENT["shrink"]
 SHOWN = {
     "flying+vigilance": "{2}{W}",
     "flash+flying": "{2}{U}",
@@ -55,6 +54,10 @@ SAMPLE = {
     "cost": "{3}{W}",
     "mix": {"flying+vigilance": 1, "first strike+flying": 1, "flying+lifelink": 1},
 }
+
+
+def fitted(sizes):
+    return sizes.setting["half_life"], sizes.setting["shrink"]
 
 
 def slot_of(r):
@@ -103,8 +106,8 @@ def compare(sizes, designs, start, stop):
         if not peers:
             alone += 1
             continue
-        budget = forecast(sizes, plain, slot, year, CURRENT)["probabilities"]
-        coef = sizes.fit(year, *FITTED)
+        budget = forecast(sizes, plain, slot, year, sizes.setting)["probabilities"]
+        coef = sizes.fit(year, *fitted(sizes))
         itemized = pair_price(coef, slot, year, feature)
 
         def left(amount, budget=budget, feature=feature):
@@ -137,7 +140,7 @@ def surcharge(sizes, start, stop, *, text):
     groups, base = defaultdict(list), []
     for i in pairs_between(sizes, start, stop, text=text):
         year = int(sizes.year[i])
-        coef = sizes.fit(year, *FITTED)
+        coef = sizes.fit(year, *fitted(sizes))
         known = pairs_between(sizes, 0, year, text=True)
         w = sizes.weight[known]
         gap = float(
@@ -169,9 +172,10 @@ def discounts(sizes):
         sets[r["set"]].append(r)
     codes, rng = sorted(sets), random.Random(1)
     resampled = [
-        Sizes([r for s in rng.choices(codes, k=len(codes)) for r in sets[s]]).fit(
-            YEAR, *FITTED
-        )
+        Sizes(
+            [r for s in rng.choices(codes, k=len(codes)) for r in sets[s]],
+            sizes.setting,
+        ).fit(YEAR, *fitted(sizes))
         for _ in range(200)
     ]
     out = {}
@@ -184,7 +188,7 @@ def discounts(sizes):
             "cards": sum(
                 r["abilities"] == sorted(parts(feature)) for r in sizes.creatures
             ),
-            **pair_price(sizes.fit(YEAR, *FITTED), slot, YEAR, feature),
+            **pair_price(sizes.fit(YEAR, *fitted(sizes)), slot, YEAR, feature),
             "price_range_90": [float(np.quantile(draws, q)) for q in (0.05, 0.95)],
         }
     return out
@@ -271,7 +275,7 @@ def finished(prices, designs, sizes):
 
 
 def study(prices, designs, data, creatures):
-    sizes = Sizes(creatures)
+    sizes = Sizes(creatures, SECOND)
     context = plan(
         prices,
         designs,
