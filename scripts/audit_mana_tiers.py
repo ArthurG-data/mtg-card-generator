@@ -26,7 +26,15 @@ def breadth(r):
 
 
 def outcome(rows, name):
-    return np.array([breadth(r) if name == "breadth" else sum(r["pt"]) for r in rows])
+    if name in ("body", "adjusted"):
+        return np.array([sum(r["pt"]) for r in rows])
+    if name == "breadth":
+        return np.array([breadth(r) for r in rows])
+    if name == "without_cycling":
+        return np.array(
+            [breadth(r) - int("keyword: cycling" in r["facts"]) for r in rows]
+        )
+    raise ValueError(name)
 
 
 def context(r, name, by_set):
@@ -110,7 +118,7 @@ def errors(train, test, before):
     sets = np.array([r["set"] for r in test])
     mana = np.array([r["mv"] for r in test])
     report = {}
-    for name in OUTCOMES:
+    for name in (*OUTCOMES, "without_cycling"):
         pred = forecast(train, test, name, before)
         y = outcome(test, name)
         report[name] = {}
@@ -145,7 +153,11 @@ def describe(rows):
         "cards": len(rows),
         "sets": len({r["set"] for r in rows}),
         "counts": [sum(r["mv"] == i for r in rows) for i in range(1, 8)],
-        **{name: profile(rows, name) for name in OUTCOMES},
+        "cycling_counts": [
+            sum(r["mv"] == i and "keyword: cycling" in r["facts"] for r in rows)
+            for i in range(1, 8)
+        ],
+        **{name: profile(rows, name) for name in (*OUTCOMES, "without_cycling")},
     }
 
 
@@ -159,6 +171,7 @@ def study(path, opened=False):
     profiles = {
         "recent": describe(recent),
         "2010s": describe([r for r in rows if 2010 <= r["year"] < 2020]),
+        "without_12_8": describe([r for r in recent if r["pt"] != (12, 8)]),
         "single": describe([r for r in recent if len(r["pips"]) == 1]),
         "shared_sets": describe([r for r in recent if r["set"] in shared]),
         "no_discount_or_cycling": describe(

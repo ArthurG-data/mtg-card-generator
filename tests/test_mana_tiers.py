@@ -93,3 +93,23 @@ def test_effect_prediction_cannot_see_test_rules_or_stats():
     )
     for k in original:
         np.testing.assert_allclose(original[k], changed[k])
+
+
+def test_cycling_check_keeps_the_card_and_other_effects():
+    from scripts.audit_mana_tiers import outcome
+
+    rows = [
+        dict(
+            row(6),
+            keys=["trample"],
+            facts={"keyword: cycling": 1, "amount: cycling": 2},
+        ),
+        dict(row(5), facts={"once / draw": 1}),
+    ]
+    assert outcome(rows, "breadth").tolist() == [2, 1]
+    assert outcome(rows, "without_cycling").tolist() == [1, 1]
+
+
+def test_no_training_on_future_sets():
+    with pytest.raises(ValueError, match="cutoff"):
+        forecast([row(1, 10)], [row(2, 11)], "body", 2010)

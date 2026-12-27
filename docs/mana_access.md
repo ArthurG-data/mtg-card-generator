@@ -86,3 +86,5 @@ The initial study was fixed in `532d106` and the follow-up checks in `02e03b1`. 
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_mana_access --catalog /path/to/atlas/input/tagged.json --opened --out /tmp/mana-access.json
 python -m pytest -q tests/test_mana_access.py
 ```
+
+The [mana tier study](mana_tiers.md) checks whether the gain in starting stats or recognized effects is unusually large at six mana.
