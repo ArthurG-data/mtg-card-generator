@@ -80,3 +80,5 @@ The [saved scores](../data/mana_blend_validation_v1.json) include each omission,
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.validate_mana_blend --catalog /path/to/atlas/input/tagged.json --out /tmp/mana-validation.json
 python -m pytest -q tests/test_mana_validation.py
 ```
+
+The [nonlinear pricing follow-up](mana_curves.md) tests whether separate curves for power, toughness and color explain the error on large creatures.

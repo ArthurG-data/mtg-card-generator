@@ -94,6 +94,12 @@ def study(catalog, workers):
     for period in ("recent", "2024"):
         for name, mask in slices.items():
             groups[f"{period}_{name}"] = groups[period] & mask
+    # Sensitivity to the one recent 12/8 and the two vanillas above ten.
+    groups["recent_vanilla_without_12_8"] = (
+        recent & (tier == 0) & np.array([r["pt"] != (12, 8) for r in test])
+    )
+    groups["recent_vanilla_at_most_ten"] = recent & (tier == 0) & (size <= 10)
+    groups["recent_other_above_ten"] = recent & (tier == 2) & (size > 10)
     results = {
         name: summarize(
             {k: v[mask] for k, v in final.items()}, actual[mask], sets[mask]
