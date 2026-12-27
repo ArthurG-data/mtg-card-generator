@@ -247,7 +247,7 @@ def pair_price(coef, slot, year, feature):
     }
 
 
-def text_price(coef, slot, year, abilities, words):
+def text_price(coef, slot, year, abilities, words, *, signed_text=False):
     """Price everything a card says: its abilities, then its other rules text.
 
     The rules for a pair apply to any number of abilities. Other text never pays.
@@ -264,7 +264,8 @@ def text_price(coef, slot, year, abilities, words):
         cost = max(plain - size(abilities), min(alone))
         out["abilities"] = min(0.0, cost) if set(abilities) <= DRAWBACKS else cost
     if words:
-        out["rules_text"] = max(0.0, size(abilities) - size(abilities, words))
+        raw = size(abilities) - size(abilities, words)
+        out["rules_text"] = raw if signed_text else max(0.0, raw)
     return out
 
 
@@ -278,7 +279,9 @@ def whole_points(value):
 def _centre(sizes, slot, year, fitted, at):
     """Expected plain body in the year `at`, using cards before `year` only."""
     coef = sizes.fit(year, *fitted, at)
-    return max(1, float(np.array(row(_card(slot, at)), float) @ coef))
+    plain = np.array(row(_card(slot, at)), float)
+    # Additional rules columns are zero on a plain creature.
+    return max(1, float(plain @ coef[: len(plain)]))
 
 
 def forecast(sizes, plain, slot, year, setting):

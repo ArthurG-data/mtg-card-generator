@@ -517,6 +517,8 @@ def main() -> int:
     parser.add_argument("--budget-out", type=Path, help="Write a separate per-slot design history and creature stat audit")
     parser.add_argument("--creature-budget", action="store_true",
                         help="Build common and uncommon creature bodies from one year-aware P+T budget")
+    parser.add_argument("--rules-budget", action="store_true",
+                        help="Enable creature budgets with experimental rules, quantity and flying color prices")
     parser.add_argument("--budget-premium", nargs="+", metavar="RARITY=POINTS",
                         help="Also build rare or mythic creatures, from a common budget plus these points, e.g. rare=1")
     parser.add_argument("--export-json", type=str, default=None, help="Optional path to export a Scryfall-compatible JSON file")
@@ -527,14 +529,18 @@ def main() -> int:
     args = parser.parse_args()
 
     builder = None
+    if args.rules_budget:
+        args.creature_budget = True
     if args.budget_premium and not args.creature_budget:
         parser.error("--budget-premium requires --creature-budget")
     if args.creature_budget:
         from generation.budget_builder import BudgetBuilder
+        from models.creature_size import CURRENT
+        from models.rules_budget import RULES
 
         try:
             premiums = {k: float(v) for k, v in (p.split("=") for p in args.budget_premium or [])}
-            builder = BudgetBuilder(premiums=premiums)
+            builder = BudgetBuilder(premiums=premiums, setting=RULES if args.rules_budget else CURRENT)
         except ValueError as exc:
             parser.error(f"Budget: {exc}")
 
