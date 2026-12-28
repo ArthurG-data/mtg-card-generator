@@ -5,20 +5,20 @@
       "mean_cost": 2.3023,
       "sets": 8,
       "squared_error": {
-        "exact first": 1.3566,
+        "exact first": 1.3454,
         "hand": 1.4884,
-        "words": 1.5713
+        "words": 1.5608
       },
       "vs_hand": {
         "exact first": [
-          -0.1318,
-          -0.9781,
-          0.3815
+          -0.1429,
+          -0.9841,
+          0.3712
         ],
         "words": [
-          0.083,
-          -0.9972,
-          0.6871
+          0.0724,
+          -1.0014,
+          0.677
         ]
       }
     },
@@ -27,20 +27,20 @@
       "mean_cost": 2.3571,
       "sets": 5,
       "squared_error": {
-        "exact first": 1.2819,
+        "exact first": 1.2712,
         "hand": 1.75,
-        "words": 1.5316
+        "words": 1.5217
       },
       "vs_hand": {
         "exact first": [
-          -0.4681,
-          -1.5039,
-          0.2405
+          -0.4788,
+          -1.5072,
+          0.2235
         ],
         "words": [
-          -0.2184,
-          -1.5893,
-          0.7355
+          -0.2283,
+          -1.5895,
+          0.7163
         ]
       }
     }
@@ -61,15 +61,15 @@
     },
     "exact first": {
       "cost_minus_price": [
-        -0.3957,
-        -0.6822,
-        0.1081
+        -0.3867,
+        -0.6708,
+        0.1143
       ],
-      "mean_price": 2.6981,
-      "pearson": 0.3682,
-      "rounded_exact": 13,
+      "mean_price": 2.689,
+      "pearson": 0.3683,
+      "rounded_exact": 14,
       "rounded_within_one": 34,
-      "spearman": 0.3301
+      "spearman": 0.3343
     },
     "hand": {
       "cost_minus_price": [
@@ -86,24 +86,24 @@
     "mean_cost": 2.3023,
     "nearest": {
       "cost_minus_price": [
-        -0.414,
-        -0.7359,
-        0.0697
+        -0.4163,
+        -0.7368,
+        0.0677
       ],
-      "mean_price": 2.7163,
-      "pearson": 0.0855,
+      "mean_price": 2.7186,
+      "pearson": 0.0886,
       "rounded_exact": 11,
       "rounded_within_one": 32,
-      "spearman": 0.0151
+      "spearman": 0.0164
     },
     "sets": 8,
     "squared_error": {
       "effects": 2.1034,
-      "exact first": 1.3566,
+      "exact first": 1.3454,
       "hand": 1.4884,
-      "nearest": 1.5879,
+      "nearest": 1.5863,
       "others": 1.6972,
-      "words": 1.5713
+      "words": 1.5608
     },
     "vs_others": {
       "effects": [
@@ -112,9 +112,9 @@
         0.7437
       ],
       "exact first": [
-        -0.3406,
-        -0.7248,
-        0.095
+        -0.3518,
+        -0.7378,
+        0.0856
       ],
       "hand": [
         -0.2089,
@@ -122,72 +122,72 @@
         0.6043
       ],
       "nearest": [
-        -0.1093,
-        -0.3614,
-        0.2331
+        -0.111,
+        -0.3618,
+        0.2294
       ],
       "words": [
-        -0.1259,
-        -0.4614,
-        0.2224
+        -0.1364,
+        -0.4695,
+        0.2133
       ]
     },
     "words": {
       "cost_minus_price": [
-        -0.6346,
-        -0.9121,
-        -0.1884
+        -0.6248,
+        -0.9005,
+        -0.1827
       ],
-      "mean_price": 2.9369,
-      "pearson": 0.3316,
-      "rounded_exact": 12,
+      "mean_price": 2.9271,
+      "pearson": 0.3287,
+      "rounded_exact": 13,
       "rounded_within_one": 32,
-      "spearman": 0.3045
+      "spearman": 0.2995
     }
   },
   "by_cost": {
     "exact first": {
       "1": {
         "designs": 9,
-        "mean_price": 2.401
+        "mean_price": 2.402
       },
       "2": {
         "designs": 7,
-        "mean_price": 1.918
+        "mean_price": 1.914
       },
       "3": {
         "designs": 6,
-        "mean_price": 2.96
+        "mean_price": 2.924
       },
       "4": {
         "designs": 5,
-        "mean_price": 3.189
+        "mean_price": 3.191
       },
       "5": {
         "designs": 1,
-        "mean_price": 3.042
+        "mean_price": 3.038
       }
     },
     "words": {
       "1": {
         "designs": 9,
-        "mean_price": 2.702
+        "mean_price": 2.704
       },
       "2": {
         "designs": 7,
-        "mean_price": 2.579
+        "mean_price": 2.571
       },
       "3": {
         "designs": 6,
-        "mean_price": 3.283
+        "mean_price": 3.246
       },
       "4": {
         "designs": 5,
-        "mean_price": 3.232
+        "mean_price": 3.23
       },
       "5": {
         "designs": 1,
-        "mean_price": 3.042
+        "mean_price": 3.038
       }
     }
   },
@@ -199,11 +199,11 @@
       "forecast": {
         "creature": 1.24,
         "effects": 2.92,
-        "exact first": 2.914,
+        "exact first": 2.91,
         "hand": 2.0,
         "nearest": 2.9,
         "others": 2.615,
-        "words": 2.914
+        "words": 2.91
       },
       "name": "Benalish Emissary",
       "scored": false,
@@ -219,11 +219,11 @@
       "forecast": {
         "creature": 0.783,
         "effects": 2.954,
-        "exact first": 3.268,
+        "exact first": 3.249,
         "hand": 2.0,
         "nearest": 3.0,
         "others": 2.615,
-        "words": 3.268
+        "words": 3.249
       },
       "name": "Shivan Emissary",
       "scored": false,
@@ -239,11 +239,11 @@
       "forecast": {
         "creature": 1.179,
         "effects": 3.212,
-        "exact first": 2.785,
+        "exact first": 2.779,
         "hand": 2.0,
         "nearest": 2.8,
         "others": 2.615,
-        "words": 2.785
+        "words": 2.779
       },
       "name": "Tolarian Emissary",
       "scored": false,
@@ -259,11 +259,11 @@
       "forecast": {
         "creature": 1.522,
         "effects": 2.77,
-        "exact first": 2.259,
+        "exact first": 2.255,
         "hand": 2.0,
         "nearest": 2.2,
         "others": 2.615,
-        "words": 2.259
+        "words": 2.255
       },
       "name": "Urborg Emissary",
       "scored": false,
@@ -279,11 +279,11 @@
       "forecast": {
         "creature": 1.444,
         "effects": 2.837,
-        "exact first": 2.923,
+        "exact first": 2.927,
         "hand": 2.0,
         "nearest": 3.3,
         "others": 2.615,
-        "words": 2.923
+        "words": 2.927
       },
       "name": "Verduran Emissary",
       "scored": false,
@@ -304,7 +304,7 @@
         "hand": 2.0,
         "nearest": 2.5,
         "others": 2.708,
-        "words": 2.696
+        "words": 2.699
       },
       "name": "Citanul Woodreaders",
       "scored": false,
@@ -325,7 +325,7 @@
         "hand": 2.0,
         "nearest": 2.4,
         "others": 2.789,
-        "words": 2.738
+        "words": 2.741
       },
       "name": "Gatekeeper of Malakir",
       "scored": false,
@@ -341,11 +341,11 @@
       "forecast": {
         "creature": 0.842,
         "effects": 3.181,
-        "exact first": 3.556,
+        "exact first": 3.553,
         "hand": 2.0,
         "nearest": 2.8,
         "others": 2.789,
-        "words": 3.556
+        "words": 3.553
       },
       "name": "Goblin Bushwhacker",
       "scored": false,
@@ -361,11 +361,11 @@
       "forecast": {
         "creature": 1.384,
         "effects": 3.507,
-        "exact first": 3.209,
+        "exact first": 3.214,
         "hand": 2.0,
         "nearest": 3.1,
         "others": 2.789,
-        "words": 3.209
+        "words": 3.214
       },
       "name": "Goblin Ruinblaster",
       "scored": false,
@@ -381,11 +381,11 @@
       "forecast": {
         "creature": 0.481,
         "effects": 3.182,
-        "exact first": 3.383,
+        "exact first": 3.387,
         "hand": 3.0,
         "nearest": 2.5,
         "others": 2.789,
-        "words": 3.383
+        "words": 3.387
       },
       "name": "Heartstabber Mosquito",
       "scored": false,
@@ -401,11 +401,11 @@
       "forecast": {
         "creature": 0.793,
         "effects": 2.433,
-        "exact first": 2.185,
+        "exact first": 2.182,
         "hand": 2.0,
         "nearest": 3.0,
         "others": 2.789,
-        "words": 2.185
+        "words": 2.182
       },
       "name": "Kor Aeronaut",
       "scored": false,
@@ -421,11 +421,11 @@
       "forecast": {
         "creature": 1.468,
         "effects": 3.492,
-        "exact first": 3.706,
+        "exact first": 3.707,
         "hand": 3.0,
         "nearest": 3.2,
         "others": 2.789,
-        "words": 3.706
+        "words": 3.707
       },
       "name": "Mold Shambler",
       "scored": false,
@@ -446,7 +446,7 @@
         "hand": 2.0,
         "nearest": 3.2,
         "others": 2.789,
-        "words": 3.358
+        "words": 3.353
       },
       "name": "Oran-Rief Recluse",
       "scored": false,
@@ -462,11 +462,11 @@
       "forecast": {
         "creature": 0.777,
         "effects": 3.133,
-        "exact first": 3.403,
+        "exact first": 3.399,
         "hand": 2.0,
         "nearest": 2.8,
         "others": 2.789,
-        "words": 3.403
+        "words": 3.399
       },
       "name": "Tempest Owl",
       "scored": false,
@@ -482,11 +482,11 @@
       "forecast": {
         "creature": 1.04,
         "effects": 2.92,
-        "exact first": 2.639,
+        "exact first": 2.516,
         "hand": 2.0,
         "nearest": 2.5,
         "others": 2.789,
-        "words": 2.639
+        "words": 2.516
       },
       "name": "Torch Slinger",
       "scored": false,
@@ -508,7 +508,7 @@
         "nearest": 3.9,
         "one": 2.821,
         "others": 2.561,
-        "words": 4.411
+        "words": 4.41
       },
       "name": "Caligo Skin-Witch",
       "scored": true,
@@ -530,7 +530,7 @@
         "nearest": 2.4,
         "one": 2.821,
         "others": 2.561,
-        "words": 2.39
+        "words": 2.386
       },
       "name": "Excavation Elephant",
       "scored": true,
@@ -552,7 +552,7 @@
         "nearest": 2.2,
         "one": 2.821,
         "others": 2.561,
-        "words": 2.773
+        "words": 2.761
       },
       "name": "Ghitu Chronicler",
       "scored": true,
@@ -590,12 +590,12 @@
       "forecast": {
         "creature": 1.108,
         "effects": 3.584,
-        "exact first": 3.042,
+        "exact first": 3.038,
         "hand": 2.0,
         "nearest": 2.8,
         "one": 2.821,
         "others": 2.561,
-        "words": 3.042
+        "words": 3.038
       },
       "name": "Krosan Druid",
       "scored": true,
@@ -617,7 +617,7 @@
         "nearest": 3.0,
         "one": 2.821,
         "others": 2.561,
-        "words": 3.183
+        "words": 3.184
       },
       "name": "Sergeant-at-Arms",
       "scored": true,
@@ -633,12 +633,12 @@
       "forecast": {
         "creature": 1.336,
         "effects": 3.46,
-        "exact first": 3.612,
+        "exact first": 3.617,
         "hand": 2.0,
         "nearest": 2.3,
         "one": 3.026,
         "others": 2.649,
-        "words": 3.612
+        "words": 3.617
       },
       "name": "Cunning Geysermage",
       "scored": true,
@@ -660,7 +660,7 @@
         "nearest": 3.1,
         "one": 3.026,
         "others": 2.649,
-        "words": 2.856
+        "words": 2.854
       },
       "name": "Kitesail Cleric",
       "scored": true,
@@ -676,12 +676,12 @@
       "forecast": {
         "creature": 1.551,
         "effects": 3.029,
-        "exact first": 2.472,
+        "exact first": 2.462,
         "hand": 2.0,
         "nearest": 1.9,
         "one": 3.026,
         "others": 2.649,
-        "words": 2.472
+        "words": 2.462
       },
       "name": "Murasa Sproutling",
       "scored": true,
@@ -697,12 +697,12 @@
       "forecast": {
         "creature": 0.724,
         "effects": 2.836,
-        "exact first": 2.117,
+        "exact first": 2.112,
         "hand": 3.0,
         "nearest": 2.6,
         "one": 3.026,
         "others": 2.649,
-        "words": 2.117
+        "words": 2.112
       },
       "name": "Scorch Rider",
       "scored": true,
@@ -721,7 +721,7 @@
         "exact": 4.0,
         "exact first": 4.0,
         "hand": 2.0,
-        "nearest": 2.6,
+        "nearest": 2.7,
         "one": 3.026,
         "others": 2.649,
         "words": 3.893
@@ -746,7 +746,7 @@
         "nearest": 2.3,
         "one": 3.026,
         "others": 2.649,
-        "words": 2.624
+        "words": 2.62
       },
       "name": "Tazeem Roilmage",
       "scored": true,
@@ -762,12 +762,12 @@
       "forecast": {
         "creature": 0.104,
         "effects": 2.887,
-        "exact first": 3.005,
+        "exact first": 3.008,
         "hand": 2.0,
         "nearest": 3.4,
         "one": 3.026,
         "others": 2.742,
-        "words": 3.005
+        "words": 3.008
       },
       "name": "Tide Shaper",
       "scored": true,
@@ -783,12 +783,12 @@
       "forecast": {
         "creature": 0.889,
         "effects": 3.856,
-        "exact first": 3.122,
+        "exact first": 3.11,
         "hand": 2.0,
         "nearest": 3.5,
         "one": 3.026,
         "others": 2.98,
-        "words": 3.122
+        "words": 3.11
       },
       "name": "Balduvian Atrocity",
       "scored": true,
@@ -810,7 +810,7 @@
         "nearest": 3.1,
         "one": 3.026,
         "others": 2.98,
-        "words": 3.366
+        "words": 3.367
       },
       "name": "Battlewing Mystic",
       "scored": true,
@@ -832,7 +832,7 @@
         "nearest": 2.2,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.341
+        "words": 2.35
       },
       "name": "Benalish Sleeper",
       "scored": true,
@@ -848,12 +848,12 @@
       "forecast": {
         "creature": 0.721,
         "effects": 3.402,
-        "exact first": 2.974,
+        "exact first": 2.987,
         "hand": 2.0,
         "nearest": 2.9,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.974
+        "words": 2.987
       },
       "name": "Bog Badger",
       "scored": true,
@@ -869,12 +869,12 @@
       "forecast": {
         "creature": 1.566,
         "effects": 2.161,
-        "exact first": 3.718,
+        "exact first": 3.482,
         "hand": 2.0,
         "nearest": 3.0,
         "one": 3.026,
         "others": 2.98,
-        "words": 3.718
+        "words": 3.482
       },
       "name": "Cleaving Skyrider",
       "scored": true,
@@ -890,12 +890,12 @@
       "forecast": {
         "creature": 0.364,
         "effects": 2.45,
-        "exact first": 2.947,
+        "exact first": 2.956,
         "hand": 2.0,
         "nearest": 2.7,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.947
+        "words": 2.956
       },
       "name": "Elvish Hydromancer",
       "scored": true,
@@ -911,12 +911,12 @@
       "forecast": {
         "creature": 0.293,
         "effects": 3.346,
-        "exact first": 2.432,
+        "exact first": 2.445,
         "hand": 2.0,
         "nearest": 1.9,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.432
+        "words": 2.445
       },
       "name": "Ghitu Amplifier",
       "scored": true,
@@ -932,12 +932,12 @@
       "forecast": {
         "creature": 1.022,
         "effects": 2.822,
-        "exact first": 2.086,
+        "exact first": 2.104,
         "hand": 2.0,
         "nearest": 2.3,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.086
+        "words": 2.104
       },
       "name": "Juniper Order Rootweaver",
       "scored": true,
@@ -959,7 +959,7 @@
         "nearest": 3.1,
         "one": 3.026,
         "others": 2.98,
-        "words": 3.431
+        "words": 3.419
       },
       "name": "Keldon Strike Team",
       "scored": true,
@@ -981,7 +981,7 @@
         "nearest": 2.6,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.751
+        "words": 2.743
       },
       "name": "Phyrexian Missionary",
       "scored": true,
@@ -997,12 +997,12 @@
       "forecast": {
         "creature": 0.475,
         "effects": 3.565,
-        "exact first": 3.296,
+        "exact first": 3.294,
         "hand": 3.0,
         "nearest": 3.0,
         "one": 3.026,
         "others": 2.98,
-        "words": 3.296
+        "words": 3.294
       },
       "name": "Phyrexian Warhorse",
       "scored": true,
@@ -1018,12 +1018,12 @@
       "forecast": {
         "creature": 0.327,
         "effects": 2.968,
-        "exact first": 2.009,
+        "exact first": 1.995,
         "hand": 2.0,
         "nearest": 2.0,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.009
+        "words": 1.995
       },
       "name": "Sprouting Goblin",
       "scored": true,
@@ -1061,12 +1061,12 @@
       "forecast": {
         "creature": 0.602,
         "effects": 2.514,
-        "exact first": 2.116,
+        "exact first": 2.117,
         "hand": 2.0,
         "nearest": 1.5,
         "one": 3.026,
         "others": 2.98,
-        "words": 2.116
+        "words": 2.117
       },
       "name": "Yavimaya Iconoclast",
       "scored": true,
@@ -1082,12 +1082,12 @@
       "forecast": {
         "creature": 1.407,
         "effects": 3.574,
-        "exact first": 2.339,
+        "exact first": 2.323,
         "hand": 2.0,
         "nearest": 2.8,
         "one": 2.727,
         "others": 2.727,
-        "words": 2.339
+        "words": 2.323
       },
       "name": "Sun-Blessed Healer",
       "scored": true,
@@ -1117,7 +1117,7 @@
     "squared_error": {
       "exact": 0.5781,
       "others": 1.4276,
-      "words": 1.1551
+      "words": 1.1569
     },
     "vs_others": {
       "exact": [
@@ -1126,19 +1126,19 @@
         -0.2392
       ],
       "words": [
-        -0.2724,
-        -0.5974,
-        0.0163
+        -0.2707,
+        -0.5933,
+        0.0181
       ]
     },
     "words": {
       "cost_minus_price": [
-        -0.4232,
-        -0.9565,
-        0.057
+        -0.4212,
+        -0.9549,
+        0.0584
       ],
-      "mean_price": 3.0482,
-      "pearson": 0.3761,
+      "mean_price": 3.0462,
+      "pearson": 0.3731,
       "rounded_exact": 6,
       "rounded_within_one": 14,
       "spearman": 0.3634
@@ -1147,7 +1147,7 @@
   "replay": {
     "bodies_changed": 0,
     "cards": 31,
-    "changed_costs": 11,
+    "changed_costs": 9,
     "costs": {
       "hand": {
         "2": 15,
@@ -1161,8 +1161,8 @@
         "5": 2
       },
       "spell": {
-        "2": 11,
-        "3": 18,
+        "2": 13,
+        "3": 16,
         "4": 2
       }
     },
@@ -1178,8 +1178,8 @@
         "effect": "put a +1/+1 counter on this creature.",
         "exact": null,
         "price": [
-          2.313,
-          2.577
+          2.328,
+          2.588
         ]
       },
       {
@@ -1190,8 +1190,8 @@
         "effect": "each opponent loses 2 life.",
         "exact": null,
         "price": [
-          2.939,
-          2.939
+          2.94,
+          2.94
         ]
       },
       {
@@ -1202,8 +1202,8 @@
         "effect": "tap target creature an opponent controls.",
         "exact": null,
         "price": [
-          1.988,
-          2.448
+          2.021,
+          2.477
         ]
       },
       {
@@ -1214,8 +1214,8 @@
         "effect": "destroy target artifact or enchantment.",
         "exact": 2.0,
         "price": [
-          3.011,
-          3.149
+          3.013,
+          3.148
         ]
       },
       {
@@ -1226,8 +1226,8 @@
         "effect": "each opponent loses 1 life.",
         "exact": null,
         "price": [
-          2.518,
-          2.518
+          2.519,
+          2.519
         ]
       },
       {
@@ -1238,8 +1238,8 @@
         "effect": "create a 1/1 white Soldier creature token.",
         "exact": null,
         "price": [
-          2.818,
-          2.887
+          2.824,
+          2.891
         ]
       },
       {
@@ -1251,8 +1251,8 @@
         "effect": "you gain 2 life.",
         "exact": null,
         "price": [
-          2.236,
-          2.643
+          2.237,
+          2.639
         ]
       },
       {
@@ -1263,8 +1263,8 @@
         "effect": "this creature deals 2 damage to each opponent.",
         "exact": null,
         "price": [
-          3.209,
-          3.209
+          2.944,
+          2.944
         ]
       },
       {
@@ -1275,8 +1275,8 @@
         "effect": "tap target creature an opponent controls and put a stun counter on it.",
         "exact": null,
         "price": [
-          2.574,
-          2.574
+          2.598,
+          2.598
         ]
       },
       {
@@ -1287,8 +1287,8 @@
         "effect": "create a 1/1 colorless Thopter artifact creature token with flying.",
         "exact": null,
         "price": [
-          3.652,
-          3.652
+          3.653,
+          3.653
         ]
       },
       {
@@ -1299,20 +1299,20 @@
         "effect": "create a 1/1 green Saproling creature token.",
         "exact": 1.0,
         "price": [
-          3.37,
-          3.37
+          3.375,
+          3.375
         ]
       },
       {
         "cards": 1,
         "costs": {
-          "3": 1
+          "2": 1
         },
         "effect": "this creature deals 1 damage to each opponent.",
         "exact": null,
         "price": [
-          2.756,
-          2.756
+          2.496,
+          2.496
         ]
       },
       {
@@ -1323,8 +1323,8 @@
         "effect": "add one mana of any color.",
         "exact": null,
         "price": [
-          3.193,
-          3.193
+          3.182,
+          3.182
         ]
       },
       {
@@ -1335,20 +1335,20 @@
         "effect": "target creature you control gets +1/+1 until end of turn.",
         "exact": null,
         "price": [
-          1.741,
-          1.741
+          1.712,
+          1.712
         ]
       },
       {
         "cards": 1,
         "costs": {
-          "3": 1
+          "2": 1
         },
         "effect": "this creature deals 2 damage to target creature an opponent controls.",
         "exact": null,
         "price": [
-          2.624,
-          2.624
+          2.388,
+          2.388
         ]
       },
       {
@@ -1359,8 +1359,8 @@
         "effect": "you gain 4 life.",
         "exact": null,
         "price": [
-          3.522,
-          3.522
+          3.513,
+          3.513
         ]
       },
       {
@@ -1371,8 +1371,8 @@
         "effect": "scry 1.",
         "exact": null,
         "price": [
-          2.611,
-          2.611
+          2.607,
+          2.607
         ]
       },
       {
@@ -1383,8 +1383,8 @@
         "effect": "target creature you control gets +2/+2 until end of turn.",
         "exact": null,
         "price": [
-          2.199,
-          2.199
+          2.177,
+          2.177
         ]
       }
     ],
@@ -1398,7 +1398,7 @@
         "effect": "tap target creature an opponent controls.",
         "hand": 2,
         "mana_cost": "{1}{W}{B}",
-        "price": 2.448,
+        "price": 2.477,
         "seed": 524,
         "speed": "Sorcery",
         "spell": 2,
@@ -1413,7 +1413,7 @@
         "effect": "tap target creature an opponent controls.",
         "hand": 2,
         "mana_cost": "{2}{W}",
-        "price": 1.988,
+        "price": 2.021,
         "seed": 524,
         "speed": "Instant",
         "spell": 2,
@@ -1428,7 +1428,7 @@
         "effect": "each opponent loses 2 life.",
         "hand": 3,
         "mana_cost": "{3}{B}",
-        "price": 2.939,
+        "price": 2.94,
         "seed": 524,
         "speed": "Sorcery",
         "spell": 3,
@@ -1443,7 +1443,7 @@
         "effect": "each opponent loses 2 life.",
         "hand": 3,
         "mana_cost": "{4}{B}",
-        "price": 2.939,
+        "price": 2.94,
         "seed": 524,
         "speed": "Sorcery",
         "spell": 3,
@@ -1458,7 +1458,7 @@
         "effect": "put a +1/+1 counter on this creature.",
         "hand": 2,
         "mana_cost": "{2}{W}",
-        "price": 2.313,
+        "price": 2.328,
         "seed": 524,
         "speed": "Sorcery",
         "spell": 2,
@@ -1473,7 +1473,7 @@
         "effect": "put a +1/+1 counter on this creature.",
         "hand": 2,
         "mana_cost": "{2}{G}",
-        "price": 2.452,
+        "price": 2.463,
         "seed": 524,
         "speed": "Sorcery",
         "spell": 2,
@@ -1484,7 +1484,7 @@
     "mean_cost": {
       "hand": 2.516,
       "printed": 2.302,
-      "spell": 2.71
+      "spell": 2.645
     },
     "seeds": [
       524,
@@ -1494,9 +1494,9 @@
       556
     ],
     "spell_minus_hand": [
-      0.194,
-      -0.053,
-      0.39
+      0.129,
+      -0.079,
+      0.279
     ],
     "validated_sets": 10
   },
@@ -1516,15 +1516,15 @@
     },
     "exact first": {
       "cost_minus_price": [
-        -0.2067,
-        -0.6292,
-        0.3994
+        -0.1982,
+        -0.6154,
+        0.4033
       ],
-      "mean_price": 2.5638,
-      "pearson": 0.4357,
-      "rounded_exact": 8,
+      "mean_price": 2.5554,
+      "pearson": 0.4366,
+      "rounded_exact": 9,
       "rounded_within_one": 23,
-      "spearman": 0.3554
+      "spearman": 0.3764
     },
     "hand": {
       "cost_minus_price": [
@@ -1541,15 +1541,15 @@
     "mean_cost": 2.3571,
     "nearest": {
       "cost_minus_price": [
-        -0.3071,
-        -0.8173,
-        0.3117
+        -0.3107,
+        -0.8178,
+        0.3006
       ],
-      "mean_price": 2.6643,
-      "pearson": 0.1305,
+      "mean_price": 2.6679,
+      "pearson": 0.1341,
       "rounded_exact": 8,
       "rounded_within_one": 20,
-      "spearman": 0.0704
+      "spearman": 0.0725
     },
     "one": {
       "cost_minus_price": [
@@ -1567,11 +1567,11 @@
     "squared_error": {
       "creature": 3.3212,
       "effects": 2.2352,
-      "exact first": 1.2819,
+      "exact first": 1.2712,
       "hand": 1.75,
-      "nearest": 1.6579,
+      "nearest": 1.6554,
       "one": 1.9378,
-      "words": 1.5316
+      "words": 1.5217
     },
     "vs_one": {
       "creature": [
@@ -1585,9 +1585,9 @@
         0.7094
       ],
       "exact first": [
-        -0.6559,
-        -1.0262,
-        -0.1559
+        -0.6666,
+        -1.0442,
+        -0.1568
       ],
       "hand": [
         -0.1878,
@@ -1595,27 +1595,27 @@
         1.1596
       ],
       "nearest": [
-        -0.28,
-        -0.5595,
-        0.1439
+        -0.2825,
+        -0.56,
+        0.1409
       ],
       "words": [
-        -0.4062,
-        -0.5338,
-        -0.1549
+        -0.4161,
+        -0.5474,
+        -0.1571
       ]
     },
     "words": {
       "cost_minus_price": [
-        -0.5452,
-        -0.9878,
-        0.0372
+        -0.5356,
+        -0.9776,
+        0.0405
       ],
-      "mean_price": 2.9024,
-      "pearson": 0.3933,
-      "rounded_exact": 7,
+      "mean_price": 2.8928,
+      "pearson": 0.3913,
+      "rounded_exact": 8,
       "rounded_within_one": 22,
-      "spearman": 0.3761
+      "spearman": 0.3715
     }
   },
   "selection": {
@@ -1625,8 +1625,8 @@
         "squared_error": {
           "effects": 1.8894,
           "mean": 2.1284,
-          "nearest": 1.8915,
-          "words": 1.718
+          "nearest": 1.8986,
+          "words": 1.7141
         },
         "train": 770
       },
@@ -1635,8 +1635,8 @@
         "squared_error": {
           "effects": 1.5766,
           "mean": 1.8584,
-          "nearest": 1.2996,
-          "words": 1.2661
+          "nearest": 1.2895,
+          "words": 1.2656
         },
         "train": 1656
       },
@@ -1645,8 +1645,8 @@
         "squared_error": {
           "effects": 1.2633,
           "mean": 1.7172,
-          "nearest": 1.3735,
-          "words": 1.1472
+          "nearest": 1.372,
+          "words": 1.152
         },
         "train": 2113
       }
@@ -1657,8 +1657,8 @@
     "squared_error": {
       "effects": 1.7289,
       "mean": 2.0033,
-      "nearest": 1.6572,
-      "words": 1.5208
+      "nearest": 1.6581,
+      "words": 1.5189
     },
     "vs_mean": {
       "effects": [
@@ -1667,14 +1667,14 @@
         -0.2017
       ],
       "nearest": [
-        -0.3461,
-        -0.4135,
-        -0.2773
+        -0.3452,
+        -0.415,
+        -0.2747
       ],
       "words": [
-        -0.4824,
-        -0.57,
-        -0.3939
+        -0.4844,
+        -0.5725,
+        -0.396
       ]
     }
   },
