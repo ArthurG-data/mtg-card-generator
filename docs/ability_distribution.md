@@ -88,9 +88,9 @@ The plan was recorded in `171e99e`. All 80 unmodified first drafts passed valida
 
 The literal reader counts normalized self-entry triggers at the start of a paragraph. More complex shared triggers may be missed. The timing and primary-effect readers operate after removing fixed starting counters. Other triggered counters remain actions. The tag reader expands the catalogue's source placeholder before reading both samples. The report retains all 15 tags, five primary families, coverage, raw counts, matched frequencies and subgroup rates. The seven reserved expansions remain untouched.
 
-## Next experiment
+## Follow-up
 
-Compare the current sampler with a version that samples an effect together with its timing, then a version that also preserves prerequisites. Learn the combinations on earlier cards with pooling across sparse groups. Keep the total draw frequency, body and keyword prices under observation. Evaluate on later development designs and fresh draft seeds. Require better timing by mana value and fewer unconditional entry draws without increasing blank cards, duplicate entry triggers or errors in the starting body distribution. Keep rules outside the tag vocabulary separate from genuine vanilla cards.
+The [linked effect experiment](linked_creature_effects.md) tested timing, prerequisites and amount on later printed designs and 40 fresh drafts. It also measured how much of the cheap creature entry excess comes from default effects.
 
 ## Reproduction
 
