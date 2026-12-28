@@ -1,0 +1,1690 @@
+{
+  "against_hand": {
+    "all": {
+      "designs": 43,
+      "mean_cost": 2.3023,
+      "sets": 8,
+      "squared_error": {
+        "exact first": 1.3566,
+        "hand": 1.4884,
+        "words": 1.5713
+      },
+      "vs_hand": {
+        "exact first": [
+          -0.1318,
+          -0.9781,
+          0.3815
+        ],
+        "words": [
+          0.083,
+          -0.9972,
+          0.6871
+        ]
+      }
+    },
+    "scored": {
+      "designs": 28,
+      "mean_cost": 2.3571,
+      "sets": 5,
+      "squared_error": {
+        "exact first": 1.2819,
+        "hand": 1.75,
+        "words": 1.5316
+      },
+      "vs_hand": {
+        "exact first": [
+          -0.4681,
+          -1.5039,
+          0.2405
+        ],
+        "words": [
+          -0.2184,
+          -1.5893,
+          0.7355
+        ]
+      }
+    }
+  },
+  "all": {
+    "designs": 43,
+    "effects": {
+      "cost_minus_price": [
+        -0.8226,
+        -1.131,
+        -0.3514
+      ],
+      "mean_price": 3.1249,
+      "pearson": 0.0201,
+      "rounded_exact": 9,
+      "rounded_within_one": 27,
+      "spearman": 0.0084
+    },
+    "exact first": {
+      "cost_minus_price": [
+        -0.3957,
+        -0.6822,
+        0.1081
+      ],
+      "mean_price": 2.6981,
+      "pearson": 0.3682,
+      "rounded_exact": 13,
+      "rounded_within_one": 34,
+      "spearman": 0.3301
+    },
+    "hand": {
+      "cost_minus_price": [
+        0.186,
+        -0.1278,
+        0.6926
+      ],
+      "mean_price": 2.1163,
+      "pearson": -0.0969,
+      "rounded_exact": 13,
+      "rounded_within_one": 35,
+      "spearman": -0.0699
+    },
+    "mean_cost": 2.3023,
+    "nearest": {
+      "cost_minus_price": [
+        -0.414,
+        -0.7359,
+        0.0697
+      ],
+      "mean_price": 2.7163,
+      "pearson": 0.0855,
+      "rounded_exact": 11,
+      "rounded_within_one": 32,
+      "spearman": 0.0151
+    },
+    "sets": 8,
+    "squared_error": {
+      "effects": 2.1034,
+      "exact first": 1.3566,
+      "hand": 1.4884,
+      "nearest": 1.5879,
+      "others": 1.6972,
+      "words": 1.5713
+    },
+    "vs_others": {
+      "effects": [
+        0.4061,
+        -0.2108,
+        0.7437
+      ],
+      "exact first": [
+        -0.3406,
+        -0.7248,
+        0.095
+      ],
+      "hand": [
+        -0.2089,
+        -0.805,
+        0.6043
+      ],
+      "nearest": [
+        -0.1093,
+        -0.3614,
+        0.2331
+      ],
+      "words": [
+        -0.1259,
+        -0.4614,
+        0.2224
+      ]
+    },
+    "words": {
+      "cost_minus_price": [
+        -0.6346,
+        -0.9121,
+        -0.1884
+      ],
+      "mean_price": 2.9369,
+      "pearson": 0.3316,
+      "rounded_exact": 12,
+      "rounded_within_one": 32,
+      "spearman": 0.3045
+    }
+  },
+  "by_cost": {
+    "exact first": {
+      "1": {
+        "designs": 9,
+        "mean_price": 2.401
+      },
+      "2": {
+        "designs": 7,
+        "mean_price": 1.918
+      },
+      "3": {
+        "designs": 6,
+        "mean_price": 2.96
+      },
+      "4": {
+        "designs": 5,
+        "mean_price": 3.189
+      },
+      "5": {
+        "designs": 1,
+        "mean_price": 3.042
+      }
+    },
+    "words": {
+      "1": {
+        "designs": 9,
+        "mean_price": 2.702
+      },
+      "2": {
+        "designs": 7,
+        "mean_price": 2.579
+      },
+      "3": {
+        "designs": 6,
+        "mean_price": 3.283
+      },
+      "4": {
+        "designs": 5,
+        "mean_price": 3.232
+      },
+      "5": {
+        "designs": 1,
+        "mean_price": 3.042
+      }
+    }
+  },
+  "designs": [
+    {
+      "cost": 2,
+      "earlier_spells": 189,
+      "effect": "destroy target land.",
+      "forecast": {
+        "creature": 1.24,
+        "effects": 2.92,
+        "exact first": 2.914,
+        "hand": 2.0,
+        "nearest": 2.9,
+        "others": 2.615,
+        "words": 2.914
+      },
+      "name": "Benalish Emissary",
+      "scored": false,
+      "set": "INV",
+      "speed": "Sorcery",
+      "spell_text": "destroy target land.",
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 189,
+      "effect": "destroy target nonblack creature. it can't be regenerated.",
+      "forecast": {
+        "creature": 0.783,
+        "effects": 2.954,
+        "exact first": 3.268,
+        "hand": 2.0,
+        "nearest": 3.0,
+        "others": 2.615,
+        "words": 3.268
+      },
+      "name": "Shivan Emissary",
+      "scored": false,
+      "set": "INV",
+      "speed": "Sorcery",
+      "spell_text": "destroy target nonblack creature. it can't be regenerated.",
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 189,
+      "effect": "destroy target enchantment.",
+      "forecast": {
+        "creature": 1.179,
+        "effects": 3.212,
+        "exact first": 2.785,
+        "hand": 2.0,
+        "nearest": 2.8,
+        "others": 2.615,
+        "words": 2.785
+      },
+      "name": "Tolarian Emissary",
+      "scored": false,
+      "set": "INV",
+      "speed": "Sorcery",
+      "spell_text": "destroy target enchantment.",
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 189,
+      "effect": "return target permanent to its owner's hand.",
+      "forecast": {
+        "creature": 1.522,
+        "effects": 2.77,
+        "exact first": 2.259,
+        "hand": 2.0,
+        "nearest": 2.2,
+        "others": 2.615,
+        "words": 2.259
+      },
+      "name": "Urborg Emissary",
+      "scored": false,
+      "set": "INV",
+      "speed": "Sorcery",
+      "spell_text": "return target permanent to its owner's hand.",
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 189,
+      "effect": "destroy target artifact. it can't be regenerated.",
+      "forecast": {
+        "creature": 1.444,
+        "effects": 2.837,
+        "exact first": 2.923,
+        "hand": 2.0,
+        "nearest": 3.3,
+        "others": 2.615,
+        "words": 2.923
+      },
+      "name": "Verduran Emissary",
+      "scored": false,
+      "set": "INV",
+      "speed": "Sorcery",
+      "spell_text": "destroy target artifact. it can't be regenerated.",
+      "year": 2000
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 593,
+      "effect": "draw two cards.",
+      "forecast": {
+        "creature": 0.812,
+        "effects": 3.13,
+        "exact": 3.0,
+        "exact first": 3.0,
+        "hand": 2.0,
+        "nearest": 2.5,
+        "others": 2.708,
+        "words": 2.696
+      },
+      "name": "Citanul Woodreaders",
+      "scored": false,
+      "set": "PLC",
+      "speed": "Sorcery",
+      "spell_text": "draw two cards.",
+      "year": 2007
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 702,
+      "effect": "target player sacrifices a creature of their choice.",
+      "forecast": {
+        "creature": 0.523,
+        "effects": 3.338,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 2.4,
+        "others": 2.789,
+        "words": 2.738
+      },
+      "name": "Gatekeeper of Malakir",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "target player sacrifices a creature of their choice.",
+      "year": 2009
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 702,
+      "effect": "creatures you control get +1/+0 and gain haste until end of turn.",
+      "forecast": {
+        "creature": 0.842,
+        "effects": 3.181,
+        "exact first": 3.556,
+        "hand": 2.0,
+        "nearest": 2.8,
+        "others": 2.789,
+        "words": 3.556
+      },
+      "name": "Goblin Bushwhacker",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "creatures you control get +1/+0 and gain haste until end of turn.",
+      "year": 2009
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 702,
+      "effect": "destroy target nonbasic land.",
+      "forecast": {
+        "creature": 1.384,
+        "effects": 3.507,
+        "exact first": 3.209,
+        "hand": 2.0,
+        "nearest": 3.1,
+        "others": 2.789,
+        "words": 3.209
+      },
+      "name": "Goblin Ruinblaster",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "destroy target nonbasic land.",
+      "year": 2009
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 702,
+      "effect": "destroy target creature.",
+      "forecast": {
+        "creature": 0.481,
+        "effects": 3.182,
+        "exact first": 3.383,
+        "hand": 3.0,
+        "nearest": 2.5,
+        "others": 2.789,
+        "words": 3.383
+      },
+      "name": "Heartstabber Mosquito",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "destroy target creature.",
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 702,
+      "effect": "target creature gains flying until end of turn.",
+      "forecast": {
+        "creature": 0.793,
+        "effects": 2.433,
+        "exact first": 2.185,
+        "hand": 2.0,
+        "nearest": 3.0,
+        "others": 2.789,
+        "words": 2.185
+      },
+      "name": "Kor Aeronaut",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "target creature gains flying until end of turn.",
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 702,
+      "effect": "destroy target noncreature permanent.",
+      "forecast": {
+        "creature": 1.468,
+        "effects": 3.492,
+        "exact first": 3.706,
+        "hand": 3.0,
+        "nearest": 3.2,
+        "others": 2.789,
+        "words": 3.706
+      },
+      "name": "Mold Shambler",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "destroy target noncreature permanent.",
+      "year": 2009
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 702,
+      "effect": "destroy target creature with flying.",
+      "forecast": {
+        "creature": 0.484,
+        "effects": 3.198,
+        "exact": 3.0,
+        "exact first": 3.0,
+        "hand": 2.0,
+        "nearest": 3.2,
+        "others": 2.789,
+        "words": 3.358
+      },
+      "name": "Oran-Rief Recluse",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "destroy target creature with flying.",
+      "year": 2009
+    },
+    {
+      "cost": 5,
+      "earlier_spells": 702,
+      "effect": "tap up to three target permanents.",
+      "forecast": {
+        "creature": 0.777,
+        "effects": 3.133,
+        "exact first": 3.403,
+        "hand": 2.0,
+        "nearest": 2.8,
+        "others": 2.789,
+        "words": 3.403
+      },
+      "name": "Tempest Owl",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "tap up to three target permanents.",
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 702,
+      "effect": "it deals 2 damage to target creature.",
+      "forecast": {
+        "creature": 1.04,
+        "effects": 2.92,
+        "exact first": 2.639,
+        "hand": 2.0,
+        "nearest": 2.5,
+        "others": 2.789,
+        "words": 2.639
+      },
+      "name": "Torch Slinger",
+      "scored": false,
+      "set": "ZEN",
+      "speed": "Sorcery",
+      "spell_text": "source deals 2 damage to target creature.",
+      "year": 2009
+    },
+    {
+      "cost": 4,
+      "earlier_spells": 1471,
+      "effect": "each opponent discards two cards.",
+      "forecast": {
+        "creature": 0.759,
+        "effects": 2.898,
+        "exact": 4.0,
+        "exact first": 4.0,
+        "hand": 2.0,
+        "nearest": 3.9,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 4.411
+      },
+      "name": "Caligo Skin-Witch",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "each opponent discards two cards.",
+      "year": 2018
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1471,
+      "effect": "return target artifact card from your graveyard to your hand.",
+      "forecast": {
+        "creature": 1.271,
+        "effects": 2.679,
+        "exact": 1.0,
+        "exact first": 1.0,
+        "hand": 3.0,
+        "nearest": 2.4,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 2.39
+      },
+      "name": "Excavation Elephant",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "return target artifact card from your graveyard to your hand.",
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "earlier_spells": 1471,
+      "effect": "return target instant or sorcery card from your graveyard to your hand.",
+      "forecast": {
+        "creature": 1.244,
+        "effects": 3.051,
+        "exact": 3.0,
+        "exact first": 3.0,
+        "hand": 2.0,
+        "nearest": 2.2,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 2.773
+      },
+      "name": "Ghitu Chronicler",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "return target instant or sorcery card from your graveyard to your hand.",
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "earlier_spells": 1471,
+      "effect": "gain control of target creature until end of turn. untap that creature. it gains haste until end of turn.",
+      "forecast": {
+        "creature": 1.065,
+        "effects": 3.885,
+        "exact": 3.0,
+        "exact first": 3.0,
+        "hand": 2.0,
+        "nearest": 3.2,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 3.405
+      },
+      "name": "Keldon Overseer",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "gain control of target creature until end of turn. untap that creature. it gains haste until end of turn.",
+      "year": 2018
+    },
+    {
+      "cost": 5,
+      "earlier_spells": 1471,
+      "effect": "you gain 10 life.",
+      "forecast": {
+        "creature": 1.108,
+        "effects": 3.584,
+        "exact first": 3.042,
+        "hand": 2.0,
+        "nearest": 2.8,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 3.042
+      },
+      "name": "Krosan Druid",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "you gain 10 life.",
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1471,
+      "effect": "create two 1/1 white soldier creature tokens.",
+      "forecast": {
+        "creature": 1.3,
+        "effects": 3.444,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 3.0,
+        "one": 2.821,
+        "others": 2.561,
+        "words": 3.183
+      },
+      "name": "Sergeant-at-Arms",
+      "scored": true,
+      "set": "DOM",
+      "speed": "Sorcery",
+      "spell_text": "create two 1/1 white soldier creature tokens.",
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1656,
+      "effect": "return up to one other target creature to its owner's hand.",
+      "forecast": {
+        "creature": 1.336,
+        "effects": 3.46,
+        "exact first": 3.612,
+        "hand": 2.0,
+        "nearest": 2.3,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 3.612
+      },
+      "name": "Cunning Geysermage",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "return up to one other target creature to its owner's hand.",
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1656,
+      "effect": "tap up to two target creatures.",
+      "forecast": {
+        "creature": 0.963,
+        "effects": 2.755,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 3.1,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 2.856
+      },
+      "name": "Kitesail Cleric",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "tap up to two target creatures.",
+      "year": 2020
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1656,
+      "effect": "return target card with a kicker ability from your graveyard to your hand.",
+      "forecast": {
+        "creature": 1.551,
+        "effects": 3.029,
+        "exact first": 2.472,
+        "hand": 2.0,
+        "nearest": 1.9,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 2.472
+      },
+      "name": "Murasa Sproutling",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "return target card with a kicker ability from your graveyard to your hand.",
+      "year": 2020
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1656,
+      "effect": "it gains haste until end of turn.",
+      "forecast": {
+        "creature": 0.724,
+        "effects": 2.836,
+        "exact first": 2.117,
+        "hand": 3.0,
+        "nearest": 2.6,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 2.117
+      },
+      "name": "Scorch Rider",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "target creature gains haste until end of turn.",
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1656,
+      "effect": "all creatures able to block target creature this turn do so.",
+      "forecast": {
+        "creature": 0.379,
+        "effects": 3.923,
+        "exact": 4.0,
+        "exact first": 4.0,
+        "hand": 2.0,
+        "nearest": 2.6,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 3.893
+      },
+      "name": "Taunting Arbormage",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "all creatures able to block target creature this turn do so.",
+      "year": 2020
+    },
+    {
+      "cost": 4,
+      "earlier_spells": 1656,
+      "effect": "return target instant or sorcery card from your graveyard to your hand.",
+      "forecast": {
+        "creature": 1.632,
+        "effects": 3.189,
+        "exact": 3.0,
+        "exact first": 3.0,
+        "hand": 2.0,
+        "nearest": 2.3,
+        "one": 3.026,
+        "others": 2.649,
+        "words": 2.624
+      },
+      "name": "Tazeem Roilmage",
+      "scored": true,
+      "set": "ZNR",
+      "speed": "Sorcery",
+      "spell_text": "return target instant or sorcery card from your graveyard to your hand.",
+      "year": 2020
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1741,
+      "effect": "target land becomes an island for as long as this creature remains on the battlefield.",
+      "forecast": {
+        "creature": 0.104,
+        "effects": 2.887,
+        "exact first": 3.005,
+        "hand": 2.0,
+        "nearest": 3.4,
+        "one": 3.026,
+        "others": 2.742,
+        "words": 3.005
+      },
+      "name": "Tide Shaper",
+      "scored": true,
+      "set": "MH2",
+      "speed": "Sorcery",
+      "spell_text": "target land becomes an island for as long as this creature remains on the battlefield.",
+      "year": 2021
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "return target creature card with mana value 3 or less from your graveyard to the battlefield. it gains haste. sacrifice it at the beginning of the next end step.",
+      "forecast": {
+        "creature": 0.889,
+        "effects": 3.856,
+        "exact first": 3.122,
+        "hand": 2.0,
+        "nearest": 3.5,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 3.122
+      },
+      "name": "Balduvian Atrocity",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "return target creature card with mana value 3 or less from your graveyard to the battlefield. it gains haste. sacrifice it at the beginning of the next end step.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "discard your hand, then draw two cards.",
+      "forecast": {
+        "creature": 0.739,
+        "effects": 3.501,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 3.1,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 3.366
+      },
+      "name": "Battlewing Mystic",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "discard your hand, then draw two cards.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "each player sacrifices a creature of their choice.",
+      "forecast": {
+        "creature": 1.221,
+        "effects": 3.138,
+        "exact": 1.0,
+        "exact first": 1.0,
+        "hand": 2.0,
+        "nearest": 2.2,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.341
+      },
+      "name": "Benalish Sleeper",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "each player sacrifices a creature of their choice.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "creatures you control gain menace until end of turn.",
+      "forecast": {
+        "creature": 0.721,
+        "effects": 3.402,
+        "exact first": 2.974,
+        "hand": 2.0,
+        "nearest": 2.9,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.974
+      },
+      "name": "Bog Badger",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "creatures you control gain menace until end of turn.",
+      "year": 2022
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1868,
+      "effect": "it deals x damage to any target, where x is the number of attacking creatures.",
+      "forecast": {
+        "creature": 1.566,
+        "effects": 2.161,
+        "exact first": 3.718,
+        "hand": 2.0,
+        "nearest": 3.0,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 3.718
+      },
+      "name": "Cleaving Skyrider",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Instant",
+      "spell_text": "source deals x damage to any target, where x is the number of attacking creatures.",
+      "year": 2022
+    },
+    {
+      "cost": 4,
+      "earlier_spells": 1868,
+      "effect": "create a token that's a copy of target creature you control.",
+      "forecast": {
+        "creature": 0.364,
+        "effects": 2.45,
+        "exact first": 2.947,
+        "hand": 2.0,
+        "nearest": 2.7,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.947
+      },
+      "name": "Elvish Hydromancer",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "create a token that's a copy of target creature you control.",
+      "year": 2022
+    },
+    {
+      "cost": 3,
+      "earlier_spells": 1868,
+      "effect": "return target creature an opponent controls to its owner's hand.",
+      "forecast": {
+        "creature": 0.293,
+        "effects": 3.346,
+        "exact first": 2.432,
+        "hand": 2.0,
+        "nearest": 1.9,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.432
+      },
+      "name": "Ghitu Amplifier",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "return target creature an opponent controls to its owner's hand.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "put a +1/+1 counter on target creature you control.",
+      "forecast": {
+        "creature": 1.022,
+        "effects": 2.822,
+        "exact first": 2.086,
+        "hand": 2.0,
+        "nearest": 2.3,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.086
+      },
+      "name": "Juniper Order Rootweaver",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "put a +1/+1 counter on target creature you control.",
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1868,
+      "effect": "create two 1/1 white soldier creature tokens.",
+      "forecast": {
+        "creature": 1.288,
+        "effects": 3.739,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 3.1,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 3.431
+      },
+      "name": "Keldon Strike Team",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "create two 1/1 white soldier creature tokens.",
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1868,
+      "effect": "return target creature card from your graveyard to your hand.",
+      "forecast": {
+        "creature": 1.68,
+        "effects": 2.665,
+        "exact": 1.5,
+        "exact first": 1.5,
+        "hand": 2.0,
+        "nearest": 2.6,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.751
+      },
+      "name": "Phyrexian Missionary",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "return target creature card from your graveyard to your hand.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "create a 1/1 white soldier creature token.",
+      "forecast": {
+        "creature": 0.475,
+        "effects": 3.565,
+        "exact first": 3.296,
+        "hand": 3.0,
+        "nearest": 3.0,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 3.296
+      },
+      "name": "Phyrexian Warhorse",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "create a 1/1 white soldier creature token.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle.",
+      "forecast": {
+        "creature": 0.327,
+        "effects": 2.968,
+        "exact first": 2.009,
+        "hand": 2.0,
+        "nearest": 2.0,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.009
+      },
+      "name": "Sprouting Goblin",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle.",
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 1868,
+      "effect": "look at the top three cards of your library. put one of them into your hand and the rest on the bottom of your library in any order.",
+      "forecast": {
+        "creature": 0.989,
+        "effects": 2.841,
+        "exact": 2.0,
+        "exact first": 2.0,
+        "hand": 2.0,
+        "nearest": 2.3,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.554
+      },
+      "name": "Vineshaper Prodigy",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "look at the top three cards of your library. put one of them into your hand and the rest on the bottom of your library in any order.",
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "earlier_spells": 1868,
+      "effect": "it gets +1/+1 and gains haste until end of turn.",
+      "forecast": {
+        "creature": 0.602,
+        "effects": 2.514,
+        "exact first": 2.116,
+        "hand": 2.0,
+        "nearest": 1.5,
+        "one": 3.026,
+        "others": 2.98,
+        "words": 2.116
+      },
+      "name": "Yavimaya Iconoclast",
+      "scored": true,
+      "set": "DMU",
+      "speed": "Sorcery",
+      "spell_text": "target creature gets +1/+1 and gains haste until end of turn.",
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "earlier_spells": 2113,
+      "effect": "return target nonland permanent card with mana value 2 or less from your graveyard to the battlefield.",
+      "forecast": {
+        "creature": 1.407,
+        "effects": 3.574,
+        "exact first": 2.339,
+        "hand": 2.0,
+        "nearest": 2.8,
+        "one": 2.727,
+        "others": 2.727,
+        "words": 2.339
+      },
+      "name": "Sun-Blessed Healer",
+      "scored": true,
+      "set": "FDN",
+      "speed": "Sorcery",
+      "spell_text": "return target nonland permanent card with mana value 2 or less from your graveyard to the battlefield.",
+      "year": 2024
+    }
+  ],
+  "intervals": "estimate, p05, p95 from reweighting whole printed sets",
+  "matched": {
+    "designs": 16,
+    "exact": {
+      "cost_minus_price": [
+        0.2188,
+        -0.109,
+        0.536
+      ],
+      "mean_price": 2.4062,
+      "pearson": 0.7311,
+      "rounded_exact": 7,
+      "rounded_within_one": 16,
+      "spearman": 0.7657
+    },
+    "mean_cost": 2.625,
+    "sets": 5,
+    "squared_error": {
+      "exact": 0.5781,
+      "others": 1.4276,
+      "words": 1.1551
+    },
+    "vs_others": {
+      "exact": [
+        -0.8495,
+        -1.4461,
+        -0.2392
+      ],
+      "words": [
+        -0.2724,
+        -0.5974,
+        0.0163
+      ]
+    },
+    "words": {
+      "cost_minus_price": [
+        -0.4232,
+        -0.9565,
+        0.057
+      ],
+      "mean_price": 3.0482,
+      "pearson": 0.3761,
+      "rounded_exact": 6,
+      "rounded_within_one": 14,
+      "spearman": 0.3634
+    }
+  },
+  "replay": {
+    "bodies_changed": 0,
+    "cards": 31,
+    "changed_costs": 11,
+    "costs": {
+      "hand": {
+        "2": 15,
+        "3": 16
+      },
+      "printed": {
+        "1": 12,
+        "2": 15,
+        "3": 9,
+        "4": 5,
+        "5": 2
+      },
+      "spell": {
+        "2": 11,
+        "3": 18,
+        "4": 2
+      }
+    },
+    "distinct_effects": 18,
+    "earlier_spells": 2113,
+    "effects": [
+      {
+        "cards": 7,
+        "costs": {
+          "2": 6,
+          "3": 1
+        },
+        "effect": "put a +1/+1 counter on this creature.",
+        "exact": null,
+        "price": [
+          2.313,
+          2.577
+        ]
+      },
+      {
+        "cards": 3,
+        "costs": {
+          "3": 3
+        },
+        "effect": "each opponent loses 2 life.",
+        "exact": null,
+        "price": [
+          2.939,
+          2.939
+        ]
+      },
+      {
+        "cards": 2,
+        "costs": {
+          "2": 2
+        },
+        "effect": "tap target creature an opponent controls.",
+        "exact": null,
+        "price": [
+          1.988,
+          2.448
+        ]
+      },
+      {
+        "cards": 2,
+        "costs": {
+          "3": 2
+        },
+        "effect": "destroy target artifact or enchantment.",
+        "exact": 2.0,
+        "price": [
+          3.011,
+          3.149
+        ]
+      },
+      {
+        "cards": 2,
+        "costs": {
+          "3": 2
+        },
+        "effect": "each opponent loses 1 life.",
+        "exact": null,
+        "price": [
+          2.518,
+          2.518
+        ]
+      },
+      {
+        "cards": 2,
+        "costs": {
+          "3": 2
+        },
+        "effect": "create a 1/1 white Soldier creature token.",
+        "exact": null,
+        "price": [
+          2.818,
+          2.887
+        ]
+      },
+      {
+        "cards": 2,
+        "costs": {
+          "2": 1,
+          "3": 1
+        },
+        "effect": "you gain 2 life.",
+        "exact": null,
+        "price": [
+          2.236,
+          2.643
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "this creature deals 2 damage to each opponent.",
+        "exact": null,
+        "price": [
+          3.209,
+          3.209
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "tap target creature an opponent controls and put a stun counter on it.",
+        "exact": null,
+        "price": [
+          2.574,
+          2.574
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "4": 1
+        },
+        "effect": "create a 1/1 colorless Thopter artifact creature token with flying.",
+        "exact": null,
+        "price": [
+          3.652,
+          3.652
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "create a 1/1 green Saproling creature token.",
+        "exact": 1.0,
+        "price": [
+          3.37,
+          3.37
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "this creature deals 1 damage to each opponent.",
+        "exact": null,
+        "price": [
+          2.756,
+          2.756
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "add one mana of any color.",
+        "exact": null,
+        "price": [
+          3.193,
+          3.193
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "2": 1
+        },
+        "effect": "target creature you control gets +1/+1 until end of turn.",
+        "exact": null,
+        "price": [
+          1.741,
+          1.741
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "this creature deals 2 damage to target creature an opponent controls.",
+        "exact": null,
+        "price": [
+          2.624,
+          2.624
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "4": 1
+        },
+        "effect": "you gain 4 life.",
+        "exact": null,
+        "price": [
+          3.522,
+          3.522
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "3": 1
+        },
+        "effect": "scry 1.",
+        "exact": null,
+        "price": [
+          2.611,
+          2.611
+        ]
+      },
+      {
+        "cards": 1,
+        "costs": {
+          "2": 1
+        },
+        "effect": "target creature you control gets +2/+2 until end of turn.",
+        "exact": null,
+        "price": [
+          2.199,
+          2.199
+        ]
+      }
+    ],
+    "effects_with_exact_spell": 2,
+    "examples": [
+      {
+        "body": [
+          3,
+          3
+        ],
+        "effect": "tap target creature an opponent controls.",
+        "hand": 2,
+        "mana_cost": "{1}{W}{B}",
+        "price": 2.448,
+        "seed": 524,
+        "speed": "Sorcery",
+        "spell": 2,
+        "spell_text": "tap target creature an opponent controls.",
+        "text": "Flying\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls."
+      },
+      {
+        "body": [
+          3,
+          2
+        ],
+        "effect": "tap target creature an opponent controls.",
+        "hand": 2,
+        "mana_cost": "{2}{W}",
+        "price": 1.988,
+        "seed": 524,
+        "speed": "Instant",
+        "spell": 2,
+        "spell_text": "tap target creature an opponent controls.",
+        "text": "Flash\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls."
+      },
+      {
+        "body": [
+          3,
+          5
+        ],
+        "effect": "each opponent loses 2 life.",
+        "hand": 3,
+        "mana_cost": "{3}{B}",
+        "price": 2.939,
+        "seed": 524,
+        "speed": "Sorcery",
+        "spell": 3,
+        "spell_text": "each opponent loses 2 life.",
+        "text": "Kicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life."
+      },
+      {
+        "body": [
+          3,
+          4
+        ],
+        "effect": "each opponent loses 2 life.",
+        "hand": 3,
+        "mana_cost": "{4}{B}",
+        "price": 2.939,
+        "seed": 524,
+        "speed": "Sorcery",
+        "spell": 3,
+        "spell_text": "each opponent loses 2 life.",
+        "text": "Lifelink\nKicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life."
+      },
+      {
+        "body": [
+          2,
+          2
+        ],
+        "effect": "put a +1/+1 counter on this creature.",
+        "hand": 2,
+        "mana_cost": "{2}{W}",
+        "price": 2.313,
+        "seed": 524,
+        "speed": "Sorcery",
+        "spell": 2,
+        "spell_text": "put a +1/+1 counter on this creature.",
+        "text": "Flying\nKicker {1}{W}\nWhen this creature enters, if it was kicked, put a +1/+1 counter on this creature."
+      },
+      {
+        "body": [
+          3,
+          3
+        ],
+        "effect": "put a +1/+1 counter on this creature.",
+        "hand": 2,
+        "mana_cost": "{2}{G}",
+        "price": 2.452,
+        "seed": 524,
+        "speed": "Sorcery",
+        "spell": 2,
+        "spell_text": "put a +1/+1 counter on this creature.",
+        "text": "Kicker {1}{G}\nWhen this creature enters, if it was kicked, put a +1/+1 counter on this creature."
+      }
+    ],
+    "mean_cost": {
+      "hand": 2.516,
+      "printed": 2.302,
+      "spell": 2.71
+    },
+    "seeds": [
+      524,
+      532,
+      540,
+      548,
+      556
+    ],
+    "spell_minus_hand": [
+      0.194,
+      -0.053,
+      0.39
+    ],
+    "validated_sets": 10
+  },
+  "scored": {
+    "designs": 28,
+    "effects": {
+      "cost_minus_price": [
+        -0.7916,
+        -1.2586,
+        -0.1411
+      ],
+      "mean_price": 3.1487,
+      "pearson": 0.042,
+      "rounded_exact": 5,
+      "rounded_within_one": 16,
+      "spearman": 0.0625
+    },
+    "exact first": {
+      "cost_minus_price": [
+        -0.2067,
+        -0.6292,
+        0.3994
+      ],
+      "mean_price": 2.5638,
+      "pearson": 0.4357,
+      "rounded_exact": 8,
+      "rounded_within_one": 23,
+      "spearman": 0.3554
+    },
+    "hand": {
+      "cost_minus_price": [
+        0.25,
+        -0.2408,
+        0.9283
+      ],
+      "mean_price": 2.1071,
+      "pearson": -0.1991,
+      "rounded_exact": 5,
+      "rounded_within_one": 21,
+      "spearman": -0.1846
+    },
+    "mean_cost": 2.3571,
+    "nearest": {
+      "cost_minus_price": [
+        -0.3071,
+        -0.8173,
+        0.3117
+      ],
+      "mean_price": 2.6643,
+      "pearson": 0.1305,
+      "rounded_exact": 8,
+      "rounded_within_one": 20,
+      "spearman": 0.0704
+    },
+    "one": {
+      "cost_minus_price": [
+        -0.6142,
+        -1.1744,
+        0.1801
+      ],
+      "mean_price": 2.9714,
+      "pearson": -0.4656,
+      "rounded_exact": 6,
+      "rounded_within_one": 18,
+      "spearman": -0.4718
+    },
+    "sets": 5,
+    "squared_error": {
+      "creature": 3.3212,
+      "effects": 2.2352,
+      "exact first": 1.2819,
+      "hand": 1.75,
+      "nearest": 1.6579,
+      "one": 1.9378,
+      "words": 1.5316
+    },
+    "vs_one": {
+      "creature": [
+        1.3834,
+        -0.4265,
+        3.8581
+      ],
+      "effects": [
+        0.2974,
+        -0.3037,
+        0.7094
+      ],
+      "exact first": [
+        -0.6559,
+        -1.0262,
+        -0.1559
+      ],
+      "hand": [
+        -0.1878,
+        -1.2017,
+        1.1596
+      ],
+      "nearest": [
+        -0.28,
+        -0.5595,
+        0.1439
+      ],
+      "words": [
+        -0.4062,
+        -0.5338,
+        -0.1549
+      ]
+    },
+    "words": {
+      "cost_minus_price": [
+        -0.5452,
+        -0.9878,
+        0.0372
+      ],
+      "mean_price": 2.9024,
+      "pearson": 0.3933,
+      "rounded_exact": 7,
+      "rounded_within_one": 22,
+      "spearman": 0.3761
+    }
+  },
+  "selection": {
+    "by_period": {
+      "2010": {
+        "spells": 886,
+        "squared_error": {
+          "effects": 1.8894,
+          "mean": 2.1284,
+          "nearest": 1.8915,
+          "words": 1.718
+        },
+        "train": 770
+      },
+      "2020": {
+        "spells": 457,
+        "squared_error": {
+          "effects": 1.5766,
+          "mean": 1.8584,
+          "nearest": 1.2996,
+          "words": 1.2661
+        },
+        "train": 1656
+      },
+      "2024": {
+        "spells": 156,
+        "squared_error": {
+          "effects": 1.2633,
+          "mean": 1.7172,
+          "nearest": 1.3735,
+          "words": 1.1472
+        },
+        "train": 2113
+      }
+    },
+    "chosen": "words",
+    "sets": 74,
+    "spells": 1499,
+    "squared_error": {
+      "effects": 1.7289,
+      "mean": 2.0033,
+      "nearest": 1.6572,
+      "words": 1.5208
+    },
+    "vs_mean": {
+      "effects": [
+        -0.2744,
+        -0.3463,
+        -0.2017
+      ],
+      "nearest": [
+        -0.3461,
+        -0.4135,
+        -0.2773
+      ],
+      "words": [
+        -0.4824,
+        -0.57,
+        -0.3939
+      ]
+    }
+  },
+  "spells": {
+    "by_speed": {
+      "Instant": 1332,
+      "Sorcery": 937
+    },
+    "instants_and_sorceries": 3965,
+    "one_paragraph": 2269
+  },
+  "useful": true
+}
