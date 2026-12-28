@@ -1,0 +1,8452 @@
+{
+  "common": {
+    "card": [
+      "card: one ability",
+      "card: two or more abilities",
+      "card: unread text"
+    ],
+    "effect": [
+      "effect: gain keyword",
+      "effect: draw",
+      "effect: grow itself",
+      "effect: pump itself",
+      "effect: make creature",
+      "effect: damage player",
+      "effect: grow others",
+      "effect: gain life",
+      "effect: look at cards"
+    ],
+    "keyword": [
+      "keyword: flying",
+      "keyword: vigilance",
+      "keyword: reach"
+    ],
+    "mechanic": [],
+    "pair": [],
+    "timing": [
+      "timing: enters",
+      "timing: activated",
+      "timing: event",
+      "timing: static",
+      "timing: attacks",
+      "timing: each turn"
+    ],
+    "word": []
+  },
+  "common_from": 5.0,
+  "examples": {
+    "card: blank": [
+      "Jibbirik Omnivore",
+      "Quakestrider Ceratops"
+    ],
+    "card: no ability beside keywords": [
+      "Ankle Biter",
+      "Brightblade Stoat",
+      "Dragon Sniper"
+    ],
+    "card: one ability": [
+      "Accursed Marauder",
+      "Acrobatic Cheerleader",
+      "Aegis Sculptor"
+    ],
+    "card: two or more abilities": [
+      "Absolving Lammasu",
+      "Abzan Devotee",
+      "Adorned Crocodile"
+    ],
+    "card: unread text": [
+      "Absolving Lammasu",
+      "Agency Outfitter",
+      "Anthropede"
+    ],
+    "effect: damage player": [
+      "Adrenaline Jockey",
+      "Agate-Blade Assassin",
+      "Al Bhed Salvagers"
+    ],
+    "effect: draw": [
+      "Agency Coroner",
+      "Ahriman",
+      "Arbiter of Woe"
+    ],
+    "effect: gain keyword": [
+      "Aloe Alchemist",
+      "Bark-Knuckle Boxer",
+      "Battlesong Berserker"
+    ],
+    "effect: gain life": [
+      "Absolving Lammasu",
+      "Agate-Blade Assassin",
+      "Al Bhed Salvagers"
+    ],
+    "effect: grow itself": [
+      "Adrenaline Jockey",
+      "Aegis Sculptor",
+      "Ainok Wayfarer"
+    ],
+    "effect: grow others": [
+      "Adorned Crocodile",
+      "Aerie Auxiliary",
+      "Agent of Kotis"
+    ],
+    "effect: look at cards": [
+      "Ainok Wayfarer",
+      "Alania's Pathmaker",
+      "Amped Raptor"
+    ],
+    "effect: make creature": [
+      "Adorned Crocodile",
+      "Autarch Mammoth",
+      "Basking Broodscale"
+    ],
+    "effect: pump itself": [
+      "Alacrian Jaguar",
+      "Armored Armadillo",
+      "Bakersbane Duo"
+    ],
+    "effect: tap enemy": [
+      "Arashin Sunshield",
+      "Coeurl",
+      "Constrictor Sage"
+    ],
+    "keyword: flying": [
+      "Absolving Lammasu",
+      "Aegis Sculptor",
+      "Aerie Auxiliary"
+    ],
+    "keyword: reach": [
+      "Anthropede",
+      "Barkform Harvester",
+      "Broodspinner"
+    ],
+    "keyword: trample": [
+      "Aloe Alchemist",
+      "Attuned Hunter",
+      "Balamb T-Rexaur"
+    ],
+    "keyword: vigilance": [
+      "Aetherjacket",
+      "Alacrian Jaguar",
+      "Apothecary Stomper"
+    ],
+    "pair: activated / damage player": [
+      "Blood Hustler",
+      "Deadeye Duelist",
+      "Engine Rat"
+    ],
+    "pair: activated / tap enemy": [
+      "Arashin Sunshield",
+      "Coeurl",
+      "Constrictor Sage"
+    ],
+    "pair: enters / damage player": [
+      "Alley Assailant",
+      "Fear of Burning Alive",
+      "Gastal Thrillseeker"
+    ],
+    "pair: enters / draw": [
+      "Arbiter of Woe",
+      "Beastbond Outcaster",
+      "Bellowing Crier"
+    ],
+    "pair: enters / grow itself": [
+      "Ainok Wayfarer",
+      "Bushy Bodyguard",
+      "Driftgloom Coyote"
+    ],
+    "pair: enters / make creature": [
+      "Autarch Mammoth",
+      "Dog Walker",
+      "Dragon Trainer"
+    ],
+    "pair: enters / tap enemy": [
+      "Constrictor Sage",
+      "Crimestopper Sprite",
+      "Eddymurk Crab"
+    ],
+    "timing: activated": [
+      "Abzan Devotee",
+      "Adorned Crocodile",
+      "Aetherjacket"
+    ],
+    "timing: attacks": [
+      "Agate-Blade Assassin",
+      "Alacrian Jaguar",
+      "Appendage Amalgam"
+    ],
+    "timing: each turn": [
+      "Acrobatic Cheerleader",
+      "Aegis Sculptor",
+      "Cackling Prowler"
+    ],
+    "timing: enters": [
+      "Accursed Marauder",
+      "Aerie Auxiliary",
+      "Aftermath Analyst"
+    ],
+    "timing: event": [
+      "Adrenaline Jockey",
+      "Al Bhed Salvagers",
+      "Aloe Alchemist"
+    ],
+    "timing: static": [
+      "Alley Assailant",
+      "Arbiter of Woe",
+      "Bearer of Glory"
+    ]
+  },
+  "generated_only": [
+    "card: no ability beside keywords",
+    "effect: tap enemy",
+    "card: blank",
+    "pair: enters / grow itself",
+    "pair: enters / make creature",
+    "pair: enters / tap enemy",
+    "pair: enters / damage player",
+    "pair: enters / draw",
+    "timing: dies",
+    "pair: activated / damage player",
+    "keyword: trample",
+    "pair: activated / tap enemy"
+  ],
+  "intervals": "estimate, p05, p95 from reweighting whole printed sets and seeds",
+  "kinds": {
+    "card: blank": {
+      "earlier": 1.001,
+      "family": "card",
+      "gap": [
+        12.704,
+        11.616,
+        13.877
+      ],
+      "generated": 12.945,
+      "generated_hits": 447,
+      "printed": 0.241,
+      "printed_hits": 2,
+      "vocabulary": 1.448,
+      "vocabulary_gap": [
+        1.207,
+        0.766,
+        1.613
+      ]
+    },
+    "card: no ability beside keywords": {
+      "earlier": 4.003,
+      "family": "card",
+      "gap": [
+        21.098,
+        19.758,
+        22.704
+      ],
+      "generated": 22.676,
+      "generated_hits": 783,
+      "printed": 1.578,
+      "printed_hits": 11,
+      "vocabulary": 5.126,
+      "vocabulary_gap": [
+        3.548,
+        2.724,
+        4.443
+      ]
+    },
+    "card: one ability": {
+      "earlier": 68.856,
+      "family": "card",
+      "gap": [
+        -1.675,
+        -9.729,
+        6.791
+      ],
+      "generated": 59.919,
+      "generated_hits": 2069,
+      "printed": 61.594,
+      "printed_hits": 415,
+      "vocabulary": 70.432,
+      "vocabulary_gap": [
+        8.837,
+        0.405,
+        17.546
+      ]
+    },
+    "card: two or more abilities": {
+      "earlier": 27.142,
+      "family": "card",
+      "gap": [
+        -19.423,
+        -28.14,
+        -11.505
+      ],
+      "generated": 17.405,
+      "generated_hits": 601,
+      "printed": 36.828,
+      "printed_hits": 257,
+      "vocabulary": 24.443,
+      "vocabulary_gap": [
+        -12.386,
+        -21.355,
+        -3.897
+      ]
+    },
+    "card: unread text": {
+      "earlier": 9.694,
+      "family": "card",
+      "gap": [
+        -8.784,
+        -11.528,
+        -6.884
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 8.784,
+      "printed_hits": 64,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -8.784,
+        -11.528,
+        -6.884
+      ]
+    },
+    "effect: blink": {
+      "earlier": 0.0,
+      "family": "effect",
+      "gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.18,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ]
+    },
+    "effect: bounce": {
+      "earlier": 1.563,
+      "family": "effect",
+      "gap": [
+        -1.633,
+        -2.18,
+        -1.011
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.633,
+      "printed_hits": 13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.633,
+        -2.18,
+        -1.011
+      ]
+    },
+    "effect: cannot fight": {
+      "earlier": 0.876,
+      "family": "effect",
+      "gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.793,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ]
+    },
+    "effect: cheaper": {
+      "earlier": 2.564,
+      "family": "effect",
+      "gap": [
+        -2.604,
+        -3.648,
+        -1.695
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.604,
+      "printed_hits": 18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.604,
+        -3.648,
+        -1.695
+      ]
+    },
+    "effect: cheat into play": {
+      "earlier": 0.188,
+      "family": "effect",
+      "gap": [
+        -0.319,
+        -0.789,
+        -0.071
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.319,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.319,
+        -0.789,
+        -0.071
+      ]
+    },
+    "effect: copy": {
+      "earlier": 0.375,
+      "family": "effect",
+      "gap": [
+        -0.302,
+        -0.533,
+        -0.072
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.302,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.302,
+        -0.533,
+        -0.072
+      ]
+    },
+    "effect: counter spell": {
+      "earlier": 0.063,
+      "family": "effect",
+      "gap": [
+        -0.385,
+        -0.721,
+        -0.126
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.385,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.385,
+        -0.721,
+        -0.126
+      ]
+    },
+    "effect: damage creature": {
+      "earlier": 2.814,
+      "family": "effect",
+      "gap": [
+        -0.276,
+        -1.367,
+        0.695
+      ],
+      "generated": 2.172,
+      "generated_hits": 75,
+      "printed": 2.448,
+      "printed_hits": 16,
+      "vocabulary": 2.143,
+      "vocabulary_gap": [
+        -0.305,
+        -1.387,
+        0.675
+      ]
+    },
+    "effect: damage player": {
+      "earlier": 4.19,
+      "family": "effect",
+      "gap": [
+        6.057,
+        4.483,
+        7.383
+      ],
+      "generated": 12.887,
+      "generated_hits": 445,
+      "printed": 6.83,
+      "printed_hits": 45,
+      "vocabulary": 11.15,
+      "vocabulary_gap": [
+        4.319,
+        2.766,
+        5.564
+      ]
+    },
+    "effect: destroy artifact": {
+      "earlier": 1.501,
+      "family": "effect",
+      "gap": [
+        -0.653,
+        -1.212,
+        -0.065
+      ],
+      "generated": 1.303,
+      "generated_hits": 45,
+      "printed": 1.956,
+      "printed_hits": 13,
+      "vocabulary": 1.303,
+      "vocabulary_gap": [
+        -0.653,
+        -1.212,
+        -0.065
+      ]
+    },
+    "effect: discard your own": {
+      "earlier": 1.689,
+      "family": "effect",
+      "gap": [
+        -0.665,
+        -1.671,
+        0.258
+      ],
+      "generated": 1.593,
+      "generated_hits": 55,
+      "printed": 2.258,
+      "printed_hits": 15,
+      "vocabulary": 1.535,
+      "vocabulary_gap": [
+        -0.723,
+        -1.711,
+        0.192
+      ]
+    },
+    "effect: draw": {
+      "earlier": 8.193,
+      "family": "effect",
+      "gap": [
+        -1.913,
+        -3.259,
+        -0.586
+      ],
+      "generated": 8.514,
+      "generated_hits": 294,
+      "printed": 10.427,
+      "printed_hits": 71,
+      "vocabulary": 8.456,
+      "vocabulary_gap": [
+        -1.97,
+        -3.304,
+        -0.634
+      ]
+    },
+    "effect: enters larger": {
+      "earlier": 1.313,
+      "family": "effect",
+      "gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.558,
+      "printed_hits": 9,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ]
+    },
+    "effect: enters tapped": {
+      "earlier": 0.563,
+      "family": "effect",
+      "gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.047,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ]
+    },
+    "effect: evasion": {
+      "earlier": 2.314,
+      "family": "effect",
+      "gap": [
+        -3.145,
+        -4.064,
+        -2.267
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 3.145,
+      "printed_hits": 21,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.145,
+        -4.064,
+        -2.267
+      ]
+    },
+    "effect: fetch land": {
+      "earlier": 0.876,
+      "family": "effect",
+      "gap": [
+        -0.166,
+        -0.667,
+        0.331
+      ],
+      "generated": 0.782,
+      "generated_hits": 27,
+      "printed": 0.948,
+      "printed_hits": 8,
+      "vocabulary": 0.782,
+      "vocabulary_gap": [
+        -0.166,
+        -0.667,
+        0.331
+      ]
+    },
+    "effect: force blocks": {
+      "earlier": 0.188,
+      "family": "effect",
+      "gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ]
+    },
+    "effect: gain keyword": {
+      "earlier": 10.569,
+      "family": "effect",
+      "gap": [
+        -10.651,
+        -12.615,
+        -8.839
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 10.651,
+      "printed_hits": 73,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -10.651,
+        -12.615,
+        -8.839
+      ]
+    },
+    "effect: gain life": {
+      "earlier": 5.816,
+      "family": "effect",
+      "gap": [
+        -2.031,
+        -2.998,
+        -1.074
+      ],
+      "generated": 4.518,
+      "generated_hits": 156,
+      "printed": 6.549,
+      "printed_hits": 42,
+      "vocabulary": 4.518,
+      "vocabulary_gap": [
+        -2.031,
+        -2.998,
+        -1.074
+      ]
+    },
+    "effect: graveyard hate": {
+      "earlier": 2.001,
+      "family": "effect",
+      "gap": [
+        -1.305,
+        -2.189,
+        -0.538
+      ],
+      "generated": 0.174,
+      "generated_hits": 6,
+      "printed": 1.479,
+      "printed_hits": 11,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -1.305,
+        -2.189,
+        -0.538
+      ]
+    },
+    "effect: grow itself": {
+      "earlier": 6.004,
+      "family": "effect",
+      "gap": [
+        4.549,
+        1.231,
+        7.278
+      ],
+      "generated": 14.075,
+      "generated_hits": 486,
+      "printed": 9.525,
+      "printed_hits": 66,
+      "vocabulary": 14.248,
+      "vocabulary_gap": [
+        4.723,
+        1.368,
+        7.491
+      ]
+    },
+    "effect: grow others": {
+      "earlier": 4.816,
+      "family": "effect",
+      "gap": [
+        -6.312,
+        -7.957,
+        -4.849
+      ],
+      "generated": 0.434,
+      "generated_hits": 15,
+      "printed": 6.747,
+      "printed_hits": 44,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        -6.515,
+        -8.155,
+        -5.036
+      ]
+    },
+    "effect: ignore defender": {
+      "earlier": 0.625,
+      "family": "effect",
+      "gap": [
+        -0.587,
+        -0.914,
+        -0.258
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.587,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.587,
+        -0.914,
+        -0.258
+      ]
+    },
+    "effect: investigate": {
+      "earlier": 0.188,
+      "family": "effect",
+      "gap": [
+        -1.369,
+        -3.706,
+        -0.097
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.369,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.369,
+        -3.706,
+        -0.097
+      ]
+    },
+    "effect: look at cards": {
+      "earlier": 3.377,
+      "family": "effect",
+      "gap": [
+        -4.639,
+        -6.477,
+        -3.367
+      ],
+      "generated": 0.724,
+      "generated_hits": 25,
+      "printed": 5.363,
+      "printed_hits": 36,
+      "vocabulary": 0.695,
+      "vocabulary_gap": [
+        -4.668,
+        -6.49,
+        -3.395
+      ]
+    },
+    "effect: lose life": {
+      "earlier": 0.813,
+      "family": "effect",
+      "gap": [
+        0.972,
+        0.382,
+        1.486
+      ],
+      "generated": 1.796,
+      "generated_hits": 62,
+      "printed": 0.824,
+      "printed_hits": 6,
+      "vocabulary": 1.796,
+      "vocabulary_gap": [
+        0.972,
+        0.382,
+        1.486
+      ]
+    },
+    "effect: make artifact": {
+      "earlier": 4.44,
+      "family": "effect",
+      "gap": [
+        -2.542,
+        -3.539,
+        -1.541
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.542,
+      "printed_hits": 17,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.542,
+        -3.539,
+        -1.541
+      ]
+    },
+    "effect: make creature": {
+      "earlier": 7.067,
+      "family": "effect",
+      "gap": [
+        4.609,
+        2.577,
+        6.583
+      ],
+      "generated": 11.468,
+      "generated_hits": 396,
+      "printed": 6.859,
+      "printed_hits": 48,
+      "vocabulary": 11.439,
+      "vocabulary_gap": [
+        4.58,
+        2.559,
+        6.573
+      ]
+    },
+    "effect: make mana": {
+      "earlier": 2.627,
+      "family": "effect",
+      "gap": [
+        -2.368,
+        -3.81,
+        -1.2
+      ],
+      "generated": 2.201,
+      "generated_hits": 76,
+      "printed": 4.569,
+      "printed_hits": 30,
+      "vocabulary": 2.201,
+      "vocabulary_gap": [
+        -2.368,
+        -3.81,
+        -1.2
+      ]
+    },
+    "effect: mill": {
+      "earlier": 2.877,
+      "family": "effect",
+      "gap": [
+        -2.571,
+        -3.228,
+        -1.781
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.571,
+      "printed_hits": 18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.571,
+        -3.228,
+        -1.781
+      ]
+    },
+    "effect: must attack": {
+      "earlier": 0.25,
+      "family": "effect",
+      "gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.195,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ]
+    },
+    "effect: opponent discards": {
+      "earlier": 0.625,
+      "family": "effect",
+      "gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.043,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ]
+    },
+    "effect: play from top": {
+      "earlier": 0.438,
+      "family": "effect",
+      "gap": [
+        -0.501,
+        -1.259,
+        0.212
+      ],
+      "generated": 0.724,
+      "generated_hits": 25,
+      "printed": 1.225,
+      "printed_hits": 8,
+      "vocabulary": 0.695,
+      "vocabulary_gap": [
+        -0.53,
+        -1.301,
+        0.187
+      ]
+    },
+    "effect: poison": {
+      "earlier": 0.563,
+      "family": "effect",
+      "gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.074,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ]
+    },
+    "effect: protect": {
+      "earlier": 0.75,
+      "family": "effect",
+      "gap": [
+        -0.286,
+        -0.535,
+        -0.073
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.286,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.286,
+        -0.535,
+        -0.073
+      ]
+    },
+    "effect: pump itself": {
+      "earlier": 10.256,
+      "family": "effect",
+      "gap": [
+        -8.546,
+        -10.163,
+        -6.955
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 8.546,
+      "printed_hits": 60,
+      "vocabulary": 24.471,
+      "vocabulary_gap": [
+        15.926,
+        14.014,
+        17.82
+      ]
+    },
+    "effect: pump one": {
+      "earlier": 3.002,
+      "family": "effect",
+      "gap": [
+        1.043,
+        -0.311,
+        2.453
+      ],
+      "generated": 4.865,
+      "generated_hits": 168,
+      "printed": 3.822,
+      "printed_hits": 27,
+      "vocabulary": 4.17,
+      "vocabulary_gap": [
+        0.348,
+        -0.938,
+        1.675
+      ]
+    },
+    "effect: pump team": {
+      "earlier": 3.377,
+      "family": "effect",
+      "gap": [
+        -3.578,
+        -4.982,
+        -2.558
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 3.578,
+      "printed_hits": 26,
+      "vocabulary": 0.956,
+      "vocabulary_gap": [
+        -2.622,
+        -3.975,
+        -1.545
+      ]
+    },
+    "effect: reanimate": {
+      "earlier": 1.313,
+      "family": "effect",
+      "gap": [
+        -1.658,
+        -2.307,
+        -1.172
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.658,
+      "printed_hits": 12,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.658,
+        -2.307,
+        -1.172
+      ]
+    },
+    "effect: remove creature": {
+      "earlier": 2.251,
+      "family": "effect",
+      "gap": [
+        -0.793,
+        -1.331,
+        -0.244
+      ],
+      "generated": 0.637,
+      "generated_hits": 22,
+      "printed": 1.43,
+      "printed_hits": 11,
+      "vocabulary": 0.637,
+      "vocabulary_gap": [
+        -0.793,
+        -1.331,
+        -0.244
+      ]
+    },
+    "effect: return card": {
+      "earlier": 3.377,
+      "family": "effect",
+      "gap": [
+        -2.58,
+        -3.253,
+        -2.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.58,
+      "printed_hits": 18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.58,
+        -3.253,
+        -2.0
+      ]
+    },
+    "effect: return your own": {
+      "earlier": 0.5,
+      "family": "effect",
+      "gap": [
+        -0.243,
+        -0.493,
+        -0.055
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.243,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.243,
+        -0.493,
+        -0.055
+      ]
+    },
+    "effect: sacrifice itself": {
+      "earlier": 0.438,
+      "family": "effect",
+      "gap": [
+        -0.479,
+        -0.841,
+        -0.181
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.479,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.479,
+        -0.841,
+        -0.181
+      ]
+    },
+    "effect: sacrifice others": {
+      "earlier": 1.313,
+      "family": "effect",
+      "gap": [
+        -2.074,
+        -3.495,
+        -1.03
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.074,
+      "printed_hits": 16,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.074,
+        -3.495,
+        -1.03
+      ]
+    },
+    "effect: scry": {
+      "earlier": 2.689,
+      "family": "effect",
+      "gap": [
+        1.084,
+        0.233,
+        1.789
+      ],
+      "generated": 2.085,
+      "generated_hits": 72,
+      "printed": 1.001,
+      "printed_hits": 7,
+      "vocabulary": 2.085,
+      "vocabulary_gap": [
+        1.084,
+        0.233,
+        1.789
+      ]
+    },
+    "effect: search": {
+      "earlier": 0.938,
+      "family": "effect",
+      "gap": [
+        -1.308,
+        -1.944,
+        -0.759
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.308,
+      "printed_hits": 10,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.308,
+        -1.944,
+        -0.759
+      ]
+    },
+    "effect: shrink enemy": {
+      "earlier": 1.689,
+      "family": "effect",
+      "gap": [
+        -1.448,
+        -2.073,
+        -0.873
+      ],
+      "generated": 0.348,
+      "generated_hits": 12,
+      "printed": 1.796,
+      "printed_hits": 15,
+      "vocabulary": 0.348,
+      "vocabulary_gap": [
+        -1.448,
+        -2.073,
+        -0.873
+      ]
+    },
+    "effect: steal": {
+      "earlier": 0.0,
+      "family": "effect",
+      "gap": [
+        -0.216,
+        -0.434,
+        -0.051
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.216,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.216,
+        -0.434,
+        -0.051
+      ]
+    },
+    "effect: store counters": {
+      "earlier": 2.314,
+      "family": "effect",
+      "gap": [
+        -3.175,
+        -6.58,
+        -0.951
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 3.175,
+      "printed_hits": 21,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.175,
+        -6.58,
+        -0.951
+      ]
+    },
+    "effect: surveil": {
+      "earlier": 0.5,
+      "family": "effect",
+      "gap": [
+        -2.4,
+        -3.477,
+        -1.346
+      ],
+      "generated": 1.448,
+      "generated_hits": 50,
+      "printed": 3.848,
+      "printed_hits": 25,
+      "vocabulary": 1.448,
+      "vocabulary_gap": [
+        -2.4,
+        -3.477,
+        -1.346
+      ]
+    },
+    "effect: tap enemy": {
+      "earlier": 2.877,
+      "family": "effect",
+      "gap": [
+        11.391,
+        10.475,
+        12.379
+      ],
+      "generated": 13.988,
+      "generated_hits": 483,
+      "printed": 2.597,
+      "printed_hits": 19,
+      "vocabulary": 11.816,
+      "vocabulary_gap": [
+        9.219,
+        8.352,
+        10.16
+      ]
+    },
+    "effect: team cannot be blocked": {
+      "earlier": 0.688,
+      "family": "effect",
+      "gap": [
+        -0.368,
+        -0.861,
+        -0.077
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.368,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.368,
+        -0.861,
+        -0.077
+      ]
+    },
+    "effect: transform": {
+      "earlier": 1.876,
+      "family": "effect",
+      "gap": [
+        -0.613,
+        -1.062,
+        -0.28
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.613,
+      "printed_hits": 5,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.613,
+        -1.062,
+        -0.28
+      ]
+    },
+    "effect: untap": {
+      "earlier": 2.064,
+      "family": "effect",
+      "gap": [
+        -1.126,
+        -2.063,
+        -0.269
+      ],
+      "generated": 0.608,
+      "generated_hits": 21,
+      "printed": 1.734,
+      "printed_hits": 13,
+      "vocabulary": 0.434,
+      "vocabulary_gap": [
+        -1.3,
+        -2.252,
+        -0.458
+      ]
+    },
+    "keyword: any": {
+      "earlier": 38.837,
+      "family": "keyword",
+      "gap": [
+        -2.989,
+        -6.205,
+        0.315
+      ],
+      "generated": 41.442,
+      "generated_hits": 1431,
+      "printed": 44.431,
+      "printed_hits": 299,
+      "vocabulary": 41.442,
+      "vocabulary_gap": [
+        -2.989,
+        -6.205,
+        0.315
+      ]
+    },
+    "keyword: deathtouch": {
+      "earlier": 2.001,
+      "family": "keyword",
+      "gap": [
+        -0.057,
+        -1.133,
+        1.019
+      ],
+      "generated": 3.591,
+      "generated_hits": 124,
+      "printed": 3.648,
+      "printed_hits": 22,
+      "vocabulary": 3.591,
+      "vocabulary_gap": [
+        -0.057,
+        -1.133,
+        1.019
+      ]
+    },
+    "keyword: defender": {
+      "earlier": 2.064,
+      "family": "keyword",
+      "gap": [
+        -0.061,
+        -0.622,
+        0.517
+      ],
+      "generated": 1.245,
+      "generated_hits": 43,
+      "printed": 1.306,
+      "printed_hits": 9,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        -0.061,
+        -0.622,
+        0.517
+      ]
+    },
+    "keyword: double strike": {
+      "earlier": 0.688,
+      "family": "keyword",
+      "gap": [
+        -0.047,
+        -0.321,
+        0.285
+      ],
+      "generated": 0.405,
+      "generated_hits": 14,
+      "printed": 0.452,
+      "printed_hits": 3,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.047,
+        -0.321,
+        0.285
+      ]
+    },
+    "keyword: first strike": {
+      "earlier": 0.813,
+      "family": "keyword",
+      "gap": [
+        0.049,
+        -0.437,
+        0.488
+      ],
+      "generated": 0.666,
+      "generated_hits": 23,
+      "printed": 0.617,
+      "printed_hits": 4,
+      "vocabulary": 0.666,
+      "vocabulary_gap": [
+        0.049,
+        -0.437,
+        0.488
+      ]
+    },
+    "keyword: flash": {
+      "earlier": 2.564,
+      "family": "keyword",
+      "gap": [
+        0.108,
+        -1.15,
+        1.376
+      ],
+      "generated": 3.186,
+      "generated_hits": 110,
+      "printed": 3.078,
+      "printed_hits": 20,
+      "vocabulary": 3.186,
+      "vocabulary_gap": [
+        0.108,
+        -1.15,
+        1.376
+      ]
+    },
+    "keyword: flying": {
+      "earlier": 14.947,
+      "family": "keyword",
+      "gap": [
+        -1.072,
+        -3.03,
+        0.87
+      ],
+      "generated": 14.509,
+      "generated_hits": 501,
+      "printed": 15.581,
+      "printed_hits": 109,
+      "vocabulary": 14.509,
+      "vocabulary_gap": [
+        -1.072,
+        -3.03,
+        0.87
+      ]
+    },
+    "keyword: haste": {
+      "earlier": 2.502,
+      "family": "keyword",
+      "gap": [
+        -0.427,
+        -1.307,
+        0.389
+      ],
+      "generated": 3.099,
+      "generated_hits": 107,
+      "printed": 3.526,
+      "printed_hits": 22,
+      "vocabulary": 3.099,
+      "vocabulary_gap": [
+        -0.427,
+        -1.307,
+        0.389
+      ]
+    },
+    "keyword: hexproof": {
+      "earlier": 0.188,
+      "family": "keyword",
+      "gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.072,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ]
+    },
+    "keyword: lifelink": {
+      "earlier": 2.314,
+      "family": "keyword",
+      "gap": [
+        -0.145,
+        -1.048,
+        0.596
+      ],
+      "generated": 2.172,
+      "generated_hits": 75,
+      "printed": 2.317,
+      "printed_hits": 17,
+      "vocabulary": 2.172,
+      "vocabulary_gap": [
+        -0.145,
+        -1.048,
+        0.596
+      ]
+    },
+    "keyword: menace": {
+      "earlier": 2.314,
+      "family": "keyword",
+      "gap": [
+        -1.061,
+        -2.436,
+        0.3
+      ],
+      "generated": 2.317,
+      "generated_hits": 80,
+      "printed": 3.378,
+      "printed_hits": 24,
+      "vocabulary": 2.317,
+      "vocabulary_gap": [
+        -1.061,
+        -2.436,
+        0.3
+      ]
+    },
+    "keyword: prowess": {
+      "earlier": 0.313,
+      "family": "keyword",
+      "gap": [
+        -0.307,
+        -1.058,
+        0.345
+      ],
+      "generated": 0.724,
+      "generated_hits": 25,
+      "printed": 1.031,
+      "printed_hits": 6,
+      "vocabulary": 0.724,
+      "vocabulary_gap": [
+        -0.307,
+        -1.058,
+        0.345
+      ]
+    },
+    "keyword: reach": {
+      "earlier": 3.315,
+      "family": "keyword",
+      "gap": [
+        -0.919,
+        -2.06,
+        0.1
+      ],
+      "generated": 4.923,
+      "generated_hits": 170,
+      "printed": 5.843,
+      "printed_hits": 39,
+      "vocabulary": 4.923,
+      "vocabulary_gap": [
+        -0.919,
+        -2.06,
+        0.1
+      ]
+    },
+    "keyword: trample": {
+      "earlier": 4.503,
+      "family": "keyword",
+      "gap": [
+        1.632,
+        0.644,
+        2.612
+      ],
+      "generated": 5.039,
+      "generated_hits": 174,
+      "printed": 3.407,
+      "printed_hits": 25,
+      "vocabulary": 5.039,
+      "vocabulary_gap": [
+        1.632,
+        0.644,
+        2.612
+      ]
+    },
+    "keyword: vigilance": {
+      "earlier": 3.877,
+      "family": "keyword",
+      "gap": [
+        -2.219,
+        -3.377,
+        -1.149
+      ],
+      "generated": 4.054,
+      "generated_hits": 140,
+      "printed": 6.273,
+      "printed_hits": 41,
+      "vocabulary": 4.054,
+      "vocabulary_gap": [
+        -2.219,
+        -3.377,
+        -1.149
+      ]
+    },
+    "keyword: ward": {
+      "earlier": 1.438,
+      "family": "keyword",
+      "gap": [
+        0.151,
+        -0.685,
+        0.788
+      ],
+      "generated": 1.332,
+      "generated_hits": 46,
+      "printed": 1.181,
+      "printed_hits": 9,
+      "vocabulary": 1.332,
+      "vocabulary_gap": [
+        0.151,
+        -0.685,
+        0.788
+      ]
+    },
+    "mechanic: affinity": {
+      "earlier": 0.625,
+      "family": "mechanic",
+      "gap": [
+        -0.464,
+        -0.837,
+        -0.164
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.464,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.464,
+        -0.837,
+        -0.164
+      ]
+    },
+    "mechanic: afterlife": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.1,
+        -0.304,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.1,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.1,
+        -0.304,
+        -0.006
+      ]
+    },
+    "mechanic: any": {
+      "earlier": 14.822,
+      "family": "mechanic",
+      "gap": [
+        -20.464,
+        -29.587,
+        -12.924
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 20.464,
+      "printed_hits": 139,
+      "vocabulary": 13.438,
+      "vocabulary_gap": [
+        -7.027,
+        -16.442,
+        1.219
+      ]
+    },
+    "mechanic: bestow": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.472,
+        -1.388,
+        -0.03
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.472,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.472,
+        -1.388,
+        -0.03
+      ]
+    },
+    "mechanic: changeling": {
+      "earlier": 0.375,
+      "family": "mechanic",
+      "gap": [
+        -0.278,
+        -0.834,
+        -0.016
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.278,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.278,
+        -0.834,
+        -0.016
+      ]
+    },
+    "mechanic: cycling": {
+      "earlier": 1.751,
+      "family": "mechanic",
+      "gap": [
+        -1.958,
+        -3.417,
+        -0.834
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.958,
+      "printed_hits": 13,
+      "vocabulary": 3.215,
+      "vocabulary_gap": [
+        1.257,
+        -0.809,
+        3.619
+      ]
+    },
+    "mechanic: devoid": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.096,
+        -5.722,
+        -0.166
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.096,
+      "printed_hits": 14,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.096,
+        -5.722,
+        -0.166
+      ]
+    },
+    "mechanic: disguise": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.499,
+        -6.578,
+        -0.225
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.499,
+      "printed_hits": 16,
+      "vocabulary": 3.881,
+      "vocabulary_gap": [
+        1.381,
+        -3.206,
+        5.168
+      ]
+    },
+    "mechanic: emerge": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mechanic: exhaust": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.019,
+        -5.538,
+        -0.141
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.019,
+      "printed_hits": 13,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -1.845,
+        -5.326,
+        0.052
+      ]
+    },
+    "mechanic: exploit": {
+      "earlier": 0.5,
+      "family": "mechanic",
+      "gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.133,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ]
+    },
+    "mechanic: fabricate": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.105,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ]
+    },
+    "mechanic: kicker": {
+      "earlier": 1.751,
+      "family": "mechanic",
+      "gap": [
+        -0.391,
+        -0.947,
+        -0.073
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.391,
+      "printed_hits": 3,
+      "vocabulary": 0.782,
+      "vocabulary_gap": [
+        0.391,
+        -0.331,
+        1.113
+      ]
+    },
+    "mechanic: mentor": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.148,
+        -0.432,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.148,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.432,
+        -0.01
+      ]
+    },
+    "mechanic: mobilize": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.937,
+        -2.395,
+        -0.069
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.937,
+      "printed_hits": 6,
+      "vocabulary": 1.187,
+      "vocabulary_gap": [
+        0.251,
+        -1.342,
+        1.635
+      ]
+    },
+    "mechanic: modular": {
+      "earlier": 0.438,
+      "family": "mechanic",
+      "gap": [
+        -0.097,
+        -0.249,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.097,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.097,
+        -0.249,
+        -0.006
+      ]
+    },
+    "mechanic: offspring": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -1.434,
+        -3.728,
+        -0.081
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.434,
+      "printed_hits": 10,
+      "vocabulary": 1.622,
+      "vocabulary_gap": [
+        0.187,
+        -2.288,
+        2.21
+      ]
+    },
+    "mechanic: outlast": {
+      "earlier": 0.063,
+      "family": "mechanic",
+      "gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.136,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ]
+    },
+    "mechanic: persist": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -0.154,
+        -0.245,
+        -0.023
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.154,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.154,
+        -0.245,
+        -0.023
+      ]
+    },
+    "mechanic: plot": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.474,
+        -5.855,
+        -0.132
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.474,
+      "printed_hits": 16,
+      "vocabulary": 2.375,
+      "vocabulary_gap": [
+        -0.099,
+        -3.643,
+        3.057
+      ]
+    },
+    "mechanic: protection": {
+      "earlier": 0.125,
+      "family": "mechanic",
+      "gap": [
+        -0.151,
+        -0.367,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.151,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.367,
+        -0.007
+      ]
+    },
+    "mechanic: saddle": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.397,
+        -4.667,
+        -0.598
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.397,
+      "printed_hits": 17,
+      "vocabulary": 0.203,
+      "vocabulary_gap": [
+        -2.194,
+        -4.473,
+        -0.371
+      ]
+    },
+    "mechanic: start your engines!": {
+      "earlier": 0.0,
+      "family": "mechanic",
+      "gap": [
+        -2.366,
+        -6.389,
+        -0.156
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.366,
+      "printed_hits": 16,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.366,
+        -6.389,
+        -0.156
+      ]
+    },
+    "mechanic: unearth": {
+      "earlier": 0.688,
+      "family": "mechanic",
+      "gap": [
+        -0.172,
+        -0.557,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.172,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.172,
+        -0.557,
+        -0.01
+      ]
+    },
+    "pair: activated / blink": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.18,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ]
+    },
+    "pair: activated / bounce": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: activated / cheaper": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.463,
+        -1.106,
+        -0.089
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.463,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.463,
+        -1.106,
+        -0.089
+      ]
+    },
+    "pair: activated / cheat into play": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.116,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ]
+    },
+    "pair: activated / copy": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.143,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ]
+    },
+    "pair: activated / counter spell": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.143,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ]
+    },
+    "pair: activated / damage creature": {
+      "earlier": 0.813,
+      "family": "pair",
+      "gap": [
+        -0.186,
+        -0.766,
+        0.26
+      ],
+      "generated": 0.434,
+      "generated_hits": 15,
+      "printed": 0.62,
+      "printed_hits": 4,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.215,
+        -0.789,
+        0.232
+      ]
+    },
+    "pair: activated / damage player": {
+      "earlier": 1.376,
+      "family": "pair",
+      "gap": [
+        4.266,
+        3.351,
+        5.12
+      ],
+      "generated": 5.387,
+      "generated_hits": 186,
+      "printed": 1.121,
+      "printed_hits": 7,
+      "vocabulary": 3.359,
+      "vocabulary_gap": [
+        2.238,
+        1.476,
+        2.975
+      ]
+    },
+    "pair: activated / destroy artifact": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.632,
+        -0.904,
+        -0.295
+      ],
+      "generated": 0.116,
+      "generated_hits": 4,
+      "printed": 0.748,
+      "printed_hits": 5,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.632,
+        -0.904,
+        -0.295
+      ]
+    },
+    "pair: activated / discard your own": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        -0.031,
+        -0.507,
+        0.404
+      ],
+      "generated": 0.463,
+      "generated_hits": 16,
+      "printed": 0.495,
+      "printed_hits": 3,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.089,
+        -0.543,
+        0.301
+      ]
+    },
+    "pair: activated / draw": {
+      "earlier": 2.939,
+      "family": "pair",
+      "gap": [
+        -2.03,
+        -3.172,
+        -1.125
+      ],
+      "generated": 1.419,
+      "generated_hits": 49,
+      "printed": 3.449,
+      "printed_hits": 22,
+      "vocabulary": 2.664,
+      "vocabulary_gap": [
+        -0.785,
+        -2.009,
+        0.18
+      ]
+    },
+    "pair: activated / evasion": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        -0.744,
+        -1.498,
+        -0.259
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.744,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.744,
+        -1.498,
+        -0.259
+      ]
+    },
+    "pair: activated / fetch land": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        0.063,
+        -0.191,
+        0.288
+      ],
+      "generated": 0.261,
+      "generated_hits": 9,
+      "printed": 0.198,
+      "printed_hits": 2,
+      "vocabulary": 0.261,
+      "vocabulary_gap": [
+        0.063,
+        -0.191,
+        0.288
+      ]
+    },
+    "pair: activated / gain keyword": {
+      "earlier": 3.377,
+      "family": "pair",
+      "gap": [
+        -1.247,
+        -1.809,
+        -0.848
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.247,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.247,
+        -1.809,
+        -0.848
+      ]
+    },
+    "pair: activated / gain life": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        0.133,
+        -0.357,
+        0.504
+      ],
+      "generated": 0.521,
+      "generated_hits": 18,
+      "printed": 0.388,
+      "printed_hits": 3,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        0.857,
+        0.293,
+        1.333
+      ]
+    },
+    "pair: activated / graveyard hate": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.22,
+        -0.605,
+        0.014
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.278,
+      "printed_hits": 2,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.22,
+        -0.605,
+        0.014
+      ]
+    },
+    "pair: activated / grow itself": {
+      "earlier": 1.126,
+      "family": "pair",
+      "gap": [
+        -0.071,
+        -2.134,
+        1.159
+      ],
+      "generated": 2.462,
+      "generated_hits": 85,
+      "printed": 2.532,
+      "printed_hits": 18,
+      "vocabulary": 2.664,
+      "vocabulary_gap": [
+        0.132,
+        -2.044,
+        1.369
+      ]
+    },
+    "pair: activated / grow others": {
+      "earlier": 1.251,
+      "family": "pair",
+      "gap": [
+        -2.036,
+        -3.291,
+        -1.256
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.036,
+      "printed_hits": 13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.036,
+        -3.291,
+        -1.256
+      ]
+    },
+    "pair: activated / ignore defender": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.141,
+        -0.422,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.141,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.141,
+        -0.422,
+        -0.009
+      ]
+    },
+    "pair: activated / look at cards": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        -0.231,
+        -0.55,
+        0.073
+      ],
+      "generated": 0.203,
+      "generated_hits": 7,
+      "printed": 0.434,
+      "printed_hits": 3,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.26,
+        -0.577,
+        0.044
+      ]
+    },
+    "pair: activated / lose life": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        0.232,
+        0.122,
+        0.356
+      ],
+      "generated": 0.232,
+      "generated_hits": 8,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.985,
+      "vocabulary_gap": [
+        0.985,
+        0.747,
+        1.249
+      ]
+    },
+    "pair: activated / make artifact": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        -0.45,
+        -1.133,
+        -0.022
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.45,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.45,
+        -1.133,
+        -0.022
+      ]
+    },
+    "pair: activated / make creature": {
+      "earlier": 0.75,
+      "family": "pair",
+      "gap": [
+        1.074,
+        0.634,
+        1.535
+      ],
+      "generated": 1.593,
+      "generated_hits": 55,
+      "printed": 0.519,
+      "printed_hits": 4,
+      "vocabulary": 2.201,
+      "vocabulary_gap": [
+        1.682,
+        1.175,
+        2.177
+      ]
+    },
+    "pair: activated / make mana": {
+      "earlier": 2.502,
+      "family": "pair",
+      "gap": [
+        -2.328,
+        -3.694,
+        -1.332
+      ],
+      "generated": 1.564,
+      "generated_hits": 54,
+      "printed": 3.892,
+      "printed_hits": 25,
+      "vocabulary": 1.564,
+      "vocabulary_gap": [
+        -2.328,
+        -3.694,
+        -1.332
+      ]
+    },
+    "pair: activated / mill": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.116,
+        -0.356,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.116,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.356,
+        -0.007
+      ]
+    },
+    "pair: activated / play from top": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        0.203,
+        0.092,
+        0.341
+      ],
+      "generated": 0.203,
+      "generated_hits": 7,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        0.174,
+        0.071,
+        0.308
+      ]
+    },
+    "pair: activated / pump itself": {
+      "earlier": 3.064,
+      "family": "pair",
+      "gap": [
+        -1.076,
+        -1.476,
+        -0.689
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.076,
+      "printed_hits": 7,
+      "vocabulary": 10.947,
+      "vocabulary_gap": [
+        9.871,
+        8.991,
+        10.708
+      ]
+    },
+    "pair: activated / pump one": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        2.134,
+        1.689,
+        2.568
+      ],
+      "generated": 2.375,
+      "generated_hits": 82,
+      "printed": 0.24,
+      "printed_hits": 2,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        1.005,
+        0.605,
+        1.371
+      ]
+    },
+    "pair: activated / pump team": {
+      "earlier": 0.688,
+      "family": "pair",
+      "gap": [
+        -0.442,
+        -0.777,
+        -0.154
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.442,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.442,
+        -0.777,
+        -0.154
+      ]
+    },
+    "pair: activated / reanimate": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -0.566,
+        -1.164,
+        -0.192
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.566,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.566,
+        -1.164,
+        -0.192
+      ]
+    },
+    "pair: activated / remove creature": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.058,
+        0.012,
+        0.133
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.012,
+        0.133
+      ]
+    },
+    "pair: activated / return card": {
+      "earlier": 1.126,
+      "family": "pair",
+      "gap": [
+        -0.577,
+        -1.13,
+        -0.201
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.577,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.577,
+        -1.13,
+        -0.201
+      ]
+    },
+    "pair: activated / scry": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        0.348,
+        0.218,
+        0.485
+      ],
+      "generated": 0.348,
+      "generated_hits": 12,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        0.463,
+        0.314,
+        0.612
+      ]
+    },
+    "pair: activated / search": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.128,
+        -0.351,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.128,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.128,
+        -0.351,
+        -0.007
+      ]
+    },
+    "pair: activated / shrink enemy": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.04,
+        -0.281,
+        0.142
+      ],
+      "generated": 0.116,
+      "generated_hits": 4,
+      "printed": 0.156,
+      "printed_hits": 1,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.04,
+        -0.281,
+        0.142
+      ]
+    },
+    "pair: activated / store counters": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.251,
+        -0.523,
+        -0.058
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.251,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.251,
+        -0.523,
+        -0.058
+      ]
+    },
+    "pair: activated / surveil": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.139,
+        -0.444,
+        0.06
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.226,
+      "printed_hits": 2,
+      "vocabulary": 0.348,
+      "vocabulary_gap": [
+        0.121,
+        -0.206,
+        0.381
+      ]
+    },
+    "pair: activated / tap enemy": {
+      "earlier": 0.938,
+      "family": "pair",
+      "gap": [
+        3.968,
+        3.243,
+        4.67
+      ],
+      "generated": 5.01,
+      "generated_hits": 173,
+      "printed": 1.042,
+      "printed_hits": 8,
+      "vocabulary": 2.751,
+      "vocabulary_gap": [
+        1.709,
+        1.106,
+        2.315
+      ]
+    },
+    "pair: activated / team cannot be blocked": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.133,
+        -0.416,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.133,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.416,
+        -0.006
+      ]
+    },
+    "pair: activated / transform": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.244,
+        -0.509,
+        -0.061
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.244,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.244,
+        -0.509,
+        -0.061
+      ]
+    },
+    "pair: activated / untap": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        0.197,
+        -0.07,
+        0.423
+      ],
+      "generated": 0.319,
+      "generated_hits": 11,
+      "printed": 0.121,
+      "printed_hits": 1,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        0.11,
+        -0.149,
+        0.313
+      ]
+    },
+    "pair: attacks / bounce": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.102,
+        -0.266,
+        -0.005
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.102,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.266,
+        -0.005
+      ]
+    },
+    "pair: attacks / cheaper": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.193,
+        -0.53,
+        -0.013
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.193,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.193,
+        -0.53,
+        -0.013
+      ]
+    },
+    "pair: attacks / damage creature": {
+      "earlier": 0.25,
+      "family": "pair",
+      "gap": [
+        0.29,
+        0.164,
+        0.444
+      ],
+      "generated": 0.29,
+      "generated_hits": 10,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.29,
+      "vocabulary_gap": [
+        0.29,
+        0.164,
+        0.444
+      ]
+    },
+    "pair: attacks / damage player": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        1.963,
+        1.447,
+        2.478
+      ],
+      "generated": 2.375,
+      "generated_hits": 82,
+      "printed": 0.412,
+      "printed_hits": 3,
+      "vocabulary": 1.853,
+      "vocabulary_gap": [
+        1.442,
+        1.008,
+        1.863
+      ]
+    },
+    "pair: attacks / discard your own": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.21,
+        -0.566,
+        0.014
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.267,
+      "printed_hits": 2,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.21,
+        -0.566,
+        0.014
+      ]
+    },
+    "pair: attacks / draw": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.375,
+        -1.242,
+        0.245
+      ],
+      "generated": 0.434,
+      "generated_hits": 15,
+      "printed": 0.81,
+      "printed_hits": 6,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.636,
+        -1.507,
+        -0.041
+      ]
+    },
+    "pair: attacks / evasion": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.331,
+        -0.806,
+        -0.067
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.331,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.331,
+        -0.806,
+        -0.067
+      ]
+    },
+    "pair: attacks / fetch land": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.094,
+        -0.331,
+        0.035
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.123,
+      "printed_hits": 1,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.094,
+        -0.331,
+        0.035
+      ]
+    },
+    "pair: attacks / gain keyword": {
+      "earlier": 1.689,
+      "family": "pair",
+      "gap": [
+        -3.469,
+        -4.565,
+        -2.438
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 3.469,
+      "printed_hits": 23,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.469,
+        -4.565,
+        -2.438
+      ]
+    },
+    "pair: attacks / gain life": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.043,
+        -0.401,
+        0.218
+      ],
+      "generated": 0.232,
+      "generated_hits": 8,
+      "printed": 0.274,
+      "printed_hits": 2,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.101,
+        -0.443,
+        0.148
+      ]
+    },
+    "pair: attacks / graveyard hate": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: attacks / grow itself": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        0.107,
+        -0.524,
+        0.616
+      ],
+      "generated": 0.782,
+      "generated_hits": 27,
+      "printed": 0.675,
+      "printed_hits": 5,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.501,
+        -1.084,
+        -0.027
+      ]
+    },
+    "pair: attacks / grow others": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.847,
+        -1.308,
+        -0.471
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.847,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.847,
+        -1.308,
+        -0.471
+      ]
+    },
+    "pair: attacks / investigate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.256,
+        -0.758,
+        -0.017
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.256,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.256,
+        -0.758,
+        -0.017
+      ]
+    },
+    "pair: attacks / look at cards": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.362,
+        -0.826,
+        -0.071
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.362,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.362,
+        -0.826,
+        -0.071
+      ]
+    },
+    "pair: attacks / lose life": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.145,
+        0.061,
+        0.258
+      ],
+      "generated": 0.145,
+      "generated_hits": 5,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: attacks / make artifact": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.195,
+        -0.527,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.195,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.527,
+        -0.012
+      ]
+    },
+    "pair: attacks / make creature": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        0.033,
+        -0.491,
+        0.478
+      ],
+      "generated": 0.55,
+      "generated_hits": 19,
+      "printed": 0.517,
+      "printed_hits": 4,
+      "vocabulary": 0.753,
+      "vocabulary_gap": [
+        0.236,
+        -0.284,
+        0.702
+      ]
+    },
+    "pair: attacks / make mana": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.122,
+        -0.353,
+        0.027
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.151,
+      "printed_hits": 1,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.122,
+        -0.353,
+        0.027
+      ]
+    },
+    "pair: attacks / play from top": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.159,
+        -0.35,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.35,
+        -0.009
+      ]
+    },
+    "pair: attacks / protect": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.151,
+        -0.376,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.151,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.376,
+        -0.009
+      ]
+    },
+    "pair: attacks / pump itself": {
+      "earlier": 1.376,
+      "family": "pair",
+      "gap": [
+        -1.969,
+        -2.812,
+        -1.122
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.969,
+      "printed_hits": 13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.969,
+        -2.812,
+        -1.122
+      ]
+    },
+    "pair: attacks / pump one": {
+      "earlier": 0.813,
+      "family": "pair",
+      "gap": [
+        -1.018,
+        -1.465,
+        -0.472
+      ],
+      "generated": 0.55,
+      "generated_hits": 19,
+      "printed": 1.568,
+      "printed_hits": 10,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        -1.249,
+        -1.678,
+        -0.718
+      ]
+    },
+    "pair: attacks / pump team": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        -0.969,
+        -1.666,
+        -0.454
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.969,
+      "printed_hits": 7,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.882,
+        -1.597,
+        -0.351
+      ]
+    },
+    "pair: attacks / reanimate": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.105,
+        -0.299,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.105,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.299,
+        -0.006
+      ]
+    },
+    "pair: attacks / remove creature": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.087
+      ]
+    },
+    "pair: attacks / sacrifice itself": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.148,
+        -0.47,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.148,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.47,
+        -0.009
+      ]
+    },
+    "pair: attacks / sacrifice others": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.548,
+        -1.183,
+        -0.149
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.548,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.548,
+        -1.183,
+        -0.149
+      ]
+    },
+    "pair: attacks / scry": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.119,
+        -0.34,
+        0.032
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.148,
+      "printed_hits": 1,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.032,
+        -0.267,
+        0.143
+      ]
+    },
+    "pair: attacks / shrink enemy": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.254,
+        -0.571,
+        -0.047
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.254,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.254,
+        -0.571,
+        -0.047
+      ]
+    },
+    "pair: attacks / surveil": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.786,
+        -1.517,
+        -0.227
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.844,
+      "printed_hits": 5,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.757,
+        -1.487,
+        -0.204
+      ]
+    },
+    "pair: attacks / tap enemy": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        2.629,
+        2.178,
+        3.061
+      ],
+      "generated": 2.751,
+      "generated_hits": 95,
+      "printed": 0.123,
+      "printed_hits": 1,
+      "vocabulary": 1.825,
+      "vocabulary_gap": [
+        1.702,
+        1.306,
+        2.073
+      ]
+    },
+    "pair: attacks / transform": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.102,
+        -0.216,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.102,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.216,
+        -0.007
+      ]
+    },
+    "pair: attacks / untap": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.396,
+        -0.866,
+        -0.092
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.396,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.396,
+        -0.866,
+        -0.092
+      ]
+    },
+    "pair: connects / discard your own": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.143,
+        -0.405,
+        -0.008
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.143,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.405,
+        -0.008
+      ]
+    },
+    "pair: connects / draw": {
+      "earlier": 0.25,
+      "family": "pair",
+      "gap": [
+        -0.592,
+        -0.878,
+        -0.253
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.592,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.592,
+        -0.878,
+        -0.253
+      ]
+    },
+    "pair: connects / gain life": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.406,
+        -0.73,
+        -0.101
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.406,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.406,
+        -0.73,
+        -0.101
+      ]
+    },
+    "pair: connects / grow itself": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.253,
+        -0.704,
+        -0.017
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.253,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.253,
+        -0.704,
+        -0.017
+      ]
+    },
+    "pair: connects / investigate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: connects / make artifact": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.102,
+        -0.35,
+        -0.005
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.102,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.35,
+        -0.005
+      ]
+    },
+    "pair: connects / mill": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.13,
+        -0.359,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.13,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.359,
+        -0.009
+      ]
+    },
+    "pair: connects / sacrifice itself": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.105,
+        -0.252,
+        -0.005
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.105,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.252,
+        -0.005
+      ]
+    },
+    "pair: connects / search": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.266,
+        -0.567,
+        -0.056
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.266,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.266,
+        -0.567,
+        -0.056
+      ]
+    },
+    "pair: connects / store counters": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.105,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ]
+    },
+    "pair: connects / surveil": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.151,
+        -0.407,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.151,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.407,
+        -0.009
+      ]
+    },
+    "pair: dies / damage creature": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.512,
+        -1.003,
+        -0.108
+      ],
+      "generated": 0.116,
+      "generated_hits": 4,
+      "printed": 0.628,
+      "printed_hits": 4,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.512,
+        -1.003,
+        -0.108
+      ]
+    },
+    "pair: dies / damage player": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        2.243,
+        1.61,
+        2.837
+      ],
+      "generated": 2.549,
+      "generated_hits": 88,
+      "printed": 0.306,
+      "printed_hits": 2,
+      "vocabulary": 1.709,
+      "vocabulary_gap": [
+        1.403,
+        0.775,
+        1.963
+      ]
+    },
+    "pair: dies / destroy artifact": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.087,
+        0.025,
+        0.178
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.025,
+        0.178
+      ]
+    },
+    "pair: dies / discard your own": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.002,
+        0.087
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.002,
+        0.087
+      ]
+    },
+    "pair: dies / draw": {
+      "earlier": 0.813,
+      "family": "pair",
+      "gap": [
+        -0.115,
+        -0.429,
+        0.139
+      ],
+      "generated": 0.145,
+      "generated_hits": 5,
+      "printed": 0.26,
+      "printed_hits": 2,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        0.232,
+        -0.092,
+        0.519
+      ]
+    },
+    "pair: dies / gain life": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        -0.238,
+        -0.727,
+        0.093
+      ],
+      "generated": 0.145,
+      "generated_hits": 5,
+      "printed": 0.382,
+      "printed_hits": 3,
+      "vocabulary": 0.145,
+      "vocabulary_gap": [
+        -0.238,
+        -0.726,
+        0.1
+      ]
+    },
+    "pair: dies / grow others": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        0.282,
+        -0.087,
+        0.516
+      ],
+      "generated": 0.434,
+      "generated_hits": 15,
+      "printed": 0.152,
+      "printed_hits": 1,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        0.08,
+        -0.274,
+        0.292
+      ]
+    },
+    "pair: dies / investigate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.226,
+        -0.683,
+        -0.014
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.226,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.683,
+        -0.014
+      ]
+    },
+    "pair: dies / look at cards": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.699,
+        -1.971,
+        -0.015
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.728,
+      "printed_hits": 4,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.699,
+        -1.971,
+        -0.015
+      ]
+    },
+    "pair: dies / lose life": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.002,
+        0.09
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.01,
+        0.132
+      ]
+    },
+    "pair: dies / make artifact": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -0.453,
+        -1.124,
+        -0.08
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.453,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.453,
+        -1.124,
+        -0.08
+      ]
+    },
+    "pair: dies / make creature": {
+      "earlier": 1.188,
+      "family": "pair",
+      "gap": [
+        -0.713,
+        -1.185,
+        -0.269
+      ],
+      "generated": 0.319,
+      "generated_hits": 11,
+      "printed": 1.032,
+      "printed_hits": 8,
+      "vocabulary": 1.853,
+      "vocabulary_gap": [
+        0.822,
+        0.334,
+        1.3
+      ]
+    },
+    "pair: dies / make mana": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.087,
+        0.026,
+        0.182
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.026,
+        0.182
+      ]
+    },
+    "pair: dies / play from top": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.002,
+        0.089
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.002,
+        0.089
+      ]
+    },
+    "pair: dies / pump one": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.521,
+        0.345,
+        0.717
+      ],
+      "generated": 0.521,
+      "generated_hits": 18,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.261,
+      "vocabulary_gap": [
+        0.261,
+        0.146,
+        0.398
+      ]
+    },
+    "pair: dies / pump team": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.014,
+        0.215
+      ]
+    },
+    "pair: dies / reanimate": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.18,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ]
+    },
+    "pair: dies / scry": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.087,
+        0.025,
+        0.175
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.011,
+        0.13
+      ]
+    },
+    "pair: dies / shrink enemy": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.086
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.086
+      ]
+    },
+    "pair: dies / surveil": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.086
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.145,
+      "vocabulary_gap": [
+        0.145,
+        0.06,
+        0.25
+      ]
+    },
+    "pair: dies / tap enemy": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        1.564,
+        1.251,
+        1.894
+      ],
+      "generated": 1.564,
+      "generated_hits": 54,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 1.129,
+      "vocabulary_gap": [
+        1.129,
+        0.844,
+        1.435
+      ]
+    },
+    "pair: dies / untap": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.087,
+        0.024,
+        0.18
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.024,
+        0.18
+      ]
+    },
+    "pair: each turn / bounce": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.226,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ]
+    },
+    "pair: each turn / damage creature": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.146,
+        -0.41,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.146,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.146,
+        -0.41,
+        -0.01
+      ]
+    },
+    "pair: each turn / damage player": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.507,
+        -1.062,
+        -0.149
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.507,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.507,
+        -1.062,
+        -0.149
+      ]
+    },
+    "pair: each turn / discard your own": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.299,
+        -0.615,
+        -0.061
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.299,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.299,
+        -0.615,
+        -0.061
+      ]
+    },
+    "pair: each turn / draw": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.615,
+        -1.202,
+        -0.182
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.615,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.615,
+        -1.202,
+        -0.182
+      ]
+    },
+    "pair: each turn / gain keyword": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.164,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ]
+    },
+    "pair: each turn / gain life": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.358,
+        -0.844,
+        -0.072
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.358,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.358,
+        -0.844,
+        -0.072
+      ]
+    },
+    "pair: each turn / graveyard hate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.259,
+        -0.565,
+        -0.058
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.259,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.259,
+        -0.565,
+        -0.058
+      ]
+    },
+    "pair: each turn / grow itself": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.619,
+        -0.982,
+        -0.274
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.619,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.619,
+        -0.982,
+        -0.274
+      ]
+    },
+    "pair: each turn / grow others": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.474,
+        -1.04,
+        -0.095
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.474,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.474,
+        -1.04,
+        -0.095
+      ]
+    },
+    "pair: each turn / look at cards": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.656,
+        -1.098,
+        -0.284
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.656,
+      "printed_hits": 5,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.656,
+        -1.098,
+        -0.284
+      ]
+    },
+    "pair: each turn / lose life": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.18,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ]
+    },
+    "pair: each turn / make creature": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        -0.392,
+        -0.946,
+        -0.069
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.392,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.392,
+        -0.946,
+        -0.069
+      ]
+    },
+    "pair: each turn / mill": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.116,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ]
+    },
+    "pair: each turn / play from top": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.156,
+        -0.433,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.156,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.156,
+        -0.433,
+        -0.009
+      ]
+    },
+    "pair: each turn / return card": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.148,
+        -0.445,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.148,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.445,
+        -0.009
+      ]
+    },
+    "pair: each turn / sacrifice itself": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.226,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ]
+    },
+    "pair: each turn / search": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.105,
+        -0.309,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.105,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.309,
+        -0.007
+      ]
+    },
+    "pair: each turn / store counters": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.308,
+        -0.627,
+        -0.063
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.308,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.308,
+        -0.627,
+        -0.063
+      ]
+    },
+    "pair: each turn / surveil": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.322,
+        -0.886,
+        -0.017
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.322,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.322,
+        -0.886,
+        -0.017
+      ]
+    },
+    "pair: each turn / transform": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.164,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ]
+    },
+    "pair: each turn / untap": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.297,
+        -0.711,
+        -0.061
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.297,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.297,
+        -0.711,
+        -0.061
+      ]
+    },
+    "pair: enters / bounce": {
+      "earlier": 0.75,
+      "family": "pair",
+      "gap": [
+        -1.305,
+        -1.783,
+        -0.825
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.305,
+      "printed_hits": 10,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.305,
+        -1.783,
+        -0.825
+      ]
+    },
+    "pair: enters / cheaper": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.307,
+        -0.59,
+        -0.081
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.307,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.307,
+        -0.59,
+        -0.081
+      ]
+    },
+    "pair: enters / cheat into play": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.203,
+        -0.655,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.203,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.203,
+        -0.655,
+        -0.012
+      ]
+    },
+    "pair: enters / counter spell": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.243,
+        -0.586,
+        -0.053
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.243,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.243,
+        -0.586,
+        -0.053
+      ]
+    },
+    "pair: enters / damage creature": {
+      "earlier": 0.876,
+      "family": "pair",
+      "gap": [
+        0.38,
+        -0.349,
+        0.986
+      ],
+      "generated": 1.274,
+      "generated_hits": 44,
+      "printed": 0.895,
+      "printed_hits": 6,
+      "vocabulary": 1.274,
+      "vocabulary_gap": [
+        0.38,
+        -0.349,
+        0.986
+      ]
+    },
+    "pair: enters / damage player": {
+      "earlier": 0.876,
+      "family": "pair",
+      "gap": [
+        5.623,
+        4.769,
+        6.411
+      ],
+      "generated": 6.574,
+      "generated_hits": 227,
+      "printed": 0.951,
+      "printed_hits": 6,
+      "vocabulary": 3.91,
+      "vocabulary_gap": [
+        2.959,
+        2.221,
+        3.648
+      ]
+    },
+    "pair: enters / destroy artifact": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        -0.137,
+        -0.862,
+        0.492
+      ],
+      "generated": 1.072,
+      "generated_hits": 37,
+      "printed": 1.208,
+      "printed_hits": 8,
+      "vocabulary": 1.072,
+      "vocabulary_gap": [
+        -0.137,
+        -0.862,
+        0.492
+      ]
+    },
+    "pair: enters / discard your own": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        0.317,
+        -0.365,
+        0.91
+      ],
+      "generated": 1.014,
+      "generated_hits": 35,
+      "printed": 0.697,
+      "printed_hits": 5,
+      "vocabulary": 1.014,
+      "vocabulary_gap": [
+        0.317,
+        -0.365,
+        0.91
+      ]
+    },
+    "pair: enters / draw": {
+      "earlier": 2.064,
+      "family": "pair",
+      "gap": [
+        3.343,
+        1.866,
+        4.744
+      ],
+      "generated": 6.226,
+      "generated_hits": 215,
+      "printed": 2.884,
+      "printed_hits": 21,
+      "vocabulary": 3.475,
+      "vocabulary_gap": [
+        0.591,
+        -0.778,
+        1.873
+      ]
+    },
+    "pair: enters / evasion": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.121,
+        -0.349,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.121,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.121,
+        -0.349,
+        -0.006
+      ]
+    },
+    "pair: enters / fetch land": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -0.164,
+        -0.563,
+        0.245
+      ],
+      "generated": 0.463,
+      "generated_hits": 16,
+      "printed": 0.627,
+      "printed_hits": 5,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.164,
+        -0.563,
+        0.245
+      ]
+    },
+    "pair: enters / gain keyword": {
+      "earlier": 1.188,
+      "family": "pair",
+      "gap": [
+        -1.04,
+        -1.712,
+        -0.421
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.04,
+      "printed_hits": 7,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.04,
+        -1.712,
+        -0.421
+      ]
+    },
+    "pair: enters / gain life": {
+      "earlier": 2.627,
+      "family": "pair",
+      "gap": [
+        0.283,
+        -0.573,
+        1.271
+      ],
+      "generated": 3.446,
+      "generated_hits": 119,
+      "printed": 3.163,
+      "printed_hits": 19,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        -1.918,
+        -2.724,
+        -0.989
+      ]
+    },
+    "pair: enters / graveyard hate": {
+      "earlier": 0.876,
+      "family": "pair",
+      "gap": [
+        -0.782,
+        -1.349,
+        -0.261
+      ],
+      "generated": 0.087,
+      "generated_hits": 3,
+      "printed": 0.868,
+      "printed_hits": 6,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.782,
+        -1.349,
+        -0.261
+      ]
+    },
+    "pair: enters / grow itself": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        8.16,
+        6.25,
+        9.713
+      ],
+      "generated": 10.194,
+      "generated_hits": 352,
+      "printed": 2.034,
+      "printed_hits": 14,
+      "vocabulary": 3.388,
+      "vocabulary_gap": [
+        1.354,
+        -0.414,
+        2.564
+      ]
+    },
+    "pair: enters / grow others": {
+      "earlier": 1.876,
+      "family": "pair",
+      "gap": [
+        -2.438,
+        -3.562,
+        -1.498
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.438,
+      "printed_hits": 15,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.438,
+        -3.562,
+        -1.498
+      ]
+    },
+    "pair: enters / investigate": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.536,
+        -1.492,
+        -0.037
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.536,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.536,
+        -1.492,
+        -0.037
+      ]
+    },
+    "pair: enters / look at cards": {
+      "earlier": 1.751,
+      "family": "pair",
+      "gap": [
+        -2.117,
+        -2.922,
+        -1.454
+      ],
+      "generated": 0.492,
+      "generated_hits": 17,
+      "printed": 2.609,
+      "printed_hits": 18,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        -2.117,
+        -2.922,
+        -1.454
+      ]
+    },
+    "pair: enters / lose life": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        1.015,
+        0.57,
+        1.448
+      ],
+      "generated": 1.361,
+      "generated_hits": 47,
+      "printed": 0.346,
+      "printed_hits": 3,
+      "vocabulary": 0.434,
+      "vocabulary_gap": [
+        0.088,
+        -0.285,
+        0.387
+      ]
+    },
+    "pair: enters / make artifact": {
+      "earlier": 2.564,
+      "family": "pair",
+      "gap": [
+        -1.161,
+        -1.726,
+        -0.582
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.161,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.161,
+        -1.726,
+        -0.582
+      ]
+    },
+    "pair: enters / make creature": {
+      "earlier": 3.252,
+      "family": "pair",
+      "gap": [
+        5.746,
+        4.371,
+        6.939
+      ],
+      "generated": 8.659,
+      "generated_hits": 299,
+      "printed": 2.913,
+      "printed_hits": 20,
+      "vocabulary": 4.228,
+      "vocabulary_gap": [
+        1.315,
+        0.2,
+        2.262
+      ]
+    },
+    "pair: enters / make mana": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.258,
+        -0.018,
+        0.522
+      ],
+      "generated": 0.492,
+      "generated_hits": 17,
+      "printed": 0.234,
+      "printed_hits": 2,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        0.258,
+        -0.018,
+        0.522
+      ]
+    },
+    "pair: enters / mill": {
+      "earlier": 1.563,
+      "family": "pair",
+      "gap": [
+        -1.985,
+        -2.732,
+        -1.245
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.985,
+      "printed_hits": 13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.985,
+        -2.732,
+        -1.245
+      ]
+    },
+    "pair: enters / opponent discards": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.043,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ]
+    },
+    "pair: enters / play from top": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.258,
+        -0.691,
+        0.167
+      ],
+      "generated": 0.492,
+      "generated_hits": 17,
+      "printed": 0.751,
+      "printed_hits": 5,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        -0.258,
+        -0.691,
+        0.167
+      ]
+    },
+    "pair: enters / protect": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.136,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ]
+    },
+    "pair: enters / pump one": {
+      "earlier": 0.938,
+      "family": "pair",
+      "gap": [
+        1.337,
+        0.687,
+        2.041
+      ],
+      "generated": 2.346,
+      "generated_hits": 81,
+      "printed": 1.008,
+      "printed_hits": 7,
+      "vocabulary": 1.969,
+      "vocabulary_gap": [
+        0.961,
+        0.401,
+        1.551
+      ]
+    },
+    "pair: enters / pump team": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -0.621,
+        -1.102,
+        -0.237
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.621,
+      "printed_hits": 5,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.158,
+        -0.682,
+        0.292
+      ]
+    },
+    "pair: enters / reanimate": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.279,
+        -0.525,
+        -0.073
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.279,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.279,
+        -0.525,
+        -0.073
+      ]
+    },
+    "pair: enters / remove creature": {
+      "earlier": 1.376,
+      "family": "pair",
+      "gap": [
+        -0.805,
+        -1.393,
+        -0.213
+      ],
+      "generated": 0.55,
+      "generated_hits": 19,
+      "printed": 1.356,
+      "printed_hits": 10,
+      "vocabulary": 0.55,
+      "vocabulary_gap": [
+        -0.805,
+        -1.393,
+        -0.213
+      ]
+    },
+    "pair: enters / return card": {
+      "earlier": 1.563,
+      "family": "pair",
+      "gap": [
+        -0.969,
+        -1.643,
+        -0.471
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.969,
+      "printed_hits": 7,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.969,
+        -1.643,
+        -0.471
+      ]
+    },
+    "pair: enters / return your own": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.1,
+        -0.284,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.1,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.1,
+        -0.284,
+        -0.006
+      ]
+    },
+    "pair: enters / sacrifice others": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.842,
+        -1.432,
+        -0.388
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.842,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.842,
+        -1.432,
+        -0.388
+      ]
+    },
+    "pair: enters / scry": {
+      "earlier": 1.251,
+      "family": "pair",
+      "gap": [
+        0.987,
+        0.505,
+        1.427
+      ],
+      "generated": 1.564,
+      "generated_hits": 54,
+      "printed": 0.577,
+      "printed_hits": 4,
+      "vocabulary": 0.811,
+      "vocabulary_gap": [
+        0.234,
+        -0.227,
+        0.673
+      ]
+    },
+    "pair: enters / search": {
+      "earlier": 0.688,
+      "family": "pair",
+      "gap": [
+        -0.809,
+        -1.389,
+        -0.329
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.809,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.809,
+        -1.389,
+        -0.329
+      ]
+    },
+    "pair: enters / shrink enemy": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        -0.341,
+        -0.679,
+        -0.054
+      ],
+      "generated": 0.203,
+      "generated_hits": 7,
+      "printed": 0.544,
+      "printed_hits": 6,
+      "vocabulary": 0.203,
+      "vocabulary_gap": [
+        -0.341,
+        -0.679,
+        -0.054
+      ]
+    },
+    "pair: enters / steal": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.084,
+        -0.205,
+        -0.005
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.084,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.084,
+        -0.205,
+        -0.005
+      ]
+    },
+    "pair: enters / store counters": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -2.212,
+        -5.377,
+        -0.27
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.212,
+      "printed_hits": 14,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.212,
+        -5.377,
+        -0.27
+      ]
+    },
+    "pair: enters / surveil": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.392,
+        -0.939,
+        0.127
+      ],
+      "generated": 1.274,
+      "generated_hits": 44,
+      "printed": 1.666,
+      "printed_hits": 10,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        -1.348,
+        -1.806,
+        -0.937
+      ]
+    },
+    "pair: enters / tap enemy": {
+      "earlier": 0.938,
+      "family": "pair",
+      "gap": [
+        6.516,
+        5.641,
+        7.372
+      ],
+      "generated": 7.472,
+      "generated_hits": 258,
+      "printed": 0.956,
+      "printed_hits": 7,
+      "vocabulary": 5.705,
+      "vocabulary_gap": [
+        4.75,
+        3.968,
+        5.49
+      ]
+    },
+    "pair: enters / team cannot be blocked": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.133,
+        -0.363,
+        -0.008
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.133,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.363,
+        -0.008
+      ]
+    },
+    "pair: enters / untap": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        0.213,
+        0.019,
+        0.43
+      ],
+      "generated": 0.405,
+      "generated_hits": 14,
+      "printed": 0.192,
+      "printed_hits": 2,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.076,
+        -0.25,
+        0.135
+      ]
+    },
+    "pair: event / damage creature": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        -0.101,
+        -0.305,
+        0.072
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.101,
+        -0.305,
+        0.072
+      ]
+    },
+    "pair: event / damage player": {
+      "earlier": 1.376,
+      "family": "pair",
+      "gap": [
+        -2.405,
+        -3.191,
+        -1.746
+      ],
+      "generated": 1.129,
+      "generated_hits": 39,
+      "printed": 3.535,
+      "printed_hits": 24,
+      "vocabulary": 0.956,
+      "vocabulary_gap": [
+        -2.579,
+        -3.359,
+        -1.947
+      ]
+    },
+    "pair: event / destroy artifact": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.087
+      ]
+    },
+    "pair: event / discard your own": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.329,
+        -0.804,
+        -0.038
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.358,
+      "printed_hits": 2,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.329,
+        -0.804,
+        -0.038
+      ]
+    },
+    "pair: event / draw": {
+      "earlier": 1.563,
+      "family": "pair",
+      "gap": [
+        -1.455,
+        -2.364,
+        -0.766
+      ],
+      "generated": 0.29,
+      "generated_hits": 10,
+      "printed": 1.744,
+      "printed_hits": 11,
+      "vocabulary": 1.825,
+      "vocabulary_gap": [
+        0.08,
+        -0.895,
+        0.874
+      ]
+    },
+    "pair: event / evasion": {
+      "earlier": 0.25,
+      "family": "pair",
+      "gap": [
+        -0.509,
+        -1.005,
+        -0.151
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.509,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.509,
+        -1.005,
+        -0.151
+      ]
+    },
+    "pair: event / fetch land": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.08
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.08
+      ]
+    },
+    "pair: event / gain keyword": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        -2.429,
+        -3.532,
+        -1.614
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.429,
+      "printed_hits": 17,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.429,
+        -3.532,
+        -1.614
+      ]
+    },
+    "pair: event / gain life": {
+      "earlier": 1.376,
+      "family": "pair",
+      "gap": [
+        -1.403,
+        -1.87,
+        -0.986
+      ],
+      "generated": 0.174,
+      "generated_hits": 6,
+      "printed": 1.576,
+      "printed_hits": 11,
+      "vocabulary": 1.709,
+      "vocabulary_gap": [
+        0.132,
+        -0.39,
+        0.662
+      ]
+    },
+    "pair: event / graveyard hate": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        0.029,
+        0.001,
+        0.086
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.086
+      ]
+    },
+    "pair: event / grow itself": {
+      "earlier": 3.002,
+      "family": "pair",
+      "gap": [
+        -2.696,
+        -3.699,
+        -1.782
+      ],
+      "generated": 0.637,
+      "generated_hits": 22,
+      "printed": 3.333,
+      "printed_hits": 23,
+      "vocabulary": 8.022,
+      "vocabulary_gap": [
+        4.689,
+        3.416,
+        5.941
+      ]
+    },
+    "pair: event / grow others": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        -0.617,
+        -0.961,
+        -0.292
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.617,
+      "printed_hits": 5,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.617,
+        -0.961,
+        -0.292
+      ]
+    },
+    "pair: event / ignore defender": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.181,
+        -0.478,
+        -0.011
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.181,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.181,
+        -0.478,
+        -0.011
+      ]
+    },
+    "pair: event / investigate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.351,
+        -0.925,
+        -0.024
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.351,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.351,
+        -0.925,
+        -0.024
+      ]
+    },
+    "pair: event / look at cards": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.574,
+        -1.113,
+        -0.201
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.574,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.574,
+        -1.113,
+        -0.201
+      ]
+    },
+    "pair: event / lose life": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.268,
+        -0.62,
+        -0.026
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.297,
+      "printed_hits": 2,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        0.022,
+        -0.359,
+        0.319
+      ]
+    },
+    "pair: event / make artifact": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.18,
+        -0.321,
+        -0.016
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.18,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.321,
+        -0.016
+      ]
+    },
+    "pair: event / make creature": {
+      "earlier": 1.063,
+      "family": "pair",
+      "gap": [
+        -1.139,
+        -2.208,
+        -0.347
+      ],
+      "generated": 0.348,
+      "generated_hits": 12,
+      "printed": 1.486,
+      "printed_hits": 10,
+      "vocabulary": 2.404,
+      "vocabulary_gap": [
+        0.917,
+        -0.232,
+        1.814
+      ]
+    },
+    "pair: event / make mana": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.263,
+        -0.599,
+        -0.035
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.292,
+      "printed_hits": 2,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.263,
+        -0.599,
+        -0.035
+      ]
+    },
+    "pair: event / mill": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.224,
+        -0.495,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.224,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.224,
+        -0.495,
+        -0.012
+      ]
+    },
+    "pair: event / play from top": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.159,
+        -0.506,
+        -0.008
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.506,
+        -0.008
+      ]
+    },
+    "pair: event / poison": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.074,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ]
+    },
+    "pair: event / pump itself": {
+      "earlier": 2.376,
+      "family": "pair",
+      "gap": [
+        -2.187,
+        -3.144,
+        -1.347
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.187,
+      "printed_hits": 15,
+      "vocabulary": 8.167,
+      "vocabulary_gap": [
+        5.979,
+        4.804,
+        7.149
+      ]
+    },
+    "pair: event / pump one": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        0.075,
+        -0.419,
+        0.509
+      ],
+      "generated": 0.608,
+      "generated_hits": 21,
+      "printed": 0.533,
+      "printed_hits": 4,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.07,
+        -0.556,
+        0.336
+      ]
+    },
+    "pair: event / pump team": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        -0.254,
+        -0.608,
+        -0.016
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.254,
+      "printed_hits": 2,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        0.064,
+        -0.317,
+        0.366
+      ]
+    },
+    "pair: event / reanimate": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.333,
+        -0.547,
+        -0.116
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.333,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.333,
+        -0.547,
+        -0.116
+      ]
+    },
+    "pair: event / remove creature": {
+      "earlier": 0.25,
+      "family": "pair",
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.0,
+      "printed_hits": 0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: event / return card": {
+      "earlier": 0.313,
+      "family": "pair",
+      "gap": [
+        -0.886,
+        -1.402,
+        -0.443
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.886,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.886,
+        -1.402,
+        -0.443
+      ]
+    },
+    "pair: event / scry": {
+      "earlier": 0.813,
+      "family": "pair",
+      "gap": [
+        -0.219,
+        -0.588,
+        0.018
+      ],
+      "generated": 0.058,
+      "generated_hits": 2,
+      "printed": 0.277,
+      "printed_hits": 2,
+      "vocabulary": 0.637,
+      "vocabulary_gap": [
+        0.361,
+        -0.055,
+        0.668
+      ]
+    },
+    "pair: event / shrink enemy": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.257,
+        -0.589,
+        -0.05
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.257,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.257,
+        -0.589,
+        -0.05
+      ]
+    },
+    "pair: event / steal": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.133,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ]
+    },
+    "pair: event / store counters": {
+      "earlier": 0.688,
+      "family": "pair",
+      "gap": [
+        -0.445,
+        -0.766,
+        -0.163
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.445,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.445,
+        -0.766,
+        -0.163
+      ]
+    },
+    "pair: event / surveil": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.639,
+        -1.082,
+        -0.265
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.639,
+      "printed_hits": 5,
+      "vocabulary": 0.55,
+      "vocabulary_gap": [
+        -0.089,
+        -0.575,
+        0.362
+      ]
+    },
+    "pair: event / tap enemy": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        1.06,
+        0.625,
+        1.514
+      ],
+      "generated": 1.622,
+      "generated_hits": 56,
+      "printed": 0.562,
+      "printed_hits": 4,
+      "vocabulary": 1.1,
+      "vocabulary_gap": [
+        0.539,
+        0.088,
+        1.011
+      ]
+    },
+    "pair: event / untap": {
+      "earlier": 0.625,
+      "family": "pair",
+      "gap": [
+        -0.583,
+        -0.911,
+        -0.251
+      ],
+      "generated": 0.029,
+      "generated_hits": 1,
+      "printed": 0.612,
+      "printed_hits": 4,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.583,
+        -0.911,
+        -0.251
+      ]
+    },
+    "pair: leaves hand / damage player": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.172,
+        -0.423,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.172,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.172,
+        -0.423,
+        -0.012
+      ]
+    },
+    "pair: leaves hand / shrink enemy": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.226,
+        -0.564,
+        -0.015
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.226,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.564,
+        -0.015
+      ]
+    },
+    "pair: static / cannot fight": {
+      "earlier": 0.813,
+      "family": "pair",
+      "gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.793,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ]
+    },
+    "pair: static / cheaper": {
+      "earlier": 2.064,
+      "family": "pair",
+      "gap": [
+        -1.641,
+        -2.373,
+        -0.939
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.641,
+      "printed_hits": 12,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.641,
+        -2.373,
+        -0.939
+      ]
+    },
+    "pair: static / copy": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.159,
+        -0.357,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.357,
+        -0.009
+      ]
+    },
+    "pair: static / draw": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.072,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ]
+    },
+    "pair: static / enters larger": {
+      "earlier": 1.313,
+      "family": "pair",
+      "gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.558,
+      "printed_hits": 9,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ]
+    },
+    "pair: static / enters tapped": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.047,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ]
+    },
+    "pair: static / evasion": {
+      "earlier": 1.251,
+      "family": "pair",
+      "gap": [
+        -1.44,
+        -2.136,
+        -0.889
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.44,
+      "printed_hits": 11,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.44,
+        -2.136,
+        -0.889
+      ]
+    },
+    "pair: static / force blocks": {
+      "earlier": 0.125,
+      "family": "pair",
+      "gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.159,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ]
+    },
+    "pair: static / gain keyword": {
+      "earlier": 3.44,
+      "family": "pair",
+      "gap": [
+        -2.302,
+        -3.388,
+        -1.523
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 2.302,
+      "printed_hits": 17,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.302,
+        -3.388,
+        -1.523
+      ]
+    },
+    "pair: static / graveyard hate": {
+      "earlier": 0.563,
+      "family": "pair",
+      "gap": [
+        -0.074,
+        -0.185,
+        -0.004
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.074,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.185,
+        -0.004
+      ]
+    },
+    "pair: static / grow itself": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.181,
+        -0.508,
+        -0.011
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.181,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.181,
+        -0.508,
+        -0.011
+      ]
+    },
+    "pair: static / grow others": {
+      "earlier": 1.001,
+      "family": "pair",
+      "gap": [
+        -0.283,
+        -0.604,
+        -0.054
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.283,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.283,
+        -0.604,
+        -0.054
+      ]
+    },
+    "pair: static / ignore defender": {
+      "earlier": 0.375,
+      "family": "pair",
+      "gap": [
+        -0.264,
+        -0.559,
+        -0.053
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.264,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.264,
+        -0.559,
+        -0.053
+      ]
+    },
+    "pair: static / must attack": {
+      "earlier": 0.25,
+      "family": "pair",
+      "gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.195,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ]
+    },
+    "pair: static / pump itself": {
+      "earlier": 3.127,
+      "family": "pair",
+      "gap": [
+        -3.312,
+        -4.463,
+        -2.401
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 3.312,
+      "printed_hits": 25,
+      "vocabulary": 8.717,
+      "vocabulary_gap": [
+        5.405,
+        3.953,
+        6.644
+      ]
+    },
+    "pair: static / pump one": {
+      "earlier": 0.5,
+      "family": "pair",
+      "gap": [
+        -0.472,
+        -1.364,
+        -0.031
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.472,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.472,
+        -1.364,
+        -0.031
+      ]
+    },
+    "pair: static / pump team": {
+      "earlier": 1.251,
+      "family": "pair",
+      "gap": [
+        -1.292,
+        -2.419,
+        -0.628
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.292,
+      "printed_hits": 9,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.292,
+        -2.419,
+        -0.628
+      ]
+    },
+    "pair: static / reanimate": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.195,
+        -0.426,
+        -0.043
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.195,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.426,
+        -0.043
+      ]
+    },
+    "pair: static / remove creature": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.148,
+        -0.305,
+        -0.032
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.148,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.305,
+        -0.032
+      ]
+    },
+    "pair: static / return your own": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.143,
+        -0.358,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.143,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.358,
+        -0.009
+      ]
+    },
+    "pair: static / sacrifice others": {
+      "earlier": 0.438,
+      "family": "pair",
+      "gap": [
+        -0.684,
+        -1.305,
+        -0.204
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.684,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.684,
+        -1.305,
+        -0.204
+      ]
+    },
+    "pair: static / shrink enemy": {
+      "earlier": 0.063,
+      "family": "pair",
+      "gap": [
+        -0.359,
+        -0.642,
+        -0.136
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.359,
+      "printed_hits": 3,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.359,
+        -0.642,
+        -0.136
+      ]
+    },
+    "pair: static / tap enemy": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.13,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ]
+    },
+    "pair: static / team cannot be blocked": {
+      "earlier": 0.0,
+      "family": "pair",
+      "gap": [
+        -0.102,
+        -0.309,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.102,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.309,
+        -0.006
+      ]
+    },
+    "pair: static / transform": {
+      "earlier": 0.75,
+      "family": "pair",
+      "gap": [
+        -0.102,
+        -0.328,
+        -0.006
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.102,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.328,
+        -0.006
+      ]
+    },
+    "pair: static / untap": {
+      "earlier": 0.188,
+      "family": "pair",
+      "gap": [
+        -0.266,
+        -0.679,
+        -0.053
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.266,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.266,
+        -0.679,
+        -0.053
+      ]
+    },
+    "timing: activated": {
+      "earlier": 24.078,
+      "family": "timing",
+      "gap": [
+        0.637,
+        -3.398,
+        3.7
+      ],
+      "generated": 22.328,
+      "generated_hits": 771,
+      "printed": 21.691,
+      "printed_hits": 146,
+      "vocabulary": 30.872,
+      "vocabulary_gap": [
+        9.181,
+        5.242,
+        12.281
+      ]
+    },
+    "timing: attacks": {
+      "earlier": 6.942,
+      "family": "timing",
+      "gap": [
+        -3.669,
+        -5.67,
+        -1.678
+      ],
+      "generated": 8.138,
+      "generated_hits": 281,
+      "printed": 11.807,
+      "printed_hits": 79,
+      "vocabulary": 5.85,
+      "vocabulary_gap": [
+        -5.957,
+        -7.865,
+        -4.001
+      ]
+    },
+    "timing: connects": {
+      "earlier": 1.313,
+      "family": "timing",
+      "gap": [
+        -1.494,
+        -2.067,
+        -0.949
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.494,
+      "printed_hits": 11,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.494,
+        -2.067,
+        -0.949
+      ]
+    },
+    "timing: dies": {
+      "earlier": 5.879,
+      "family": "timing",
+      "gap": [
+        2.012,
+        -0.404,
+        3.678
+      ],
+      "generated": 6.226,
+      "generated_hits": 215,
+      "printed": 4.215,
+      "printed_hits": 28,
+      "vocabulary": 6.458,
+      "vocabulary_gap": [
+        2.243,
+        -0.118,
+        3.914
+      ]
+    },
+    "timing: each turn": {
+      "earlier": 1.939,
+      "family": "timing",
+      "gap": [
+        -5.073,
+        -7.889,
+        -2.911
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 5.073,
+      "printed_hits": 34,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -5.073,
+        -7.889,
+        -2.911
+      ]
+    },
+    "timing: enters": {
+      "earlier": 28.08,
+      "family": "timing",
+      "gap": [
+        15.952,
+        11.85,
+        20.82
+      ],
+      "generated": 47.408,
+      "generated_hits": 1637,
+      "printed": 31.456,
+      "printed_hits": 217,
+      "vocabulary": 29.684,
+      "vocabulary_gap": [
+        -1.772,
+        -5.82,
+        2.997
+      ]
+    },
+    "timing: event": {
+      "earlier": 17.011,
+      "family": "timing",
+      "gap": [
+        -15.884,
+        -18.178,
+        -13.204
+      ],
+      "generated": 5.068,
+      "generated_hits": 175,
+      "printed": 20.952,
+      "printed_hits": 144,
+      "vocabulary": 25.862,
+      "vocabulary_gap": [
+        4.91,
+        2.466,
+        7.75
+      ]
+    },
+    "timing: leaves hand": {
+      "earlier": 0.313,
+      "family": "timing",
+      "gap": [
+        -0.398,
+        -0.986,
+        -0.027
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.398,
+      "printed_hits": 2,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.398,
+        -0.986,
+        -0.027
+      ]
+    },
+    "timing: static": {
+      "earlier": 15.822,
+      "family": "timing",
+      "gap": [
+        -14.414,
+        -15.816,
+        -12.992
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 14.414,
+      "printed_hits": 103,
+      "vocabulary": 8.717,
+      "vocabulary_gap": [
+        -5.697,
+        -7.337,
+        -4.151
+      ]
+    },
+    "word: any": {
+      "earlier": 7.129,
+      "family": "word",
+      "gap": [
+        -11.359,
+        -16.647,
+        -6.999
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 11.359,
+      "printed_hits": 79,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -11.359,
+        -16.647,
+        -6.999
+      ]
+    },
+    "word: bad breath": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -0.151,
+        -0.413,
+        -0.009
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.151,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.413,
+        -0.009
+      ]
+    },
+    "word: chef's knife": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.13,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ]
+    },
+    "word: delirium": {
+      "earlier": 0.25,
+      "family": "word",
+      "gap": [
+        -0.916,
+        -2.462,
+        -0.062
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.916,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.916,
+        -2.462,
+        -0.062
+      ]
+    },
+    "word: eerie": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -1.535,
+        -4.08,
+        -0.111
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.535,
+      "printed_hits": 11,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.535,
+        -4.08,
+        -0.111
+      ]
+    },
+    "word: flurry": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -1.115,
+        -3.182,
+        -0.073
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.115,
+      "printed_hits": 7,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.115,
+        -3.182,
+        -0.073
+      ]
+    },
+    "word: landfall": {
+      "earlier": 1.001,
+      "family": "word",
+      "gap": [
+        -1.285,
+        -2.461,
+        -0.395
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.285,
+      "printed_hits": 8,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.285,
+        -2.461,
+        -0.395
+      ]
+    },
+    "word: max speed": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -1.233,
+        -3.344,
+        -0.08
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.233,
+      "printed_hits": 9,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.233,
+        -3.344,
+        -0.08
+      ]
+    },
+    "word: morbid": {
+      "earlier": 0.063,
+      "family": "word",
+      "gap": [
+        -0.673,
+        -1.984,
+        -0.035
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.673,
+      "printed_hits": 4,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.673,
+        -1.984,
+        -0.035
+      ]
+    },
+    "word: raid": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -0.855,
+        -2.486,
+        -0.048
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.855,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.855,
+        -2.486,
+        -0.048
+      ]
+    },
+    "word: rat tail": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -0.137,
+        -0.402,
+        -0.007
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.137,
+      "printed_hits": 1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.137,
+        -0.402,
+        -0.007
+      ]
+    },
+    "word: survival": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -1.329,
+        -3.806,
+        -0.088
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.329,
+      "printed_hits": 10,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.329,
+        -3.806,
+        -0.088
+      ]
+    },
+    "word: threshold": {
+      "earlier": 0.063,
+      "family": "word",
+      "gap": [
+        -1.164,
+        -2.486,
+        -0.232
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 1.164,
+      "printed_hits": 9,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.164,
+        -2.486,
+        -0.232
+      ]
+    },
+    "word: valiant": {
+      "earlier": 0.0,
+      "family": "word",
+      "gap": [
+        -0.835,
+        -2.126,
+        -0.052
+      ],
+      "generated": 0.0,
+      "generated_hits": 0,
+      "printed": 0.835,
+      "printed_hits": 6,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.835,
+        -2.126,
+        -0.052
+      ]
+    }
+  },
+  "mechanics": [
+    {
+      "creatures": 69,
+      "first": 2017,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "cycling",
+      "sets": 13,
+      "since_2020": 49
+    },
+    {
+      "creatures": 64,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "devoid",
+      "sets": 3,
+      "since_2020": 15
+    },
+    {
+      "creatures": 49,
+      "first": 2010,
+      "kind": "word",
+      "last": 2025,
+      "name": "landfall",
+      "sets": 11,
+      "since_2020": 24
+    },
+    {
+      "creatures": 41,
+      "first": 2018,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "kicker",
+      "sets": 6,
+      "since_2020": 31
+    },
+    {
+      "creatures": 37,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2011,
+      "name": "infect",
+      "sets": 3,
+      "since_2020": 0
+    },
+    {
+      "creatures": 32,
+      "first": 2013,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "bestow",
+      "sets": 4,
+      "since_2020": 5
+    },
+    {
+      "creatures": 30,
+      "first": 2016,
+      "kind": "word",
+      "last": 2024,
+      "name": "delirium",
+      "sets": 4,
+      "since_2020": 11
+    },
+    {
+      "creatures": 29,
+      "first": 2013,
+      "kind": "word",
+      "last": 2014,
+      "name": "heroic",
+      "sets": 3,
+      "since_2020": 0
+    },
+    {
+      "creatures": 27,
+      "first": 2024,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "disguise",
+      "sets": 1,
+      "since_2020": 27
+    },
+    {
+      "creatures": 26,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2014,
+      "name": "morph",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 25,
+      "first": 2023,
+      "kind": "mechanic",
+      "last": 2023,
+      "name": "toxic",
+      "sets": 1,
+      "since_2020": 25
+    },
+    {
+      "creatures": 24,
+      "first": 2014,
+      "kind": "word",
+      "last": 2024,
+      "name": "raid",
+      "sets": 4,
+      "since_2020": 6
+    },
+    {
+      "creatures": 23,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2015,
+      "name": "megamorph",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 21,
+      "first": 2014,
+      "kind": "word",
+      "last": 2020,
+      "name": "constellation",
+      "sets": 2,
+      "since_2020": 9
+    },
+    {
+      "creatures": 21,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "protection",
+      "sets": 15,
+      "since_2020": 3
+    },
+    {
+      "creatures": 19,
+      "first": 2024,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "saddle",
+      "sets": 2,
+      "since_2020": 19
+    },
+    {
+      "creatures": 18,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "affinity",
+      "sets": 13,
+      "since_2020": 16
+    },
+    {
+      "creatures": 18,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "exploit",
+      "sets": 5,
+      "since_2020": 9
+    },
+    {
+      "creatures": 17,
+      "first": 2025,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "start your engines!",
+      "sets": 1,
+      "since_2020": 17
+    },
+    {
+      "creatures": 16,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "changeling",
+      "sets": 3,
+      "since_2020": 8
+    },
+    {
+      "creatures": 16,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2022,
+      "name": "ninjutsu",
+      "sets": 2,
+      "since_2020": 12
+    },
+    {
+      "creatures": 16,
+      "first": 2024,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "plot",
+      "sets": 1,
+      "since_2020": 16
+    },
+    {
+      "creatures": 16,
+      "first": 2012,
+      "kind": "mechanic",
+      "last": 2012,
+      "name": "soulbond",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 15,
+      "first": 2010,
+      "kind": "word",
+      "last": 2021,
+      "name": "metalcraft",
+      "sets": 3,
+      "since_2020": 1
+    },
+    {
+      "creatures": 15,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "renown",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 14,
+      "first": 2023,
+      "kind": "mechanic",
+      "last": 2023,
+      "name": "backup",
+      "sets": 1,
+      "since_2020": 14
+    },
+    {
+      "creatures": 14,
+      "first": 2014,
+      "kind": "word",
+      "last": 2014,
+      "name": "inspired",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 14,
+      "first": 2011,
+      "kind": "word",
+      "last": 2024,
+      "name": "morbid",
+      "sets": 4,
+      "since_2020": 6
+    },
+    {
+      "creatures": 14,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "unearth",
+      "sets": 4,
+      "since_2020": 12
+    },
+    {
+      "creatures": 13,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2019,
+      "name": "dash",
+      "sets": 3,
+      "since_2020": 0
+    },
+    {
+      "creatures": 13,
+      "first": 2025,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "exhaust",
+      "sets": 1,
+      "since_2020": 13
+    },
+    {
+      "creatures": 13,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2014,
+      "name": "intimidate",
+      "sets": 9,
+      "since_2020": 0
+    },
+    {
+      "creatures": 13,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2013,
+      "name": "landwalk",
+      "sets": 9,
+      "since_2020": 0
+    },
+    {
+      "creatures": 12,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2023,
+      "name": "convoke",
+      "sets": 4,
+      "since_2020": 3
+    },
+    {
+      "creatures": 12,
+      "first": 2024,
+      "kind": "word",
+      "last": 2024,
+      "name": "eerie",
+      "sets": 1,
+      "since_2020": 12
+    },
+    {
+      "creatures": 12,
+      "first": 2017,
+      "kind": "word",
+      "last": 2021,
+      "name": "enrage",
+      "sets": 3,
+      "since_2020": 1
+    },
+    {
+      "creatures": 12,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "fabricate",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 11,
+      "first": 2013,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "evolve",
+      "sets": 4,
+      "since_2020": 1
+    },
+    {
+      "creatures": 11,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "outlast",
+      "sets": 4,
+      "since_2020": 2
+    },
+    {
+      "creatures": 11,
+      "first": 2015,
+      "kind": "word",
+      "last": 2015,
+      "name": "rally",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 11,
+      "first": 2019,
+      "kind": "word",
+      "last": 2024,
+      "name": "threshold",
+      "sets": 4,
+      "since_2020": 10
+    },
+    {
+      "creatures": 11,
+      "first": 2012,
+      "kind": "mechanic",
+      "last": 2012,
+      "name": "undying",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 10,
+      "first": 2013,
+      "kind": "word",
+      "last": 2019,
+      "name": "battalion",
+      "sets": 3,
+      "since_2020": 0
+    },
+    {
+      "creatures": 10,
+      "first": 2020,
+      "kind": "mechanic",
+      "last": 2020,
+      "name": "encore",
+      "sets": 1,
+      "since_2020": 10
+    },
+    {
+      "creatures": 10,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "madness",
+      "sets": 3,
+      "since_2020": 5
+    },
+    {
+      "creatures": 10,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "magecraft",
+      "sets": 1,
+      "since_2020": 10
+    },
+    {
+      "creatures": 10,
+      "first": 2025,
+      "kind": "word",
+      "last": 2025,
+      "name": "max speed",
+      "sets": 1,
+      "since_2020": 10
+    },
+    {
+      "creatures": 10,
+      "first": 2018,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "mentor",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 10,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "multikicker",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 10,
+      "first": 2024,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "offspring",
+      "sets": 1,
+      "since_2020": 10
+    },
+    {
+      "creatures": 10,
+      "first": 2018,
+      "kind": "mechanic",
+      "last": 2018,
+      "name": "partner",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 10,
+      "first": 2017,
+      "kind": "word",
+      "last": 2017,
+      "name": "revolt",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 10,
+      "first": 2012,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "scavenge",
+      "sets": 3,
+      "since_2020": 1
+    },
+    {
+      "creatures": 10,
+      "first": 2024,
+      "kind": "word",
+      "last": 2024,
+      "name": "survival",
+      "sets": 1,
+      "since_2020": 10
+    },
+    {
+      "creatures": 9,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "afterlife",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 9,
+      "first": 2018,
+      "kind": "mechanic",
+      "last": 2018,
+      "name": "ascend",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 9,
+      "first": 2018,
+      "kind": "mechanic",
+      "last": 2018,
+      "name": "assist",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 9,
+      "first": 2017,
+      "kind": "mechanic",
+      "last": 2017,
+      "name": "embalm",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 9,
+      "first": 2022,
+      "kind": "mechanic",
+      "last": 2022,
+      "name": "enlist",
+      "sets": 1,
+      "since_2020": 9
+    },
+    {
+      "creatures": 9,
+      "first": 2013,
+      "kind": "mechanic",
+      "last": 2013,
+      "name": "extort",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 9,
+      "first": 2021,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "foretell",
+      "sets": 1,
+      "since_2020": 9
+    },
+    {
+      "creatures": 9,
+      "first": 2017,
+      "kind": "mechanic",
+      "last": 2017,
+      "name": "improvise",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 9,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "riot",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 9,
+      "first": 2012,
+      "kind": "mechanic",
+      "last": 2013,
+      "name": "unleash",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 8,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "alliance",
+      "sets": 1,
+      "since_2020": 8
+    },
+    {
+      "creatures": 8,
+      "first": 2022,
+      "kind": "mechanic",
+      "last": 2022,
+      "name": "blitz",
+      "sets": 1,
+      "since_2020": 8
+    },
+    {
+      "creatures": 8,
+      "first": 2011,
+      "kind": "mechanic",
+      "last": 2011,
+      "name": "bloodthirst",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 8,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "emerge",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 8,
+      "first": 2021,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "modular",
+      "sets": 2,
+      "since_2020": 8
+    },
+    {
+      "creatures": 8,
+      "first": 2022,
+      "kind": "mechanic",
+      "last": 2022,
+      "name": "reconfigure",
+      "sets": 1,
+      "since_2020": 8
+    },
+    {
+      "creatures": 8,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2014,
+      "name": "tribute",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 7,
+      "first": 2019,
+      "kind": "word",
+      "last": 2019,
+      "name": "adamant",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 7,
+      "first": 2025,
+      "kind": "word",
+      "last": 2025,
+      "name": "flurry",
+      "sets": 1,
+      "since_2020": 7
+    },
+    {
+      "creatures": 7,
+      "first": 2015,
+      "kind": "mechanic",
+      "last": 2015,
+      "name": "ingest",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 7,
+      "first": 2018,
+      "kind": "word",
+      "last": 2018,
+      "name": "undergrowth",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2017,
+      "kind": "mechanic",
+      "last": 2017,
+      "name": "afflict",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2023,
+      "kind": "mechanic",
+      "last": 2023,
+      "name": "bargain",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2011,
+      "kind": "mechanic",
+      "last": 2019,
+      "name": "battle cry",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2023,
+      "kind": "word",
+      "last": 2023,
+      "name": "corrupted",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "coven",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2014,
+      "name": "dethrone",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2012,
+      "kind": "mechanic",
+      "last": 2019,
+      "name": "exalted",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2016,
+      "name": "melee",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2025,
+      "kind": "mechanic",
+      "last": 2025,
+      "name": "mobilize",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2022,
+      "kind": "mechanic",
+      "last": 2022,
+      "name": "myriad",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2016,
+      "name": "skulk",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 6,
+      "first": 2021,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "training",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 6,
+      "first": 2024,
+      "kind": "word",
+      "last": 2024,
+      "name": "valiant",
+      "sets": 1,
+      "since_2020": 6
+    },
+    {
+      "creatures": 5,
+      "first": 2023,
+      "kind": "word",
+      "last": 2023,
+      "name": "celebration",
+      "sets": 1,
+      "since_2020": 5
+    },
+    {
+      "creatures": 5,
+      "first": 2014,
+      "kind": "mechanic",
+      "last": 2015,
+      "name": "delve",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 5,
+      "first": 2017,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "eternalize",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 5,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "pack tactics",
+      "sets": 1,
+      "since_2020": 5
+    },
+    {
+      "creatures": 4,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2010,
+      "name": "annihilator",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 4,
+      "first": 2020,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "cascade",
+      "sets": 2,
+      "since_2020": 4
+    },
+    {
+      "creatures": 4,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "evoke",
+      "sets": 2,
+      "since_2020": 3
+    },
+    {
+      "creatures": 4,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2019,
+      "name": "spectacle",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 3,
+      "first": 2016,
+      "kind": "word",
+      "last": 2016,
+      "name": "council's dilemma",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 3,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "domain",
+      "sets": 1,
+      "since_2020": 3
+    },
+    {
+      "creatures": 3,
+      "first": 2019,
+      "kind": "word",
+      "last": 2021,
+      "name": "hellbent",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 3,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2017,
+      "name": "indestructible",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 3,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2024,
+      "name": "persist",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 3,
+      "first": 2016,
+      "kind": "mechanic",
+      "last": 2016,
+      "name": "surge",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 3,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "suspend",
+      "sets": 2,
+      "since_2020": 2
+    },
+    {
+      "creatures": 2,
+      "first": 2015,
+      "kind": "word",
+      "last": 2021,
+      "name": "converge",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 2,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "devour",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 2,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "echo",
+      "sets": 2,
+      "since_2020": 1
+    },
+    {
+      "creatures": 2,
+      "first": 2012,
+      "kind": "word",
+      "last": 2012,
+      "name": "fateful hour",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 2,
+      "first": 2014,
+      "kind": "word",
+      "last": 2015,
+      "name": "ferocious",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 2,
+      "first": 2015,
+      "kind": "word",
+      "last": 2015,
+      "name": "formidable",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 2,
+      "first": 2014,
+      "kind": "word",
+      "last": 2014,
+      "name": "parley",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 2,
+      "first": 2010,
+      "kind": "mechanic",
+      "last": 2011,
+      "name": "shroud",
+      "sets": 2,
+      "since_2020": 0
+    },
+    {
+      "creatures": 2,
+      "first": 2014,
+      "kind": "word",
+      "last": 2014,
+      "name": "will of the council",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "acid breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "animate chains",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2025,
+      "kind": "word",
+      "last": 2025,
+      "name": "bad breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "beacon of hope",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "bear form",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "bushido",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2025,
+      "kind": "word",
+      "last": 2025,
+      "name": "chef's knife",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "cold breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "combat inspiration",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "cone of cold",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "confounding clouds",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "divine intervention",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2023,
+      "kind": "word",
+      "last": 2023,
+      "name": "fathomless descent",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "fire breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "flurry of blows",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "gathered swarm",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "grant an advantage",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "gust of wind",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2019,
+      "kind": "mechanic",
+      "last": 2019,
+      "name": "hideaway",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "homunculus servant",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2010,
+      "kind": "word",
+      "last": 2010,
+      "name": "imprint",
+      "sets": 1,
+      "since_2020": 0
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "infesting spores",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "keen senses",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "keen sight",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "lightning breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "lure the unwary",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "natural recovery",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "natural shelter",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "poison breath",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "psionic spells",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "psychic defense",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2025,
+      "kind": "word",
+      "last": 2025,
+      "name": "rat tail",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "mechanic",
+      "last": 2021,
+      "name": "reinforce",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "siege monster",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "sneak attack",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "spiked retribution",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "tail spikes",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "toxic spores",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "tragic backstory",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "vicious mockery",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2022,
+      "kind": "word",
+      "last": 2022,
+      "name": "weird insight",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "whirlwind",
+      "sets": 1,
+      "since_2020": 1
+    },
+    {
+      "creatures": 1,
+      "first": 2021,
+      "kind": "word",
+      "last": 2021,
+      "name": "wild magic surge",
+      "sets": 1,
+      "since_2020": 1
+    }
+  ],
+  "order": [
+    "card: no ability beside keywords",
+    "card: two or more abilities",
+    "timing: enters",
+    "timing: event",
+    "timing: static",
+    "card: blank",
+    "effect: tap enemy",
+    "effect: gain keyword",
+    "card: unread text",
+    "effect: pump itself",
+    "pair: enters / grow itself",
+    "pair: enters / tap enemy",
+    "effect: grow others",
+    "effect: damage player",
+    "pair: enters / make creature",
+    "pair: enters / damage player",
+    "timing: each turn",
+    "effect: look at cards",
+    "effect: make creature",
+    "effect: grow itself",
+    "pair: activated / damage player",
+    "pair: activated / tap enemy",
+    "timing: attacks",
+    "pair: enters / draw",
+    "keyword: vigilance",
+    "effect: gain life",
+    "effect: draw",
+    "keyword: trample"
+  ],
+  "samples": {
+    "earlier": {
+      "cards": 1599,
+      "sets": 21
+    },
+    "generated": {
+      "cards": 3915,
+      "seeds": 40
+    },
+    "history": {
+      "cards": 5289,
+      "sets": 74
+    },
+    "matched": {
+      "cells": 60,
+      "generated": 3453,
+      "printed": 683
+    },
+    "printed": {
+      "cards": 735,
+      "sets": 9
+    },
+    "vocabulary": {
+      "cards": 3915,
+      "seeds": 40
+    }
+  }
+}
