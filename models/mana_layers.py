@@ -18,9 +18,20 @@ METHODS = ("neighbors", "gaussian", "student", "poisson", "ordinal")
 MANA_BASELINE = "green_power_v1"
 COLOR_POWER = "color_power_v2"
 POWER_CUTOFF = 4
+VANILLA_KEYWORD_LAYERS = ("student", "gaussian")
 STAGES = ("vanilla", "keyword", "other")
 SUPPORT = np.arange(1, 21)
 CUTS = SUPPORT[:-1]
+
+
+def ability_text(text):
+    # Keep any actions that occur after entry, including triggered counters.
+    retained = []
+    for line in text.splitlines():
+        fixed = counters(line)
+        if not fixed.at_entry or fixed.remaining:
+            retained.append(line)
+    return "\n".join(retained)
 
 
 def example(product, card):
@@ -34,13 +45,7 @@ def example(product, card):
     simple = classify(product, card, packages=True)
     kind = simple.kind if simple else None
     stage = 0 if kind == "vanilla" else 1 if kind in PACKAGE_KEYWORDS else 2
-    # Keep any actions that occur after entry, including triggered counters.
-    retained = []
-    for line in card["text"].splitlines():
-        fixed = counters(line)
-        if not fixed.at_entry or fixed.remaining:
-            retained.append(line)
-    keys, words, facts, _ = describe_rules("\n".join(retained))
+    keys, words, facts, _ = describe_rules(ability_text(card["text"]))
     if stage == 1:
         keys = [kind]
     return {
@@ -280,6 +285,11 @@ def power_query(row):
     return dict(row, pt=(adjusted, toughness))
 
 
+def frozen_prices(train, test):
+    """Return the two color_power_v2 distributions before any ability adjustment."""
+    return forecast_layers(VANILLA_KEYWORD_LAYERS, train, test, body=COLOR_POWER)
+
+
 def forecast(method, train, test, *, body=None, era=None):
     """Freeze each stage before learning the next. Test labels are never read."""
     if method in (MANA_BASELINE, COLOR_POWER):
@@ -294,7 +304,7 @@ def forecast(method, train, test, *, body=None, era=None):
     if method not in (*METHODS, "hybrid"):
         raise ValueError(method)
     layers = (
-        ("student", "gaussian", "neighbors") if method == "hybrid" else (method,) * 3
+        (*VANILLA_KEYWORD_LAYERS, "neighbors") if method == "hybrid" else (method,) * 3
     )
     return forecast_layers(layers, train, test, body=body, era=era)
 

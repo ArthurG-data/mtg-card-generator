@@ -1,0 +1,4599 @@
+{
+  "361-400": {
+    "earlier": {
+      "cells": 76,
+      "gap_3plus_minus_1to2_90": {
+        "conditional": [
+          -0.274,
+          -0.723,
+          0.177
+        ],
+        "entry": [
+          -19.982,
+          -24.754,
+          -15.427
+        ],
+        "multiple_rules": [
+          4.971,
+          0.431,
+          8.649
+        ],
+        "plain_entry": [
+          -15.381,
+          -19.894,
+          -11.266
+        ],
+        "primary_draw": [
+          -0.711,
+          -2.418,
+          1.019
+        ],
+        "selected_entry": [
+          -20.834,
+          -25.608,
+          -16.209
+        ],
+        "unconditional": [
+          -1.016,
+          -2.445,
+          0.456
+        ]
+      },
+      "generated": 3755,
+      "printed": 1579,
+      "rates": {
+        "automatic_entry": {
+          "generated": 21.651,
+          "hits": 813
+        },
+        "automatic_unconditional": {
+          "generated": 4.048,
+          "hits": 152
+        },
+        "blank": {
+          "gap_90": [
+            12.078,
+            11.062,
+            13.038
+          ],
+          "generated": 12.916,
+          "hits": 485,
+          "printed": 0.838,
+          "printed_hits": 16
+        },
+        "both_selected": {
+          "generated": 22.823,
+          "hits": 857
+        },
+        "classic_keyword": {
+          "gap_90": [
+            2.285,
+            -0.628,
+            4.718
+          ],
+          "generated": 39.92,
+          "hits": 1499,
+          "printed": 37.635,
+          "printed_hits": 593
+        },
+        "classic_only": {
+          "gap_90": [
+            6.906,
+            5.853,
+            7.867
+          ],
+          "generated": 9.427,
+          "hits": 354,
+          "printed": 2.522,
+          "printed_hits": 42
+        },
+        "conditional": {
+          "gap_90": [
+            -0.348,
+            -0.598,
+            -0.151
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 0.348,
+          "printed_hits": 6
+        },
+        "conditional_entry": {
+          "gap_90": [
+            -7.774,
+            -9.75,
+            -6.086
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 7.774,
+          "printed_hits": 118
+        },
+        "default_entry": {
+          "generated": 17.204,
+          "hits": 646
+        },
+        "discard_after": {
+          "gap_90": [
+            0.523,
+            0.248,
+            0.801
+          ],
+          "generated": 0.772,
+          "hits": 29,
+          "printed": 0.25,
+          "printed_hits": 4
+        },
+        "draw_tag_on_entry_card": {
+          "gap_90": [
+            3.867,
+            3.183,
+            4.584
+          ],
+          "generated": 5.593,
+          "hits": 210,
+          "printed": 1.725,
+          "printed_hits": 28
+        },
+        "draw_tag_without_entry": {
+          "gap_90": [
+            -2.985,
+            -4.087,
+            -1.993
+          ],
+          "generated": 1.811,
+          "hits": 68,
+          "printed": 4.796,
+          "printed_hits": 76
+        },
+        "draw_with_extra_rule": {
+          "gap_90": [
+            1.895,
+            1.367,
+            2.399
+          ],
+          "generated": 2.37,
+          "hits": 89,
+          "printed": 0.475,
+          "printed_hits": 7
+        },
+        "draw_with_keyword": {
+          "gap_90": [
+            2.518,
+            2.02,
+            3.092
+          ],
+          "generated": 3.116,
+          "hits": 117,
+          "printed": 0.598,
+          "printed_hits": 8
+        },
+        "draw_with_other_effect": {
+          "gap_90": [
+            1.902,
+            1.43,
+            2.389
+          ],
+          "generated": 2.317,
+          "hits": 87,
+          "printed": 0.415,
+          "printed_hits": 7
+        },
+        "entry": {
+          "gap_90": [
+            19.377,
+            16.769,
+            21.836
+          ],
+          "generated": 49.055,
+          "hits": 1842,
+          "printed": 29.678,
+          "printed_hits": 459
+        },
+        "entry_and_counters": {
+          "gap_90": [
+            8.669,
+            7.176,
+            9.949
+          ],
+          "generated": 11.904,
+          "hits": 447,
+          "printed": 3.235,
+          "printed_hits": 48
+        },
+        "entry_and_life": {
+          "gap_90": [
+            0.109,
+            -0.607,
+            0.768
+          ],
+          "generated": 2.956,
+          "hits": 111,
+          "printed": 2.847,
+          "printed_hits": 44
+        },
+        "entry_and_removal": {
+          "gap_90": [
+            0.09,
+            -0.617,
+            0.795
+          ],
+          "generated": 2.184,
+          "hits": 82,
+          "printed": 2.094,
+          "printed_hits": 30
+        },
+        "entry_and_tokens": {
+          "gap_90": [
+            2.171,
+            0.609,
+            3.562
+          ],
+          "generated": 7.776,
+          "hits": 292,
+          "printed": 5.605,
+          "printed_hits": 85
+        },
+        "entry_draw_mention": {
+          "gap_90": [
+            5.15,
+            4.494,
+            5.904
+          ],
+          "generated": 7.164,
+          "hits": 269,
+          "printed": 2.014,
+          "printed_hits": 31
+        },
+        "fallback": {
+          "generated": 0.959,
+          "hits": 36
+        },
+        "fallback_conditional": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_discard_after": {
+          "generated": 0.027,
+          "hits": 1
+        },
+        "fallback_draw": {
+          "generated": 0.053,
+          "hits": 2
+        },
+        "fallback_paid": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_unconditional": {
+          "generated": 0.027,
+          "hits": 1
+        },
+        "more_than_two_tags": {
+          "gap_90": [
+            -0.231,
+            -1.626,
+            1.137
+          ],
+          "generated": 6.498,
+          "hits": 244,
+          "printed": 6.729,
+          "printed_hits": 97
+        },
+        "multiple_effects": {
+          "gap_90": [
+            1.627,
+            0.428,
+            2.815
+          ],
+          "generated": 6.498,
+          "hits": 244,
+          "printed": 4.871,
+          "printed_hits": 71
+        },
+        "multiple_entries": {
+          "gap_90": [
+            6.019,
+            5.233,
+            6.801
+          ],
+          "generated": 6.019,
+          "hits": 226,
+          "printed": 0.0,
+          "printed_hits": 0
+        },
+        "multiple_rules": {
+          "gap_90": [
+            0.506,
+            -1.892,
+            2.918
+          ],
+          "generated": 18.881,
+          "hits": 709,
+          "printed": 18.376,
+          "printed_hits": 264
+        },
+        "multiple_triggers": {
+          "gap_90": [
+            7.948,
+            6.571,
+            9.199
+          ],
+          "generated": 12.863,
+          "hits": 483,
+          "printed": 4.914,
+          "printed_hits": 71
+        },
+        "neither_selected": {
+          "generated": 22.636,
+          "hits": 850
+        },
+        "no_tags": {
+          "gap_90": [
+            -0.756,
+            -2.901,
+            1.48
+          ],
+          "generated": 22.636,
+          "hits": 850,
+          "printed": 23.393,
+          "printed_hits": 366
+        },
+        "other_condition": {
+          "gap_90": [
+            -14.482,
+            -16.242,
+            -12.681
+          ],
+          "generated": 0.053,
+          "hits": 2,
+          "printed": 14.535,
+          "printed_hits": 220
+        },
+        "paid": {
+          "gap_90": [
+            0.292,
+            -0.019,
+            0.581
+          ],
+          "generated": 0.719,
+          "hits": 27,
+          "printed": 0.427,
+          "printed_hits": 6
+        },
+        "paid_entry": {
+          "gap_90": [
+            -0.44,
+            -1.014,
+            0.086
+          ],
+          "generated": 0.746,
+          "hits": 28,
+          "printed": 1.186,
+          "printed_hits": 18
+        },
+        "paired_entry": {
+          "generated": 10.2,
+          "hits": 383
+        },
+        "payload_only": {
+          "generated": 22.184,
+          "hits": 833
+        },
+        "plain_entry": {
+          "gap_90": [
+            27.591,
+            24.943,
+            30.058
+          ],
+          "generated": 48.309,
+          "hits": 1814,
+          "printed": 20.718,
+          "printed_hits": 323
+        },
+        "primary_damage": {
+          "gap_90": [
+            0.853,
+            0.474,
+            1.206
+          ],
+          "generated": 1.252,
+          "hits": 47,
+          "printed": 0.398,
+          "printed_hits": 6
+        },
+        "primary_destroy": {
+          "gap_90": [
+            0.053,
+            -0.312,
+            0.375
+          ],
+          "generated": 0.426,
+          "hits": 16,
+          "printed": 0.373,
+          "printed_hits": 5
+        },
+        "primary_draw": {
+          "gap_90": [
+            5.017,
+            4.364,
+            5.768
+          ],
+          "generated": 7.031,
+          "hits": 264,
+          "printed": 2.014,
+          "printed_hits": 31
+        },
+        "primary_exile": {
+          "gap_90": [
+            -0.075,
+            -0.34,
+            0.129
+          ],
+          "generated": 0.16,
+          "hits": 6,
+          "printed": 0.235,
+          "printed_hits": 3
+        },
+        "primary_shrink": {
+          "gap_90": [
+            -0.281,
+            -0.526,
+            -0.049
+          ],
+          "generated": 0.16,
+          "hits": 6,
+          "printed": 0.441,
+          "printed_hits": 7
+        },
+        "rules_without_tags": {
+          "gap_90": [
+            -16.19,
+            -17.739,
+            -14.506
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 16.19,
+          "printed_hits": 246
+        },
+        "sampled_activated": {
+          "generated": 20.666,
+          "hits": 776
+        },
+        "sampled_artifact_enchantment_removal": {
+          "generated": 1.198,
+          "hits": 45
+        },
+        "sampled_attack": {
+          "generated": 7.67,
+          "hits": 288
+        },
+        "sampled_counters": {
+          "generated": 15.499,
+          "hits": 582
+        },
+        "sampled_creature_removal": {
+          "generated": 2.983,
+          "hits": 112
+        },
+        "sampled_dies": {
+          "generated": 6.285,
+          "hits": 236
+        },
+        "sampled_draw": {
+          "generated": 7.457,
+          "hits": 280
+        },
+        "sampled_graveyard_hate": {
+          "generated": 0.16,
+          "hits": 6
+        },
+        "sampled_keyword": {
+          "generated": 40.852,
+          "hits": 1534
+        },
+        "sampled_lifegain": {
+          "generated": 4.048,
+          "hits": 152
+        },
+        "sampled_loot_rummage": {
+          "generated": 3.249,
+          "hits": 122
+        },
+        "sampled_other_etb": {
+          "generated": 5.486,
+          "hits": 206
+        },
+        "sampled_ramp": {
+          "generated": 2.716,
+          "hits": 102
+        },
+        "sampled_scry_surveil": {
+          "generated": 3.915,
+          "hits": 147
+        },
+        "sampled_self_etb": {
+          "generated": 27.403,
+          "hits": 1029
+        },
+        "sampled_tokens": {
+          "generated": 10.333,
+          "hits": 388
+        },
+        "selected_entry": {
+          "gap_90": [
+            -2.274,
+            -4.844,
+            0.125
+          ],
+          "generated": 27.403,
+          "hits": 1029,
+          "printed": 29.678,
+          "printed_hits": 459
+        },
+        "selected_primary_draw": {
+          "gap_90": [
+            -0.149,
+            -0.614,
+            0.396
+          ],
+          "generated": 1.864,
+          "hits": 70,
+          "printed": 2.014,
+          "printed_hits": 31
+        },
+        "selected_unconditional": {
+          "gap_90": [
+            0.502,
+            0.059,
+            0.971
+          ],
+          "generated": 1.491,
+          "hits": 56,
+          "printed": 0.989,
+          "printed_hits": 15
+        },
+        "tag_activated": {
+          "gap_90": [
+            -2.345,
+            -4.738,
+            -0.164
+          ],
+          "generated": 21.731,
+          "hits": 816,
+          "printed": 24.076,
+          "printed_hits": 386
+        },
+        "tag_artifact_enchantment_removal": {
+          "gap_90": [
+            -0.025,
+            -0.454,
+            0.383
+          ],
+          "generated": 1.198,
+          "hits": 45,
+          "printed": 1.224,
+          "printed_hits": 19
+        },
+        "tag_attack": {
+          "gap_90": [
+            1.407,
+            -0.201,
+            3.018
+          ],
+          "generated": 7.67,
+          "hits": 288,
+          "printed": 6.262,
+          "printed_hits": 99
+        },
+        "tag_counters": {
+          "gap_90": [
+            3.816,
+            1.701,
+            5.854
+          ],
+          "generated": 15.499,
+          "hits": 582,
+          "printed": 11.683,
+          "printed_hits": 177
+        },
+        "tag_creature_removal": {
+          "gap_90": [
+            -1.021,
+            -1.852,
+            -0.143
+          ],
+          "generated": 2.983,
+          "hits": 112,
+          "printed": 4.003,
+          "printed_hits": 58
+        },
+        "tag_dies": {
+          "gap_90": [
+            -0.352,
+            -1.625,
+            0.965
+          ],
+          "generated": 6.285,
+          "hits": 236,
+          "printed": 6.637,
+          "printed_hits": 113
+        },
+        "tag_draw": {
+          "gap_90": [
+            0.882,
+            -0.374,
+            2.101
+          ],
+          "generated": 7.403,
+          "hits": 278,
+          "printed": 6.522,
+          "printed_hits": 104
+        },
+        "tag_graveyard_hate": {
+          "gap_90": [
+            -0.609,
+            -1.022,
+            -0.242
+          ],
+          "generated": 0.16,
+          "hits": 6,
+          "printed": 0.769,
+          "printed_hits": 11
+        },
+        "tag_lifegain": {
+          "gap_90": [
+            -1.127,
+            -2.028,
+            -0.205
+          ],
+          "generated": 4.048,
+          "hits": 152,
+          "printed": 5.175,
+          "printed_hits": 83
+        },
+        "tag_loot_rummage": {
+          "gap_90": [
+            0.837,
+            0.176,
+            1.501
+          ],
+          "generated": 3.249,
+          "hits": 122,
+          "printed": 2.412,
+          "printed_hits": 35
+        },
+        "tag_other_etb": {
+          "gap_90": [
+            1.307,
+            -0.234,
+            2.77
+          ],
+          "generated": 5.486,
+          "hits": 206,
+          "printed": 4.179,
+          "printed_hits": 67
+        },
+        "tag_ramp": {
+          "gap_90": [
+            -0.802,
+            -1.696,
+            -0.055
+          ],
+          "generated": 2.716,
+          "hits": 102,
+          "printed": 3.518,
+          "printed_hits": 51
+        },
+        "tag_scry_surveil": {
+          "gap_90": [
+            0.932,
+            -0.036,
+            1.852
+          ],
+          "generated": 3.915,
+          "hits": 147,
+          "printed": 2.983,
+          "printed_hits": 49
+        },
+        "tag_self_etb": {
+          "gap_90": [
+            18.62,
+            15.94,
+            21.092
+          ],
+          "generated": 49.055,
+          "hits": 1842,
+          "printed": 30.435,
+          "printed_hits": 471
+        },
+        "tag_tokens": {
+          "gap_90": [
+            -0.505,
+            -2.844,
+            1.718
+          ],
+          "generated": 10.333,
+          "hits": 388,
+          "printed": 10.838,
+          "printed_hits": 172
+        },
+        "trigger_and_effect": {
+          "gap_90": [
+            11.028,
+            8.268,
+            13.623
+          ],
+          "generated": 45.007,
+          "hits": 1690,
+          "printed": 33.979,
+          "printed_hits": 535
+        },
+        "trigger_only": {
+          "generated": 32.357,
+          "hits": 1215
+        },
+        "unconditional": {
+          "gap_90": [
+            4.55,
+            3.944,
+            5.235
+          ],
+          "generated": 5.539,
+          "hits": 208,
+          "printed": 0.989,
+          "printed_hits": 15
+        },
+        "unconditional_with_extra_rule": {
+          "gap_90": [
+            1.51,
+            1.035,
+            1.979
+          ],
+          "generated": 1.864,
+          "hits": 70,
+          "printed": 0.355,
+          "printed_hits": 5
+        },
+        "unread_sentence": {
+          "gap_90": [
+            -9.456,
+            -12.334,
+            -7.171
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 9.456,
+          "printed_hits": 148
+        }
+      },
+      "slices": {
+        "band 1-2": {
+          "generated": 1383,
+          "printed": 573,
+          "rates": {
+            "automatic_entry": 21.114,
+            "conditional": [
+              0.174,
+              0.0
+            ],
+            "entry": [
+              16.518,
+              48.518
+            ],
+            "multiple_rules": [
+              22.013,
+              19.378
+            ],
+            "plain_entry": [
+              10.343,
+              47.65
+            ],
+            "primary_draw": [
+              1.765,
+              7.231
+            ],
+            "selected_entry": [
+              16.518,
+              27.404
+            ],
+            "unconditional": [
+              0.448,
+              5.64
+            ]
+          }
+        },
+        "band 3+": {
+          "generated": 2372,
+          "printed": 1006,
+          "rates": {
+            "automatic_entry": 21.965,
+            "conditional": [
+              0.449,
+              0.0
+            ],
+            "entry": [
+              37.35,
+              49.368
+            ],
+            "multiple_rules": [
+              16.255,
+              18.592
+            ],
+            "plain_entry": [
+              26.767,
+              48.693
+            ],
+            "primary_draw": [
+              2.159,
+              6.914
+            ],
+            "selected_entry": [
+              37.35,
+              27.403
+            ],
+            "unconditional": [
+              1.305,
+              5.481
+            ]
+          }
+        },
+        "color B": {
+          "generated": 615,
+          "printed": 277,
+          "rates": {
+            "automatic_entry": 21.301,
+            "conditional": [
+              1.025,
+              0.0
+            ],
+            "entry": [
+              33.675,
+              46.829
+            ],
+            "multiple_rules": [
+              16.304,
+              18.211
+            ],
+            "plain_entry": [
+              21.106,
+              46.829
+            ],
+            "primary_draw": [
+              2.001,
+              5.691
+            ],
+            "selected_entry": [
+              33.675,
+              25.528
+            ],
+            "unconditional": [
+              0.691,
+              5.691
+            ]
+          }
+        },
+        "color C": {
+          "generated": 174,
+          "printed": 86,
+          "rates": {
+            "automatic_entry": 10.92,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              39.684,
+              42.529
+            ],
+            "multiple_rules": [
+              14.843,
+              26.437
+            ],
+            "plain_entry": [
+              36.287,
+              42.529
+            ],
+            "primary_draw": [
+              2.577,
+              6.322
+            ],
+            "selected_entry": [
+              39.684,
+              31.609
+            ],
+            "unconditional": [
+              1.389,
+              6.322
+            ]
+          }
+        },
+        "color G": {
+          "generated": 714,
+          "printed": 282,
+          "rates": {
+            "automatic_entry": 22.269,
+            "conditional": [
+              0.67,
+              0.0
+            ],
+            "entry": [
+              31.406,
+              48.88
+            ],
+            "multiple_rules": [
+              17.851,
+              16.667
+            ],
+            "plain_entry": [
+              21.664,
+              48.88
+            ],
+            "primary_draw": [
+              2.215,
+              4.062
+            ],
+            "selected_entry": [
+              31.406,
+              26.611
+            ],
+            "unconditional": [
+              1.545,
+              4.062
+            ]
+          }
+        },
+        "color R": {
+          "generated": 609,
+          "printed": 267,
+          "rates": {
+            "automatic_entry": 22.496,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              19.226,
+              40.558
+            ],
+            "multiple_rules": [
+              16.564,
+              19.869
+            ],
+            "plain_entry": [
+              11.913,
+              36.617
+            ],
+            "primary_draw": [
+              0.795,
+              3.777
+            ],
+            "selected_entry": [
+              19.226,
+              18.062
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "color U": {
+          "generated": 542,
+          "printed": 247,
+          "rates": {
+            "automatic_entry": 20.48,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              30.097,
+              55.904
+            ],
+            "multiple_rules": [
+              19.305,
+              20.48
+            ],
+            "plain_entry": [
+              21.482,
+              55.904
+            ],
+            "primary_draw": [
+              3.179,
+              16.974
+            ],
+            "selected_entry": [
+              30.097,
+              35.424
+            ],
+            "unconditional": [
+              0.554,
+              12.362
+            ]
+          }
+        },
+        "color W": {
+          "generated": 663,
+          "printed": 307,
+          "rates": {
+            "automatic_entry": 23.228,
+            "conditional": [
+              0.297,
+              0.0
+            ],
+            "entry": [
+              31.584,
+              54.148
+            ],
+            "multiple_rules": [
+              10.272,
+              19.155
+            ],
+            "plain_entry": [
+              23.067,
+              54.148
+            ],
+            "primary_draw": [
+              2.778,
+              4.827
+            ],
+            "selected_entry": [
+              31.584,
+              30.92
+            ],
+            "unconditional": [
+              2.482,
+              4.827
+            ]
+          }
+        },
+        "color multi": {
+          "generated": 438,
+          "printed": 113,
+          "rates": {
+            "automatic_entry": 23.288,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              28.401,
+              50.685
+            ],
+            "multiple_rules": [
+              37.178,
+              16.667
+            ],
+            "plain_entry": [
+              20.185,
+              49.772
+            ],
+            "primary_draw": [
+              0.574,
+              9.589
+            ],
+            "selected_entry": [
+              28.401,
+              27.397
+            ],
+            "unconditional": [
+              0.0,
+              7.763
+            ]
+          }
+        },
+        "mana 1": {
+          "generated": 283,
+          "printed": 154,
+          "rates": {
+            "automatic_entry": 20.848,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.779,
+              49.823
+            ],
+            "multiple_rules": [
+              21.343,
+              22.968
+            ],
+            "plain_entry": [
+              7.739,
+              49.117
+            ],
+            "primary_draw": [
+              0.0,
+              8.481
+            ],
+            "selected_entry": [
+              12.779,
+              28.975
+            ],
+            "unconditional": [
+              0.0,
+              6.36
+            ]
+          }
+        },
+        "mana 2": {
+          "generated": 1100,
+          "printed": 419,
+          "rates": {
+            "automatic_entry": 21.182,
+            "conditional": [
+              0.219,
+              0.0
+            ],
+            "entry": [
+              17.48,
+              48.182
+            ],
+            "multiple_rules": [
+              22.185,
+              18.455
+            ],
+            "plain_entry": [
+              11.013,
+              47.273
+            ],
+            "primary_draw": [
+              2.218,
+              6.909
+            ],
+            "selected_entry": [
+              17.48,
+              27.0
+            ],
+            "unconditional": [
+              0.563,
+              5.455
+            ]
+          }
+        },
+        "mana 3": {
+          "generated": 1045,
+          "printed": 418,
+          "rates": {
+            "automatic_entry": 21.244,
+            "conditional": [
+              0.393,
+              0.0
+            ],
+            "entry": [
+              34.319,
+              50.813
+            ],
+            "multiple_rules": [
+              18.189,
+              18.66
+            ],
+            "plain_entry": [
+              24.464,
+              50.144
+            ],
+            "primary_draw": [
+              1.986,
+              7.464
+            ],
+            "selected_entry": [
+              34.319,
+              29.569
+            ],
+            "unconditional": [
+              1.415,
+              6.124
+            ]
+          }
+        },
+        "mana 4": {
+          "generated": 585,
+          "printed": 276,
+          "rates": {
+            "automatic_entry": 20.855,
+            "conditional": [
+              0.299,
+              0.0
+            ],
+            "entry": [
+              34.002,
+              46.667
+            ],
+            "multiple_rules": [
+              18.518,
+              18.12
+            ],
+            "plain_entry": [
+              22.879,
+              45.812
+            ],
+            "primary_draw": [
+              2.032,
+              5.983
+            ],
+            "selected_entry": [
+              34.002,
+              25.812
+            ],
+            "unconditional": [
+              1.434,
+              4.615
+            ]
+          }
+        },
+        "mana 5": {
+          "generated": 416,
+          "printed": 182,
+          "rates": {
+            "automatic_entry": 24.76,
+            "conditional": [
+              0.531,
+              0.0
+            ],
+            "entry": [
+              45.933,
+              53.125
+            ],
+            "multiple_rules": [
+              13.535,
+              21.875
+            ],
+            "plain_entry": [
+              33.251,
+              52.163
+            ],
+            "primary_draw": [
+              3.226,
+              8.413
+            ],
+            "selected_entry": [
+              45.933,
+              28.365
+            ],
+            "unconditional": [
+              1.253,
+              6.49
+            ]
+          }
+        },
+        "mana 6": {
+          "generated": 326,
+          "printed": 130,
+          "rates": {
+            "automatic_entry": 22.699,
+            "conditional": [
+              0.789,
+              0.0
+            ],
+            "entry": [
+              42.126,
+              44.785
+            ],
+            "multiple_rules": [
+              9.469,
+              15.031
+            ],
+            "plain_entry": [
+              32.854,
+              44.785
+            ],
+            "primary_draw": [
+              1.578,
+              4.908
+            ],
+            "selected_entry": [
+              42.126,
+              22.086
+            ],
+            "unconditional": [
+              0.789,
+              3.681
+            ]
+          }
+        },
+        "rarity common": {
+          "generated": 2148,
+          "printed": 991,
+          "rates": {
+            "automatic_entry": 20.345,
+            "conditional": [
+              0.297,
+              0.0
+            ],
+            "entry": [
+              30.636,
+              49.86
+            ],
+            "multiple_rules": [
+              10.362,
+              19.274
+            ],
+            "plain_entry": [
+              22.842,
+              49.069
+            ],
+            "primary_draw": [
+              2.571,
+              5.912
+            ],
+            "selected_entry": [
+              30.636,
+              29.516
+            ],
+            "unconditional": [
+              1.412,
+              4.236
+            ]
+          }
+        },
+        "rarity uncommon": {
+          "generated": 1607,
+          "printed": 588,
+          "rates": {
+            "automatic_entry": 23.398,
+            "conditional": [
+              0.416,
+              0.0
+            ],
+            "entry": [
+              28.396,
+              47.978
+            ],
+            "multiple_rules": [
+              29.087,
+              18.357
+            ],
+            "plain_entry": [
+              17.879,
+              47.293
+            ],
+            "primary_draw": [
+              1.269,
+              8.525
+            ],
+            "selected_entry": [
+              28.396,
+              24.58
+            ],
+            "unconditional": [
+              0.424,
+              7.281
+            ]
+          }
+        }
+      }
+    },
+    "instructions": {
+      "automatic": 1066,
+      "automatic_entry": 1066,
+      "default": 1763,
+      "default_entry": 677,
+      "mana_activation": 42,
+      "paired": 877,
+      "paired_entry": 393
+    },
+    "raw": {
+      "cards": 3876,
+      "counts": {
+        "automatic_entry": 835,
+        "automatic_unconditional": 155,
+        "blank": 490,
+        "both_selected": 877,
+        "classic_keyword": 1564,
+        "classic_only": 366,
+        "conditional": 0,
+        "conditional_entry": 0,
+        "default_entry": 677,
+        "discard_after": 30,
+        "draw_tag_on_entry_card": 213,
+        "draw_tag_without_entry": 69,
+        "draw_with_extra_rule": 90,
+        "draw_with_keyword": 120,
+        "draw_with_other_effect": 88,
+        "entry": 1905,
+        "entry_and_counters": 461,
+        "entry_and_life": 117,
+        "entry_and_removal": 85,
+        "entry_and_tokens": 295,
+        "entry_draw_mention": 273,
+        "fallback": 40,
+        "fallback_conditional": 0,
+        "fallback_discard_after": 1,
+        "fallback_draw": 2,
+        "fallback_paid": 0,
+        "fallback_unconditional": 1,
+        "more_than_two_tags": 249,
+        "multiple_effects": 249,
+        "multiple_entries": 231,
+        "multiple_rules": 740,
+        "multiple_triggers": 509,
+        "neither_selected": 868,
+        "no_tags": 868,
+        "other_condition": 2,
+        "paid": 27,
+        "paid_entry": 28,
+        "paired_entry": 393,
+        "payload_only": 857,
+        "plain_entry": 1877,
+        "primary_damage": 48,
+        "primary_destroy": 17,
+        "primary_draw": 268,
+        "primary_exile": 6,
+        "primary_shrink": 6,
+        "rules_without_tags": 0,
+        "sampled_activated": 810,
+        "sampled_artifact_enchantment_removal": 46,
+        "sampled_attack": 301,
+        "sampled_counters": 598,
+        "sampled_creature_removal": 117,
+        "sampled_dies": 244,
+        "sampled_draw": 284,
+        "sampled_graveyard_hate": 6,
+        "sampled_keyword": 1603,
+        "sampled_lifegain": 158,
+        "sampled_loot_rummage": 125,
+        "sampled_other_etb": 215,
+        "sampled_ramp": 107,
+        "sampled_scry_surveil": 151,
+        "sampled_self_etb": 1070,
+        "sampled_tokens": 393,
+        "selected_entry": 1070,
+        "selected_primary_draw": 70,
+        "selected_unconditional": 56,
+        "tag_activated": 852,
+        "tag_artifact_enchantment_removal": 46,
+        "tag_attack": 301,
+        "tag_counters": 598,
+        "tag_creature_removal": 117,
+        "tag_dies": 244,
+        "tag_draw": 282,
+        "tag_graveyard_hate": 6,
+        "tag_lifegain": 158,
+        "tag_loot_rummage": 125,
+        "tag_other_etb": 215,
+        "tag_ramp": 107,
+        "tag_scry_surveil": 151,
+        "tag_self_etb": 1905,
+        "tag_tokens": 393,
+        "trigger_and_effect": 1734,
+        "trigger_only": 1274,
+        "unconditional": 211,
+        "unconditional_with_extra_rule": 71,
+        "unread_sentence": 0
+      },
+      "groups": 40
+    },
+    "recent": {
+      "cells": 60,
+      "gap_3plus_minus_1to2_90": {
+        "conditional": [
+          -0.833,
+          -1.836,
+          -0.062
+        ],
+        "entry": [
+          -16.305,
+          -22.056,
+          -10.316
+        ],
+        "multiple_rules": [
+          8.236,
+          3.884,
+          12.951
+        ],
+        "plain_entry": [
+          -10.599,
+          -17.946,
+          -4.069
+        ],
+        "primary_draw": [
+          0.102,
+          -1.615,
+          1.814
+        ],
+        "selected_entry": [
+          -17.751,
+          -23.594,
+          -11.38
+        ],
+        "unconditional": [
+          0.552,
+          -1.019,
+          2.081
+        ]
+      },
+      "generated": 3418,
+      "printed": 683,
+      "rates": {
+        "automatic_entry": {
+          "generated": 22.03,
+          "hits": 753
+        },
+        "automatic_unconditional": {
+          "generated": 3.95,
+          "hits": 135
+        },
+        "blank": {
+          "gap_90": [
+            12.635,
+            11.706,
+            13.481
+          ],
+          "generated": 13.019,
+          "hits": 445,
+          "printed": 0.385,
+          "printed_hits": 2
+        },
+        "both_selected": {
+          "generated": 22.967,
+          "hits": 785
+        },
+        "classic_keyword": {
+          "gap_90": [
+            -4.357,
+            -7.542,
+            -1.118
+          ],
+          "generated": 38.999,
+          "hits": 1333,
+          "printed": 43.356,
+          "printed_hits": 294
+        },
+        "classic_only": {
+          "gap_90": [
+            7.455,
+            6.383,
+            8.569
+          ],
+          "generated": 8.836,
+          "hits": 302,
+          "printed": 1.381,
+          "printed_hits": 9
+        },
+        "conditional": {
+          "gap_90": [
+            -0.844,
+            -1.469,
+            -0.313
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 0.844,
+          "printed_hits": 7
+        },
+        "conditional_entry": {
+          "gap_90": [
+            -7.022,
+            -8.413,
+            -5.396
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 7.022,
+          "printed_hits": 52
+        },
+        "default_entry": {
+          "generated": 17.262,
+          "hits": 590
+        },
+        "discard_after": {
+          "gap_90": [
+            0.263,
+            -0.156,
+            0.611
+          ],
+          "generated": 0.673,
+          "hits": 23,
+          "printed": 0.41,
+          "printed_hits": 3
+        },
+        "draw_tag_on_entry_card": {
+          "gap_90": [
+            3.326,
+            2.303,
+            4.4
+          ],
+          "generated": 5.588,
+          "hits": 191,
+          "printed": 2.262,
+          "printed_hits": 17
+        },
+        "draw_tag_without_entry": {
+          "gap_90": [
+            -3.672,
+            -4.323,
+            -3.047
+          ],
+          "generated": 1.843,
+          "hits": 63,
+          "printed": 5.516,
+          "printed_hits": 38
+        },
+        "draw_with_extra_rule": {
+          "gap_90": [
+            2.045,
+            1.553,
+            2.514
+          ],
+          "generated": 2.311,
+          "hits": 79,
+          "printed": 0.266,
+          "printed_hits": 3
+        },
+        "draw_with_keyword": {
+          "gap_90": [
+            2.263,
+            1.581,
+            2.891
+          ],
+          "generated": 3.072,
+          "hits": 105,
+          "printed": 0.809,
+          "printed_hits": 7
+        },
+        "draw_with_other_effect": {
+          "gap_90": [
+            1.899,
+            1.371,
+            2.415
+          ],
+          "generated": 2.282,
+          "hits": 78,
+          "printed": 0.383,
+          "printed_hits": 3
+        },
+        "entry": {
+          "gap_90": [
+            20.21,
+            16.48,
+            25.338
+          ],
+          "generated": 49.561,
+          "hits": 1694,
+          "printed": 29.351,
+          "printed_hits": 202
+        },
+        "entry_and_counters": {
+          "gap_90": [
+            8.395,
+            6.837,
+            10.219
+          ],
+          "generated": 12.229,
+          "hits": 418,
+          "printed": 3.835,
+          "printed_hits": 25
+        },
+        "entry_and_life": {
+          "gap_90": [
+            -0.325,
+            -1.293,
+            0.772
+          ],
+          "generated": 3.13,
+          "hits": 107,
+          "printed": 3.455,
+          "printed_hits": 19
+        },
+        "entry_and_removal": {
+          "gap_90": [
+            0.164,
+            -0.747,
+            1.097
+          ],
+          "generated": 2.282,
+          "hits": 78,
+          "printed": 2.118,
+          "printed_hits": 15
+        },
+        "entry_and_tokens": {
+          "gap_90": [
+            3.842,
+            2.554,
+            5.057
+          ],
+          "generated": 7.782,
+          "hits": 266,
+          "printed": 3.94,
+          "printed_hits": 26
+        },
+        "entry_draw_mention": {
+          "gap_90": [
+            4.868,
+            3.9,
+            5.911
+          ],
+          "generated": 7.08,
+          "hits": 242,
+          "printed": 2.212,
+          "printed_hits": 17
+        },
+        "fallback": {
+          "generated": 0.468,
+          "hits": 16
+        },
+        "fallback_conditional": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_discard_after": {
+          "generated": 0.029,
+          "hits": 1
+        },
+        "fallback_draw": {
+          "generated": 0.029,
+          "hits": 1
+        },
+        "fallback_paid": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_unconditional": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "more_than_two_tags": {
+          "gap_90": [
+            -4.411,
+            -6.748,
+            -2.341
+          ],
+          "generated": 6.554,
+          "hits": 224,
+          "printed": 10.965,
+          "printed_hits": 71
+        },
+        "multiple_effects": {
+          "gap_90": [
+            -2.253,
+            -4.162,
+            -0.651
+          ],
+          "generated": 6.554,
+          "hits": 224,
+          "printed": 8.807,
+          "printed_hits": 55
+        },
+        "multiple_entries": {
+          "gap_90": [
+            6.027,
+            5.196,
+            6.892
+          ],
+          "generated": 6.027,
+          "hits": 206,
+          "printed": 0.0,
+          "printed_hits": 0
+        },
+        "multiple_rules": {
+          "gap_90": [
+            -2.661,
+            -7.941,
+            1.505
+          ],
+          "generated": 18.812,
+          "hits": 643,
+          "printed": 21.473,
+          "printed_hits": 151
+        },
+        "multiple_triggers": {
+          "gap_90": [
+            5.946,
+            3.728,
+            7.909
+          ],
+          "generated": 12.785,
+          "hits": 437,
+          "printed": 6.84,
+          "printed_hits": 46
+        },
+        "neither_selected": {
+          "generated": 22.089,
+          "hits": 755
+        },
+        "no_tags": {
+          "gap_90": [
+            3.077,
+            0.778,
+            5.666
+          ],
+          "generated": 22.089,
+          "hits": 755,
+          "printed": 19.012,
+          "printed_hits": 136
+        },
+        "other_condition": {
+          "gap_90": [
+            -17.894,
+            -20.91,
+            -14.707
+          ],
+          "generated": 0.029,
+          "hits": 1,
+          "printed": 17.924,
+          "printed_hits": 125
+        },
+        "paid": {
+          "gap_90": [
+            0.207,
+            -0.154,
+            0.571
+          ],
+          "generated": 0.761,
+          "hits": 26,
+          "printed": 0.554,
+          "printed_hits": 4
+        },
+        "paid_entry": {
+          "gap_90": [
+            -0.898,
+            -1.864,
+            0.003
+          ],
+          "generated": 0.79,
+          "hits": 27,
+          "printed": 1.688,
+          "printed_hits": 12
+        },
+        "paired_entry": {
+          "generated": 10.269,
+          "hits": 351
+        },
+        "payload_only": {
+          "generated": 22.557,
+          "hits": 771
+        },
+        "plain_entry": {
+          "gap_90": [
+            28.13,
+            24.565,
+            32.43
+          ],
+          "generated": 48.771,
+          "hits": 1667,
+          "printed": 20.641,
+          "printed_hits": 138
+        },
+        "primary_damage": {
+          "gap_90": [
+            0.506,
+            -0.15,
+            1.022
+          ],
+          "generated": 1.258,
+          "hits": 43,
+          "printed": 0.752,
+          "printed_hits": 5
+        },
+        "primary_destroy": {
+          "gap_90": [
+            0.326,
+            0.048,
+            0.582
+          ],
+          "generated": 0.468,
+          "hits": 16,
+          "printed": 0.142,
+          "printed_hits": 1
+        },
+        "primary_draw": {
+          "gap_90": [
+            4.722,
+            3.749,
+            5.759
+          ],
+          "generated": 6.934,
+          "hits": 237,
+          "printed": 2.212,
+          "printed_hits": 17
+        },
+        "primary_exile": {
+          "gap_90": [
+            0.077,
+            -0.135,
+            0.229
+          ],
+          "generated": 0.176,
+          "hits": 6,
+          "printed": 0.099,
+          "printed_hits": 1
+        },
+        "primary_shrink": {
+          "gap_90": [
+            -0.271,
+            -0.595,
+            0.019
+          ],
+          "generated": 0.176,
+          "hits": 6,
+          "printed": 0.447,
+          "printed_hits": 4
+        },
+        "rules_without_tags": {
+          "gap_90": [
+            -16.123,
+            -18.114,
+            -13.666
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 16.123,
+          "printed_hits": 117
+        },
+        "sampled_activated": {
+          "generated": 20.246,
+          "hits": 692
+        },
+        "sampled_artifact_enchantment_removal": {
+          "generated": 1.17,
+          "hits": 40
+        },
+        "sampled_attack": {
+          "generated": 7.812,
+          "hits": 267
+        },
+        "sampled_counters": {
+          "generated": 15.886,
+          "hits": 543
+        },
+        "sampled_creature_removal": {
+          "generated": 3.13,
+          "hits": 107
+        },
+        "sampled_dies": {
+          "generated": 6.378,
+          "hits": 218
+        },
+        "sampled_draw": {
+          "generated": 7.461,
+          "hits": 255
+        },
+        "sampled_graveyard_hate": {
+          "generated": 0.146,
+          "hits": 5
+        },
+        "sampled_keyword": {
+          "generated": 39.936,
+          "hits": 1365
+        },
+        "sampled_lifegain": {
+          "generated": 4.242,
+          "hits": 145
+        },
+        "sampled_loot_rummage": {
+          "generated": 3.218,
+          "hits": 110
+        },
+        "sampled_other_etb": {
+          "generated": 5.617,
+          "hits": 192
+        },
+        "sampled_ramp": {
+          "generated": 2.662,
+          "hits": 91
+        },
+        "sampled_scry_surveil": {
+          "generated": 3.92,
+          "hits": 134
+        },
+        "sampled_self_etb": {
+          "generated": 27.531,
+          "hits": 941
+        },
+        "sampled_tokens": {
+          "generated": 10.269,
+          "hits": 351
+        },
+        "selected_entry": {
+          "gap_90": [
+            -1.82,
+            -5.364,
+            3.075
+          ],
+          "generated": 27.531,
+          "hits": 941,
+          "printed": 29.351,
+          "printed_hits": 202
+        },
+        "selected_primary_draw": {
+          "gap_90": [
+            -0.34,
+            -1.178,
+            0.543
+          ],
+          "generated": 1.872,
+          "hits": 64,
+          "printed": 2.212,
+          "printed_hits": 17
+        },
+        "selected_unconditional": {
+          "gap_90": [
+            1.146,
+            0.642,
+            1.602
+          ],
+          "generated": 1.551,
+          "hits": 53,
+          "printed": 0.404,
+          "printed_hits": 3
+        },
+        "tag_activated": {
+          "gap_90": [
+            -3.05,
+            -7.925,
+            1.121
+          ],
+          "generated": 21.328,
+          "hits": 729,
+          "printed": 24.378,
+          "printed_hits": 161
+        },
+        "tag_artifact_enchantment_removal": {
+          "gap_90": [
+            -0.731,
+            -1.401,
+            -0.113
+          ],
+          "generated": 1.17,
+          "hits": 40,
+          "printed": 1.901,
+          "printed_hits": 10
+        },
+        "tag_attack": {
+          "gap_90": [
+            -1.371,
+            -2.975,
+            0.253
+          ],
+          "generated": 7.812,
+          "hits": 267,
+          "printed": 9.183,
+          "printed_hits": 61
+        },
+        "tag_counters": {
+          "gap_90": [
+            -1.686,
+            -4.702,
+            1.251
+          ],
+          "generated": 15.886,
+          "hits": 543,
+          "printed": 17.572,
+          "printed_hits": 116
+        },
+        "tag_creature_removal": {
+          "gap_90": [
+            -0.404,
+            -1.414,
+            0.652
+          ],
+          "generated": 3.13,
+          "hits": 107,
+          "printed": 3.535,
+          "printed_hits": 26
+        },
+        "tag_dies": {
+          "gap_90": [
+            0.664,
+            -1.891,
+            2.43
+          ],
+          "generated": 6.378,
+          "hits": 218,
+          "printed": 5.714,
+          "printed_hits": 39
+        },
+        "tag_draw": {
+          "gap_90": [
+            -0.347,
+            -1.326,
+            0.766
+          ],
+          "generated": 7.431,
+          "hits": 254,
+          "printed": 7.778,
+          "printed_hits": 55
+        },
+        "tag_graveyard_hate": {
+          "gap_90": [
+            -0.47,
+            -1.105,
+            -0.042
+          ],
+          "generated": 0.146,
+          "hits": 5,
+          "printed": 0.616,
+          "printed_hits": 4
+        },
+        "tag_lifegain": {
+          "gap_90": [
+            -2.711,
+            -3.922,
+            -1.54
+          ],
+          "generated": 4.242,
+          "hits": 145,
+          "printed": 6.953,
+          "printed_hits": 41
+        },
+        "tag_loot_rummage": {
+          "gap_90": [
+            -0.333,
+            -1.316,
+            0.534
+          ],
+          "generated": 3.218,
+          "hits": 110,
+          "printed": 3.552,
+          "printed_hits": 25
+        },
+        "tag_other_etb": {
+          "gap_90": [
+            -0.468,
+            -3.415,
+            1.98
+          ],
+          "generated": 5.617,
+          "hits": 192,
+          "printed": 6.085,
+          "printed_hits": 42
+        },
+        "tag_ramp": {
+          "gap_90": [
+            -3.815,
+            -5.889,
+            -2.12
+          ],
+          "generated": 2.662,
+          "hits": 91,
+          "printed": 6.478,
+          "printed_hits": 42
+        },
+        "tag_scry_surveil": {
+          "gap_90": [
+            -0.907,
+            -1.745,
+            -0.098
+          ],
+          "generated": 3.92,
+          "hits": 134,
+          "printed": 4.827,
+          "printed_hits": 32
+        },
+        "tag_self_etb": {
+          "gap_90": [
+            18.448,
+            14.752,
+            23.349
+          ],
+          "generated": 49.561,
+          "hits": 1694,
+          "printed": 31.113,
+          "printed_hits": 213
+        },
+        "tag_tokens": {
+          "gap_90": [
+            0.595,
+            -1.616,
+            2.845
+          ],
+          "generated": 10.269,
+          "hits": 351,
+          "printed": 9.674,
+          "printed_hits": 66
+        },
+        "trigger_and_effect": {
+          "gap_90": [
+            3.275,
+            -0.554,
+            7.534
+          ],
+          "generated": 45.524,
+          "hits": 1556,
+          "printed": 42.249,
+          "printed_hits": 282
+        },
+        "trigger_only": {
+          "generated": 32.387,
+          "hits": 1107
+        },
+        "unconditional": {
+          "gap_90": [
+            5.096,
+            4.435,
+            5.715
+          ],
+          "generated": 5.5,
+          "hits": 188,
+          "printed": 0.404,
+          "printed_hits": 3
+        },
+        "unconditional_with_extra_rule": {
+          "gap_90": [
+            1.717,
+            1.314,
+            2.116
+          ],
+          "generated": 1.814,
+          "hits": 62,
+          "printed": 0.097,
+          "printed_hits": 1
+        },
+        "unread_sentence": {
+          "gap_90": [
+            -8.604,
+            -11.39,
+            -6.594
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 8.604,
+          "printed_hits": 64
+        }
+      },
+      "slices": {
+        "band 1-2": {
+          "generated": 1315,
+          "printed": 262,
+          "rates": {
+            "automatic_entry": 21.141,
+            "conditional": [
+              0.331,
+              0.0
+            ],
+            "entry": [
+              18.275,
+              48.517
+            ],
+            "multiple_rules": [
+              26.892,
+              19.163
+            ],
+            "plain_entry": [
+              12.953,
+              47.605
+            ],
+            "primary_draw": [
+              1.881,
+              6.54
+            ],
+            "selected_entry": [
+              18.275,
+              27.376
+            ],
+            "unconditional": [
+              0.414,
+              5.171
+            ]
+          }
+        },
+        "band 3+": {
+          "generated": 2103,
+          "printed": 421,
+          "rates": {
+            "automatic_entry": 22.587,
+            "conditional": [
+              1.164,
+              0.0
+            ],
+            "entry": [
+              36.277,
+              50.214
+            ],
+            "multiple_rules": [
+              18.085,
+              18.592
+            ],
+            "plain_entry": [
+              25.448,
+              49.501
+            ],
+            "primary_draw": [
+              2.419,
+              7.18
+            ],
+            "selected_entry": [
+              36.277,
+              27.627
+            ],
+            "unconditional": [
+              0.398,
+              5.706
+            ]
+          }
+        },
+        "color B": {
+          "generated": 584,
+          "printed": 122,
+          "rates": {
+            "automatic_entry": 21.404,
+            "conditional": [
+              1.324,
+              0.0
+            ],
+            "entry": [
+              32.676,
+              47.26
+            ],
+            "multiple_rules": [
+              20.839,
+              17.979
+            ],
+            "plain_entry": [
+              22.916,
+              47.26
+            ],
+            "primary_draw": [
+              2.649,
+              5.651
+            ],
+            "selected_entry": [
+              32.676,
+              25.856
+            ],
+            "unconditional": [
+              0.0,
+              5.651
+            ]
+          }
+        },
+        "color C": {
+          "generated": 86,
+          "printed": 15,
+          "rates": {
+            "automatic_entry": 15.116,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              45.432,
+              47.674
+            ],
+            "multiple_rules": [
+              27.284,
+              26.744
+            ],
+            "plain_entry": [
+              36.42,
+              47.674
+            ],
+            "primary_draw": [
+              0.0,
+              8.14
+            ],
+            "selected_entry": [
+              45.432,
+              32.558
+            ],
+            "unconditional": [
+              0.0,
+              8.14
+            ]
+          }
+        },
+        "color G": {
+          "generated": 714,
+          "printed": 127,
+          "rates": {
+            "automatic_entry": 22.269,
+            "conditional": [
+              1.239,
+              0.0
+            ],
+            "entry": [
+              29.626,
+              48.88
+            ],
+            "multiple_rules": [
+              19.357,
+              16.667
+            ],
+            "plain_entry": [
+              18.761,
+              48.88
+            ],
+            "primary_draw": [
+              1.96,
+              4.062
+            ],
+            "selected_entry": [
+              29.626,
+              26.611
+            ],
+            "unconditional": [
+              0.0,
+              4.062
+            ]
+          }
+        },
+        "color R": {
+          "generated": 558,
+          "printed": 112,
+          "rates": {
+            "automatic_entry": 22.939,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              24.056,
+              41.398
+            ],
+            "multiple_rules": [
+              16.988,
+              20.609
+            ],
+            "plain_entry": [
+              13.602,
+              37.097
+            ],
+            "primary_draw": [
+              1.084,
+              4.122
+            ],
+            "selected_entry": [
+              24.056,
+              18.459
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "color U": {
+          "generated": 466,
+          "printed": 108,
+          "rates": {
+            "automatic_entry": 19.742,
+            "conditional": [
+              1.695,
+              0.0
+            ],
+            "entry": [
+              33.052,
+              55.579
+            ],
+            "multiple_rules": [
+              18.553,
+              20.601
+            ],
+            "plain_entry": [
+              25.374,
+              55.579
+            ],
+            "primary_draw": [
+              4.855,
+              16.524
+            ],
+            "selected_entry": [
+              33.052,
+              35.837
+            ],
+            "unconditional": [
+              1.085,
+              12.446
+            ]
+          }
+        },
+        "color W": {
+          "generated": 600,
+          "printed": 127,
+          "rates": {
+            "automatic_entry": 23.167,
+            "conditional": [
+              0.725,
+              0.0
+            ],
+            "entry": [
+              31.206,
+              54.667
+            ],
+            "multiple_rules": [
+              21.545,
+              19.667
+            ],
+            "plain_entry": [
+              24.066,
+              54.667
+            ],
+            "primary_draw": [
+              2.911,
+              4.5
+            ],
+            "selected_entry": [
+              31.206,
+              31.5
+            ],
+            "unconditional": [
+              1.46,
+              4.5
+            ]
+          }
+        },
+        "color multi": {
+          "generated": 410,
+          "printed": 72,
+          "rates": {
+            "automatic_entry": 23.659,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              21.049,
+              51.22
+            ],
+            "multiple_rules": [
+              34.166,
+              16.341
+            ],
+            "plain_entry": [
+              16.554,
+              50.488
+            ],
+            "primary_draw": [
+              0.0,
+              10.0
+            ],
+            "selected_entry": [
+              21.049,
+              27.561
+            ],
+            "unconditional": [
+              0.0,
+              8.293
+            ]
+          }
+        },
+        "mana 1": {
+          "generated": 236,
+          "printed": 52,
+          "rates": {
+            "automatic_entry": 19.068,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              13.565,
+              47.881
+            ],
+            "multiple_rules": [
+              32.024,
+              22.881
+            ],
+            "plain_entry": [
+              12.058,
+              47.034
+            ],
+            "primary_draw": [
+              0.0,
+              4.237
+            ],
+            "selected_entry": [
+              13.565,
+              28.814
+            ],
+            "unconditional": [
+              0.0,
+              3.39
+            ]
+          }
+        },
+        "mana 2": {
+          "generated": 1079,
+          "printed": 210,
+          "rates": {
+            "automatic_entry": 21.594,
+            "conditional": [
+              0.403,
+              0.0
+            ],
+            "entry": [
+              19.305,
+              48.656
+            ],
+            "multiple_rules": [
+              25.769,
+              18.35
+            ],
+            "plain_entry": [
+              13.149,
+              47.729
+            ],
+            "primary_draw": [
+              2.292,
+              7.044
+            ],
+            "selected_entry": [
+              19.305,
+              27.062
+            ],
+            "unconditional": [
+              0.505,
+              5.561
+            ]
+          }
+        },
+        "mana 3": {
+          "generated": 1030,
+          "printed": 192,
+          "rates": {
+            "automatic_entry": 21.553,
+            "conditional": [
+              0.36,
+              0.0
+            ],
+            "entry": [
+              32.048,
+              51.359
+            ],
+            "multiple_rules": [
+              23.604,
+              18.641
+            ],
+            "plain_entry": [
+              25.218,
+              50.68
+            ],
+            "primary_draw": [
+              0.851,
+              7.573
+            ],
+            "selected_entry": [
+              32.048,
+              29.806
+            ],
+            "unconditional": [
+              0.491,
+              6.214
+            ]
+          }
+        },
+        "mana 4": {
+          "generated": 556,
+          "printed": 124,
+          "rates": {
+            "automatic_entry": 21.223,
+            "conditional": [
+              2.786,
+              0.0
+            ],
+            "entry": [
+              36.826,
+              46.583
+            ],
+            "multiple_rules": [
+              15.111,
+              17.626
+            ],
+            "plain_entry": [
+              23.038,
+              45.683
+            ],
+            "primary_draw": [
+              5.178,
+              5.935
+            ],
+            "selected_entry": [
+              36.826,
+              25.36
+            ],
+            "unconditional": [
+              0.596,
+              4.496
+            ]
+          }
+        },
+        "mana 5": {
+          "generated": 346,
+          "printed": 73,
+          "rates": {
+            "automatic_entry": 26.301,
+            "conditional": [
+              0.694,
+              0.0
+            ],
+            "entry": [
+              37.614,
+              54.913
+            ],
+            "multiple_rules": [
+              8.452,
+              21.676
+            ],
+            "plain_entry": [
+              23.317,
+              54.046
+            ],
+            "primary_draw": [
+              2.18,
+              8.96
+            ],
+            "selected_entry": [
+              37.614,
+              28.613
+            ],
+            "unconditional": [
+              0.0,
+              6.936
+            ]
+          }
+        },
+        "mana 6": {
+          "generated": 171,
+          "printed": 32,
+          "rates": {
+            "automatic_entry": 25.731,
+            "conditional": [
+              1.689,
+              0.0
+            ],
+            "entry": [
+              57.258,
+              45.614
+            ],
+            "multiple_rules": [
+              14.009,
+              15.205
+            ],
+            "plain_entry": [
+              38.986,
+              45.614
+            ],
+            "primary_draw": [
+              3.379,
+              5.263
+            ],
+            "selected_entry": [
+              57.258,
+              19.883
+            ],
+            "unconditional": [
+              0.0,
+              4.094
+            ]
+          }
+        },
+        "rarity common": {
+          "generated": 1951,
+          "printed": 348,
+          "rates": {
+            "automatic_entry": 20.656,
+            "conditional": [
+              0.794,
+              0.0
+            ],
+            "entry": [
+              32.253,
+              50.128
+            ],
+            "multiple_rules": [
+              17.365,
+              19.477
+            ],
+            "plain_entry": [
+              24.93,
+              49.308
+            ],
+            "primary_draw": [
+              2.82,
+              5.638
+            ],
+            "selected_entry": [
+              32.253,
+              29.472
+            ],
+            "unconditional": [
+              0.708,
+              4.152
+            ]
+          }
+        },
+        "rarity uncommon": {
+          "generated": 1467,
+          "printed": 335,
+          "rates": {
+            "automatic_entry": 23.858,
+            "conditional": [
+              0.91,
+              0.0
+            ],
+            "entry": [
+              25.492,
+              48.807
+            ],
+            "multiple_rules": [
+              26.938,
+              17.928
+            ],
+            "plain_entry": [
+              14.938,
+              48.057
+            ],
+            "primary_draw": [
+              1.404,
+              8.657
+            ],
+            "selected_entry": [
+              25.492,
+              24.949
+            ],
+            "unconditional": [
+              0.0,
+              7.294
+            ]
+          }
+        }
+      }
+    }
+  },
+  "401-440": {
+    "instructions": {
+      "automatic": 1024,
+      "automatic_entry": 1024,
+      "default": 1675,
+      "default_entry": 626,
+      "mana_activation": 43,
+      "paired": 919,
+      "paired_entry": 397
+    },
+    "raw": {
+      "cards": 3902,
+      "counts": {
+        "automatic_entry": 815,
+        "automatic_unconditional": 159,
+        "blank": 503,
+        "both_selected": 919,
+        "classic_keyword": 1602,
+        "classic_only": 378,
+        "conditional": 0,
+        "conditional_entry": 0,
+        "default_entry": 626,
+        "discard_after": 26,
+        "draw_tag_on_entry_card": 207,
+        "draw_tag_without_entry": 65,
+        "draw_with_extra_rule": 77,
+        "draw_with_keyword": 118,
+        "draw_with_other_effect": 72,
+        "entry": 1838,
+        "entry_and_counters": 414,
+        "entry_and_life": 134,
+        "entry_and_removal": 88,
+        "entry_and_tokens": 293,
+        "entry_draw_mention": 259,
+        "fallback": 19,
+        "fallback_conditional": 0,
+        "fallback_discard_after": 0,
+        "fallback_draw": 1,
+        "fallback_paid": 1,
+        "fallback_unconditional": 0,
+        "more_than_two_tags": 221,
+        "multiple_effects": 221,
+        "multiple_entries": 209,
+        "multiple_rules": 656,
+        "multiple_triggers": 447,
+        "neither_selected": 897,
+        "no_tags": 897,
+        "other_condition": 5,
+        "paid": 20,
+        "paid_entry": 22,
+        "paired_entry": 397,
+        "payload_only": 841,
+        "plain_entry": 1816,
+        "primary_damage": 48,
+        "primary_destroy": 18,
+        "primary_draw": 254,
+        "primary_exile": 7,
+        "primary_shrink": 8,
+        "rules_without_tags": 0,
+        "sampled_activated": 816,
+        "sampled_artifact_enchantment_removal": 53,
+        "sampled_attack": 302,
+        "sampled_counters": 567,
+        "sampled_creature_removal": 130,
+        "sampled_dies": 265,
+        "sampled_draw": 277,
+        "sampled_graveyard_hate": 7,
+        "sampled_keyword": 1643,
+        "sampled_lifegain": 168,
+        "sampled_loot_rummage": 113,
+        "sampled_other_etb": 188,
+        "sampled_ramp": 104,
+        "sampled_scry_surveil": 162,
+        "sampled_self_etb": 1023,
+        "sampled_tokens": 405,
+        "selected_entry": 1023,
+        "selected_primary_draw": 65,
+        "selected_unconditional": 49,
+        "tag_activated": 859,
+        "tag_artifact_enchantment_removal": 53,
+        "tag_attack": 302,
+        "tag_counters": 567,
+        "tag_creature_removal": 130,
+        "tag_dies": 265,
+        "tag_draw": 272,
+        "tag_graveyard_hate": 7,
+        "tag_lifegain": 168,
+        "tag_loot_rummage": 113,
+        "tag_other_etb": 188,
+        "tag_ramp": 104,
+        "tag_scry_surveil": 162,
+        "tag_self_etb": 1838,
+        "tag_tokens": 405,
+        "trigger_and_effect": 1760,
+        "trigger_only": 1245,
+        "unconditional": 208,
+        "unconditional_with_extra_rule": 67,
+        "unread_sentence": 0
+      },
+      "groups": 40
+    },
+    "recent": {
+      "cells": 60,
+      "gap_3plus_minus_1to2_90": {
+        "conditional": [
+          -1.019,
+          -2.109,
+          -0.198
+        ],
+        "entry": [
+          -19.166,
+          -25.133,
+          -12.567
+        ],
+        "multiple_rules": [
+          6.265,
+          1.641,
+          11.062
+        ],
+        "plain_entry": [
+          -12.66,
+          -19.626,
+          -6.117
+        ],
+        "primary_draw": [
+          -0.919,
+          -2.597,
+          0.825
+        ],
+        "selected_entry": [
+          -19.185,
+          -25.181,
+          -12.633
+        ],
+        "unconditional": [
+          0.115,
+          -1.416,
+          1.66
+        ]
+      },
+      "generated": 3500,
+      "printed": 683,
+      "rates": {
+        "automatic_entry": {
+          "generated": 21.0,
+          "hits": 735
+        },
+        "automatic_unconditional": {
+          "generated": 4.114,
+          "hits": 144
+        },
+        "blank": {
+          "gap_90": [
+            12.791,
+            11.701,
+            13.871
+          ],
+          "generated": 13.086,
+          "hits": 458,
+          "printed": 0.295,
+          "printed_hits": 2
+        },
+        "both_selected": {
+          "generated": 23.629,
+          "hits": 827
+        },
+        "classic_keyword": {
+          "gap_90": [
+            -3.703,
+            -6.765,
+            -0.425
+          ],
+          "generated": 40.0,
+          "hits": 1400,
+          "printed": 43.703,
+          "printed_hits": 294
+        },
+        "classic_only": {
+          "gap_90": [
+            8.112,
+            7.121,
+            9.166
+          ],
+          "generated": 9.371,
+          "hits": 328,
+          "printed": 1.26,
+          "printed_hits": 9
+        },
+        "conditional": {
+          "gap_90": [
+            -0.896,
+            -1.565,
+            -0.322
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 0.896,
+          "printed_hits": 7
+        },
+        "conditional_entry": {
+          "gap_90": [
+            -6.793,
+            -8.292,
+            -5.062
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 6.793,
+          "printed_hits": 52
+        },
+        "default_entry": {
+          "generated": 16.286,
+          "hits": 570
+        },
+        "discard_after": {
+          "gap_90": [
+            0.212,
+            -0.245,
+            0.572
+          ],
+          "generated": 0.657,
+          "hits": 23,
+          "printed": 0.445,
+          "printed_hits": 3
+        },
+        "draw_tag_on_entry_card": {
+          "gap_90": [
+            3.04,
+            1.932,
+            4.193
+          ],
+          "generated": 5.314,
+          "hits": 186,
+          "printed": 2.275,
+          "printed_hits": 17
+        },
+        "draw_tag_without_entry": {
+          "gap_90": [
+            -3.992,
+            -4.727,
+            -3.273
+          ],
+          "generated": 1.714,
+          "hits": 60,
+          "printed": 5.706,
+          "printed_hits": 38
+        },
+        "draw_with_extra_rule": {
+          "gap_90": [
+            1.659,
+            1.23,
+            2.074
+          ],
+          "generated": 1.914,
+          "hits": 67,
+          "printed": 0.255,
+          "printed_hits": 3
+        },
+        "draw_with_keyword": {
+          "gap_90": [
+            2.22,
+            1.49,
+            2.89
+          ],
+          "generated": 3.029,
+          "hits": 106,
+          "printed": 0.809,
+          "printed_hits": 7
+        },
+        "draw_with_other_effect": {
+          "gap_90": [
+            1.395,
+            0.885,
+            1.833
+          ],
+          "generated": 1.8,
+          "hits": 63,
+          "printed": 0.405,
+          "printed_hits": 3
+        },
+        "entry": {
+          "gap_90": [
+            18.266,
+            14.859,
+            23.077
+          ],
+          "generated": 47.4,
+          "hits": 1659,
+          "printed": 29.134,
+          "printed_hits": 202
+        },
+        "entry_and_counters": {
+          "gap_90": [
+            7.294,
+            5.889,
+            8.78
+          ],
+          "generated": 10.914,
+          "hits": 382,
+          "printed": 3.62,
+          "printed_hits": 25
+        },
+        "entry_and_life": {
+          "gap_90": [
+            0.434,
+            -0.564,
+            1.57
+          ],
+          "generated": 3.571,
+          "hits": 125,
+          "printed": 3.138,
+          "printed_hits": 19
+        },
+        "entry_and_removal": {
+          "gap_90": [
+            0.07,
+            -0.795,
+            0.919
+          ],
+          "generated": 2.171,
+          "hits": 76,
+          "printed": 2.101,
+          "printed_hits": 15
+        },
+        "entry_and_tokens": {
+          "gap_90": [
+            3.022,
+            1.648,
+            4.417
+          ],
+          "generated": 7.143,
+          "hits": 250,
+          "printed": 4.121,
+          "printed_hits": 26
+        },
+        "entry_draw_mention": {
+          "gap_90": [
+            4.275,
+            3.214,
+            5.407
+          ],
+          "generated": 6.6,
+          "hits": 231,
+          "printed": 2.325,
+          "printed_hits": 17
+        },
+        "fallback": {
+          "generated": 0.171,
+          "hits": 6
+        },
+        "fallback_conditional": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_discard_after": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_draw": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_paid": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "fallback_unconditional": {
+          "generated": 0.0,
+          "hits": 0
+        },
+        "more_than_two_tags": {
+          "gap_90": [
+            -5.342,
+            -7.356,
+            -3.461
+          ],
+          "generated": 5.571,
+          "hits": 195,
+          "printed": 10.913,
+          "printed_hits": 71
+        },
+        "multiple_effects": {
+          "gap_90": [
+            -2.995,
+            -4.534,
+            -1.649
+          ],
+          "generated": 5.571,
+          "hits": 195,
+          "printed": 8.566,
+          "printed_hits": 55
+        },
+        "multiple_entries": {
+          "gap_90": [
+            5.343,
+            4.809,
+            5.886
+          ],
+          "generated": 5.343,
+          "hits": 187,
+          "printed": 0.0,
+          "printed_hits": 0
+        },
+        "multiple_rules": {
+          "gap_90": [
+            -4.55,
+            -9.696,
+            -0.551
+          ],
+          "generated": 16.657,
+          "hits": 583,
+          "printed": 21.207,
+          "printed_hits": 151
+        },
+        "multiple_triggers": {
+          "gap_90": [
+            4.415,
+            2.349,
+            6.239
+          ],
+          "generated": 11.314,
+          "hits": 396,
+          "printed": 6.899,
+          "printed_hits": 46
+        },
+        "neither_selected": {
+          "generated": 22.886,
+          "hits": 801
+        },
+        "no_tags": {
+          "gap_90": [
+            3.432,
+            1.179,
+            6.1
+          ],
+          "generated": 22.886,
+          "hits": 801,
+          "printed": 19.454,
+          "printed_hits": 136
+        },
+        "other_condition": {
+          "gap_90": [
+            -17.975,
+            -20.959,
+            -14.841
+          ],
+          "generated": 0.143,
+          "hits": 5,
+          "printed": 18.118,
+          "printed_hits": 125
+        },
+        "paid": {
+          "gap_90": [
+            -0.048,
+            -0.397,
+            0.329
+          ],
+          "generated": 0.486,
+          "hits": 17,
+          "printed": 0.534,
+          "printed_hits": 4
+        },
+        "paid_entry": {
+          "gap_90": [
+            -1.08,
+            -2.02,
+            -0.202
+          ],
+          "generated": 0.543,
+          "hits": 19,
+          "printed": 1.623,
+          "printed_hits": 12
+        },
+        "paired_entry": {
+          "generated": 10.114,
+          "hits": 354
+        },
+        "payload_only": {
+          "generated": 21.514,
+          "hits": 753
+        },
+        "plain_entry": {
+          "gap_90": [
+            26.139,
+            22.728,
+            30.275
+          ],
+          "generated": 46.857,
+          "hits": 1640,
+          "printed": 20.718,
+          "printed_hits": 138
+        },
+        "primary_damage": {
+          "gap_90": [
+            0.333,
+            -0.353,
+            0.838
+          ],
+          "generated": 1.114,
+          "hits": 39,
+          "printed": 0.782,
+          "printed_hits": 5
+        },
+        "primary_destroy": {
+          "gap_90": [
+            0.29,
+            0.012,
+            0.597
+          ],
+          "generated": 0.429,
+          "hits": 15,
+          "printed": 0.138,
+          "printed_hits": 1
+        },
+        "primary_draw": {
+          "gap_90": [
+            4.161,
+            3.077,
+            5.295
+          ],
+          "generated": 6.486,
+          "hits": 227,
+          "printed": 2.325,
+          "printed_hits": 17
+        },
+        "primary_exile": {
+          "gap_90": [
+            0.1,
+            -0.107,
+            0.259
+          ],
+          "generated": 0.2,
+          "hits": 7,
+          "printed": 0.1,
+          "printed_hits": 1
+        },
+        "primary_shrink": {
+          "gap_90": [
+            -0.162,
+            -0.466,
+            0.101
+          ],
+          "generated": 0.229,
+          "hits": 8,
+          "printed": 0.39,
+          "printed_hits": 4
+        },
+        "rules_without_tags": {
+          "gap_90": [
+            -16.725,
+            -18.857,
+            -13.994
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 16.725,
+          "printed_hits": 117
+        },
+        "sampled_activated": {
+          "generated": 20.686,
+          "hits": 724
+        },
+        "sampled_artifact_enchantment_removal": {
+          "generated": 1.457,
+          "hits": 51
+        },
+        "sampled_attack": {
+          "generated": 7.714,
+          "hits": 270
+        },
+        "sampled_counters": {
+          "generated": 14.914,
+          "hits": 522
+        },
+        "sampled_creature_removal": {
+          "generated": 3.229,
+          "hits": 113
+        },
+        "sampled_dies": {
+          "generated": 6.829,
+          "hits": 239
+        },
+        "sampled_draw": {
+          "generated": 7.143,
+          "hits": 250
+        },
+        "sampled_graveyard_hate": {
+          "generated": 0.171,
+          "hits": 6
+        },
+        "sampled_keyword": {
+          "generated": 41.057,
+          "hits": 1437
+        },
+        "sampled_lifegain": {
+          "generated": 4.543,
+          "hits": 159
+        },
+        "sampled_loot_rummage": {
+          "generated": 2.886,
+          "hits": 101
+        },
+        "sampled_other_etb": {
+          "generated": 4.943,
+          "hits": 173
+        },
+        "sampled_ramp": {
+          "generated": 2.343,
+          "hits": 82
+        },
+        "sampled_scry_surveil": {
+          "generated": 4.171,
+          "hits": 146
+        },
+        "sampled_self_etb": {
+          "generated": 26.4,
+          "hits": 924
+        },
+        "sampled_tokens": {
+          "generated": 9.971,
+          "hits": 349
+        },
+        "selected_entry": {
+          "gap_90": [
+            -2.734,
+            -6.162,
+            2.16
+          ],
+          "generated": 26.4,
+          "hits": 924,
+          "printed": 29.134,
+          "printed_hits": 202
+        },
+        "selected_primary_draw": {
+          "gap_90": [
+            -0.782,
+            -1.676,
+            0.166
+          ],
+          "generated": 1.543,
+          "hits": 54,
+          "printed": 2.325,
+          "printed_hits": 17
+        },
+        "selected_unconditional": {
+          "gap_90": [
+            0.779,
+            0.267,
+            1.219
+          ],
+          "generated": 1.229,
+          "hits": 43,
+          "printed": 0.45,
+          "printed_hits": 3
+        },
+        "tag_activated": {
+          "gap_90": [
+            -2.501,
+            -7.684,
+            1.701
+          ],
+          "generated": 21.543,
+          "hits": 754,
+          "printed": 24.043,
+          "printed_hits": 161
+        },
+        "tag_artifact_enchantment_removal": {
+          "gap_90": [
+            -0.189,
+            -0.894,
+            0.472
+          ],
+          "generated": 1.457,
+          "hits": 51,
+          "printed": 1.647,
+          "printed_hits": 10
+        },
+        "tag_attack": {
+          "gap_90": [
+            -1.268,
+            -2.792,
+            0.219
+          ],
+          "generated": 7.714,
+          "hits": 270,
+          "printed": 8.983,
+          "printed_hits": 61
+        },
+        "tag_counters": {
+          "gap_90": [
+            -2.492,
+            -5.641,
+            0.58
+          ],
+          "generated": 14.914,
+          "hits": 522,
+          "printed": 17.406,
+          "printed_hits": 116
+        },
+        "tag_creature_removal": {
+          "gap_90": [
+            -0.463,
+            -1.519,
+            0.559
+          ],
+          "generated": 3.229,
+          "hits": 113,
+          "printed": 3.691,
+          "printed_hits": 26
+        },
+        "tag_dies": {
+          "gap_90": [
+            0.958,
+            -1.387,
+            2.536
+          ],
+          "generated": 6.829,
+          "hits": 239,
+          "printed": 5.871,
+          "printed_hits": 39
+        },
+        "tag_draw": {
+          "gap_90": [
+            -0.952,
+            -2.077,
+            0.249
+          ],
+          "generated": 7.029,
+          "hits": 246,
+          "printed": 7.981,
+          "printed_hits": 55
+        },
+        "tag_graveyard_hate": {
+          "gap_90": [
+            -0.319,
+            -0.8,
+            0.016
+          ],
+          "generated": 0.171,
+          "hits": 6,
+          "printed": 0.49,
+          "printed_hits": 4
+        },
+        "tag_lifegain": {
+          "gap_90": [
+            -2.176,
+            -3.372,
+            -1.029
+          ],
+          "generated": 4.543,
+          "hits": 159,
+          "printed": 6.719,
+          "printed_hits": 41
+        },
+        "tag_loot_rummage": {
+          "gap_90": [
+            -0.938,
+            -1.939,
+            -0.131
+          ],
+          "generated": 2.886,
+          "hits": 101,
+          "printed": 3.823,
+          "printed_hits": 25
+        },
+        "tag_other_etb": {
+          "gap_90": [
+            -1.331,
+            -4.45,
+            1.207
+          ],
+          "generated": 4.943,
+          "hits": 173,
+          "printed": 6.274,
+          "printed_hits": 42
+        },
+        "tag_ramp": {
+          "gap_90": [
+            -3.486,
+            -5.301,
+            -2.047
+          ],
+          "generated": 2.343,
+          "hits": 82,
+          "printed": 5.828,
+          "printed_hits": 42
+        },
+        "tag_scry_surveil": {
+          "gap_90": [
+            -0.781,
+            -1.486,
+            -0.077
+          ],
+          "generated": 4.171,
+          "hits": 146,
+          "printed": 4.953,
+          "printed_hits": 32
+        },
+        "tag_self_etb": {
+          "gap_90": [
+            16.602,
+            13.232,
+            21.498
+          ],
+          "generated": 47.4,
+          "hits": 1659,
+          "printed": 30.798,
+          "printed_hits": 213
+        },
+        "tag_tokens": {
+          "gap_90": [
+            0.133,
+            -2.147,
+            2.527
+          ],
+          "generated": 9.971,
+          "hits": 349,
+          "printed": 9.839,
+          "printed_hits": 66
+        },
+        "trigger_and_effect": {
+          "gap_90": [
+            3.183,
+            -0.687,
+            7.319
+          ],
+          "generated": 45.143,
+          "hits": 1580,
+          "printed": 41.96,
+          "printed_hits": 282
+        },
+        "trigger_only": {
+          "generated": 31.971,
+          "hits": 1119
+        },
+        "unconditional": {
+          "gap_90": [
+            4.893,
+            4.158,
+            5.654
+          ],
+          "generated": 5.343,
+          "hits": 187,
+          "printed": 0.45,
+          "printed_hits": 3
+        },
+        "unconditional_with_extra_rule": {
+          "gap_90": [
+            1.52,
+            1.13,
+            1.883
+          ],
+          "generated": 1.629,
+          "hits": 57,
+          "printed": 0.109,
+          "printed_hits": 1
+        },
+        "unread_sentence": {
+          "gap_90": [
+            -8.695,
+            -11.581,
+            -6.613
+          ],
+          "generated": 0.0,
+          "hits": 0,
+          "printed": 8.695,
+          "printed_hits": 64
+        }
+      },
+      "slices": {
+        "band 1-2": {
+          "generated": 1315,
+          "printed": 262,
+          "rates": {
+            "automatic_entry": 20.989,
+            "conditional": [
+              0.259,
+              0.0
+            ],
+            "entry": [
+              17.905,
+              48.137
+            ],
+            "multiple_rules": [
+              26.484,
+              18.023
+            ],
+            "plain_entry": [
+              13.334,
+              47.376
+            ],
+            "primary_draw": [
+              1.805,
+              6.54
+            ],
+            "selected_entry": [
+              17.905,
+              27.148
+            ],
+            "unconditional": [
+              0.426,
+              5.247
+            ]
+          }
+        },
+        "band 3+": {
+          "generated": 2185,
+          "printed": 421,
+          "rates": {
+            "automatic_entry": 21.007,
+            "conditional": [
+              1.278,
+              0.0
+            ],
+            "entry": [
+              35.891,
+              46.957
+            ],
+            "multiple_rules": [
+              18.031,
+              15.835
+            ],
+            "plain_entry": [
+              25.162,
+              46.545
+            ],
+            "primary_draw": [
+              2.637,
+              6.453
+            ],
+            "selected_entry": [
+              35.891,
+              25.95
+            ],
+            "unconditional": [
+              0.464,
+              5.4
+            ]
+          }
+        },
+        "color B": {
+          "generated": 598,
+          "printed": 122,
+          "rates": {
+            "automatic_entry": 20.401,
+            "conditional": [
+              1.238,
+              0.0
+            ],
+            "entry": [
+              30.958,
+              46.99
+            ],
+            "multiple_rules": [
+              20.43,
+              17.391
+            ],
+            "plain_entry": [
+              21.665,
+              46.99
+            ],
+            "primary_draw": [
+              2.475,
+              5.853
+            ],
+            "selected_entry": [
+              30.958,
+              26.589
+            ],
+            "unconditional": [
+              0.0,
+              5.853
+            ]
+          }
+        },
+        "color C": {
+          "generated": 60,
+          "printed": 15,
+          "rates": {
+            "automatic_entry": 6.667,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              45.357,
+              46.667
+            ],
+            "multiple_rules": [
+              27.321,
+              18.333
+            ],
+            "plain_entry": [
+              36.607,
+              46.667
+            ],
+            "primary_draw": [
+              0.0,
+              0.0
+            ],
+            "selected_entry": [
+              45.357,
+              40.0
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "color G": {
+          "generated": 648,
+          "printed": 127,
+          "rates": {
+            "automatic_entry": 22.994,
+            "conditional": [
+              1.533,
+              0.0
+            ],
+            "entry": [
+              30.398,
+              48.765
+            ],
+            "multiple_rules": [
+              18.926,
+              16.049
+            ],
+            "plain_entry": [
+              19.46,
+              48.765
+            ],
+            "primary_draw": [
+              2.349,
+              4.321
+            ],
+            "selected_entry": [
+              30.398,
+              25.772
+            ],
+            "unconditional": [
+              0.0,
+              4.321
+            ]
+          }
+        },
+        "color R": {
+          "generated": 570,
+          "printed": 112,
+          "rates": {
+            "automatic_entry": 19.649,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              24.431,
+              39.298
+            ],
+            "multiple_rules": [
+              16.478,
+              17.895
+            ],
+            "plain_entry": [
+              13.554,
+              36.316
+            ],
+            "primary_draw": [
+              1.053,
+              2.807
+            ],
+            "selected_entry": [
+              24.431,
+              19.649
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "color U": {
+          "generated": 548,
+          "printed": 108,
+          "rates": {
+            "automatic_entry": 20.438,
+            "conditional": [
+              1.934,
+              0.0
+            ],
+            "entry": [
+              33.559,
+              51.642
+            ],
+            "multiple_rules": [
+              17.464,
+              16.058
+            ],
+            "plain_entry": [
+              26.176,
+              51.642
+            ],
+            "primary_draw": [
+              5.311,
+              15.146
+            ],
+            "selected_entry": [
+              33.559,
+              31.204
+            ],
+            "unconditional": [
+              1.156,
+              11.861
+            ]
+          }
+        },
+        "color W": {
+          "generated": 607,
+          "printed": 127,
+          "rates": {
+            "automatic_entry": 21.911,
+            "conditional": [
+              0.562,
+              0.0
+            ],
+            "entry": [
+              31.576,
+              52.059
+            ],
+            "multiple_rules": [
+              21.988,
+              15.651
+            ],
+            "plain_entry": [
+              24.78,
+              52.059
+            ],
+            "primary_draw": [
+              2.675,
+              3.954
+            ],
+            "selected_entry": [
+              31.576,
+              30.148
+            ],
+            "unconditional": [
+              1.551,
+              3.954
+            ]
+          }
+        },
+        "color multi": {
+          "generated": 469,
+          "printed": 72,
+          "rates": {
+            "automatic_entry": 21.962,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              20.37,
+              44.989
+            ],
+            "multiple_rules": [
+              33.677,
+              16.844
+            ],
+            "plain_entry": [
+              16.288,
+              44.563
+            ],
+            "primary_draw": [
+              0.0,
+              8.742
+            ],
+            "selected_entry": [
+              20.37,
+              23.028
+            ],
+            "unconditional": [
+              0.0,
+              7.463
+            ]
+          }
+        },
+        "mana 1": {
+          "generated": 255,
+          "printed": 52,
+          "rates": {
+            "automatic_entry": 21.176,
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.495,
+              50.196
+            ],
+            "multiple_rules": [
+              29.432,
+              21.961
+            ],
+            "plain_entry": [
+              11.014,
+              49.412
+            ],
+            "primary_draw": [
+              0.0,
+              5.882
+            ],
+            "selected_entry": [
+              12.495,
+              29.02
+            ],
+            "unconditional": [
+              0.0,
+              5.098
+            ]
+          }
+        },
+        "mana 2": {
+          "generated": 1060,
+          "printed": 210,
+          "rates": {
+            "automatic_entry": 20.943,
+            "conditional": [
+              0.322,
+              0.0
+            ],
+            "entry": [
+              19.207,
+              47.642
+            ],
+            "multiple_rules": [
+              25.774,
+              17.075
+            ],
+            "plain_entry": [
+              13.892,
+              46.887
+            ],
+            "primary_draw": [
+              2.24,
+              6.698
+            ],
+            "selected_entry": [
+              19.207,
+              26.698
+            ],
+            "unconditional": [
+              0.528,
+              5.283
+            ]
+          }
+        },
+        "mana 3": {
+          "generated": 1041,
+          "printed": 192,
+          "rates": {
+            "automatic_entry": 21.806,
+            "conditional": [
+              0.446,
+              0.0
+            ],
+            "entry": [
+              32.456,
+              48.127
+            ],
+            "multiple_rules": [
+              23.625,
+              15.562
+            ],
+            "plain_entry": [
+              25.171,
+              47.839
+            ],
+            "primary_draw": [
+              1.055,
+              5.572
+            ],
+            "selected_entry": [
+              32.456,
+              26.321
+            ],
+            "unconditional": [
+              0.608,
+              4.995
+            ]
+          }
+        },
+        "mana 4": {
+          "generated": 633,
+          "printed": 124,
+          "rates": {
+            "automatic_entry": 21.643,
+            "conditional": [
+              2.833,
+              0.0
+            ],
+            "entry": [
+              35.356,
+              45.814
+            ],
+            "multiple_rules": [
+              15.483,
+              12.322
+            ],
+            "plain_entry": [
+              22.5,
+              45.656
+            ],
+            "primary_draw": [
+              5.036,
+              7.425
+            ],
+            "selected_entry": [
+              35.356,
+              24.171
+            ],
+            "unconditional": [
+              0.602,
+              6.951
+            ]
+          }
+        },
+        "mana 5": {
+          "generated": 360,
+          "printed": 73,
+          "rates": {
+            "automatic_entry": 17.5,
+            "conditional": [
+              0.778,
+              0.0
+            ],
+            "entry": [
+              38.097,
+              47.5
+            ],
+            "multiple_rules": [
+              8.103,
+              22.5
+            ],
+            "plain_entry": [
+              23.741,
+              46.111
+            ],
+            "primary_draw": [
+              2.683,
+              7.222
+            ],
+            "selected_entry": [
+              38.097,
+              30.0
+            ],
+            "unconditional": [
+              0.0,
+              3.611
+            ]
+          }
+        },
+        "mana 6": {
+          "generated": 151,
+          "printed": 32,
+          "rates": {
+            "automatic_entry": 21.192,
+            "conditional": [
+              1.692,
+              0.0
+            ],
+            "entry": [
+              56.56,
+              42.384
+            ],
+            "multiple_rules": [
+              13.827,
+              16.556
+            ],
+            "plain_entry": [
+              39.644,
+              42.384
+            ],
+            "primary_draw": [
+              3.385,
+              6.623
+            ],
+            "selected_entry": [
+              56.56,
+              21.192
+            ],
+            "unconditional": [
+              0.0,
+              5.96
+            ]
+          }
+        },
+        "rarity common": {
+          "generated": 1956,
+          "printed": 348,
+          "rates": {
+            "automatic_entry": 20.092,
+            "conditional": [
+              0.917,
+              0.0
+            ],
+            "entry": [
+              32.19,
+              49.284
+            ],
+            "multiple_rules": [
+              16.323,
+              17.025
+            ],
+            "plain_entry": [
+              25.101,
+              48.773
+            ],
+            "primary_draw": [
+              3.169,
+              4.652
+            ],
+            "selected_entry": [
+              32.19,
+              29.192
+            ],
+            "unconditional": [
+              0.805,
+              3.425
+            ]
+          }
+        },
+        "rarity uncommon": {
+          "generated": 1544,
+          "printed": 335,
+          "rates": {
+            "automatic_entry": 22.15,
+            "conditional": [
+              0.869,
+              0.0
+            ],
+            "entry": [
+              25.262,
+              45.013
+            ],
+            "multiple_rules": [
+              27.394,
+              16.192
+            ],
+            "plain_entry": [
+              15.165,
+              44.43
+            ],
+            "primary_draw": [
+              1.255,
+              8.808
+            ],
+            "selected_entry": [
+              25.262,
+              22.863
+            ],
+            "unconditional": [
+              0.0,
+              7.772
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cluster_draws": 2000,
+  "earlier": {
+    "cards": 1599,
+    "counts": {
+      "blank": 16,
+      "classic_keyword": 606,
+      "classic_only": 43,
+      "conditional": 6,
+      "conditional_entry": 120,
+      "discard_after": 4,
+      "draw_tag_on_entry_card": 29,
+      "draw_tag_without_entry": 76,
+      "draw_with_extra_rule": 7,
+      "draw_with_keyword": 8,
+      "draw_with_other_effect": 7,
+      "entry": 466,
+      "entry_and_counters": 49,
+      "entry_and_life": 45,
+      "entry_and_removal": 31,
+      "entry_and_tokens": 86,
+      "entry_draw_mention": 31,
+      "more_than_two_tags": 100,
+      "multiple_effects": 74,
+      "multiple_entries": 0,
+      "multiple_rules": 270,
+      "multiple_triggers": 74,
+      "no_tags": 371,
+      "other_condition": 225,
+      "paid": 6,
+      "paid_entry": 18,
+      "plain_entry": 328,
+      "primary_damage": 6,
+      "primary_destroy": 5,
+      "primary_draw": 31,
+      "primary_exile": 3,
+      "primary_shrink": 7,
+      "rules_without_tags": 249,
+      "tag_activated": 393,
+      "tag_artifact_enchantment_removal": 19,
+      "tag_attack": 100,
+      "tag_counters": 180,
+      "tag_creature_removal": 59,
+      "tag_dies": 115,
+      "tag_draw": 105,
+      "tag_graveyard_hate": 11,
+      "tag_lifegain": 84,
+      "tag_loot_rummage": 35,
+      "tag_other_etb": 67,
+      "tag_ramp": 55,
+      "tag_scry_surveil": 50,
+      "tag_self_etb": 478,
+      "tag_tokens": 173,
+      "trigger_and_effect": 543,
+      "unconditional": 15,
+      "unconditional_with_extra_rule": 5,
+      "unread_sentence": 155
+    },
+    "groups": 21
+  },
+  "gap_90": "generated minus printed, p05, p95",
+  "printed_comparators_for_selected": {
+    "selected_entry": "entry",
+    "selected_primary_draw": "primary_draw",
+    "selected_unconditional": "unconditional"
+  },
+  "recent": {
+    "cards": 735,
+    "counts": {
+      "blank": 2,
+      "classic_keyword": 325,
+      "classic_only": 10,
+      "conditional": 7,
+      "conditional_entry": 54,
+      "discard_after": 3,
+      "draw_tag_on_entry_card": 18,
+      "draw_tag_without_entry": 40,
+      "draw_with_extra_rule": 3,
+      "draw_with_keyword": 7,
+      "draw_with_other_effect": 3,
+      "entry": 214,
+      "entry_and_counters": 27,
+      "entry_and_life": 19,
+      "entry_and_removal": 19,
+      "entry_and_tokens": 27,
+      "entry_draw_mention": 18,
+      "more_than_two_tags": 77,
+      "multiple_effects": 62,
+      "multiple_entries": 0,
+      "multiple_rules": 160,
+      "multiple_triggers": 49,
+      "no_tags": 150,
+      "other_condition": 129,
+      "paid": 4,
+      "paid_entry": 14,
+      "plain_entry": 146,
+      "primary_damage": 5,
+      "primary_destroy": 1,
+      "primary_draw": 18,
+      "primary_exile": 3,
+      "primary_shrink": 5,
+      "rules_without_tags": 123,
+      "tag_activated": 172,
+      "tag_artifact_enchantment_removal": 10,
+      "tag_attack": 67,
+      "tag_counters": 121,
+      "tag_creature_removal": 32,
+      "tag_dies": 41,
+      "tag_draw": 58,
+      "tag_graveyard_hate": 5,
+      "tag_lifegain": 44,
+      "tag_loot_rummage": 26,
+      "tag_other_etb": 43,
+      "tag_ramp": 46,
+      "tag_scry_surveil": 33,
+      "tag_self_etb": 229,
+      "tag_tokens": 74,
+      "trigger_and_effect": 301,
+      "unconditional": 4,
+      "unconditional_with_extra_rule": 1,
+      "unread_sentence": 68
+    },
+    "groups": 9
+  },
+  "recent_draws": [
+    {
+      "draw_template": "unconditional",
+      "kind": "discard_after",
+      "name": "Bellowing Crier",
+      "tags": [
+        "self_etb",
+        "loot_rummage"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "paid",
+      "name": "Treetop Sentries",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "paid",
+      "name": "Fanatic of the Harrowing",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "discard_after",
+      "name": "Splitskin Doll",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "paid",
+      "name": "Arbiter of Woe",
+      "tags": [
+        "self_etb",
+        "draw",
+        "lifegain"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "unconditional",
+      "name": "Helpful Hunter",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "discard_after",
+      "name": "Icewind Elemental",
+      "tags": [
+        "self_etb",
+        "loot_rummage"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Skyship Buccaneer",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "unconditional",
+      "name": "Weapons Vendor",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Refurbished Familiar",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "unconditional",
+      "name": "Serum Visionary",
+      "tags": [
+        "self_etb",
+        "draw",
+        "scry_surveil"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Beastbond Outcaster",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "paid",
+      "name": "Discerning Peddler",
+      "tags": [
+        "self_etb",
+        "loot_rummage"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Hollow Marauder",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Loan Shark",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "unconditional",
+      "name": "Salt Road Packbeast",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Sunpearl Kirin",
+      "tags": [
+        "self_etb",
+        "draw"
+      ]
+    },
+    {
+      "draw_template": "unconditional",
+      "kind": "conditional",
+      "name": "Trade Route Envoy",
+      "tags": [
+        "self_etb",
+        "draw",
+        "counters"
+      ]
+    }
+  ],
+  "slice_order": [
+    "printed",
+    "generated"
+  ],
+  "units": "cards per 100 matched creatures"
+}

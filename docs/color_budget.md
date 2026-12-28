@@ -80,6 +80,6 @@ To recreate the figures, combine the report above with the [threshold audit](col
 python -m scripts.color_budget_figures --thresholds /tmp/color-thresholds.json --bodies report.json
 ```
 
-## Next experiment
+## Generation check
 
-Hold the new price model fixed. Replay the same designs with rarity frequencies alone, then with color frequencies, and record which actual bodies the three-design minimum excludes. Break down the missing five-power creatures by mana, rarity and set, starting with black. Compare the remaining error with the error after applying combat constraints and drawing complete sets across paired seeds. Keep the seven reserved expansions closed while diagnosing these differences.
+The [paired validation](color_validation.md) compares the default generator and both color budget fits across 40 identical seeds. It measures the complete distribution of starting power/toughness pairs and traces the high-power gap through the pricing layers.
