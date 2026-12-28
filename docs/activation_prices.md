@@ -72,7 +72,7 @@ On the 56 later activated cards, the payment-specific rule reduced mana RPS from
 
 Lower is better in each column. The last combination was exploratory. Its advantage over the common experiment was uncertain for both historical scores. The activation-only rules leave entry prices unchanged. The common experiment can also affect entry abilities.
 
-Only **one of the 22 black designs at five or six mana** qualified for the activation adjustment. Payment-specific pricing raised the expected number starting at five power from 5.24 to 5.30 against 13 observed. The next diagnostic should examine the other 21 designs, starting with which entry effects, conditional benefits and costs the last layer recognizes. A general black discount would extend beyond this evidence.
+Only **one of the 22 black designs at five or six mana** qualified for the activation adjustment. Payment-specific pricing raised the expected number starting at five power from 5.24 to 5.30 against 13 observed. The [entry and conditions audit](entry_prices.md) traces the other 21 designs and tests which costs the last layer recognizes. A general black discount would extend beyond this evidence.
 
 ## Paired generation check
 

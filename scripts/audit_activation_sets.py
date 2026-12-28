@@ -55,12 +55,12 @@ def prepare(seeds):
     return out
 
 
-def drafts(workers):
+def drafts(workers, seeds=SEEDS):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         return [
             item
             for group in pool.map(
-                prepare, [SEEDS[i : i + 2] for i in range(0, len(SEEDS), 2)]
+                prepare, [seeds[i : i + 2] for i in range(0, len(seeds), 2)]
             )
             for item in group
         ]
@@ -74,10 +74,16 @@ def draw(prior, likelihood, share, seed, pos):
     return rng.choices(list(prior), weights=weights / weights.sum())[0]
 
 
-def paired(draft, choices):
-    from models.mana_layers import ability_text
+def activation_policy(text, row, choices):
     from scripts.audit_ability_pricing import paragraphs
     from scripts.audit_activation_prices import action, policies
+
+    row.update(action=action(text), single=paragraphs(text) == 1)
+    return policies(row, choices)
+
+
+def paired(draft, choices, *, assign=activation_policy):
+    from models.mana_layers import ability_text
 
     seed, frame, draw_seed, priced = draft
     frames = {}
@@ -92,10 +98,8 @@ def paired(draft, choices):
             "mv": mv,
             "rarity": card["rarity_name"],
             "default": audit.starting(card),
-            "action": action(text),
-            "single": paragraphs(text) == 1,
         }
-        for policy, share in policies(r, choices).items():
+        for policy, share in assign(text, r, choices).items():
             if policy not in frames:
                 frames[policy] = frame.copy()
             pair = draw(prior, weights, share, draw_seed, pos)
