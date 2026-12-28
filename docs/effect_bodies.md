@@ -1,0 +1,10 @@
+# Do effects predict a creature’s starting power and toughness?
+
+## Plan
+
+Follow the [cross-type study](effect_distributions.md) at `bac419a`. Keep the five effect families, frozen vanilla and keyword forecasts, full ability prices, supported bodies and generator unchanged. Use only the pinned development sample. Count fixed starting counters once. The seven reserved expansions stay closed.
+
+1. Compare creatures with an immediate effect to other creatures from the same period at the same cost, casting color and rarity. Repeat with exact colored symbols. Measure power, toughness and how often power reaches five. This descriptive match can use mana value. The body prior must never see it.
+2. Learn how often earlier creatures have each body relative to what their color and rarity predict. Use the existing seven-year half-life and add three observations to both sides of each frequency ratio to limit sparse adjustments. Compare the current prior with four alternatives. Pool all five effects for one exact-body adjustment, then learn family-specific adjustments for exact pairs, total stats and power minus toughness. Leave other designs unchanged.
+3. Use 2010–19 as an earlier diagnostic. Evaluate 2020–23 and 2024 through June 2025 separately, training each time on earlier designs only. Score exact pairs before and after applying the same mana likelihood once. Compare joint Brier scores, paired 90% intervals by printed set, family and rarity splits, black five- and six-mana creatures, and the five recent weakening effects. Shuffle training labels within casting color and rarity as a check on the value of the family labels.
+4. Replay 40 fresh paired drafts on seeds 361–400 with the pre-2024 fit. Validate each set. Compare the full joint distribution in matched cost, color and rarity groups, include fallback slots and measure how often each family actually appears. Consistent improvement over the unchanged and pooled controls on later printed cards and generated sets would justify further integration work.
