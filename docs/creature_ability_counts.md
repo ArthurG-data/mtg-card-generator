@@ -70,6 +70,8 @@ The table gives cards per 100 creatures after matching on casting color, mana va
 
 Keeping existing effects fixed preserved the explicit draw tag (7.18 per 100), unconditional entry draw (1.27), conditional entry draw (0.64) and duplicate entry triggers (0.15). Cycling also draws a card in play. The explicit draw tag misses that increase in card filtering.
 
+![Cheap entry triggers, blank text and multiple abilities across the two pilots and printed cards](distributions/ability-counts.png)
+
 ### Where the second ability is missing
 
 The recent fit still falls short by **17.89 points** for two-plus abilities. Two overlapping breakdowns explain where to investigate.
@@ -91,13 +93,18 @@ The next experiment should estimate the probability of **a companion mechanic on
 
 Distance is the average within-cell total variation weighted by generated counts. The recent policy reduced joint count and entry distance by 0.1089 (90% interval for the change −0.1480 to −0.0775). Starting body distance rose by 0.0052 (−0.0083 to +0.0128). The intervals use 1,000 paired resamples of printed sets and draft seeds with cell support rechecked. Mean starting power and toughness fell from 2.46/2.63 to 2.40/2.58, compared with 2.50/2.65 printed. The body comparison cannot rule out a regression.
 
+![Paired changes in distance for count and entry versus starting power and toughness](distributions/ability-tradeoffs.png)
+
 The templates intentionally cover a small range. Keep existing compatible instructions first. New entry triggers use the generator's color default. For missing non-entry rules, sample a paragraph type by color and rarity, pooling with 20 observations from the broader distribution. The pilot uses one cycling cost for other named mechanics, one bounded example each for activations and triggered effects, and conditional stat boosts by color. The model can therefore improve counts while losing variety.
 
 Among cards with additional abilities, extra copies of the same normalized full text within a set rose from 9.63% to 13.22%, against 0.14% printed. This diagnostic uses all slots, removes reminders, and counts copies after the first. The small vocabulary, excess cycling and uncertain body cost rule out integration at this stage.
 
 ## Reproduction
 
+The figures read the committed JSON reports. Rebuilding the underlying reports also requires the external [pinned atlas catalogue](budget_audit.md#data-sources-and-evaluation-split).
+
 ```bash
+python -m scripts.ability_review_figures
 python -m scripts.frozen_prices
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_creature_ability_counts --catalog /path/to/atlas/input/tagged.json --workers 4 --out data/creature_ability_counts_v1.json
 python -m pytest -q tests/test_creature_ability_counts.py tests/test_linked_creature_effects.py tests/test_ability_distribution.py

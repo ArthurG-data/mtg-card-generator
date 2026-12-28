@@ -64,6 +64,8 @@ All 160 complete sets passed validation. The [replay](../scripts/audit_linked_cr
 
 Across all slots, unconditional entry draws fell from 207 to 60 and conditional entry draws rose from zero to 25. The draw tag stayed at 269. The five families now occur at potentially repeatable timings 3.26 points more often than printed (90% interval +0.49 to +5.61). This proxy counts attacks, activations, other entries and other events. It includes some one-use instructions such as sacrificing the source. It does not estimate actual uses during play.
 
+![Entry draw for the generator, timing model, model with prerequisites and printed cards](distributions/ability-timing.png)
+
 ### What depends on rendering choices
 
 The model predicts broad classes of rules. The study uses representative conditions and payments, including controlling another creature or paying one mana. Other events use a small set of capped examples such as casting a second spell. Token creation on other entries requires a nontoken creature. Counter placement on death targets a surviving creature. The amount variant excludes variable quantities, caps life gain at three and other quantities at two, and restricts repeatable draw, counters and tokens to one. Each rewritten instruction must parse back to its sampled components.
