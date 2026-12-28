@@ -86,3 +86,5 @@ The [audit](../scripts/audit_color_generation.py) implements the plan in `48f825
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_color_generation --workers 5 --out validation.json
 python -m pytest -q tests/test_color_generation.py tests/test_color_budget.py
 ```
+
+The [ability pricing study](ability_pricing.md) freezes the vanilla and keyword distributions and tests the remaining price adjustment by paragraph count, rarity and timing.
