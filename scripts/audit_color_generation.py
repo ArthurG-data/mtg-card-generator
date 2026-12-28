@@ -217,10 +217,10 @@ def distribution(counts):
     }
 
 
-def compare(real, samples, minimum=sets.MIN_PRINTED):
+def compare(real, samples, minimum=sets.MIN_PRINTED, *, methods=METHODS):
     """Average within-cell TV, using generated exposure for both sides."""
     reference = grouped(real, cell)
-    hist = {k: Counter() for k in ("printed", *METHODS)}
+    hist = {k: Counter() for k in ("printed", *methods)}
     tv = Counter()
     brier = Counter()
     n = 0
@@ -234,7 +234,7 @@ def compare(real, samples, minimum=sets.MIN_PRINTED):
         goal = Counter(tuple(r["pt"]) for r in target)
         for pt, count in goal.items():
             hist["printed"][pt] += count * len(rows) / len(target)
-        for method in METHODS:
+        for method in methods:
             counts = Counter(tuple(r[method]) for r in rows)
             hist[method].update(counts)
             # Score the simulated joint distribution against a printed draw.
@@ -253,21 +253,21 @@ def compare(real, samples, minimum=sets.MIN_PRINTED):
     result = {"cards": len(samples), "matched": n, "cells": matched}
     if n:
         result["printed"] = distribution(hist["printed"])
-        for method in METHODS:
+        for method in methods:
             result[method] = dict(
                 distribution(hist[method]), tv=tv[method] / n, brier=brier[method] / n
             )
     return result
 
 
-def uncertainty(real, samples, draws=1000):
+def uncertainty(real, samples, draws=1000, *, methods=METHODS):
     """Resample whole sets, sharing both resamples across all methods."""
     rng = np.random.default_rng(21)
     reference = grouped(real, cell)
     cells = sorted(set(reference) & {cell(r) for r in samples})
     ids = {k: i for i, k in enumerate(cells)}
     bodies = sorted(
-        {tuple(r["pt"]) for r in real} | {tuple(r[m]) for r in samples for m in METHODS}
+        {tuple(r["pt"]) for r in real} | {tuple(r[m]) for r in samples for m in methods}
     )
     pairs = {pt: i for i, pt in enumerate(bodies)}
 
@@ -285,7 +285,7 @@ def uncertainty(real, samples, draws=1000):
         return array, repeats
 
     a, x = counts(real, "set", ["pt"])
-    b, y = counts(samples, "seed", METHODS)
+    b, y = counts(samples, "seed", methods)
 
     def block(array, weights):
         return (weights @ array.reshape(len(array), -1)).reshape(
@@ -304,7 +304,7 @@ def uncertainty(real, samples, draws=1000):
         values.extend(tv[:, 1:] - tv[:, :1])
     return {
         name: np.quantile(np.array(values)[:, i], [0.05, 0.95]).tolist()
-        for i, name in enumerate(METHODS[1:])
+        for i, name in enumerate(methods[1:])
     }
 
 

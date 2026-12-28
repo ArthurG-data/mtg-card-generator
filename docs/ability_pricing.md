@@ -60,7 +60,7 @@ The timing check requires one paragraph, one distinct recognized timing and effe
 | Enters | 2020–23 | 199 | 0.80 | 0.86 | 0.06 [−0.05, 0.18] |
 | Enters | 2024–June 2025 | 62 | 0.77 | 0.85 | 0.09 [−0.11, 0.28] |
 
-Next, compare the same effect on entry and on activation, separating mana payments, tapping and sacrifice. Hold stats, classic keywords, color and rarity fixed where possible. Test whether that distinction improves both mana forecasts and the generated pair distribution before adjusting any generator prices.
+The [activation pricing study](activation_prices.md) compares identical instructions on entry and activation, separates payment types, and checks the resulting forecasts on 40 paired seeds.
 
 ## Reproduction
 
