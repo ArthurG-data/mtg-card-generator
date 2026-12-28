@@ -1,0 +1,11 @@
+# How much mana does an effect add across card types?
+
+## Plan
+
+Use the pinned development catalogue and the prices frozen in [the ability study](ability_pricing.md). The seven reserved expansions, generator and production reader stay unchanged. These development periods have been examined before.
+
+1. Revisit the eight black creatures from the [entry study](entry_prices.md) that weaken a creature on entry and cost five or six mana. Trace their body frequencies, likelihoods and historical neighbors. Distinguish a missing candidate, a rare starting body and a low probability of the printed cost.
+2. Identify immediate card draw, targeted destruction, exile, toughness reduction and direct damage on instants, sorceries, creature entry triggers and enchantments. Separate ongoing Auras from one-shot effects. Track amount, variable quantities, conditions, extra costs, restrictions and other text. Compare strict single-effect cases with the broader sample. Treat reprints, fixed counters and classic keywords as in the earlier studies.
+3. Use full printed mana on noncreatures. On creatures subtract the frozen expected mana of stats plus keywords. A spell packages an effect with a card, speed and targeting rules. Estimate a distribution relative to a specified context. Check comparable effects across types and contrasts within type before interpreting any shared component.
+4. Train on designs before 2020 and before 2024. Evaluate 2020–23 and 2024 through June 2025 respectively. Compare the current model, a creature-only regression, shared effects with separate card-type baselines, partial sharing with type-specific effect adjustments and a 50/50 probability mixture of partial sharing and the current model. Compare shared and separate fits on noncreatures too. Use whole-set paired 90% intervals for changes in mana ranked probability score and joint body Brier, with unchanged body frequencies and identical candidate sets. Check individual effects, colors, rarities and clean versus bundled rules. Inspect the black examples separately.
+5. Require evidence that other card types add information beyond the same regression on creatures alone. Keep small or unsupported groups visible. Save the distributions and diagnostics for further analysis without adjusting the generator.
