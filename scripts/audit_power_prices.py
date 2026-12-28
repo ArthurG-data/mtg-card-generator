@@ -49,7 +49,7 @@ def vanilla(row, curve):
     return features(body, 0, "student", body="green_power")
 
 
-def replay_fold(train, test, curve):
+def replay_fold(train, test, curve, *, query_knot=None):
     """Reuse the hybrid's estimators, isolating the transform to vanilla features."""
     shape = FOLLOW_UP.get(curve, curve)
     rows = train + test
@@ -65,6 +65,14 @@ def replay_fold(train, test, curve):
         if i == 0:
             use = np.arange(len(rows))
             terms = [vanilla(r, shape) for r in rows]
+            if query_knot is not None:
+                if curve != "locked":
+                    raise ValueError("Query-only discounts require the locked fit")
+                for j, r in enumerate(test, start=len(train)):
+                    p, t = r["pt"]
+                    if p > query_knot:
+                        power = query_knot + np.log1p(p - query_knot)
+                        terms[j] = vanilla(dict(r, pt=(power, t)), shape)
         else:
             if i == 1:
                 use = np.flatnonzero([bool(r["keys"]) for r in rows])

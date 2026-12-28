@@ -75,3 +75,5 @@ The [audit](../scripts/audit_power_prices.py) follows the plan committed in `d3f
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_power_prices --catalog /path/to/atlas/input/tagged.json --out /tmp/power-prices.json
 python -m pytest -q tests/test_power_prices.py tests/test_mana_curves.py
 ```
+
+The [color and threshold comparison](color_thresholds.md) tests a query-only discount above four or five and separates access to high stats from their mana price.
