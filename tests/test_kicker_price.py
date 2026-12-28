@@ -128,6 +128,14 @@ def test_spell_text_drops_reminders_and_who_deals_the_damage():
     assert spell_text(creature) == "source deals 2 damage to any target."
     assert spell_text(creature) == spell_text(spell)
     assert spell_text("It deals 3 damage to it.") == "source deals 3 damage to it."
+    assert spell_text("~ deals 2 damage to any target.") == spell_text(spell)
+    assert spell_text("Draw a card. ~ deals 1 damage to you.") == (
+        "draw a card. source deals 1 damage to you."
+    )
+    assert (
+        spell_text("Target creature deals 2 damage.")
+        == "target creature deals 2 damage."
+    )
 
 
 def test_the_spell_price_is_the_median_of_earlier_spells_with_the_same_text():

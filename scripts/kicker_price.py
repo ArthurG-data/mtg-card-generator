@@ -16,7 +16,8 @@ GROW = re.compile(
     r"(?: and with ([a-z ]+))?\."
 )
 ENTRY = "when this creature enters, if it was kicked, "
-SOURCE = re.compile(r"\b(?:this spell|this creature|~|it) deals\b")
+# The catalogue writes a card's own name as "~", which is not a word character.
+SOURCE = re.compile(r"(?<!\w)(?:this spell|this creature|~|it) deals\b")
 KINDS = ("body", "effect")
 FITS = ("one", "effect", "line")
 # Earlier scored designs needed before the effect price is rescaled.
