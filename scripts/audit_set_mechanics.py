@@ -190,7 +190,7 @@ def body_options(train, requests):
 
 
 def rebuild(budget, draw_seed, variants, cache, priced):
-    """The linked replay's body redraw, pricing `vocabulary` slots from `priced`."""
+    """The linked replay's body redraw. `priced` maps a variant to its slots' price texts."""
     pending = []
     requests = {}
     for method, frame in variants.items():
@@ -200,8 +200,8 @@ def rebuild(budget, draw_seed, variants, cache, priced):
             if not eligible(c):
                 continue
             text, extra = c["oracle_text"], 0.0
-            if method == "vocabulary" and idx in priced:
-                text, extra = priced[idx]
+            if idx in priced.get(method, {}):
+                text, extra = priced[method][idx]
             key = (
                 c["mana_cost"],
                 c["rarity_name"],
@@ -297,7 +297,8 @@ def batch(drafts):
     result = []
     status = Counter()
     for seed, draw_seed, variants, notes, priced in drafts:
-        status.update(rebuild(budget, draw_seed, variants, cache, priced))
+        texts = {"vocabulary": priced}
+        status.update(rebuild(budget, draw_seed, variants, cache, texts))
         result.extend(observe(seed, variants, notes))
         print("Validated", seed, flush=True)
     return result, status
