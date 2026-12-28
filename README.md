@@ -31,6 +31,8 @@ Try the experimental [rules reader](docs/rules_budget.md) with `python scripts/r
 
 Use `--effect-budget` to try [budgeted choices for counters, tokens and card draw](docs/effect_budget.md). It includes the rules reader and keeps explicit trigger pairs intact.
 
+Use `python scripts/run_poc.py --seed 42 --color-budget --budget-out trace.json` to [sample creature bodies by color and mana price](docs/color_budget.md). This offline mode gives each extra point of power above four a progressively smaller price and preserves the set’s chosen costs and rules.
+
 For the reverse question, [compare five forecasts of mana cost](docs/mana_layers.md) starting with vanilla creatures, adding one keyword and then other abilities. The [experimental mana baseline](docs/mana_stats.md#experimental-baseline-for-epic-21) uses separate power and toughness prices and a year-aware green power adjustment.
 
 The price of a keyword depends on the creature's mana cost. See [classic keywords](docs/keyword_prices.md).

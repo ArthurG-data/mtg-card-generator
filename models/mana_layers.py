@@ -16,6 +16,8 @@ from models.vanilla_budget import PACKAGE_KEYWORDS, classify
 
 METHODS = ("neighbors", "gaussian", "student", "poisson", "ordinal")
 MANA_BASELINE = "green_power_v1"
+COLOR_POWER = "color_power_v2"
+POWER_CUTOFF = 4
 STAGES = ("vanilla", "keyword", "other")
 SUPPORT = np.arange(1, 21)
 CUTS = SUPPORT[:-1]
@@ -269,14 +271,24 @@ def _location(method, x, y, low, offset, penalty, thresholds, stage):
     return beta, thresholds, scale
 
 
+def power_query(row):
+    """Keep the first four points, then discount each successive power increment."""
+    power, toughness = row["pt"]
+    if power <= POWER_CUTOFF:
+        return row
+    adjusted = POWER_CUTOFF + np.log1p(power - POWER_CUTOFF)
+    return dict(row, pt=(adjusted, toughness))
+
+
 def forecast(method, train, test, *, body=None, era=None):
     """Freeze each stage before learning the next. Test labels are never read."""
-    if method == MANA_BASELINE:
+    if method in (MANA_BASELINE, COLOR_POWER):
         if body is not None or era is not None:
             raise ValueError(
                 "The baseline has fixed settings. Use hybrid for variants."
             )
-        method, body, era = "hybrid", "green_power", True
+        body = "green_power" if method == MANA_BASELINE else COLOR_POWER
+        method, era = "hybrid", True
     body = "split" if body is None else body
     era = True if era is None else era
     if method not in (*METHODS, "hybrid"):
@@ -290,6 +302,12 @@ def forecast(method, train, test, *, body=None, era=None):
 def forecast_layers(layers, train, test, *, body, era=True):
     """Run a staged forecast with fixed choices of estimators."""
     rows = train + test
+    vanilla_rows = rows
+    if body == COLOR_POWER:
+        # Preserve the fitted coefficients and all downstream training residuals.
+        # Only the vanilla price of a new design sees discounted power.
+        body = "green_power"
+        vanilla_rows = train + [power_query(r) for r in test]
     y = np.array([r["mv"] for r in train])
     low = np.array([max(1, len(r["pips"])) for r in rows])
     stages = np.array([r["stage"] for r in rows])
@@ -318,9 +336,10 @@ def forecast_layers(layers, train, test, *, body, era=True):
         x = vec.fit_transform(
             features(rows[i], stage, layer, body=body, era=era) for i in fit
         )
+        inputs = vanilla_rows if stage == 0 else rows
         query = (
             vec.transform(
-                features(rows[i], stage, layer, body=body, era=era)
+                features(inputs[i], stage, layer, body=body, era=era)
                 for i in np.flatnonzero(use)
             )
             if use.any()

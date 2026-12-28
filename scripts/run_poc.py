@@ -515,6 +515,8 @@ def main() -> int:
     parser.add_argument("--output", type=str, default=None, help="Optional CSV output path for the generated set")
     parser.add_argument("--export-mse", type=str, default=None, help="Optional path to export a Magic Set Editor (.mse-set) archive")
     parser.add_argument("--budget-out", type=Path, help="Write a separate per-slot design history and creature stat audit")
+    parser.add_argument("--color-budget", action="store_true",
+                        help="Sample common and uncommon bodies by color and mana price, discounting power above four")
     parser.add_argument("--creature-budget", action="store_true",
                         help="Build common and uncommon creature bodies from one year-aware P+T budget")
     parser.add_argument("--rules-budget", action="store_true",
@@ -535,6 +537,12 @@ def main() -> int:
         args.rules_budget = True
     if args.rules_budget:
         args.creature_budget = True
+    if args.color_budget:
+        if args.creature_budget or args.budget_premium:
+            parser.error("--color-budget replaces the other creature budget modes and does not use premiums")
+        from generation.color_budget import ColorBudget
+
+        builder = ColorBudget()
     if args.budget_premium and not args.creature_budget:
         parser.error("--budget-premium requires --creature-budget")
     if args.creature_budget:
@@ -704,6 +712,14 @@ def main() -> int:
         limited_report = compute_limited_set_report(generated_df, theme=theme)
 
     if audit:
+        budget_settings = {}
+        if args.color_budget:
+            budget_settings = {"year": builder.year, "setting": "color", "outcomes": budgeted}
+        elif builder:
+            budget_settings = {"year": builder.year, "premiums": builder.premiums,
+                               "setting": builder.sizes.setting}
+            if args.effect_budget:
+                budget_settings["effect_selection"] = True
         budget_report = audit.finish(generated_df, {
             "card_seed": args.seed, "profile_seed": seed if args.references else None,
             "theme": args.theme, "model_version": "1", "references": args.references,
@@ -711,9 +727,7 @@ def main() -> int:
             "reference_share": profile["reference_share"] if args.references else None,
             "draft_plan": args.draft_plan, "three_color": args.three_color,
             "phase4": not args.no_phase4, "set_code": args.set_code, "size": args.size,
-            **({"creature_budget": {"year": builder.year, "premiums": builder.premiums,
-                                    "setting": builder.sizes.setting,
-                                    **({"effect_selection": True} if args.effect_budget else {})}} if builder else {}),
+            **({"creature_budget": budget_settings} if builder else {}),
         })
         generated_df = generated_df.drop(columns="_stat_trace")
 
