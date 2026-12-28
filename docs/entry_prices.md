@@ -1,0 +1,10 @@
+# Entry effects, conditions and the missing high-power creatures
+
+## Plan
+
+Freeze vanilla and keyword prices, the color frequencies and the generator at `974e558`. Use only development data. The earlier investigations have already examined both time periods. The seven reserved expansions stay closed.
+
+1. Trace all 22 monoblack five- and six-mana designs from 2024 through June 2025. Keep the one activation covered by the [previous study](activation_prices.md) as a control. Count fixed starting counters once. For each card compare its actual starting body, probability of five power before and after ability pricing, predicted minus printed mana, and the effects detected by the reader. Check which entry costs, conditions and scaling clauses it loses or misclassifies.
+2. Separate entry triggers with explicit payments, conditions or variable benefits from other entry triggers. Keep explicit conditions outside entry in their own group. Preserve plain optional benefits, later attacks and triggers on other creatures as separate cases from entry. These labels describe the text. A conditional bonus can accompany an unconditional effect.
+3. Fit on earlier cards and compare 2020–23 with 2024–June 2025. For each group test 0%, 25%, 50%, 75% and 100% of the last layer using the [same mixture and selection rule](ability_pricing.md). Choose on 2020–23 only, minimizing joint body Brier without increasing mana RPS. Keep full weight below 20 examples and outside the groups. Report a conditional-only variant and one also covering plain entry. Check bias, high-power counts, other colors and rarities, and separate cards with additional rules. Use paired whole-set 90% intervals.
+4. Compare the selected weights with the unchanged pre-2024 budget and default generator on 40 fresh paired seeds (281–320). Reuse the [joint body validation](color_validation.md), including fallback cards and identical random draws across budget variants. Verify how many generated rules actually exercise each category. Leave the model unchanged.
