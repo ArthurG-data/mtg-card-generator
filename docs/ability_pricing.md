@@ -1,0 +1,10 @@
+# Pricing creature abilities after vanilla stats and keywords
+
+## Plan
+
+Freeze the first two layers of `color_power_v2` at commit `8e117b9`. Keep the shared discount above four power, linear toughness, the learned green term, symbols, year and all keyword adjustments. Save both distributions over mana values 1–20 on the 5,289 later development cards across the existing three time splits. Also check the full training fit on the latest 735 designs queried at year 2026. Keep the generator and seven reserved expansions unchanged.
+
+1. Compare 2020–23 and 2024–June 2025 designs using only earlier training data in each period. Count non-keyword rules paragraphs, excluding fixed starting counters and reminder text. Keep mode choices with their parent. Separate one paragraph from two or more, including splits with and without classic keywords. A paragraph is a proxy for an ability. Several effects can share one paragraph.
+2. Measure the mana added by the last layer and the gap between predicted and printed mana. At five and six mana, also measure how many creatures are expected to reach five power after that layer, separately for black and the other designs. This comparison conditions on cost. Use the full cost range when assessing mana forecasts.
+3. Test keeping 0%, 25%, 50%, 75% or 100% of the last layer for cards with multiple rules paragraphs. Mix the two **mana distributions** before using their probability at the selected cost. Keep the joint body frequencies, candidate pool and keyword predictions fixed. Choose by lowest joint power/toughness Brier score in 2020–23 among choices that do not worsen the mana ranked probability score. Favor the current model on ties. Check the same choice in 2024–June 2025 with paired 90% intervals from resampling sets. Report the same grid on single paragraphs as a diagnostic.
+4. Keep this exploratory. The development periods have been inspected before, and a better mean forecast alone cannot justify changing generation. Check whether any gain survives at low mana, across colors and rarities, and whether the observed black shortfall is specific to stacked abilities.
