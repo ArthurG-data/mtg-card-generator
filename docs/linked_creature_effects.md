@@ -15,7 +15,7 @@ Follow the [ability distribution audit](ability_distribution.md) at `baeb89d`. K
 
 There is a limit to what these five families can correct. At one and two mana, **24.09 per 100 generated creatures already have entry triggers on instructions this pilot leaves untouched**, exceeding the 18.13 printed rate for all entry triggers. Of those 24.09, 17.64 have an entry trigger assigned a default effect and 6.44 have another unsupported effect on entry. The corresponding total at three or more mana is 24.48, against 36.18 printed. Both default rates are close to 17.6. Removing a uniform fraction of entry effects would obscure this difference.
 
-The next experiment should model how often a creature receives a complete ability, starting with cheap creatures that currently get a default effect. Learn the rate of genuine blanks separately from rules outside the vocabulary. Preserve the improved draw mix. Check whether the rate of repeatable abilities and the starting body distribution improve before considering integration.
+The [ability count experiment](creature_ability_counts.md) tested this limit on fresh drafts by changing the number and timing of rules on slots without a selected effect.
 
 ## Predictions on later printed designs
 
