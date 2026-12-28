@@ -1,0 +1,7738 @@
+{
+  "audit": {
+    "ambiguous": {
+      "ability_word": {
+        "designs": 40,
+        "examples": [
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [],
+            "name": "Heartfire Hero",
+            "rarity": "uncommon",
+            "set": "BLB",
+            "text": "valiant \u2014 whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.\nwhen this creature dies, it deals damage equal to its power to each opponent.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "tokens",
+              "lifegain"
+            ],
+            "mechanics": [
+              [
+                "start your engines!",
+                "linked"
+              ]
+            ],
+            "name": "Embalmed Ascendant",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "start your engines! \nwhen this creature enters, create a 2/2 black zombie creature token.\nmax speed \u2014 whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "lifegain"
+            ],
+            "mechanics": [],
+            "name": "Cautious Survivor",
+            "rarity": "common",
+            "set": "DSK",
+            "text": "survival \u2014 at the beginning of your second main phase, if this creature is tapped, you gain 2 life.",
+            "unread": []
+          }
+        ]
+      },
+      "modal": {
+        "designs": 11,
+        "examples": [
+          {
+            "effects": [
+              "creature_removal"
+            ],
+            "mechanics": [],
+            "name": "Downwind Ambusher",
+            "rarity": "uncommon",
+            "set": "BLB",
+            "text": "flash\nwhen this creature enters, choose one \u2014\n\u2022 target creature an opponent controls gets -1/-1 until end of turn.\n\u2022 destroy target creature an opponent controls that was dealt damage this turn.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "artifact_enchantment_removal",
+              "draw"
+            ],
+            "mechanics": [],
+            "name": "Insidious Fungus",
+            "rarity": "uncommon",
+            "set": "DSK",
+            "text": "{2}, sacrifice this creature: choose one \u2014\n\u2022 destroy target artifact.\n\u2022 destroy target enchantment.\n\u2022 draw a card. then you may put a land card from your hand onto the battlefield tapped.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "counters",
+              "lifegain"
+            ],
+            "mechanics": [],
+            "name": "Apothecary Stomper",
+            "rarity": "common",
+            "set": "FDN",
+            "text": "vigilance \nwhen this creature enters, choose one \u2014\n\u2022 put two +1/+1 counters on target creature you control.\n\u2022 you gain 4 life.",
+            "unread": []
+          }
+        ]
+      },
+      "quoted_only": {
+        "designs": 1,
+        "examples": [
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [],
+            "name": "Cursed Wombat",
+            "rarity": "uncommon",
+            "set": "MH3",
+            "text": "{2}{b}{g}: adapt 2. \npermanents you control have \"whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. this ability triggers only once each turn.\"",
+            "unread": []
+          }
+        ]
+      },
+      "unread": {
+        "designs": 24,
+        "examples": [
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "offspring",
+                "apart"
+              ]
+            ],
+            "name": "Bushy Bodyguard",
+            "rarity": "uncommon",
+            "set": "BLB",
+            "text": "offspring {2} \nwhen this creature enters, you may forage. if you do, put two +1/+1 counters on it.",
+            "unread": [
+              "you may forage."
+            ]
+          },
+          {
+            "effects": [
+              "creature_removal"
+            ],
+            "mechanics": [],
+            "name": "Dynamite Diver",
+            "rarity": "common",
+            "set": "DFT",
+            "text": "this creature saddles mounts and crews vehicles as though its power were 2 greater.\nwhen this creature dies, it deals 1 damage to any target.",
+            "unread": [
+              "this creature saddles mounts and crews vehicles as though its power were 2 greater."
+            ]
+          },
+          {
+            "effects": [
+              "loot_rummage"
+            ],
+            "mechanics": [],
+            "name": "Clockwork Percussionist",
+            "rarity": "common",
+            "set": "DSK",
+            "text": "haste\nwhen this creature dies, exile the top card of your library. you may play it until the end of your next turn.",
+            "unread": [
+              "you may play it until the end of your next turn."
+            ]
+          }
+        ]
+      }
+    },
+    "examples": {
+      "apart": {
+        "designs": 30,
+        "examples": [
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "offspring",
+                "apart"
+              ]
+            ],
+            "name": "Bushy Bodyguard",
+            "rarity": "uncommon",
+            "set": "BLB",
+            "text": "offspring {2} \nwhen this creature enters, you may forage. if you do, put two +1/+1 counters on it.",
+            "unread": [
+              "you may forage."
+            ]
+          },
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "cycling",
+                "apart"
+              ]
+            ],
+            "name": "Marauding Mako",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "whenever you discard one or more cards, put that many +1/+1 counters on this creature.\ncycling {2}",
+            "unread": []
+          },
+          {
+            "effects": [
+              "lifegain"
+            ],
+            "mechanics": [
+              [
+                "cycling",
+                "apart"
+              ]
+            ],
+            "name": "Balamb T-Rexaur",
+            "rarity": "common",
+            "set": "FIN",
+            "text": "trample\nwhen this creature enters, you gain 3 life.\nforestcycling {2}",
+            "unread": []
+          }
+        ]
+      },
+      "both": {
+        "designs": 12,
+        "examples": [
+          {
+            "effects": [
+              "tokens",
+              "lifegain"
+            ],
+            "mechanics": [
+              [
+                "start your engines!",
+                "linked"
+              ]
+            ],
+            "name": "Embalmed Ascendant",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "start your engines! \nwhen this creature enters, create a 2/2 black zombie creature token.\nmax speed \u2014 whenever a creature you control dies, each opponent loses 1 life and you gain 1 life.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "tokens",
+              "counters",
+              "ramp"
+            ],
+            "mechanics": [
+              [
+                "devoid",
+                "apart"
+              ]
+            ],
+            "name": "Basking Broodscale",
+            "rarity": "common",
+            "set": "MH3",
+            "text": "devoid \n{1}{g}: adapt 1. \nwhenever one or more +1/+1 counters are put on this creature, you may create a 0/1 colorless eldrazi spawn creature token with \"sacrifice this token: add {c}.\"",
+            "unread": []
+          },
+          {
+            "effects": [
+              "lifegain"
+            ],
+            "mechanics": [
+              [
+                "disguise",
+                "linked"
+              ]
+            ],
+            "name": "Alley Assailant",
+            "rarity": "common",
+            "set": "MKM",
+            "text": "this creature enters tapped.\ndisguise {4}{b}{b} \nwhen this creature is turned face up, target opponent loses 3 life and you gain 3 life.",
+            "unread": []
+          }
+        ]
+      },
+      "carrier": {
+        "designs": 4,
+        "examples": [
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "exhaust",
+                "carrier"
+              ]
+            ],
+            "name": "Boom Scholar",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "exhaust abilities of other permanents you control cost {2} less to activate.\nexhaust \u2014 {4}{r}{g}: creatures and vehicles you control gain trample until end of turn. put two +1/+1 counters on this creature.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "exhaust",
+                "carrier"
+              ]
+            ],
+            "name": "Elvish Refueler",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "during your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated.\nexhaust \u2014 {1}{g}: put a +1/+1 counter on this creature.",
+            "unread": [
+              "during your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as though they haven't been activated."
+            ]
+          },
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "exhaust",
+                "carrier"
+              ]
+            ],
+            "name": "Greenbelt Guardian",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "{g}: target creature gains trample until end of turn.\nexhaust \u2014 {3}{g}: put three +1/+1 counters on this creature.",
+            "unread": []
+          }
+        ]
+      },
+      "compound": {
+        "designs": 18,
+        "examples": [
+          {
+            "effects": [
+              "creature_removal",
+              "counters"
+            ],
+            "mechanics": [],
+            "name": "Driftgloom Coyote",
+            "rarity": "uncommon",
+            "set": "BLB",
+            "text": "when this creature enters, exile target creature an opponent controls until this creature leaves the battlefield. if that creature had power 2 or less, put a +1/+1 counter on this creature.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "creature_removal",
+              "lifegain"
+            ],
+            "mechanics": [],
+            "name": "Fear of Lost Teeth",
+            "rarity": "common",
+            "set": "DSK",
+            "text": "when this creature dies, it deals 1 damage to any target and you gain 1 life.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "draw",
+              "scry_surveil"
+            ],
+            "mechanics": [],
+            "name": "Serum Visionary",
+            "rarity": "common",
+            "set": "MH3",
+            "text": "when this creature enters, draw a card, then scry 2.",
+            "unread": []
+          }
+        ]
+      },
+      "linked": {
+        "designs": 29,
+        "examples": [
+          {
+            "effects": [
+              "tokens"
+            ],
+            "mechanics": [
+              [
+                "saddle",
+                "linked"
+              ]
+            ],
+            "name": "Autarch Mammoth",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "when this creature enters and whenever it attacks while saddled, create a 3/3 green elephant creature token.\nsaddle 5",
+            "unread": []
+          },
+          {
+            "effects": [
+              "draw"
+            ],
+            "mechanics": [
+              [
+                "devoid",
+                "apart"
+              ],
+              [
+                "kicker",
+                "linked"
+              ]
+            ],
+            "name": "Depth Defiler",
+            "rarity": "uncommon",
+            "set": "MH3",
+            "text": "devoid \nkicker {c} \nwhen you cast this spell, choose one. if it was kicked, choose both instead.\n\u2022 return target creature to its owner's hand.\n\u2022 target player draws two cards, then discards a card.",
+            "unread": [
+              "if it was kicked, choose both instead."
+            ]
+          },
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [
+              [
+                "disguise",
+                "linked"
+              ]
+            ],
+            "name": "Bubble Smuggler",
+            "rarity": "common",
+            "set": "MKM",
+            "text": "disguise {5}{u} \nas this creature is turned face up, put four +1/+1 counters on it.",
+            "unread": []
+          }
+        ]
+      },
+      "paragraphs": {
+        "designs": 82,
+        "examples": [
+          {
+            "effects": [
+              "tokens"
+            ],
+            "mechanics": [],
+            "name": "Bakersbane Duo",
+            "rarity": "common",
+            "set": "BLB",
+            "text": "when this creature enters, create a food token.\nwhenever you expend 4, this creature gets +1/+1 until end of turn.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "counters"
+            ],
+            "mechanics": [],
+            "name": "Adrenaline Jockey",
+            "rarity": "uncommon",
+            "set": "DFT",
+            "text": "whenever a player casts a spell, if it's not their turn, this creature deals 4 damage to them.\nwhenever you activate an exhaust ability, put a +1/+1 counter on this creature.",
+            "unread": []
+          },
+          {
+            "effects": [
+              "tokens",
+              "scry_surveil"
+            ],
+            "mechanics": [],
+            "name": "Broodspinner",
+            "rarity": "uncommon",
+            "set": "DSK",
+            "text": "reach\nwhen this creature enters, surveil 2. \n{4}{b}{g}, {t}, sacrifice this creature: create a number of 1/1 black and green insect creature tokens with flying equal to the number of card types among cards in your graveyard.",
+            "unread": []
+          }
+        ]
+      }
+    },
+    "periods": {
+      "2020": {
+        "compound": 15,
+        "compound_single": 10,
+        "creatures": 804,
+        "designs": 354,
+        "mechanic": 38,
+        "mechanics": {
+          "affinity": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "changeling": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          },
+          "cycling": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 3
+          },
+          "encore": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          },
+          "evoke": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          },
+          "evolve": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "exploit": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 4
+          },
+          "foretell": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          },
+          "kicker": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 4
+          },
+          "modular": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          },
+          "multikicker": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 1
+          },
+          "outlast": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 1
+          },
+          "renown": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "suspend": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "training": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "modal": 8,
+        "relation": {
+          "apart": 25,
+          "carrier": 0,
+          "linked": 13
+        },
+        "relation_when_needed": {
+          "apart": 24,
+          "carrier": 0,
+          "linked": 9
+        },
+        "routes": {
+          "both": 5,
+          "mechanic": 33,
+          "paragraphs": 81,
+          "single": 235
+        },
+        "unread": 24
+      },
+      "2022": {
+        "compound": 14,
+        "compound_single": 12,
+        "creatures": 795,
+        "designs": 335,
+        "mechanic": 47,
+        "mechanics": {
+          "backup": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          },
+          "bargain": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 5
+          },
+          "blitz": {
+            "apart": 4,
+            "carrier": 0,
+            "linked": 0
+          },
+          "cycling": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          },
+          "enlist": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          },
+          "kicker": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 10
+          },
+          "ninjutsu": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          },
+          "protection": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "reconfigure": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "toxic": {
+            "apart": 6,
+            "carrier": 0,
+            "linked": 0
+          },
+          "unearth": {
+            "apart": 6,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "modal": 11,
+        "relation": {
+          "apart": 32,
+          "carrier": 0,
+          "linked": 15
+        },
+        "relation_when_needed": {
+          "apart": 31,
+          "carrier": 0,
+          "linked": 9
+        },
+        "routes": {
+          "both": 7,
+          "mechanic": 40,
+          "paragraphs": 60,
+          "single": 228
+        },
+        "unread": 26
+      },
+      "2024": {
+        "compound": 24,
+        "compound_single": 18,
+        "creatures": 735,
+        "designs": 381,
+        "mechanic": 84,
+        "mechanics": {
+          "affinity": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          },
+          "bestow": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "changeling": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "cycling": {
+            "apart": 6,
+            "carrier": 0,
+            "linked": 3
+          },
+          "devoid": {
+            "apart": 11,
+            "carrier": 0,
+            "linked": 0
+          },
+          "disguise": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 9
+          },
+          "exhaust": {
+            "apart": 0,
+            "carrier": 13,
+            "linked": 0
+          },
+          "kicker": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 2
+          },
+          "mobilize": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          },
+          "modular": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "offspring": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          },
+          "plot": {
+            "apart": 9,
+            "carrier": 0,
+            "linked": 1
+          },
+          "saddle": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 9
+          },
+          "start your engines!": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 11
+          }
+        },
+        "modal": 11,
+        "relation": {
+          "apart": 36,
+          "carrier": 13,
+          "linked": 35
+        },
+        "relation_when_needed": {
+          "apart": 30,
+          "carrier": 4,
+          "linked": 29
+        },
+        "routes": {
+          "both": 12,
+          "mechanic": 63,
+          "paragraphs": 82,
+          "single": 224
+        },
+        "unread": 24
+      }
+    },
+    "sets": {
+      "AFR": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 91,
+        "creatures_with_mechanic": 0,
+        "designs": 37,
+        "mechanic": 0,
+        "modal": 4,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 7,
+          "single": 30
+        },
+        "unread": 9,
+        "year": 2021
+      },
+      "BLB": {
+        "compound": 4,
+        "compound_single": 4,
+        "creatures": 92,
+        "creatures_with_mechanic": 12,
+        "designs": 39,
+        "mechanic": 2,
+        "modal": 3,
+        "relation": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 2,
+          "paragraphs": 8,
+          "single": 29
+        },
+        "unread": 2,
+        "year": 2024
+      },
+      "BRO": {
+        "compound": 0,
+        "compound_single": 0,
+        "creatures": 86,
+        "creatures_with_mechanic": 11,
+        "designs": 46,
+        "mechanic": 7,
+        "modal": 1,
+        "relation": {
+          "apart": 7,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 7,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 7,
+          "paragraphs": 11,
+          "single": 28
+        },
+        "unread": 0,
+        "year": 2022
+      },
+      "CLB": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 74,
+        "creatures_with_mechanic": 7,
+        "designs": 29,
+        "mechanic": 0,
+        "modal": 1,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 6,
+          "single": 23
+        },
+        "unread": 5,
+        "year": 2022
+      },
+      "CMR": {
+        "compound": 0,
+        "compound_single": 0,
+        "creatures": 22,
+        "creatures_with_mechanic": 13,
+        "designs": 8,
+        "mechanic": 5,
+        "modal": 0,
+        "relation": {
+          "apart": 5,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 5,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 5,
+          "paragraphs": 0,
+          "single": 3
+        },
+        "unread": 0,
+        "year": 2020
+      },
+      "DFT": {
+        "compound": 1,
+        "compound_single": 0,
+        "creatures": 84,
+        "creatures_with_mechanic": 48,
+        "designs": 50,
+        "mechanic": 33,
+        "modal": 0,
+        "relation": {
+          "apart": 4,
+          "carrier": 13,
+          "linked": 16
+        },
+        "relation_when_needed": {
+          "apart": 4,
+          "carrier": 4,
+          "linked": 11
+        },
+        "routes": {
+          "both": 5,
+          "mechanic": 19,
+          "paragraphs": 5,
+          "single": 21
+        },
+        "unread": 3,
+        "year": 2025
+      },
+      "DMU": {
+        "compound": 2,
+        "compound_single": 2,
+        "creatures": 77,
+        "creatures_with_mechanic": 27,
+        "designs": 32,
+        "mechanic": 12,
+        "modal": 1,
+        "relation": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 10
+        },
+        "relation_when_needed": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 5
+        },
+        "routes": {
+          "both": 5,
+          "mechanic": 7,
+          "paragraphs": 2,
+          "single": 18
+        },
+        "unread": 1,
+        "year": 2022
+      },
+      "DSK": {
+        "compound": 3,
+        "compound_single": 3,
+        "creatures": 98,
+        "creatures_with_mechanic": 5,
+        "designs": 41,
+        "mechanic": 0,
+        "modal": 1,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 8,
+          "single": 33
+        },
+        "unread": 4,
+        "year": 2024
+      },
+      "FDN": {
+        "compound": 1,
+        "compound_single": 0,
+        "creatures": 61,
+        "creatures_with_mechanic": 1,
+        "designs": 40,
+        "mechanic": 0,
+        "modal": 2,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 7,
+          "single": 33
+        },
+        "unread": 2,
+        "year": 2024
+      },
+      "FIN": {
+        "compound": 0,
+        "compound_single": 0,
+        "creatures": 45,
+        "creatures_with_mechanic": 6,
+        "designs": 24,
+        "mechanic": 3,
+        "modal": 2,
+        "relation": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 3,
+          "paragraphs": 6,
+          "single": 15
+        },
+        "unread": 1,
+        "year": 2025
+      },
+      "IKO": {
+        "compound": 3,
+        "compound_single": 2,
+        "creatures": 67,
+        "creatures_with_mechanic": 12,
+        "designs": 30,
+        "mechanic": 3,
+        "modal": 0,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 3
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 3
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 3,
+          "paragraphs": 8,
+          "single": 19
+        },
+        "unread": 0,
+        "year": 2020
+      },
+      "KHM": {
+        "compound": 1,
+        "compound_single": 0,
+        "creatures": 62,
+        "creatures_with_mechanic": 15,
+        "designs": 31,
+        "mechanic": 8,
+        "modal": 1,
+        "relation": {
+          "apart": 8,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 7,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 1,
+          "mechanic": 7,
+          "paragraphs": 0,
+          "single": 23
+        },
+        "unread": 2,
+        "year": 2021
+      },
+      "LCI": {
+        "compound": 2,
+        "compound_single": 1,
+        "creatures": 94,
+        "creatures_with_mechanic": 5,
+        "designs": 38,
+        "mechanic": 3,
+        "modal": 1,
+        "relation": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 3,
+          "paragraphs": 4,
+          "single": 31
+        },
+        "unread": 2,
+        "year": 2023
+      },
+      "LTR": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 52,
+        "creatures_with_mechanic": 4,
+        "designs": 25,
+        "mechanic": 1,
+        "modal": 0,
+        "relation": {
+          "apart": 1,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 1,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 1,
+          "paragraphs": 5,
+          "single": 19
+        },
+        "unread": 4,
+        "year": 2023
+      },
+      "M21": {
+        "compound": 0,
+        "compound_single": 0,
+        "creatures": 69,
+        "creatures_with_mechanic": 0,
+        "designs": 31,
+        "mechanic": 0,
+        "modal": 1,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 9,
+          "single": 22
+        },
+        "unread": 2,
+        "year": 2020
+      },
+      "MH2": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 97,
+        "creatures_with_mechanic": 36,
+        "designs": 49,
+        "mechanic": 13,
+        "modal": 1,
+        "relation": {
+          "apart": 10,
+          "carrier": 0,
+          "linked": 3
+        },
+        "relation_when_needed": {
+          "apart": 10,
+          "carrier": 0,
+          "linked": 2
+        },
+        "routes": {
+          "both": 1,
+          "mechanic": 12,
+          "paragraphs": 13,
+          "single": 23
+        },
+        "unread": 4,
+        "year": 2021
+      },
+      "MH3": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 75,
+        "creatures_with_mechanic": 31,
+        "designs": 35,
+        "mechanic": 16,
+        "modal": 2,
+        "relation": {
+          "apart": 12,
+          "carrier": 0,
+          "linked": 4
+        },
+        "relation_when_needed": {
+          "apart": 6,
+          "carrier": 0,
+          "linked": 4
+        },
+        "routes": {
+          "both": 6,
+          "mechanic": 10,
+          "paragraphs": 10,
+          "single": 9
+        },
+        "unread": 1,
+        "year": 2024
+      },
+      "MID": {
+        "compound": 2,
+        "compound_single": 1,
+        "creatures": 64,
+        "creatures_with_mechanic": 0,
+        "designs": 32,
+        "mechanic": 0,
+        "modal": 0,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 11,
+          "single": 21
+        },
+        "unread": 1,
+        "year": 2021
+      },
+      "MKM": {
+        "compound": 3,
+        "compound_single": 1,
+        "creatures": 96,
+        "creatures_with_mechanic": 28,
+        "designs": 46,
+        "mechanic": 12,
+        "modal": 1,
+        "relation": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 9
+        },
+        "relation_when_needed": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 8
+        },
+        "routes": {
+          "both": 1,
+          "mechanic": 11,
+          "paragraphs": 15,
+          "single": 19
+        },
+        "unread": 7,
+        "year": 2024
+      },
+      "MOM": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 79,
+        "creatures_with_mechanic": 21,
+        "designs": 25,
+        "mechanic": 3,
+        "modal": 3,
+        "relation": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 3,
+          "paragraphs": 4,
+          "single": 18
+        },
+        "unread": 2,
+        "year": 2023
+      },
+      "NEO": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 89,
+        "creatures_with_mechanic": 21,
+        "designs": 36,
+        "mechanic": 6,
+        "modal": 0,
+        "relation": {
+          "apart": 6,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 5,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 1,
+          "mechanic": 5,
+          "paragraphs": 6,
+          "single": 24
+        },
+        "unread": 2,
+        "year": 2022
+      },
+      "ONE": {
+        "compound": 2,
+        "compound_single": 1,
+        "creatures": 93,
+        "creatures_with_mechanic": 26,
+        "designs": 26,
+        "mechanic": 6,
+        "modal": 1,
+        "relation": {
+          "apart": 6,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 6,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 6,
+          "paragraphs": 6,
+          "single": 14
+        },
+        "unread": 3,
+        "year": 2023
+      },
+      "OTJ": {
+        "compound": 7,
+        "compound_single": 5,
+        "creatures": 95,
+        "creatures_with_mechanic": 28,
+        "designs": 59,
+        "mechanic": 15,
+        "modal": 0,
+        "relation": {
+          "apart": 9,
+          "carrier": 0,
+          "linked": 6
+        },
+        "relation_when_needed": {
+          "apart": 9,
+          "carrier": 0,
+          "linked": 6
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 15,
+          "paragraphs": 13,
+          "single": 31
+        },
+        "unread": 1,
+        "year": 2024
+      },
+      "SNC": {
+        "compound": 3,
+        "compound_single": 3,
+        "creatures": 86,
+        "creatures_with_mechanic": 9,
+        "designs": 35,
+        "mechanic": 4,
+        "modal": 2,
+        "relation": {
+          "apart": 4,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 4,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 4,
+          "paragraphs": 7,
+          "single": 24
+        },
+        "unread": 6,
+        "year": 2022
+      },
+      "STX": {
+        "compound": 3,
+        "compound_single": 2,
+        "creatures": 70,
+        "creatures_with_mechanic": 0,
+        "designs": 25,
+        "mechanic": 0,
+        "modal": 0,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 5,
+          "single": 20
+        },
+        "unread": 2,
+        "year": 2021
+      },
+      "TDM": {
+        "compound": 4,
+        "compound_single": 4,
+        "creatures": 89,
+        "creatures_with_mechanic": 7,
+        "designs": 47,
+        "mechanic": 3,
+        "modal": 0,
+        "relation": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 3,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 3,
+          "paragraphs": 10,
+          "single": 34
+        },
+        "unread": 3,
+        "year": 2025
+      },
+      "THB": {
+        "compound": 0,
+        "compound_single": 0,
+        "creatures": 88,
+        "creatures_with_mechanic": 1,
+        "designs": 33,
+        "mechanic": 0,
+        "modal": 1,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 0,
+          "paragraphs": 10,
+          "single": 23
+        },
+        "unread": 0,
+        "year": 2020
+      },
+      "VOW": {
+        "compound": 3,
+        "compound_single": 2,
+        "creatures": 77,
+        "creatures_with_mechanic": 13,
+        "designs": 39,
+        "mechanic": 5,
+        "modal": 0,
+        "relation": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 3
+        },
+        "relation_when_needed": {
+          "apart": 2,
+          "carrier": 0,
+          "linked": 3
+        },
+        "routes": {
+          "both": 0,
+          "mechanic": 5,
+          "paragraphs": 10,
+          "single": 24
+        },
+        "unread": 2,
+        "year": 2021
+      },
+      "WOE": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 65,
+        "creatures_with_mechanic": 6,
+        "designs": 43,
+        "mechanic": 5,
+        "modal": 1,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 5
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 4
+        },
+        "routes": {
+          "both": 1,
+          "mechanic": 4,
+          "paragraphs": 9,
+          "single": 29
+        },
+        "unread": 1,
+        "year": 2023
+      },
+      "ZNR": {
+        "compound": 1,
+        "compound_single": 1,
+        "creatures": 97,
+        "creatures_with_mechanic": 10,
+        "designs": 39,
+        "mechanic": 4,
+        "modal": 0,
+        "relation": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 4
+        },
+        "relation_when_needed": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 1
+        },
+        "routes": {
+          "both": 3,
+          "mechanic": 1,
+          "paragraphs": 8,
+          "single": 27
+        },
+        "unread": 2,
+        "year": 2020
+      }
+    }
+  },
+  "forecast": {
+    "bins": {
+      "abilities": {
+        "history": {
+          "density": [
+            [
+              0.112623,
+              0.233645,
+              214.0
+            ],
+            [
+              0.196132,
+              0.252336,
+              214.0
+            ],
+            [
+              0.265603,
+              0.280374,
+              214.0
+            ],
+            [
+              0.355204,
+              0.429907,
+              214.0
+            ],
+            [
+              0.526079,
+              0.593458,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.208814,
+              0.303738,
+              214.0
+            ],
+            [
+              0.291533,
+              0.317757,
+              214.0
+            ],
+            [
+              0.335356,
+              0.397196,
+              214.0
+            ],
+            [
+              0.373899,
+              0.38785,
+              214.0
+            ],
+            [
+              0.387131,
+              0.383178,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.23754,
+              0.350467,
+              214.0
+            ],
+            [
+              0.238673,
+              0.317757,
+              214.0
+            ],
+            [
+              0.240815,
+              0.313084,
+              214.0
+            ],
+            [
+              0.243883,
+              0.327103,
+              214.0
+            ],
+            [
+              0.244746,
+              0.481308,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.12797,
+              0.196262,
+              214.0
+            ],
+            [
+              0.206393,
+              0.299065,
+              214.0
+            ],
+            [
+              0.265645,
+              0.308411,
+              214.0
+            ],
+            [
+              0.340555,
+              0.429907,
+              214.0
+            ],
+            [
+              0.516898,
+              0.556075,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.305574,
+              0.350467,
+              214.0
+            ],
+            [
+              0.307606,
+              0.317757,
+              214.0
+            ],
+            [
+              0.311449,
+              0.313084,
+              214.0
+            ],
+            [
+              0.312403,
+              0.327103,
+              214.0
+            ],
+            [
+              0.312672,
+              0.481308,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.144826,
+              0.252336,
+              214.0
+            ],
+            [
+              0.221844,
+              0.257009,
+              214.0
+            ],
+            [
+              0.270263,
+              0.336449,
+              214.0
+            ],
+            [
+              0.343819,
+              0.425234,
+              214.0
+            ],
+            [
+              0.461934,
+              0.518692,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.17616,
+              0.247664,
+              214.0
+            ],
+            [
+              0.248825,
+              0.294393,
+              214.0
+            ],
+            [
+              0.302852,
+              0.308411,
+              214.0
+            ],
+            [
+              0.360425,
+              0.448598,
+              214.0
+            ],
+            [
+              0.463591,
+              0.490654,
+              214.0
+            ]
+          ]
+        },
+        "recent": {
+          "density": [
+            [
+              0.116205,
+              0.163551,
+              214.0
+            ],
+            [
+              0.203024,
+              0.28972,
+              214.0
+            ],
+            [
+              0.27298,
+              0.345794,
+              214.0
+            ],
+            [
+              0.380228,
+              0.425234,
+              214.0
+            ],
+            [
+              0.57637,
+              0.565421,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.218105,
+              0.271028,
+              214.0
+            ],
+            [
+              0.274422,
+              0.38785,
+              214.0
+            ],
+            [
+              0.308813,
+              0.331776,
+              214.0
+            ],
+            [
+              0.333258,
+              0.397196,
+              214.0
+            ],
+            [
+              0.391737,
+              0.401869,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.222222,
+              0.350467,
+              214.0
+            ],
+            [
+              0.229043,
+              0.317757,
+              214.0
+            ],
+            [
+              0.241946,
+              0.313084,
+              214.0
+            ],
+            [
+              0.264946,
+              0.327103,
+              214.0
+            ],
+            [
+              0.27142,
+              0.481308,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.119732,
+              0.163551,
+              214.0
+            ],
+            [
+              0.203794,
+              0.303738,
+              214.0
+            ],
+            [
+              0.268501,
+              0.345794,
+              214.0
+            ],
+            [
+              0.373808,
+              0.434579,
+              214.0
+            ],
+            [
+              0.570959,
+              0.542056,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.277899,
+              0.350467,
+              214.0
+            ],
+            [
+              0.285931,
+              0.317757,
+              214.0
+            ],
+            [
+              0.301127,
+              0.313084,
+              214.0
+            ],
+            [
+              0.322107,
+              0.327103,
+              214.0
+            ],
+            [
+              0.328012,
+              0.481308,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.181221,
+              0.275701,
+              214.0
+            ],
+            [
+              0.273368,
+              0.280374,
+              214.0
+            ],
+            [
+              0.311872,
+              0.280374,
+              214.0
+            ],
+            [
+              0.352885,
+              0.411215,
+              214.0
+            ],
+            [
+              0.453088,
+              0.542056,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.14889,
+              0.228972,
+              214.0
+            ],
+            [
+              0.21525,
+              0.280374,
+              214.0
+            ],
+            [
+              0.267362,
+              0.280374,
+              214.0
+            ],
+            [
+              0.34984,
+              0.476636,
+              214.0
+            ],
+            [
+              0.511459,
+              0.523364,
+              214.0
+            ]
+          ]
+        }
+      },
+      "mechanic": {
+        "history": {
+          "density": [
+            [
+              0.007764,
+              0.004673,
+              214.0
+            ],
+            [
+              0.042385,
+              0.079439,
+              214.0
+            ],
+            [
+              0.088739,
+              0.102804,
+              214.0
+            ],
+            [
+              0.177856,
+              0.196262,
+              214.0
+            ],
+            [
+              0.377924,
+              0.406542,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.082717,
+              0.098131,
+              214.0
+            ],
+            [
+              0.133301,
+              0.191589,
+              214.0
+            ],
+            [
+              0.139958,
+              0.130841,
+              214.0
+            ],
+            [
+              0.169818,
+              0.233645,
+              214.0
+            ],
+            [
+              0.217616,
+              0.135514,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.194068,
+              0.219626,
+              214.0
+            ],
+            [
+              0.194632,
+              0.205607,
+              214.0
+            ],
+            [
+              0.196638,
+              0.149533,
+              214.0
+            ],
+            [
+              0.20306,
+              0.126168,
+              214.0
+            ],
+            [
+              0.206454,
+              0.088785,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.031101,
+              0.037383,
+              214.0
+            ],
+            [
+              0.074161,
+              0.084112,
+              214.0
+            ],
+            [
+              0.113676,
+              0.116822,
+              214.0
+            ],
+            [
+              0.161473,
+              0.214953,
+              214.0
+            ],
+            [
+              0.301684,
+              0.336449,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.144169,
+              0.219626,
+              214.0
+            ],
+            [
+              0.144323,
+              0.205607,
+              214.0
+            ],
+            [
+              0.144872,
+              0.149533,
+              214.0
+            ],
+            [
+              0.150709,
+              0.126168,
+              214.0
+            ],
+            [
+              0.153794,
+              0.088785,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.010719,
+              0.014019,
+              214.0
+            ],
+            [
+              0.058279,
+              0.079439,
+              214.0
+            ],
+            [
+              0.097836,
+              0.079439,
+              214.0
+            ],
+            [
+              0.201364,
+              0.219626,
+              214.0
+            ],
+            [
+              0.327905,
+              0.397196,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.062202,
+              0.079439,
+              214.0
+            ],
+            [
+              0.109372,
+              0.149533,
+              214.0
+            ],
+            [
+              0.138636,
+              0.196262,
+              214.0
+            ],
+            [
+              0.170492,
+              0.172897,
+              214.0
+            ],
+            [
+              0.249083,
+              0.191589,
+              214.0
+            ]
+          ]
+        },
+        "recent": {
+          "density": [
+            [
+              0.009272,
+              0.004673,
+              214.0
+            ],
+            [
+              0.047812,
+              0.088785,
+              214.0
+            ],
+            [
+              0.091109,
+              0.121495,
+              214.0
+            ],
+            [
+              0.167773,
+              0.182243,
+              214.0
+            ],
+            [
+              0.351946,
+              0.392523,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.064913,
+              0.074766,
+              214.0
+            ],
+            [
+              0.096541,
+              0.172897,
+              214.0
+            ],
+            [
+              0.110075,
+              0.130841,
+              214.0
+            ],
+            [
+              0.124515,
+              0.228972,
+              214.0
+            ],
+            [
+              0.145976,
+              0.182243,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.139382,
+              0.140187,
+              214.0
+            ],
+            [
+              0.143222,
+              0.242991,
+              214.0
+            ],
+            [
+              0.148218,
+              0.196262,
+              214.0
+            ],
+            [
+              0.153679,
+              0.121495,
+              214.0
+            ],
+            [
+              0.156566,
+              0.088785,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.028169,
+              0.023364,
+              214.0
+            ],
+            [
+              0.07124,
+              0.130841,
+              214.0
+            ],
+            [
+              0.102887,
+              0.149533,
+              214.0
+            ],
+            [
+              0.145302,
+              0.17757,
+              214.0
+            ],
+            [
+              0.263343,
+              0.308411,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.098468,
+              0.135514,
+              214.0
+            ],
+            [
+              0.101726,
+              0.074766,
+              214.0
+            ],
+            [
+              0.10789,
+              0.163551,
+              214.0
+            ],
+            [
+              0.119968,
+              0.186916,
+              214.0
+            ],
+            [
+              0.123367,
+              0.228972,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.012553,
+              0.014019,
+              214.0
+            ],
+            [
+              0.06576,
+              0.079439,
+              214.0
+            ],
+            [
+              0.099418,
+              0.093458,
+              214.0
+            ],
+            [
+              0.192156,
+              0.233645,
+              214.0
+            ],
+            [
+              0.313924,
+              0.369159,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.051136,
+              0.098131,
+              214.0
+            ],
+            [
+              0.076966,
+              0.17757,
+              214.0
+            ],
+            [
+              0.097445,
+              0.163551,
+              214.0
+            ],
+            [
+              0.123889,
+              0.140187,
+              214.0
+            ],
+            [
+              0.185849,
+              0.21028,
+              214.0
+            ]
+          ]
+        }
+      },
+      "paragraphs": {
+        "history": {
+          "density": [
+            [
+              0.0586,
+              0.102804,
+              214.0
+            ],
+            [
+              0.099342,
+              0.126168,
+              214.0
+            ],
+            [
+              0.138999,
+              0.224299,
+              214.0
+            ],
+            [
+              0.205505,
+              0.299065,
+              214.0
+            ],
+            [
+              0.340857,
+              0.401869,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.117277,
+              0.182243,
+              214.0
+            ],
+            [
+              0.163371,
+              0.252336,
+              214.0
+            ],
+            [
+              0.183151,
+              0.247664,
+              214.0
+            ],
+            [
+              0.206732,
+              0.252336,
+              214.0
+            ],
+            [
+              0.237893,
+              0.219626,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.113026,
+              0.224299,
+              214.0
+            ],
+            [
+              0.11545,
+              0.257009,
+              214.0
+            ],
+            [
+              0.120036,
+              0.17757,
+              214.0
+            ],
+            [
+              0.123832,
+              0.21028,
+              214.0
+            ],
+            [
+              0.1249,
+              0.285047,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.060952,
+              0.11215,
+              214.0
+            ],
+            [
+              0.101746,
+              0.135514,
+              214.0
+            ],
+            [
+              0.140528,
+              0.191589,
+              214.0
+            ],
+            [
+              0.202066,
+              0.317757,
+              214.0
+            ],
+            [
+              0.337157,
+              0.397196,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.162525,
+              0.224299,
+              214.0
+            ],
+            [
+              0.167866,
+              0.257009,
+              214.0
+            ],
+            [
+              0.177971,
+              0.17757,
+              214.0
+            ],
+            [
+              0.180615,
+              0.21028,
+              214.0
+            ],
+            [
+              0.181359,
+              0.285047,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.133663,
+              0.214953,
+              214.0
+            ],
+            [
+              0.15257,
+              0.266355,
+              214.0
+            ],
+            [
+              0.161437,
+              0.191589,
+              214.0
+            ],
+            [
+              0.171492,
+              0.247664,
+              214.0
+            ],
+            [
+              0.214999,
+              0.233645,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.067532,
+              0.121495,
+              214.0
+            ],
+            [
+              0.108807,
+              0.130841,
+              214.0
+            ],
+            [
+              0.147478,
+              0.182243,
+              214.0
+            ],
+            [
+              0.210396,
+              0.35514,
+              214.0
+            ],
+            [
+              0.343121,
+              0.364486,
+              214.0
+            ]
+          ]
+        },
+        "recent": {
+          "density": [
+            [
+              0.049924,
+              0.140187,
+              214.0
+            ],
+            [
+              0.093569,
+              0.098131,
+              214.0
+            ],
+            [
+              0.146276,
+              0.200935,
+              214.0
+            ],
+            [
+              0.230123,
+              0.331776,
+              214.0
+            ],
+            [
+              0.434187,
+              0.383178,
+              214.0
+            ]
+          ],
+          "effect": [
+            [
+              0.138495,
+              0.158879,
+              214.0
+            ],
+            [
+              0.174614,
+              0.275701,
+              214.0
+            ],
+            [
+              0.202557,
+              0.224299,
+              214.0
+            ],
+            [
+              0.229982,
+              0.205607,
+              214.0
+            ],
+            [
+              0.289021,
+              0.28972,
+              214.0
+            ]
+          ],
+          "independent": [
+            [
+              0.12482,
+              0.224299,
+              214.0
+            ],
+            [
+              0.13031,
+              0.257009,
+              214.0
+            ],
+            [
+              0.140697,
+              0.17757,
+              214.0
+            ],
+            [
+              0.162671,
+              0.21028,
+              214.0
+            ],
+            [
+              0.168856,
+              0.285047,
+              214.0
+            ]
+          ],
+          "list": [
+            [
+              0.053789,
+              0.121495,
+              214.0
+            ],
+            [
+              0.098509,
+              0.126168,
+              214.0
+            ],
+            [
+              0.151446,
+              0.196262,
+              214.0
+            ],
+            [
+              0.233971,
+              0.32243,
+              214.0
+            ],
+            [
+              0.442541,
+              0.38785,
+              214.0
+            ]
+          ],
+          "pooled": [
+            [
+              0.183807,
+              0.224299,
+              214.0
+            ],
+            [
+              0.190409,
+              0.257009,
+              214.0
+            ],
+            [
+              0.202899,
+              0.17757,
+              214.0
+            ],
+            [
+              0.217852,
+              0.21028,
+              214.0
+            ],
+            [
+              0.222061,
+              0.285047,
+              214.0
+            ]
+          ],
+          "set": [
+            [
+              0.148349,
+              0.242991,
+              214.0
+            ],
+            [
+              0.168854,
+              0.205607,
+              214.0
+            ],
+            [
+              0.185144,
+              0.233645,
+              214.0
+            ],
+            [
+              0.207497,
+              0.205607,
+              214.0
+            ],
+            [
+              0.255384,
+              0.266355,
+              214.0
+            ]
+          ],
+          "slot": [
+            [
+              0.059383,
+              0.116822,
+              214.0
+            ],
+            [
+              0.106374,
+              0.135514,
+              214.0
+            ],
+            [
+              0.157394,
+              0.186916,
+              214.0
+            ],
+            [
+              0.240039,
+              0.32243,
+              214.0
+            ],
+            [
+              0.448959,
+              0.392523,
+              214.0
+            ]
+          ]
+        }
+      }
+    },
+    "differences": "estimate, p05, p95 by printed set, per outcome",
+    "fits": [
+      "independent",
+      "pooled",
+      "effect",
+      "slot",
+      "list",
+      "density",
+      "set"
+    ],
+    "outcomes": [
+      "mechanic",
+      "paragraphs",
+      "abilities"
+    ],
+    "overall": {
+      "brier": {
+        "history": {
+          "density": [
+            0.110308,
+            0.171151,
+            0.215397
+          ],
+          "effect": [
+            0.132846,
+            0.179953,
+            0.230387
+          ],
+          "independent": [
+            0.135153,
+            0.189987,
+            0.243275
+          ],
+          "list": [
+            0.123866,
+            0.170772,
+            0.218826
+          ],
+          "pooled": [
+            0.133454,
+            0.18093,
+            0.232002
+          ],
+          "set": [
+            0.111388,
+            0.181382,
+            0.222241
+          ],
+          "slot": [
+            0.133188,
+            0.169991,
+            0.224481
+          ]
+        },
+        "recent": {
+          "density": [
+            0.113527,
+            0.171913,
+            0.215639
+          ],
+          "effect": [
+            0.134347,
+            0.177507,
+            0.23122
+          ],
+          "independent": [
+            0.133322,
+            0.184993,
+            0.241372
+          ],
+          "list": [
+            0.126273,
+            0.171206,
+            0.217897
+          ],
+          "pooled": [
+            0.134373,
+            0.178493,
+            0.231898
+          ],
+          "set": [
+            0.112311,
+            0.179505,
+            0.221542
+          ],
+          "slot": [
+            0.134867,
+            0.170628,
+            0.224148
+          ]
+        }
+      },
+      "recent_vs_history": {
+        "density": [
+          [
+            0.003219,
+            2.1e-05,
+            0.006971
+          ],
+          [
+            0.000762,
+            -0.002488,
+            0.004149
+          ],
+          [
+            0.000241,
+            -0.004184,
+            0.004643
+          ]
+        ],
+        "effect": [
+          [
+            0.001501,
+            -0.002719,
+            0.006245
+          ],
+          [
+            -0.002446,
+            -0.004851,
+            -0.000128
+          ],
+          [
+            0.000833,
+            -0.002082,
+            0.004139
+          ]
+        ],
+        "independent": [
+          [
+            -0.001831,
+            -0.006428,
+            0.00369
+          ],
+          [
+            -0.004994,
+            -0.006732,
+            -0.003654
+          ],
+          [
+            -0.001903,
+            -0.004506,
+            0.00033
+          ]
+        ],
+        "list": [
+          [
+            0.002407,
+            -0.000153,
+            0.005592
+          ],
+          [
+            0.000434,
+            -0.002815,
+            0.003895
+          ],
+          [
+            -0.000929,
+            -0.00514,
+            0.003482
+          ]
+        ],
+        "pooled": [
+          [
+            0.000919,
+            -0.002033,
+            0.004067
+          ],
+          [
+            -0.002436,
+            -0.003953,
+            -0.001122
+          ],
+          [
+            -0.000104,
+            -0.001689,
+            0.001546
+          ]
+        ],
+        "set": [
+          [
+            0.000923,
+            7e-06,
+            0.002469
+          ],
+          [
+            -0.001876,
+            -0.003471,
+            -0.000385
+          ],
+          [
+            -0.000699,
+            -0.002812,
+            0.001282
+          ]
+        ],
+        "slot": [
+          [
+            0.001679,
+            -0.002709,
+            0.006584
+          ],
+          [
+            0.000637,
+            -0.002765,
+            0.004173
+          ],
+          [
+            -0.000333,
+            -0.004856,
+            0.004636
+          ]
+        ]
+      },
+      "vs_pooled": {
+        "history": {
+          "density": [
+            [
+              -0.023146,
+              -0.04604,
+              -0.010343
+            ],
+            [
+              -0.009779,
+              -0.013672,
+              -0.005896
+            ],
+            [
+              -0.016605,
+              -0.028106,
+              -0.006771
+            ]
+          ],
+          "effect": [
+            [
+              -0.000608,
+              -0.00284,
+              0.001338
+            ],
+            [
+              -0.000977,
+              -0.002638,
+              0.000738
+            ],
+            [
+              -0.001615,
+              -0.005623,
+              0.002733
+            ]
+          ],
+          "independent": [
+            [
+              0.001698,
+              -0.004125,
+              0.006615
+            ],
+            [
+              0.009057,
+              0.006717,
+              0.01148
+            ],
+            [
+              0.011273,
+              0.005582,
+              0.017223
+            ]
+          ],
+          "list": [
+            [
+              -0.009588,
+              -0.017271,
+              -0.003776
+            ],
+            [
+              -0.010157,
+              -0.013858,
+              -0.006469
+            ],
+            [
+              -0.013176,
+              -0.023108,
+              -0.004168
+            ]
+          ],
+          "pooled": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "set": [
+            [
+              -0.022067,
+              -0.042611,
+              -0.010539
+            ],
+            [
+              0.000452,
+              -0.001661,
+              0.002355
+            ],
+            [
+              -0.009762,
+              -0.019574,
+              -0.001521
+            ]
+          ],
+          "slot": [
+            [
+              -0.000266,
+              -0.002867,
+              0.002352
+            ],
+            [
+              -0.010939,
+              -0.015394,
+              -0.006815
+            ],
+            [
+              -0.007521,
+              -0.0123,
+              -0.001993
+            ]
+          ]
+        },
+        "recent": {
+          "density": [
+            [
+              -0.020847,
+              -0.043961,
+              -0.007412
+            ],
+            [
+              -0.00658,
+              -0.012308,
+              -0.000913
+            ],
+            [
+              -0.01626,
+              -0.027034,
+              -0.005861
+            ]
+          ],
+          "effect": [
+            [
+              -2.6e-05,
+              -0.000994,
+              0.000931
+            ],
+            [
+              -0.000986,
+              -0.003482,
+              0.001413
+            ],
+            [
+              -0.000678,
+              -0.003845,
+              0.002823
+            ]
+          ],
+          "independent": [
+            [
+              -0.001052,
+              -0.00453,
+              0.002136
+            ],
+            [
+              0.0065,
+              0.003897,
+              0.009035
+            ],
+            [
+              0.009474,
+              0.004802,
+              0.014266
+            ]
+          ],
+          "list": [
+            [
+              -0.0081,
+              -0.016186,
+              -0.002264
+            ],
+            [
+              -0.007287,
+              -0.012825,
+              -0.001868
+            ],
+            [
+              -0.014001,
+              -0.024284,
+              -0.003965
+            ]
+          ],
+          "pooled": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "set": [
+            [
+              -0.022062,
+              -0.043319,
+              -0.009752
+            ],
+            [
+              0.001012,
+              -0.000465,
+              0.002584
+            ],
+            [
+              -0.010356,
+              -0.018596,
+              -0.003541
+            ]
+          ],
+          "slot": [
+            [
+              0.000494,
+              -0.001439,
+              0.002277
+            ],
+            [
+              -0.007865,
+              -0.014089,
+              -0.001685
+            ],
+            [
+              -0.00775,
+              -0.014592,
+              -0.000672
+            ]
+          ]
+        }
+      },
+      "vs_previous": {
+        "history": {
+          "density": [
+            [
+              -0.013558,
+              -0.030223,
+              -0.004523
+            ],
+            [
+              0.000379,
+              -0.000791,
+              0.001415
+            ],
+            [
+              -0.003428,
+              -0.00725,
+              0.000368
+            ]
+          ],
+          "effect": [
+            [
+              -0.000608,
+              -0.00284,
+              0.001338
+            ],
+            [
+              -0.000977,
+              -0.002638,
+              0.000738
+            ],
+            [
+              -0.001615,
+              -0.005623,
+              0.002733
+            ]
+          ],
+          "independent": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "list": [
+            [
+              -0.009322,
+              -0.015557,
+              -0.004166
+            ],
+            [
+              0.000781,
+              -0.000845,
+              0.00235
+            ],
+            [
+              -0.005655,
+              -0.013125,
+              0.00045
+            ]
+          ],
+          "pooled": [
+            [
+              -0.001698,
+              -0.006615,
+              0.004125
+            ],
+            [
+              -0.009057,
+              -0.01148,
+              -0.006717
+            ],
+            [
+              -0.011273,
+              -0.017223,
+              -0.005582
+            ]
+          ],
+          "set": [
+            [
+              0.00108,
+              -0.001283,
+              0.003779
+            ],
+            [
+              0.01023,
+              0.00604,
+              0.014547
+            ],
+            [
+              0.006843,
+              0.002131,
+              0.011036
+            ]
+          ],
+          "slot": [
+            [
+              0.000342,
+              -0.001375,
+              0.002008
+            ],
+            [
+              -0.009962,
+              -0.014523,
+              -0.005592
+            ],
+            [
+              -0.005906,
+              -0.009415,
+              -0.001668
+            ]
+          ]
+        },
+        "recent": {
+          "density": [
+            [
+              -0.012747,
+              -0.029381,
+              -0.004194
+            ],
+            [
+              0.000707,
+              -0.000653,
+              0.001863
+            ],
+            [
+              -0.002258,
+              -0.003822,
+              -0.000721
+            ]
+          ],
+          "effect": [
+            [
+              -2.6e-05,
+              -0.000994,
+              0.000931
+            ],
+            [
+              -0.000986,
+              -0.003482,
+              0.001413
+            ],
+            [
+              -0.000678,
+              -0.003845,
+              0.002823
+            ]
+          ],
+          "independent": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "list": [
+            [
+              -0.008594,
+              -0.015331,
+              -0.003846
+            ],
+            [
+              0.000578,
+              -0.000839,
+              0.002185
+            ],
+            [
+              -0.006251,
+              -0.013569,
+              0.00015
+            ]
+          ],
+          "pooled": [
+            [
+              0.001052,
+              -0.002136,
+              0.00453
+            ],
+            [
+              -0.0065,
+              -0.009035,
+              -0.003897
+            ],
+            [
+              -0.009474,
+              -0.014266,
+              -0.004802
+            ]
+          ],
+          "set": [
+            [
+              -0.001216,
+              -0.003551,
+              0.00124
+            ],
+            [
+              0.007592,
+              0.001833,
+              0.01347
+            ],
+            [
+              0.005903,
+              -0.001141,
+              0.012726
+            ]
+          ],
+          "slot": [
+            [
+              0.00052,
+              -0.001196,
+              0.00221
+            ],
+            [
+              -0.006879,
+              -0.013575,
+              -0.000661
+            ],
+            [
+              -0.007072,
+              -0.013611,
+              -0.000306
+            ]
+          ]
+        }
+      }
+    },
+    "periods": {
+      "2020": {
+        "brier": {
+          "history": {
+            "density": [
+              0.082397,
+              0.173039,
+              0.212116
+            ],
+            "effect": [
+              0.09746,
+              0.189672,
+              0.21797
+            ],
+            "independent": [
+              0.105644,
+              0.200796,
+              0.232881
+            ],
+            "list": [
+              0.089835,
+              0.174528,
+              0.210418
+            ],
+            "pooled": [
+              0.097979,
+              0.190385,
+              0.224091
+            ],
+            "set": [
+              0.082126,
+              0.190271,
+              0.225396
+            ],
+            "slot": [
+              0.099592,
+              0.171008,
+              0.206879
+            ]
+          },
+          "recent": {
+            "density": [
+              0.087307,
+              0.166801,
+              0.206232
+            ],
+            "effect": [
+              0.096186,
+              0.188019,
+              0.224687
+            ],
+            "independent": [
+              0.098244,
+              0.197871,
+              0.236137
+            ],
+            "list": [
+              0.092293,
+              0.167529,
+              0.206446
+            ],
+            "pooled": [
+              0.095901,
+              0.187415,
+              0.22655
+            ],
+            "set": [
+              0.082997,
+              0.188039,
+              0.221895
+            ],
+            "slot": [
+              0.098911,
+              0.164275,
+              0.207667
+            ]
+          }
+        },
+        "designs": 354,
+        "forecast": {
+          "history": {
+            "density": [
+              0.107862,
+              0.161633,
+              0.253866
+            ],
+            "effect": [
+              0.162008,
+              0.169226,
+              0.321148
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.125082,
+              0.15602,
+              0.262609
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.101517,
+              0.164312,
+              0.24866
+            ],
+            "slot": [
+              0.158179,
+              0.161241,
+              0.310282
+            ]
+          },
+          "recent": {
+            "density": [
+              0.091713,
+              0.169678,
+              0.253007
+            ],
+            "effect": [
+              0.099412,
+              0.185884,
+              0.281863
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.098152,
+              0.166735,
+              0.256428
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.089929,
+              0.185999,
+              0.264892
+            ],
+            "slot": [
+              0.096188,
+              0.168232,
+              0.264033
+            ]
+          }
+        },
+        "observed": [
+          0.107345,
+          0.242938,
+          0.336158
+        ],
+        "sets": 11,
+        "training": {
+          "history": 1489,
+          "recent": 457
+        }
+      },
+      "2022": {
+        "brier": {
+          "history": {
+            "density": [
+              0.117461,
+              0.155614,
+              0.215073
+            ],
+            "effect": [
+              0.120843,
+              0.161421,
+              0.222401
+            ],
+            "independent": [
+              0.123789,
+              0.166394,
+              0.223561
+            ],
+            "list": [
+              0.121331,
+              0.154569,
+              0.217118
+            ],
+            "pooled": [
+              0.120636,
+              0.160485,
+              0.217448
+            ],
+            "set": [
+              0.116852,
+              0.162184,
+              0.216646
+            ],
+            "slot": [
+              0.121673,
+              0.153955,
+              0.21758
+            ]
+          },
+          "recent": {
+            "density": [
+              0.117844,
+              0.15756,
+              0.214543
+            ],
+            "effect": [
+              0.121907,
+              0.160071,
+              0.22263
+            ],
+            "independent": [
+              0.120616,
+              0.163517,
+              0.223384
+            ],
+            "list": [
+              0.120809,
+              0.156046,
+              0.215809
+            ],
+            "pooled": [
+              0.121665,
+              0.160008,
+              0.217719
+            ],
+            "set": [
+              0.116712,
+              0.161533,
+              0.215378
+            ],
+            "slot": [
+              0.121414,
+              0.155864,
+              0.216196
+            ]
+          }
+        },
+        "designs": 335,
+        "forecast": {
+          "history": {
+            "density": [
+              0.118243,
+              0.150618,
+              0.274551
+            ],
+            "effect": [
+              0.139584,
+              0.187759,
+              0.317241
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.123906,
+              0.155,
+              0.271528
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.124848,
+              0.158296,
+              0.283525
+            ],
+            "slot": [
+              0.137777,
+              0.168903,
+              0.297733
+            ]
+          },
+          "recent": {
+            "density": [
+              0.120712,
+              0.149305,
+              0.285374
+            ],
+            "effect": [
+              0.102817,
+              0.205552,
+              0.300483
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.115118,
+              0.165042,
+              0.277578
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.127487,
+              0.175063,
+              0.31309
+            ],
+            "slot": [
+              0.10433,
+              0.180852,
+              0.27702
+            ]
+          }
+        },
+        "observed": [
+          0.140299,
+          0.2,
+          0.319403
+        ],
+        "sets": 10,
+        "training": {
+          "history": 1843,
+          "recent": 621
+        }
+      },
+      "2024": {
+        "brier": {
+          "history": {
+            "density": [
+              0.129952,
+              0.183058,
+              0.218732
+            ],
+            "effect": [
+              0.176279,
+              0.187217,
+              0.248947
+            ],
+            "independent": [
+              0.172562,
+              0.200689,
+              0.270267
+            ],
+            "list": [
+              0.157715,
+              0.18153,
+              0.22814
+            ],
+            "pooled": [
+              0.177687,
+              0.190121,
+              0.25215
+            ],
+            "set": [
+              0.133771,
+              0.190002,
+              0.224228
+            ],
+            "slot": [
+              0.174528,
+              0.183146,
+              0.246905
+            ]
+          },
+          "recent": {
+            "density": [
+              0.134093,
+              0.189283,
+              0.225342
+            ],
+            "effect": [
+              0.180742,
+              0.183072,
+              0.244843
+            ],
+            "independent": [
+              0.177085,
+              0.191912,
+              0.262052
+            ],
+            "list": [
+              0.16265,
+              0.187953,
+              0.230372
+            ],
+            "pooled": [
+              0.181294,
+              0.186457,
+              0.249335
+            ],
+            "set": [
+              0.135679,
+              0.187379,
+              0.226634
+            ],
+            "slot": [
+              0.180106,
+              0.189513,
+              0.246454
+            ]
+          }
+        },
+        "designs": 381,
+        "forecast": {
+          "history": {
+            "density": [
+              0.185997,
+              0.191054,
+              0.340326
+            ],
+            "effect": [
+              0.1443,
+              0.18792,
+              0.319525
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.157954,
+              0.191938,
+              0.335883
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.18689,
+              0.17668,
+              0.329996
+            ],
+            "slot": [
+              0.141794,
+              0.194456,
+              0.321564
+            ]
+          },
+          "recent": {
+            "density": [
+              0.183801,
+              0.246955,
+              0.383937
+            ],
+            "effect": [
+              0.121671,
+              0.227707,
+              0.331219
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.150738,
+              0.250555,
+              0.380865
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.188431,
+              0.215405,
+              0.361795
+            ],
+            "slot": [
+              0.119554,
+              0.253176,
+              0.34958
+            ]
+          }
+        },
+        "observed": [
+          0.220472,
+          0.246719,
+          0.412073
+        ],
+        "sets": 9,
+        "training": {
+          "history": 2178,
+          "recent": 689
+        }
+      }
+    },
+    "set_gap": {
+      "history": {
+        "density": [
+          0.042433,
+          0.076854,
+          0.08401
+        ],
+        "effect": [
+          0.123327,
+          0.068151,
+          0.107066
+        ],
+        "independent": [
+          0.141128,
+          0.118812,
+          0.136826
+        ],
+        "list": [
+          0.09098,
+          0.074773,
+          0.103824
+        ],
+        "pooled": [
+          0.12382,
+          0.073232,
+          0.110865
+        ],
+        "set": [
+          0.041274,
+          0.077452,
+          0.083934
+        ],
+        "slot": [
+          0.123825,
+          0.071801,
+          0.110406
+        ]
+      },
+      "recent": {
+        "density": [
+          0.048251,
+          0.081629,
+          0.09707
+        ],
+        "effect": [
+          0.116535,
+          0.061085,
+          0.113903
+        ],
+        "independent": [
+          0.124003,
+          0.095117,
+          0.135593
+        ],
+        "list": [
+          0.091704,
+          0.077849,
+          0.105152
+        ],
+        "pooled": [
+          0.11698,
+          0.058684,
+          0.11447
+        ],
+        "set": [
+          0.046276,
+          0.06754,
+          0.087058
+        ],
+        "slot": [
+          0.117365,
+          0.075585,
+          0.119376
+        ]
+      }
+    },
+    "sets": {
+      "AFR": {
+        "designs": 37,
+        "forecast": {
+          "history": {
+            "density": [
+              0.003767,
+              0.140809,
+              0.124912
+            ],
+            "effect": [
+              0.158224,
+              0.172431,
+              0.319818
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.026291,
+              0.131509,
+              0.145882
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.004113,
+              0.161359,
+              0.133777
+            ],
+            "slot": [
+              0.156634,
+              0.150699,
+              0.298647
+            ]
+          },
+          "recent": {
+            "density": [
+              0.003482,
+              0.126177,
+              0.124065
+            ],
+            "effect": [
+              0.099759,
+              0.190861,
+              0.286235
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.020168,
+              0.119659,
+              0.133808
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.003373,
+              0.154184,
+              0.14151
+            ],
+            "slot": [
+              0.099784,
+              0.151531,
+              0.254773
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.189189,
+          0.189189
+        ]
+      },
+      "BLB": {
+        "designs": 39,
+        "forecast": {
+          "history": {
+            "density": [
+              0.08322,
+              0.213961,
+              0.302461
+            ],
+            "effect": [
+              0.14114,
+              0.182968,
+              0.311959
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.112641,
+              0.211743,
+              0.311547
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.102182,
+              0.171577,
+              0.284097
+            ],
+            "slot": [
+              0.120498,
+              0.221381,
+              0.32469
+            ]
+          },
+          "recent": {
+            "density": [
+              0.106823,
+              0.285503,
+              0.38806
+            ],
+            "effect": [
+              0.117783,
+              0.226709,
+              0.326849
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.126607,
+              0.285072,
+              0.389727
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.116406,
+              0.214153,
+              0.334756
+            ],
+            "slot": [
+              0.113136,
+              0.290922,
+              0.375979
+            ]
+          }
+        },
+        "observed": [
+          0.051282,
+          0.205128,
+          0.25641
+        ]
+      },
+      "BRO": {
+        "designs": 46,
+        "forecast": {
+          "history": {
+            "density": [
+              0.098127,
+              0.183995,
+              0.290315
+            ],
+            "effect": [
+              0.154212,
+              0.193066,
+              0.335445
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.130349,
+              0.183145,
+              0.298111
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.093437,
+              0.163768,
+              0.272934
+            ],
+            "slot": [
+              0.140971,
+              0.197998,
+              0.319805
+            ]
+          },
+          "recent": {
+            "density": [
+              0.098121,
+              0.194582,
+              0.31158
+            ],
+            "effect": [
+              0.11223,
+              0.213905,
+              0.316098
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.115767,
+              0.205919,
+              0.308246
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.099563,
+              0.182193,
+              0.311021
+            ],
+            "slot": [
+              0.104536,
+              0.224099,
+              0.30589
+            ]
+          }
+        },
+        "observed": [
+          0.152174,
+          0.23913,
+          0.391304
+        ]
+      },
+      "CLB": {
+        "designs": 29,
+        "forecast": {
+          "history": {
+            "density": [
+              0.076091,
+              0.151655,
+              0.244864
+            ],
+            "effect": [
+              0.145271,
+              0.19465,
+              0.33085
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.136758,
+              0.141441,
+              0.271641
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.068798,
+              0.173344,
+              0.251599
+            ],
+            "slot": [
+              0.149542,
+              0.154112,
+              0.295076
+            ]
+          },
+          "recent": {
+            "density": [
+              0.073591,
+              0.15313,
+              0.26103
+            ],
+            "effect": [
+              0.106498,
+              0.216854,
+              0.317664
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.119598,
+              0.150634,
+              0.268813
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.075672,
+              0.196649,
+              0.302014
+            ],
+            "slot": [
+              0.107906,
+              0.165736,
+              0.267107
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.206897,
+          0.206897
+        ]
+      },
+      "CMR": {
+        "designs": 8,
+        "forecast": {
+          "history": {
+            "density": [
+              0.616913,
+              0.066571,
+              0.4736
+            ],
+            "effect": [
+              0.164886,
+              0.185763,
+              0.339913
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.180663,
+              0.101239,
+              0.271259
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.54715,
+              0.108493,
+              0.490839
+            ],
+            "slot": [
+              0.206042,
+              0.11024,
+              0.304341
+            ]
+          },
+          "recent": {
+            "density": [
+              0.49239,
+              0.069261,
+              0.325115
+            ],
+            "effect": [
+              0.10334,
+              0.194018,
+              0.292163
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.154765,
+              0.094878,
+              0.239314
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.416039,
+              0.136361,
+              0.388068
+            ],
+            "slot": [
+              0.144266,
+              0.091124,
+              0.221019
+            ]
+          }
+        },
+        "observed": [
+          0.625,
+          0.0,
+          0.625
+        ]
+      },
+      "DFT": {
+        "designs": 50,
+        "forecast": {
+          "history": {
+            "density": [
+              0.488524,
+              0.168334,
+              0.500709
+            ],
+            "effect": [
+              0.14997,
+              0.190616,
+              0.327001
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.20216,
+              0.213323,
+              0.393136
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.486721,
+              0.156642,
+              0.498616
+            ],
+            "slot": [
+              0.149337,
+              0.202994,
+              0.327002
+            ]
+          },
+          "recent": {
+            "density": [
+              0.441813,
+              0.227895,
+              0.474966
+            ],
+            "effect": [
+              0.124736,
+              0.234976,
+              0.339628
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.187237,
+              0.280609,
+              0.43122
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.443318,
+              0.183288,
+              0.446741
+            ],
+            "slot": [
+              0.127424,
+              0.276648,
+              0.364589
+            ]
+          }
+        },
+        "observed": [
+          0.66,
+          0.2,
+          0.58
+        ]
+      },
+      "DMU": {
+        "designs": 32,
+        "forecast": {
+          "history": {
+            "density": [
+              0.254074,
+              0.122639,
+              0.347269
+            ],
+            "effect": [
+              0.136008,
+              0.177719,
+              0.301939
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.134926,
+              0.152482,
+              0.286164
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.28808,
+              0.145328,
+              0.393864
+            ],
+            "slot": [
+              0.123481,
+              0.155782,
+              0.274204
+            ]
+          },
+          "recent": {
+            "density": [
+              0.254615,
+              0.118335,
+              0.337921
+            ],
+            "effect": [
+              0.099822,
+              0.200756,
+              0.289838
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.130226,
+              0.164248,
+              0.299977
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.278101,
+              0.148758,
+              0.37611
+            ],
+            "slot": [
+              0.096676,
+              0.169888,
+              0.264233
+            ]
+          }
+        },
+        "observed": [
+          0.375,
+          0.21875,
+          0.4375
+        ]
+      },
+      "DSK": {
+        "designs": 41,
+        "forecast": {
+          "history": {
+            "density": [
+              0.035045,
+              0.219663,
+              0.228815
+            ],
+            "effect": [
+              0.135885,
+              0.182534,
+              0.307299
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.092382,
+              0.198291,
+              0.272376
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.042306,
+              0.173681,
+              0.204383
+            ],
+            "slot": [
+              0.126796,
+              0.219282,
+              0.329952
+            ]
+          },
+          "recent": {
+            "density": [
+              0.051327,
+              0.294854,
+              0.342804
+            ],
+            "effect": [
+              0.118025,
+              0.21606,
+              0.318802
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.105268,
+              0.272403,
+              0.360683
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.055299,
+              0.225043,
+              0.283651
+            ],
+            "slot": [
+              0.116345,
+              0.284227,
+              0.381123
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.195122,
+          0.195122
+        ]
+      },
+      "FDN": {
+        "designs": 40,
+        "forecast": {
+          "history": {
+            "density": [
+              0.019535,
+              0.206157,
+              0.17742
+            ],
+            "effect": [
+              0.150128,
+              0.190614,
+              0.327845
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.119835,
+              0.158909,
+              0.266671
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.017696,
+              0.196179,
+              0.158177
+            ],
+            "slot": [
+              0.157532,
+              0.177117,
+              0.322694
+            ]
+          },
+          "recent": {
+            "density": [
+              0.025147,
+              0.264288,
+              0.267812
+            ],
+            "effect": [
+              0.121309,
+              0.2266,
+              0.328518
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.107788,
+              0.213663,
+              0.306627
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.027264,
+              0.252756,
+              0.261313
+            ],
+            "slot": [
+              0.117423,
+              0.224592,
+              0.324432
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.175,
+          0.175
+        ]
+      },
+      "FIN": {
+        "designs": 24,
+        "forecast": {
+          "history": {
+            "density": [
+              0.11945,
+              0.141147,
+              0.270789
+            ],
+            "effect": [
+              0.144619,
+              0.17964,
+              0.312731
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.145593,
+              0.142223,
+              0.274417
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.107654,
+              0.169422,
+              0.287317
+            ],
+            "slot": [
+              0.155736,
+              0.149956,
+              0.29165
+            ]
+          },
+          "recent": {
+            "density": [
+              0.121373,
+              0.178875,
+              0.296332
+            ],
+            "effect": [
+              0.12285,
+              0.21547,
+              0.320297
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.135245,
+              0.181798,
+              0.295775
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.121258,
+              0.211861,
+              0.335263
+            ],
+            "slot": [
+              0.123629,
+              0.186626,
+              0.287955
+            ]
+          }
+        },
+        "observed": [
+          0.125,
+          0.25,
+          0.375
+        ]
+      },
+      "IKO": {
+        "designs": 30,
+        "forecast": {
+          "history": {
+            "density": [
+              0.152482,
+              0.130665,
+              0.290392
+            ],
+            "effect": [
+              0.170748,
+              0.166566,
+              0.327219
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.105228,
+              0.148742,
+              0.239243
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.146756,
+              0.11664,
+              0.271506
+            ],
+            "slot": [
+              0.161361,
+              0.178271,
+              0.32638
+            ]
+          },
+          "recent": {
+            "density": [
+              0.112187,
+              0.16053,
+              0.286564
+            ],
+            "effect": [
+              0.097776,
+              0.183272,
+              0.278147
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.076447,
+              0.177835,
+              0.257321
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.1139,
+              0.151846,
+              0.276821
+            ],
+            "slot": [
+              0.092915,
+              0.184986,
+              0.27725
+            ]
+          }
+        },
+        "observed": [
+          0.1,
+          0.266667,
+          0.366667
+        ]
+      },
+      "KHM": {
+        "designs": 31,
+        "forecast": {
+          "history": {
+            "density": [
+              0.184351,
+              0.115565,
+              0.29858
+            ],
+            "effect": [
+              0.163694,
+              0.170328,
+              0.323457
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.123693,
+              0.131277,
+              0.247719
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.192886,
+              0.133713,
+              0.326664
+            ],
+            "slot": [
+              0.146197,
+              0.141972,
+              0.280646
+            ]
+          },
+          "recent": {
+            "density": [
+              0.131244,
+              0.14813,
+              0.286923
+            ],
+            "effect": [
+              0.099159,
+              0.190265,
+              0.285756
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.087036,
+              0.163057,
+              0.2603
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.154432,
+              0.169019,
+              0.323348
+            ],
+            "slot": [
+              0.080247,
+              0.15627,
+              0.238742
+            ]
+          }
+        },
+        "observed": [
+          0.258065,
+          0.032258,
+          0.258065
+        ]
+      },
+      "LCI": {
+        "designs": 38,
+        "forecast": {
+          "history": {
+            "density": [
+              0.039214,
+              0.141708,
+              0.177907
+            ],
+            "effect": [
+              0.13333,
+              0.189244,
+              0.31199
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.10559,
+              0.125358,
+              0.214225
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.03848,
+              0.166012,
+              0.195537
+            ],
+            "slot": [
+              0.142799,
+              0.14677,
+              0.275753
+            ]
+          },
+          "recent": {
+            "density": [
+              0.044532,
+              0.144215,
+              0.207868
+            ],
+            "effect": [
+              0.100404,
+              0.211513,
+              0.302664
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.101843,
+              0.133183,
+              0.22247
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.044229,
+              0.195018,
+              0.25692
+            ],
+            "slot": [
+              0.110789,
+              0.156051,
+              0.254458
+            ]
+          }
+        },
+        "observed": [
+          0.078947,
+          0.105263,
+          0.184211
+        ]
+      },
+      "LTR": {
+        "designs": 25,
+        "forecast": {
+          "history": {
+            "density": [
+              0.063692,
+              0.113285,
+              0.195437
+            ],
+            "effect": [
+              0.128473,
+              0.181337,
+              0.297872
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.10803,
+              0.10999,
+              0.209594
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.060423,
+              0.153585,
+              0.222102
+            ],
+            "slot": [
+              0.147325,
+              0.130349,
+              0.271788
+            ]
+          },
+          "recent": {
+            "density": [
+              0.068207,
+              0.103219,
+              0.201373
+            ],
+            "effect": [
+              0.095795,
+              0.204111,
+              0.288922
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.102049,
+              0.106417,
+              0.204207
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.066341,
+              0.175511,
+              0.269475
+            ],
+            "slot": [
+              0.112907,
+              0.127861,
+              0.23833
+            ]
+          }
+        },
+        "observed": [
+          0.04,
+          0.2,
+          0.24
+        ]
+      },
+      "M21": {
+        "designs": 31,
+        "forecast": {
+          "history": {
+            "density": [
+              0.005753,
+              0.15165,
+              0.155747
+            ],
+            "effect": [
+              0.160173,
+              0.16669,
+              0.317819
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.029733,
+              0.148379,
+              0.164892
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.005589,
+              0.15534,
+              0.149626
+            ],
+            "slot": [
+              0.172257,
+              0.169414,
+              0.329479
+            ]
+          },
+          "recent": {
+            "density": [
+              0.005488,
+              0.13211,
+              0.144099
+            ],
+            "effect": [
+              0.101704,
+              0.183561,
+              0.28335
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.02498,
+              0.129975,
+              0.147937
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.004364,
+              0.148013,
+              0.148166
+            ],
+            "slot": [
+              0.118995,
+              0.166716,
+              0.28266
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.290323,
+          0.290323
+        ]
+      },
+      "MH2": {
+        "designs": 49,
+        "forecast": {
+          "history": {
+            "density": [
+              0.289819,
+              0.290668,
+              0.544358
+            ],
+            "effect": [
+              0.161822,
+              0.178037,
+              0.328889
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.422845,
+              0.259295,
+              0.617824
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.247719,
+              0.286189,
+              0.505675
+            ],
+            "slot": [
+              0.168327,
+              0.170223,
+              0.332512
+            ]
+          },
+          "recent": {
+            "density": [
+              0.279749,
+              0.27831,
+              0.524073
+            ],
+            "effect": [
+              0.098029,
+              0.191628,
+              0.284608
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.348234,
+              0.257589,
+              0.557449
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.256824,
+              0.317461,
+              0.530947
+            ],
+            "slot": [
+              0.105681,
+              0.173662,
+              0.280188
+            ]
+          }
+        },
+        "observed": [
+          0.265306,
+          0.285714,
+          0.530612
+        ]
+      },
+      "MH3": {
+        "designs": 35,
+        "forecast": {
+          "history": {
+            "density": [
+              0.314879,
+              0.230009,
+              0.504517
+            ],
+            "effect": [
+              0.154812,
+              0.201028,
+              0.341584
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.318927,
+              0.22503,
+              0.514928
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.298129,
+              0.226632,
+              0.487779
+            ],
+            "slot": [
+              0.149862,
+              0.188322,
+              0.327322
+            ]
+          },
+          "recent": {
+            "density": [
+              0.301538,
+              0.241537,
+              0.481876
+            ],
+            "effect": [
+              0.127963,
+              0.23568,
+              0.344335
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.2755,
+              0.242267,
+              0.481312
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.307895,
+              0.242681,
+              0.489371
+            ],
+            "slot": [
+              0.128857,
+              0.226198,
+              0.333838
+            ]
+          }
+        },
+        "observed": [
+          0.457143,
+          0.457143,
+          0.742857
+        ]
+      },
+      "MID": {
+        "designs": 32,
+        "forecast": {
+          "history": {
+            "density": [
+              0.00585,
+              0.147439,
+              0.153902
+            ],
+            "effect": [
+              0.163879,
+              0.169078,
+              0.326057
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.027503,
+              0.145679,
+              0.158808
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.006075,
+              0.153735,
+              0.154199
+            ],
+            "slot": [
+              0.163589,
+              0.167109,
+              0.319777
+            ]
+          },
+          "recent": {
+            "density": [
+              0.004469,
+              0.141912,
+              0.140193
+            ],
+            "effect": [
+              0.101733,
+              0.187046,
+              0.289277
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.01862,
+              0.140982,
+              0.141751
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.004681,
+              0.146369,
+              0.150022
+            ],
+            "slot": [
+              0.094349,
+              0.178556,
+              0.270123
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.34375,
+          0.34375
+        ]
+      },
+      "MKM": {
+        "designs": 46,
+        "forecast": {
+          "history": {
+            "density": [
+              0.246735,
+              0.157417,
+              0.373966
+            ],
+            "effect": [
+              0.152511,
+              0.185814,
+              0.324074
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.138478,
+              0.185155,
+              0.311845
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.240618,
+              0.148671,
+              0.36188
+            ],
+            "slot": [
+              0.147441,
+              0.194374,
+              0.326198
+            ]
+          },
+          "recent": {
+            "density": [
+              0.234969,
+              0.218886,
+              0.393925
+            ],
+            "effect": [
+              0.126888,
+              0.226435,
+              0.33265
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.133346,
+              0.252871,
+              0.366615
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.233936,
+              0.186301,
+              0.363998
+            ],
+            "slot": [
+              0.121514,
+              0.258957,
+              0.355405
+            ]
+          }
+        },
+        "observed": [
+          0.26087,
+          0.347826,
+          0.586957
+        ]
+      },
+      "MOM": {
+        "designs": 25,
+        "forecast": {
+          "history": {
+            "density": [
+              0.21685,
+              0.177964,
+              0.389643
+            ],
+            "effect": [
+              0.1515,
+              0.1832,
+              0.324005
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.166603,
+              0.197944,
+              0.357195
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.20927,
+              0.155919,
+              0.360059
+            ],
+            "slot": [
+              0.153706,
+              0.202762,
+              0.341752
+            ]
+          },
+          "recent": {
+            "density": [
+              0.202103,
+              0.180711,
+              0.380215
+            ],
+            "effect": [
+              0.108552,
+              0.210682,
+              0.310399
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.137545,
+              0.217984,
+              0.355707
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.20788,
+              0.164008,
+              0.362619
+            ],
+            "slot": [
+              0.104663,
+              0.22501,
+              0.318569
+            ]
+          }
+        },
+        "observed": [
+          0.12,
+          0.16,
+          0.28
+        ]
+      },
+      "NEO": {
+        "designs": 36,
+        "forecast": {
+          "history": {
+            "density": [
+              0.170797,
+              0.164985,
+              0.33758
+            ],
+            "effect": [
+              0.141878,
+              0.183828,
+              0.316133
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.141797,
+              0.181088,
+              0.312506
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.180906,
+              0.160621,
+              0.346043
+            ],
+            "slot": [
+              0.130612,
+              0.185345,
+              0.300666
+            ]
+          },
+          "recent": {
+            "density": [
+              0.180262,
+              0.181165,
+              0.363596
+            ],
+            "effect": [
+              0.104335,
+              0.20216,
+              0.299166
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.136344,
+              0.214594,
+              0.342438
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.182234,
+              0.170881,
+              0.356933
+            ],
+            "slot": [
+              0.100391,
+              0.221026,
+              0.302743
+            ]
+          }
+        },
+        "observed": [
+          0.166667,
+          0.194444,
+          0.333333
+        ]
+      },
+      "ONE": {
+        "designs": 26,
+        "forecast": {
+          "history": {
+            "density": [
+              0.189674,
+              0.13074,
+              0.317376
+            ],
+            "effect": [
+              0.129981,
+              0.171193,
+              0.294487
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.10824,
+              0.159728,
+              0.263526
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.228433,
+              0.137899,
+              0.349938
+            ],
+            "slot": [
+              0.122058,
+              0.173018,
+              0.288893
+            ]
+          },
+          "recent": {
+            "density": [
+              0.192168,
+              0.132277,
+              0.312502
+            ],
+            "effect": [
+              0.092832,
+              0.182091,
+              0.271442
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.10515,
+              0.176496,
+              0.279416
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.223085,
+              0.143622,
+              0.343358
+            ],
+            "slot": [
+              0.092361,
+              0.191843,
+              0.274111
+            ]
+          }
+        },
+        "observed": [
+          0.230769,
+          0.230769,
+          0.461538
+        ]
+      },
+      "OTJ": {
+        "designs": 59,
+        "forecast": {
+          "history": {
+            "density": [
+              0.221706,
+              0.170125,
+              0.378371
+            ],
+            "effect": [
+              0.135092,
+              0.190459,
+              0.314223
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.171118,
+              0.183846,
+              0.348953
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.228732,
+              0.174505,
+              0.387449
+            ],
+            "slot": [
+              0.13739,
+              0.17888,
+              0.305861
+            ]
+          },
+          "recent": {
+            "density": [
+              0.223753,
+              0.206106,
+              0.393847
+            ],
+            "effect": [
+              0.117856,
+              0.227035,
+              0.329362
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.16602,
+              0.223559,
+              0.379673
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.231925,
+              0.207462,
+              0.397893
+            ],
+            "slot": [
+              0.118661,
+              0.221932,
+              0.326536
+            ]
+          }
+        },
+        "observed": [
+          0.254237,
+          0.220339,
+          0.474576
+        ]
+      },
+      "SNC": {
+        "designs": 35,
+        "forecast": {
+          "history": {
+            "density": [
+              0.073768,
+              0.156732,
+              0.26022
+            ],
+            "effect": [
+              0.139662,
+              0.193138,
+              0.32286
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.130091,
+              0.147754,
+              0.285646
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.074929,
+              0.170814,
+              0.257477
+            ],
+            "slot": [
+              0.144291,
+              0.161294,
+              0.310284
+            ]
+          },
+          "recent": {
+            "density": [
+              0.084379,
+              0.139076,
+              0.266606
+            ],
+            "effect": [
+              0.103066,
+              0.213825,
+              0.308855
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.124761,
+              0.138802,
+              0.272772
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.081691,
+              0.192761,
+              0.304644
+            ],
+            "slot": [
+              0.112283,
+              0.154142,
+              0.272023
+            ]
+          }
+        },
+        "observed": [
+          0.114286,
+          0.2,
+          0.314286
+        ]
+      },
+      "STX": {
+        "designs": 25,
+        "forecast": {
+          "history": {
+            "density": [
+              0.004951,
+              0.133477,
+              0.142416
+            ],
+            "effect": [
+              0.16318,
+              0.159611,
+              0.312375
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.02665,
+              0.130137,
+              0.151977
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.005501,
+              0.155649,
+              0.148764
+            ],
+            "slot": [
+              0.154029,
+              0.149393,
+              0.304729
+            ]
+          },
+          "recent": {
+            "density": [
+              0.003974,
+              0.13212,
+              0.133675
+            ],
+            "effect": [
+              0.099335,
+              0.179076,
+              0.274821
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.01763,
+              0.129843,
+              0.136943
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.004306,
+              0.148329,
+              0.147814
+            ],
+            "slot": [
+              0.089244,
+              0.165001,
+              0.261553
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.2,
+          0.2
+        ]
+      },
+      "TDM": {
+        "designs": 47,
+        "forecast": {
+          "history": {
+            "density": [
+              0.056525,
+              0.214073,
+              0.269599
+            ],
+            "effect": [
+              0.138802,
+              0.184908,
+              0.310678
+            ],
+            "independent": [
+              0.194068,
+              0.1249,
+              0.244746
+            ],
+            "list": [
+              0.127147,
+              0.19286,
+              0.314645
+            ],
+            "pooled": [
+              0.144169,
+              0.181359,
+              0.312672
+            ],
+            "set": [
+              0.060845,
+              0.184899,
+              0.245471
+            ],
+            "slot": [
+              0.138,
+              0.203058,
+              0.331071
+            ]
+          },
+          "recent": {
+            "density": [
+              0.06775,
+              0.296255,
+              0.367971
+            ],
+            "effect": [
+              0.119518,
+              0.234308,
+              0.335772
+            ],
+            "independent": [
+              0.148218,
+              0.168856,
+              0.27142
+            ],
+            "list": [
+              0.120992,
+              0.275186,
+              0.384823
+            ],
+            "pooled": [
+              0.123367,
+              0.222061,
+              0.328012
+            ],
+            "set": [
+              0.076544,
+              0.230372,
+              0.318622
+            ],
+            "slot": [
+              0.111313,
+              0.281764,
+              0.372011
+            ]
+          }
+        },
+        "observed": [
+          0.06383,
+          0.212766,
+          0.276596
+        ]
+      },
+      "THB": {
+        "designs": 33,
+        "forecast": {
+          "history": {
+            "density": [
+              0.008916,
+              0.174547,
+              0.101274
+            ],
+            "effect": [
+              0.15401,
+              0.156499,
+              0.298524
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.089907,
+              0.128193,
+              0.201307
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.009902,
+              0.166926,
+              0.100508
+            ],
+            "slot": [
+              0.14227,
+              0.15497,
+              0.282394
+            ]
+          },
+          "recent": {
+            "density": [
+              0.009828,
+              0.197906,
+              0.166508
+            ],
+            "effect": [
+              0.092685,
+              0.179644,
+              0.265956
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.064224,
+              0.16044,
+              0.223578
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.011667,
+              0.218258,
+              0.188982
+            ],
+            "slot": [
+              0.080651,
+              0.167917,
+              0.245489
+            ]
+          }
+        },
+        "observed": [
+          0.0,
+          0.30303,
+          0.30303
+        ]
+      },
+      "VOW": {
+        "designs": 39,
+        "forecast": {
+          "history": {
+            "density": [
+              0.119451,
+              0.16309,
+              0.295639
+            ],
+            "effect": [
+              0.155009,
+              0.184041,
+              0.330711
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.12006,
+              0.1698,
+              0.281791
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.12821,
+              0.142173,
+              0.283154
+            ],
+            "slot": [
+              0.144856,
+              0.182601,
+              0.316392
+            ]
+          },
+          "recent": {
+            "density": [
+              0.108944,
+              0.188927,
+              0.314299
+            ],
+            "effect": [
+              0.104701,
+              0.190948,
+              0.292503
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.104388,
+              0.195987,
+              0.303772
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.108344,
+              0.179937,
+              0.305099
+            ],
+            "slot": [
+              0.098106,
+              0.189744,
+              0.281247
+            ]
+          }
+        },
+        "observed": [
+          0.128205,
+          0.25641,
+          0.384615
+        ]
+      },
+      "WOE": {
+        "designs": 43,
+        "forecast": {
+          "history": {
+            "density": [
+              0.060343,
+              0.143734,
+              0.221081
+            ],
+            "effect": [
+              0.131641,
+              0.198907,
+              0.322057
+            ],
+            "independent": [
+              0.196638,
+              0.120036,
+              0.240815
+            ],
+            "list": [
+              0.090198,
+              0.144502,
+              0.228
+            ],
+            "pooled": [
+              0.144872,
+              0.177971,
+              0.311449
+            ],
+            "set": [
+              0.070544,
+              0.14944,
+              0.231947
+            ],
+            "slot": [
+              0.128011,
+              0.169744,
+              0.295013
+            ]
+          },
+          "recent": {
+            "density": [
+              0.064052,
+              0.126318,
+              0.230228
+            ],
+            "effect": [
+              0.099937,
+              0.195442,
+              0.290988
+            ],
+            "independent": [
+              0.139382,
+              0.140697,
+              0.241946
+            ],
+            "list": [
+              0.086859,
+              0.136029,
+              0.228447
+            ],
+            "pooled": [
+              0.10789,
+              0.202899,
+              0.301127
+            ],
+            "set": [
+              0.076241,
+              0.169089,
+              0.27394
+            ],
+            "slot": [
+              0.100569,
+              0.161459,
+              0.264907
+            ]
+          }
+        },
+        "observed": [
+          0.116279,
+          0.232558,
+          0.325581
+        ]
+      },
+      "ZNR": {
+        "designs": 39,
+        "forecast": {
+          "history": {
+            "density": [
+              0.081429,
+              0.124457,
+              0.221316
+            ],
+            "effect": [
+              0.17012,
+              0.157145,
+              0.316153
+            ],
+            "independent": [
+              0.206454,
+              0.113026,
+              0.23754
+            ],
+            "list": [
+              0.103411,
+              0.126938,
+              0.22154
+            ],
+            "pooled": [
+              0.153794,
+              0.162525,
+              0.305574
+            ],
+            "set": [
+              0.078334,
+              0.127722,
+              0.216604
+            ],
+            "slot": [
+              0.157971,
+              0.152863,
+              0.303779
+            ]
+          },
+          "recent": {
+            "density": [
+              0.058233,
+              0.152809,
+              0.234735
+            ],
+            "effect": [
+              0.098204,
+              0.176274,
+              0.271985
+            ],
+            "independent": [
+              0.156566,
+              0.12482,
+              0.222222
+            ],
+            "list": [
+              0.069356,
+              0.156444,
+              0.231673
+            ],
+            "pooled": [
+              0.098468,
+              0.183807,
+              0.277899
+            ],
+            "set": [
+              0.066409,
+              0.166582,
+              0.252878
+            ],
+            "slot": [
+              0.085236,
+              0.163254,
+              0.251548
+            ]
+          }
+        },
+        "observed": [
+          0.102564,
+          0.282051,
+          0.307692
+        ]
+      }
+    },
+    "windows": [
+      "history",
+      "recent"
+    ]
+  },
+  "support": {
+    "cells": {
+      "cells": 309,
+      "designs": 689,
+      "designs_supported": 0,
+      "fields": [
+        "effect",
+        "rarity",
+        "color",
+        "mana"
+      ],
+      "supported": 0
+    },
+    "counts": "designs, mechanic, paragraphs, abilities",
+    "coverage": {
+      "2020": {
+        "earlier": 28,
+        "instances": 38,
+        "shared": 33
+      },
+      "2022": {
+        "earlier": 27,
+        "instances": 47,
+        "shared": 46
+      },
+      "2024": {
+        "earlier": 32,
+        "instances": 86,
+        "shared": 83
+      }
+    },
+    "fields": {
+      "color": {
+        "B": {
+          "fallback": false,
+          "history": [
+            372,
+            50,
+            64,
+            111
+          ],
+          "recent": [
+            134,
+            12,
+            25,
+            36
+          ]
+        },
+        "C": {
+          "fallback": false,
+          "history": [
+            150,
+            25,
+            26,
+            47
+          ],
+          "recent": [
+            53,
+            11,
+            10,
+            19
+          ]
+        },
+        "G": {
+          "fallback": false,
+          "history": [
+            488,
+            74,
+            95,
+            163
+          ],
+          "recent": [
+            131,
+            20,
+            32,
+            49
+          ]
+        },
+        "R": {
+          "fallback": false,
+          "history": [
+            305,
+            41,
+            47,
+            81
+          ],
+          "recent": [
+            94,
+            12,
+            20,
+            28
+          ]
+        },
+        "U": {
+          "fallback": false,
+          "history": [
+            306,
+            45,
+            52,
+            92
+          ],
+          "recent": [
+            101,
+            9,
+            20,
+            28
+          ]
+        },
+        "W": {
+          "fallback": false,
+          "history": [
+            354,
+            55,
+            40,
+            94
+          ],
+          "recent": [
+            115,
+            17,
+            14,
+            31
+          ]
+        },
+        "multi": {
+          "fallback": false,
+          "history": [
+            203,
+            24,
+            71,
+            93
+          ],
+          "recent": [
+            61,
+            4,
+            32,
+            35
+          ]
+        }
+      },
+      "effect": {
+        "artifact_enchantment_removal": {
+          "fallback": true,
+          "history": [
+            103,
+            23,
+            9,
+            30
+          ],
+          "recent": [
+            18,
+            6,
+            1,
+            6
+          ]
+        },
+        "counters": {
+          "fallback": false,
+          "history": [
+            479,
+            96,
+            99,
+            182
+          ],
+          "recent": [
+            159,
+            22,
+            48,
+            63
+          ]
+        },
+        "creature_removal": {
+          "fallback": false,
+          "history": [
+            305,
+            42,
+            50,
+            87
+          ],
+          "recent": [
+            59,
+            9,
+            6,
+            15
+          ]
+        },
+        "draw": {
+          "fallback": false,
+          "history": [
+            297,
+            39,
+            54,
+            91
+          ],
+          "recent": [
+            104,
+            12,
+            21,
+            32
+          ]
+        },
+        "graveyard_hate": {
+          "fallback": true,
+          "history": [
+            20,
+            5,
+            5,
+            10
+          ],
+          "recent": [
+            8,
+            1,
+            3,
+            4
+          ]
+        },
+        "lifegain": {
+          "fallback": false,
+          "history": [
+            240,
+            32,
+            25,
+            55
+          ],
+          "recent": [
+            58,
+            7,
+            7,
+            13
+          ]
+        },
+        "loot_rummage": {
+          "fallback": false,
+          "history": [
+            72,
+            10,
+            15,
+            25
+          ],
+          "recent": [
+            35,
+            3,
+            9,
+            12
+          ]
+        },
+        "ramp": {
+          "fallback": false,
+          "history": [
+            208,
+            12,
+            41,
+            53
+          ],
+          "recent": [
+            47,
+            3,
+            16,
+            19
+          ]
+        },
+        "scry_surveil": {
+          "fallback": false,
+          "history": [
+            81,
+            1,
+            11,
+            12
+          ],
+          "recent": [
+            40,
+            0,
+            8,
+            8
+          ]
+        },
+        "tokens": {
+          "fallback": false,
+          "history": [
+            373,
+            54,
+            86,
+            136
+          ],
+          "recent": [
+            161,
+            22,
+            34,
+            54
+          ]
+        }
+      },
+      "mana": {
+        "1": {
+          "fallback": false,
+          "history": [
+            215,
+            22,
+            35,
+            54
+          ],
+          "recent": [
+            72,
+            9,
+            17,
+            24
+          ]
+        },
+        "2": {
+          "fallback": false,
+          "history": [
+            537,
+            56,
+            119,
+            166
+          ],
+          "recent": [
+            184,
+            24,
+            51,
+            70
+          ]
+        },
+        "3": {
+          "fallback": false,
+          "history": [
+            591,
+            95,
+            112,
+            197
+          ],
+          "recent": [
+            191,
+            21,
+            40,
+            58
+          ]
+        },
+        "4": {
+          "fallback": false,
+          "history": [
+            422,
+            59,
+            73,
+            129
+          ],
+          "recent": [
+            116,
+            11,
+            28,
+            38
+          ]
+        },
+        "5": {
+          "fallback": false,
+          "history": [
+            268,
+            42,
+            33,
+            75
+          ],
+          "recent": [
+            86,
+            11,
+            11,
+            22
+          ]
+        },
+        "6": {
+          "fallback": false,
+          "history": [
+            145,
+            40,
+            23,
+            60
+          ],
+          "recent": [
+            40,
+            9,
+            6,
+            14
+          ]
+        }
+      },
+      "rarity": {
+        "common": {
+          "fallback": false,
+          "history": [
+            1185,
+            170,
+            134,
+            294
+          ],
+          "recent": [
+            420,
+            51,
+            57,
+            101
+          ]
+        },
+        "uncommon": {
+          "fallback": false,
+          "history": [
+            993,
+            144,
+            261,
+            387
+          ],
+          "recent": [
+            269,
+            34,
+            96,
+            125
+          ]
+        }
+      }
+    },
+    "mechanics": {
+      "AFR": {},
+      "BLB": {
+        "changeling": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "offspring": {
+          "creatures": 10,
+          "earlier": false,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "BRO": {
+        "protection": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "unearth": {
+          "creatures": 10,
+          "earlier": true,
+          "with_effect": {
+            "apart": 6,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "CLB": {
+        "myriad": {
+          "creatures": 6,
+          "earlier": false,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "protection": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "CMR": {
+        "cascade": {
+          "creatures": 3,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "encore": {
+          "creatures": 10,
+          "earlier": false,
+          "with_effect": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "DFT": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cycling": {
+          "creatures": 8,
+          "earlier": true,
+          "with_effect": {
+            "apart": 4,
+            "carrier": 0,
+            "linked": 1
+          }
+        },
+        "exhaust": {
+          "creatures": 13,
+          "earlier": false,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 13,
+            "linked": 0
+          }
+        },
+        "saddle": {
+          "creatures": 9,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 4
+          }
+        },
+        "start your engines!": {
+          "creatures": 17,
+          "earlier": false,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 11
+          }
+        }
+      },
+      "DMU": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "enlist": {
+          "creatures": 9,
+          "earlier": false,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "kicker": {
+          "creatures": 17,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 10
+          }
+        }
+      },
+      "DSK": {
+        "cycling": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "FDN": {
+        "kicker": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "FIN": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cycling": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "IKO": {
+        "cycling": {
+          "creatures": 12,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 3
+          }
+        }
+      },
+      "KHM": {
+        "changeling": {
+          "creatures": 6,
+          "earlier": true,
+          "with_effect": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "foretell": {
+          "creatures": 9,
+          "earlier": false,
+          "with_effect": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "LCI": {
+        "cycling": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "LTR": {
+        "cycling": {
+          "creatures": 4,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "M21": {},
+      "MH2": {
+        "affinity": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "bushido": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cascade": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cycling": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "devour": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "echo": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "eternalize": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "evoke": {
+          "creatures": 3,
+          "earlier": true,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "evolve": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "exploit": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 1
+          }
+        },
+        "kicker": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "madness": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "modular": {
+          "creatures": 7,
+          "earlier": true,
+          "with_effect": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "multikicker": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 1
+          }
+        },
+        "outlast": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 1
+          }
+        },
+        "reinforce": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "renown": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "riot": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "scavenge": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "suspend": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "unearth": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "MH3": {
+        "affinity": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "afterlife": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "bestow": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cycling": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 2
+          }
+        },
+        "devoid": {
+          "creatures": 15,
+          "earlier": true,
+          "with_effect": {
+            "apart": 11,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "emerge": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "exploit": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "fabricate": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "kicker": {
+          "creatures": 2,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 2
+          }
+        },
+        "mentor": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "modular": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "outlast": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "persist": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "unearth": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "MID": {},
+      "MKM": {
+        "cycling": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "disguise": {
+          "creatures": 27,
+          "earlier": false,
+          "with_effect": {
+            "apart": 3,
+            "carrier": 0,
+            "linked": 9
+          }
+        }
+      },
+      "MOM": {
+        "backup": {
+          "creatures": 14,
+          "earlier": false,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "convoke": {
+          "creatures": 3,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "cycling": {
+          "creatures": 5,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "NEO": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "ninjutsu": {
+          "creatures": 12,
+          "earlier": true,
+          "with_effect": {
+            "apart": 5,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "reconfigure": {
+          "creatures": 8,
+          "earlier": false,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "ONE": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "toxic": {
+          "creatures": 25,
+          "earlier": false,
+          "with_effect": {
+            "apart": 6,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "OTJ": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "plot": {
+          "creatures": 16,
+          "earlier": false,
+          "with_effect": {
+            "apart": 9,
+            "carrier": 0,
+            "linked": 1
+          }
+        },
+        "protection": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "saddle": {
+          "creatures": 10,
+          "earlier": false,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 5
+          }
+        }
+      },
+      "SNC": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "blitz": {
+          "creatures": 8,
+          "earlier": false,
+          "with_effect": {
+            "apart": 4,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "STX": {},
+      "TDM": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 1,
+            "carrier": 0,
+            "linked": 0
+          }
+        },
+        "mobilize": {
+          "creatures": 6,
+          "earlier": false,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "THB": {
+        "affinity": {
+          "creatures": 1,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "VOW": {
+        "exploit": {
+          "creatures": 7,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 3
+          }
+        },
+        "training": {
+          "creatures": 6,
+          "earlier": false,
+          "with_effect": {
+            "apart": 2,
+            "carrier": 0,
+            "linked": 0
+          }
+        }
+      },
+      "WOE": {
+        "bargain": {
+          "creatures": 6,
+          "earlier": false,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 5
+          }
+        }
+      },
+      "ZNR": {
+        "kicker": {
+          "creatures": 10,
+          "earlier": true,
+          "with_effect": {
+            "apart": 0,
+            "carrier": 0,
+            "linked": 4
+          }
+        }
+      }
+    },
+    "minimum": 20,
+    "training": "designs before 2024, recent from 2020"
+  }
+}

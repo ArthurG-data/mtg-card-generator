@@ -114,7 +114,8 @@ def score(probs, test):
     )
 
 
-def summarize(scores, groups):
+def set_draws(scores, groups):
+    """Mean scores and 2,000 means after reweighting whole printed sets."""
     means = scores.mean(axis=0)
     keys = sorted(set(groups))
     membership = np.array(groups)[:, None] == np.array(keys)
@@ -123,6 +124,11 @@ def summarize(scores, groups):
     draws = ((weights @ totals) / (weights @ membership.sum(0))[:, None]).reshape(
         -1, *means.shape
     )
+    return means, draws
+
+
+def summarize(scores, groups):
+    means, draws = set_draws(scores, groups)
 
     def interval(i, j):
         bounds = np.quantile(draws[:, i] - draws[:, j], [0.05, 0.95], axis=0)
