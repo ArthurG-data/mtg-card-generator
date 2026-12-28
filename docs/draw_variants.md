@@ -95,7 +95,7 @@ The table counts all recognized draw slots before matching. These groups differ 
 
 The two-way combined policy changed distance by zero, with a 90% interval of −0.0035 to +0.0028 across 1,000 paired resamples of draft seeds and printed sets. This check measures the distribution across the whole draft. The previous study found no draw-only comparison group with five printed designs at the same color, cost and rarity.
 
-Next, compare the frequency and placement of draw in generated designs against printed designs at the same cost and rarity. Check how often the generator bundles a guaranteed draw with other effects and whether its lack of conditional draw explains why better forecasts on printed cards did not improve drafts.
+The [ability distribution study](ability_distribution.md) traces draw timing, prerequisites and bundles through the sampler and renderer.
 
 ## Reproduction
 
