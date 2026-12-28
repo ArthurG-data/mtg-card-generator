@@ -1,0 +1,8402 @@
+{
+  "bank": {
+    "by_colour": {
+      "B": {
+        "borrowed": 33,
+        "draws": 154
+      },
+      "C": {
+        "borrowed": 22,
+        "draws": 60
+      },
+      "G": {
+        "borrowed": 27,
+        "draws": 125
+      },
+      "R": {
+        "borrowed": 32,
+        "draws": 192
+      },
+      "U": {
+        "borrowed": 56,
+        "draws": 204
+      },
+      "W": {
+        "borrowed": 24,
+        "draws": 165
+      },
+      "multi": {
+        "borrowed": 75,
+        "draws": 195
+      }
+    },
+    "collected": 1324,
+    "coverage": {
+      "activation": {
+        "distinct": 101,
+        "effects": 58,
+        "effects_kept": 15,
+        "kept": 146,
+        "mix_covered": 76.2,
+        "paragraphs": 383,
+        "top": [
+          {
+            "does": [
+              "activated / pump itself"
+            ],
+            "kept": 52,
+            "printed": 75,
+            "share": 19.6
+          },
+          {
+            "does": [
+              "activated / gain keyword"
+            ],
+            "kept": 35,
+            "printed": 72,
+            "share": 18.8
+          },
+          {
+            "does": [
+              "activated / damage player"
+            ],
+            "kept": 12,
+            "printed": 27,
+            "share": 7.0
+          },
+          {
+            "does": [
+              "activated / tap enemy"
+            ],
+            "kept": 10,
+            "printed": 25,
+            "share": 6.5
+          },
+          {
+            "does": [
+              "activated / return card"
+            ],
+            "kept": 4,
+            "printed": 18,
+            "share": 4.7
+          },
+          {
+            "does": [
+              "activated / evasion"
+            ],
+            "kept": 6,
+            "printed": 15,
+            "share": 3.9
+          },
+          {
+            "does": [],
+            "kept": 0,
+            "printed": 14,
+            "share": 3.7
+          },
+          {
+            "does": [
+              "activated / untap"
+            ],
+            "kept": 6,
+            "printed": 13,
+            "share": 3.4
+          },
+          {
+            "does": [
+              "activated / pump team"
+            ],
+            "kept": 3,
+            "printed": 10,
+            "share": 2.6
+          },
+          {
+            "does": [
+              "activated / look at cards"
+            ],
+            "kept": 0,
+            "printed": 8,
+            "share": 2.1
+          },
+          {
+            "does": [
+              "activated / reanimate"
+            ],
+            "kept": 1,
+            "printed": 8,
+            "share": 2.1
+          },
+          {
+            "does": [
+              "activated / grow itself"
+            ],
+            "kept": 0,
+            "printed": 7,
+            "share": 1.8
+          }
+        ]
+      },
+      "event": {
+        "distinct": 58,
+        "effects": 140,
+        "effects_kept": 31,
+        "kept": 79,
+        "mix_covered": 52.7,
+        "paragraphs": 486,
+        "top": [
+          {
+            "does": [
+              "event / pump itself"
+            ],
+            "kept": 11,
+            "printed": 46,
+            "share": 9.5
+          },
+          {
+            "does": [],
+            "kept": 0,
+            "printed": 33,
+            "share": 6.8
+          },
+          {
+            "does": [
+              "event / damage player"
+            ],
+            "kept": 9,
+            "printed": 30,
+            "share": 6.2
+          },
+          {
+            "does": [
+              "attacks / gain keyword"
+            ],
+            "kept": 4,
+            "printed": 26,
+            "share": 5.3
+          },
+          {
+            "does": [
+              "attacks / pump itself"
+            ],
+            "kept": 3,
+            "printed": 23,
+            "share": 4.7
+          },
+          {
+            "does": [
+              "event / untap"
+            ],
+            "kept": 6,
+            "printed": 12,
+            "share": 2.5
+          },
+          {
+            "does": [
+              "event / gain keyword"
+            ],
+            "kept": 3,
+            "printed": 12,
+            "share": 2.5
+          },
+          {
+            "does": [
+              "attacks / tap enemy"
+            ],
+            "kept": 4,
+            "printed": 12,
+            "share": 2.5
+          },
+          {
+            "does": [
+              "attacks / pump one"
+            ],
+            "kept": 4,
+            "printed": 9,
+            "share": 1.9
+          },
+          {
+            "does": [
+              "event / tap enemy"
+            ],
+            "kept": 1,
+            "printed": 9,
+            "share": 1.9
+          },
+          {
+            "does": [
+              "event / return card"
+            ],
+            "kept": 1,
+            "printed": 8,
+            "share": 1.6
+          },
+          {
+            "does": [
+              "event / look at cards"
+            ],
+            "kept": 0,
+            "printed": 8,
+            "share": 1.6
+          }
+        ]
+      },
+      "other": {
+        "distinct": 55,
+        "effects": 41,
+        "effects_kept": 14,
+        "kept": 125,
+        "mix_covered": 74.7,
+        "paragraphs": 455,
+        "top": [
+          {
+            "does": [
+              "always / gain keyword"
+            ],
+            "kept": 16,
+            "printed": 60,
+            "share": 13.2
+          },
+          {
+            "does": [
+              "always / pump itself"
+            ],
+            "kept": 13,
+            "printed": 60,
+            "share": 13.2
+          },
+          {
+            "does": [
+              "always / evasion"
+            ],
+            "kept": 37,
+            "printed": 53,
+            "share": 11.6
+          },
+          {
+            "does": [],
+            "kept": 0,
+            "printed": 49,
+            "share": 10.8
+          },
+          {
+            "does": [
+              "always / cheaper"
+            ],
+            "kept": 9,
+            "printed": 41,
+            "share": 9.0
+          },
+          {
+            "does": [
+              "always / pump team"
+            ],
+            "kept": 5,
+            "printed": 40,
+            "share": 8.8
+          },
+          {
+            "does": [
+              "always / gain keyword",
+              "always / pump itself"
+            ],
+            "kept": 4,
+            "printed": 22,
+            "share": 4.8
+          },
+          {
+            "does": [
+              "always / cannot fight"
+            ],
+            "kept": 8,
+            "printed": 20,
+            "share": 4.4
+          },
+          {
+            "does": [
+              "always / enters tapped"
+            ],
+            "kept": 13,
+            "printed": 13,
+            "share": 2.9
+          },
+          {
+            "does": [
+              "always / protect"
+            ],
+            "kept": 0,
+            "printed": 10,
+            "share": 2.2
+          },
+          {
+            "does": [
+              "always / tax"
+            ],
+            "kept": 2,
+            "printed": 9,
+            "share": 2.0
+          },
+          {
+            "does": [
+              "always / must attack"
+            ],
+            "kept": 8,
+            "printed": 8,
+            "share": 1.8
+          }
+        ]
+      }
+    },
+    "creature_types": 244,
+    "distinct": 214,
+    "draws": {
+      "drawn": 1095
+    },
+    "dropped": {
+      "ability word": 76,
+      "card name": 10,
+      "creature type": 144,
+      "other symbol": 24,
+      "rare clause": 286,
+      "rare lead": 286,
+      "trigger from the hand": 8,
+      "unread text": 140
+    },
+    "kept": 350,
+    "window": [
+      2016,
+      2023
+    ]
+  },
+  "bodies": {
+    "bank": 5.333,
+    "change": [
+      -0.159,
+      -0.213,
+      -0.096
+    ],
+    "creatures": 954,
+    "vocabulary": 5.493
+  },
+  "body_fallbacks": {
+    "bank": 31,
+    "vocabulary": 31
+  },
+  "decision": {
+    "criteria": {
+      "every paragraph reads back": true,
+      "every set validates": true,
+      "no other kind moved away": true,
+      "repeated text did not rise": true,
+      "targets closer": true
+    },
+    "moved_away": [],
+    "targets": {
+      "effect: gain keyword": {
+        "change": [
+          5.474,
+          4.871,
+          6.092
+        ],
+        "closer": 5.474,
+        "passed": true
+      },
+      "effect: pump itself": {
+        "change": [
+          -16.913,
+          -17.736,
+          -16.101
+        ],
+        "closer": 14.939,
+        "passed": true
+      }
+    },
+    "useful": true
+  },
+  "examples": [
+    {
+      "bank": "This creature can't be blocked except by three or more creatures.",
+      "bank_body": [
+        2,
+        1
+      ],
+      "cost": "{2}{R}",
+      "seed": 521,
+      "vocabulary": "As long as you control an artifact, this creature gets +2/+0.",
+      "vocabulary_body": [
+        1,
+        4
+      ]
+    },
+    {
+      "bank": "Vigilance\n{1}, sacrifice another creature: This creature gains deathtouch and indestructible until end of turn.",
+      "bank_body": [
+        3,
+        2
+      ],
+      "cost": "{G}{U}{R}",
+      "seed": 521,
+      "vocabulary": "Vigilance\n{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.",
+      "vocabulary_body": [
+        3,
+        2
+      ]
+    },
+    {
+      "bank": "{1}{U}, {T}: Tap target creature an opponent controls and put a stun counter on it.\nThis spell costs {1} less to cast for each instant and sorcery card in your graveyard.",
+      "bank_body": [
+        1,
+        2
+      ],
+      "cost": "{1}{U}",
+      "seed": 521,
+      "vocabulary": "{1}{U}, {T}: Tap target creature an opponent controls and put a stun counter on it.\nAs long as you control an artifact, this creature gets +1/+0.",
+      "vocabulary_body": [
+        1,
+        2
+      ]
+    },
+    {
+      "bank": "During your turn, this creature gets +2/+0.",
+      "bank_body": [
+        3,
+        6
+      ],
+      "cost": "{5}{W}",
+      "seed": 521,
+      "vocabulary": "As long as you control another creature, this creature gets +0/+2.",
+      "vocabulary_body": [
+        3,
+        6
+      ]
+    },
+    {
+      "bank": "Flying\nThis creature can't be blocked.",
+      "bank_body": [
+        2,
+        2
+      ],
+      "cost": "{3}{U}",
+      "seed": 521,
+      "vocabulary": "Flying\nAs long as you control an artifact, this creature gets +1/+0.",
+      "vocabulary_body": [
+        2,
+        2
+      ]
+    },
+    {
+      "bank": "Haste\nThis creature can't block.",
+      "bank_body": [
+        4,
+        1
+      ],
+      "cost": "{2}{R}",
+      "seed": 521,
+      "vocabulary": "Haste\nAs long as you control an artifact, this creature gets +2/+0.",
+      "vocabulary_body": [
+        1,
+        3
+      ]
+    },
+    {
+      "bank": "Whenever an artifact you control enters, this creature gets +2/+0 and gains trample until end of turn.",
+      "bank_body": [
+        2,
+        2
+      ],
+      "cost": "{1}{G}",
+      "seed": 521,
+      "vocabulary": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+      "vocabulary_body": [
+        2,
+        2
+      ]
+    },
+    {
+      "bank": "This creature enters tapped.",
+      "bank_body": [
+        2,
+        1
+      ],
+      "cost": "{1}{B}",
+      "seed": 521,
+      "vocabulary": "As long as there are three or more creature cards in your graveyard, this creature gets +2/+0.",
+      "vocabulary_body": [
+        2,
+        1
+      ]
+    },
+    {
+      "bank": "{2}{U}: Target creature can't be blocked this turn.\nWhenever you gain life, each opponent loses 1 life.",
+      "bank_body": [
+        0,
+        5
+      ],
+      "cost": "{2}{U}",
+      "seed": 521,
+      "vocabulary": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+      "vocabulary_body": [
+        2,
+        5
+      ]
+    },
+    {
+      "bank": "Spells your opponents cast that target this creature cost {2} more to cast.",
+      "bank_body": [
+        5,
+        6
+      ],
+      "cost": "{4}{U}",
+      "seed": 521,
+      "vocabulary": "As long as you control an artifact, this creature gets +1/+0.",
+      "vocabulary_body": [
+        3,
+        6
+      ]
+    },
+    {
+      "bank": "Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +2/+2 until end of turn.\nOther creatures you control have trample.",
+      "bank_body": [
+        2,
+        5
+      ],
+      "cost": "{1}{G}{G}",
+      "seed": 521,
+      "vocabulary": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.\nAs long as you control another creature with power 4 or greater, this creature gets +1/+1.",
+      "vocabulary_body": [
+        2,
+        4
+      ]
+    },
+    {
+      "bank": "{3}{U}: This creature can't be blocked this turn.",
+      "bank_body": [
+        1,
+        3
+      ],
+      "cost": "{2}{U}",
+      "seed": 521,
+      "vocabulary": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.",
+      "vocabulary_body": [
+        2,
+        1
+      ]
+    }
+  ],
+  "intervals": "estimate, p05, p95 from reweighting whole printed sets and seeds",
+  "kinds": {
+    "card: blank": {
+      "bank": 1.448,
+      "bank_gap": [
+        1.207,
+        0.766,
+        1.613
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "card",
+      "printed": 0.241,
+      "vocabulary": 1.448,
+      "vocabulary_gap": [
+        1.207,
+        0.766,
+        1.613
+      ]
+    },
+    "card: no ability beside keywords": {
+      "bank": 5.126,
+      "bank_gap": [
+        3.548,
+        2.724,
+        4.443
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "card",
+      "printed": 1.578,
+      "vocabulary": 5.126,
+      "vocabulary_gap": [
+        3.548,
+        2.724,
+        4.443
+      ]
+    },
+    "card: one ability": {
+      "bank": 70.374,
+      "bank_gap": [
+        8.779,
+        0.297,
+        17.485
+      ],
+      "change": [
+        -0.058,
+        -0.134,
+        -0.011
+      ],
+      "family": "card",
+      "printed": 61.594,
+      "vocabulary": 70.432,
+      "vocabulary_gap": [
+        8.837,
+        0.405,
+        17.546
+      ]
+    },
+    "card: two or more abilities": {
+      "bank": 24.5,
+      "bank_gap": [
+        -12.328,
+        -21.299,
+        -3.799
+      ],
+      "change": [
+        0.058,
+        0.011,
+        0.134
+      ],
+      "family": "card",
+      "printed": 36.828,
+      "vocabulary": 24.443,
+      "vocabulary_gap": [
+        -12.386,
+        -21.355,
+        -3.897
+      ]
+    },
+    "card: unread text": {
+      "bank": 0.0,
+      "bank_gap": [
+        -8.784,
+        -11.528,
+        -6.884
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "card",
+      "printed": 8.784,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -8.784,
+        -11.528,
+        -6.884
+      ]
+    },
+    "effect: blink": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ]
+    },
+    "effect: bounce": {
+      "bank": 0.087,
+      "bank_gap": [
+        -1.546,
+        -2.107,
+        -0.921
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.174
+      ],
+      "family": "effect",
+      "printed": 1.633,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.633,
+        -2.18,
+        -1.011
+      ]
+    },
+    "effect: cannot fight": {
+      "bank": 0.811,
+      "bank_gap": [
+        0.018,
+        -0.603,
+        0.572
+      ],
+      "change": [
+        0.811,
+        0.577,
+        1.086
+      ],
+      "family": "effect",
+      "printed": 0.793,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ]
+    },
+    "effect: cheaper": {
+      "bank": 1.158,
+      "bank_gap": [
+        -1.446,
+        -2.552,
+        -0.484
+      ],
+      "change": [
+        1.158,
+        0.874,
+        1.463
+      ],
+      "family": "effect",
+      "printed": 2.604,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.604,
+        -3.648,
+        -1.695
+      ]
+    },
+    "effect: cheat into play": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.29,
+        -0.747,
+        -0.041
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.084
+      ],
+      "family": "effect",
+      "printed": 0.319,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.319,
+        -0.789,
+        -0.071
+      ]
+    },
+    "effect: copy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.302,
+        -0.533,
+        -0.072
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.302,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.302,
+        -0.533,
+        -0.072
+      ]
+    },
+    "effect: counter spell": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.385,
+        -0.721,
+        -0.126
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.385,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.385,
+        -0.721,
+        -0.126
+      ]
+    },
+    "effect: damage creature": {
+      "bank": 2.143,
+      "bank_gap": [
+        -0.305,
+        -1.387,
+        0.675
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 2.448,
+      "vocabulary": 2.143,
+      "vocabulary_gap": [
+        -0.305,
+        -1.387,
+        0.675
+      ]
+    },
+    "effect: damage player": {
+      "bank": 12.887,
+      "bank_gap": [
+        6.057,
+        4.424,
+        7.4
+      ],
+      "change": [
+        1.738,
+        1.382,
+        2.117
+      ],
+      "family": "effect",
+      "printed": 6.83,
+      "vocabulary": 11.15,
+      "vocabulary_gap": [
+        4.319,
+        2.766,
+        5.564
+      ]
+    },
+    "effect: destroy artifact": {
+      "bank": 1.303,
+      "bank_gap": [
+        -0.653,
+        -1.212,
+        -0.065
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.956,
+      "vocabulary": 1.303,
+      "vocabulary_gap": [
+        -0.653,
+        -1.212,
+        -0.065
+      ]
+    },
+    "effect: discard your own": {
+      "bank": 1.535,
+      "bank_gap": [
+        -0.723,
+        -1.711,
+        0.192
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 2.258,
+      "vocabulary": 1.535,
+      "vocabulary_gap": [
+        -0.723,
+        -1.711,
+        0.192
+      ]
+    },
+    "effect: draw": {
+      "bank": 8.456,
+      "bank_gap": [
+        -1.97,
+        -3.304,
+        -0.634
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 10.427,
+      "vocabulary": 8.456,
+      "vocabulary_gap": [
+        -1.97,
+        -3.304,
+        -0.634
+      ]
+    },
+    "effect: enters larger": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.558,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ]
+    },
+    "effect: enters tapped": {
+      "bank": 0.261,
+      "bank_gap": [
+        -0.786,
+        -1.214,
+        -0.315
+      ],
+      "change": [
+        0.261,
+        0.133,
+        0.418
+      ],
+      "family": "effect",
+      "printed": 1.047,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ]
+    },
+    "effect: evasion": {
+      "bank": 2.23,
+      "bank_gap": [
+        -0.915,
+        -1.89,
+        0.008
+      ],
+      "change": [
+        2.23,
+        1.863,
+        2.602
+      ],
+      "family": "effect",
+      "printed": 3.145,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.145,
+        -4.064,
+        -2.267
+      ]
+    },
+    "effect: fetch land": {
+      "bank": 0.811,
+      "bank_gap": [
+        -0.137,
+        -0.646,
+        0.36
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.084
+      ],
+      "family": "effect",
+      "printed": 0.948,
+      "vocabulary": 0.782,
+      "vocabulary_gap": [
+        -0.166,
+        -0.667,
+        0.331
+      ]
+    },
+    "effect: force blocks": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.13,
+        -0.506,
+        0.031
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.086
+      ],
+      "family": "effect",
+      "printed": 0.159,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ]
+    },
+    "effect: gain keyword": {
+      "bank": 5.474,
+      "bank_gap": [
+        -5.177,
+        -7.177,
+        -3.232
+      ],
+      "change": [
+        5.474,
+        4.871,
+        6.092
+      ],
+      "family": "effect",
+      "printed": 10.651,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -10.651,
+        -12.615,
+        -8.839
+      ]
+    },
+    "effect: gain life": {
+      "bank": 4.576,
+      "bank_gap": [
+        -1.973,
+        -2.947,
+        -1.029
+      ],
+      "change": [
+        0.058,
+        0.003,
+        0.165
+      ],
+      "family": "effect",
+      "printed": 6.549,
+      "vocabulary": 4.518,
+      "vocabulary_gap": [
+        -2.031,
+        -2.998,
+        -1.074
+      ]
+    },
+    "effect: graveyard hate": {
+      "bank": 0.261,
+      "bank_gap": [
+        -1.219,
+        -2.097,
+        -0.444
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.173
+      ],
+      "family": "effect",
+      "printed": 1.479,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -1.305,
+        -2.189,
+        -0.538
+      ]
+    },
+    "effect: grow itself": {
+      "bank": 14.248,
+      "bank_gap": [
+        4.723,
+        1.368,
+        7.491
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 9.525,
+      "vocabulary": 14.248,
+      "vocabulary_gap": [
+        4.723,
+        1.368,
+        7.491
+      ]
+    },
+    "effect: grow others": {
+      "bank": 0.579,
+      "bank_gap": [
+        -6.167,
+        -7.803,
+        -4.672
+      ],
+      "change": [
+        0.348,
+        0.21,
+        0.509
+      ],
+      "family": "effect",
+      "printed": 6.747,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        -6.515,
+        -8.155,
+        -5.036
+      ]
+    },
+    "effect: ignore defender": {
+      "bank": 0.319,
+      "bank_gap": [
+        -0.268,
+        -0.63,
+        0.075
+      ],
+      "change": [
+        0.319,
+        0.181,
+        0.483
+      ],
+      "family": "effect",
+      "printed": 0.587,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.587,
+        -0.914,
+        -0.258
+      ]
+    },
+    "effect: investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.369,
+        -3.706,
+        -0.097
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.369,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.369,
+        -3.706,
+        -0.097
+      ]
+    },
+    "effect: look at cards": {
+      "bank": 0.695,
+      "bank_gap": [
+        -4.668,
+        -6.49,
+        -3.395
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 5.363,
+      "vocabulary": 0.695,
+      "vocabulary_gap": [
+        -4.668,
+        -6.49,
+        -3.395
+      ]
+    },
+    "effect: lose life": {
+      "bank": 1.796,
+      "bank_gap": [
+        0.972,
+        0.382,
+        1.486
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.824,
+      "vocabulary": 1.796,
+      "vocabulary_gap": [
+        0.972,
+        0.382,
+        1.486
+      ]
+    },
+    "effect: make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -2.542,
+        -3.539,
+        -1.541
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 2.542,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.542,
+        -3.539,
+        -1.541
+      ]
+    },
+    "effect: make creature": {
+      "bank": 11.439,
+      "bank_gap": [
+        4.58,
+        2.559,
+        6.573
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 6.859,
+      "vocabulary": 11.439,
+      "vocabulary_gap": [
+        4.58,
+        2.559,
+        6.573
+      ]
+    },
+    "effect: make mana": {
+      "bank": 2.201,
+      "bank_gap": [
+        -2.368,
+        -3.81,
+        -1.2
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 4.569,
+      "vocabulary": 2.201,
+      "vocabulary_gap": [
+        -2.368,
+        -3.81,
+        -1.2
+      ]
+    },
+    "effect: mill": {
+      "bank": 1.014,
+      "bank_gap": [
+        -1.557,
+        -2.272,
+        -0.724
+      ],
+      "change": [
+        1.014,
+        0.768,
+        1.274
+      ],
+      "family": "effect",
+      "printed": 2.571,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.571,
+        -3.228,
+        -1.781
+      ]
+    },
+    "effect: must attack": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.022,
+        -0.412,
+        0.208
+      ],
+      "change": [
+        0.174,
+        0.078,
+        0.295
+      ],
+      "family": "effect",
+      "printed": 0.195,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ]
+    },
+    "effect: opponent discards": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.043,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ]
+    },
+    "effect: play from top": {
+      "bank": 0.695,
+      "bank_gap": [
+        -0.53,
+        -1.301,
+        0.187
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.225,
+      "vocabulary": 0.695,
+      "vocabulary_gap": [
+        -0.53,
+        -1.301,
+        0.187
+      ]
+    },
+    "effect: poison": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.074,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ]
+    },
+    "effect: protect": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.286,
+        -0.535,
+        -0.073
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.286,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.286,
+        -0.535,
+        -0.073
+      ]
+    },
+    "effect: pump itself": {
+      "bank": 7.559,
+      "bank_gap": [
+        -0.987,
+        -2.701,
+        0.773
+      ],
+      "change": [
+        -16.913,
+        -17.736,
+        -16.101
+      ],
+      "family": "effect",
+      "printed": 8.546,
+      "vocabulary": 24.471,
+      "vocabulary_gap": [
+        15.926,
+        14.014,
+        17.82
+      ]
+    },
+    "effect: pump one": {
+      "bank": 4.634,
+      "bank_gap": [
+        0.811,
+        -0.531,
+        2.211
+      ],
+      "change": [
+        0.463,
+        0.29,
+        0.682
+      ],
+      "family": "effect",
+      "printed": 3.822,
+      "vocabulary": 4.17,
+      "vocabulary_gap": [
+        0.348,
+        -0.938,
+        1.675
+      ]
+    },
+    "effect: pump team": {
+      "bank": 2.809,
+      "bank_gap": [
+        -0.768,
+        -2.175,
+        0.338
+      ],
+      "change": [
+        1.853,
+        1.498,
+        2.209
+      ],
+      "family": "effect",
+      "printed": 3.578,
+      "vocabulary": 0.956,
+      "vocabulary_gap": [
+        -2.622,
+        -3.975,
+        -1.545
+      ]
+    },
+    "effect: reanimate": {
+      "bank": 0.145,
+      "bank_gap": [
+        -1.513,
+        -2.168,
+        -1.017
+      ],
+      "change": [
+        0.145,
+        0.061,
+        0.254
+      ],
+      "family": "effect",
+      "printed": 1.658,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.658,
+        -2.307,
+        -1.172
+      ]
+    },
+    "effect: remove creature": {
+      "bank": 0.637,
+      "bank_gap": [
+        -0.793,
+        -1.331,
+        -0.244
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.43,
+      "vocabulary": 0.637,
+      "vocabulary_gap": [
+        -0.793,
+        -1.331,
+        -0.244
+      ]
+    },
+    "effect: return card": {
+      "bank": 0.463,
+      "bank_gap": [
+        -2.116,
+        -2.797,
+        -1.484
+      ],
+      "change": [
+        0.463,
+        0.257,
+        0.719
+      ],
+      "family": "effect",
+      "printed": 2.58,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.58,
+        -3.253,
+        -2.0
+      ]
+    },
+    "effect: return your own": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.243,
+        -0.493,
+        -0.055
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.243,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.243,
+        -0.493,
+        -0.055
+      ]
+    },
+    "effect: sacrifice itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.479,
+        -0.841,
+        -0.181
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.479,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.479,
+        -0.841,
+        -0.181
+      ]
+    },
+    "effect: sacrifice others": {
+      "bank": 0.087,
+      "bank_gap": [
+        -1.987,
+        -3.402,
+        -0.95
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.177
+      ],
+      "family": "effect",
+      "printed": 2.074,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.074,
+        -3.495,
+        -1.03
+      ]
+    },
+    "effect: scry": {
+      "bank": 2.085,
+      "bank_gap": [
+        1.084,
+        0.233,
+        1.789
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.001,
+      "vocabulary": 2.085,
+      "vocabulary_gap": [
+        1.084,
+        0.233,
+        1.789
+      ]
+    },
+    "effect: search": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.308,
+        -1.944,
+        -0.759
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 1.308,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.308,
+        -1.944,
+        -0.759
+      ]
+    },
+    "effect: shrink enemy": {
+      "bank": 0.376,
+      "bank_gap": [
+        -1.419,
+        -2.043,
+        -0.848
+      ],
+      "change": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "family": "effect",
+      "printed": 1.796,
+      "vocabulary": 0.348,
+      "vocabulary_gap": [
+        -1.448,
+        -2.073,
+        -0.873
+      ]
+    },
+    "effect: steal": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.216,
+        -0.434,
+        -0.051
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.216,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.216,
+        -0.434,
+        -0.051
+      ]
+    },
+    "effect: store counters": {
+      "bank": 0.087,
+      "bank_gap": [
+        -3.088,
+        -6.522,
+        -0.886
+      ],
+      "change": [
+        0.087,
+        0.024,
+        0.176
+      ],
+      "family": "effect",
+      "printed": 3.175,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.175,
+        -6.58,
+        -0.951
+      ]
+    },
+    "effect: surveil": {
+      "bank": 1.448,
+      "bank_gap": [
+        -2.4,
+        -3.477,
+        -1.346
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 3.848,
+      "vocabulary": 1.448,
+      "vocabulary_gap": [
+        -2.4,
+        -3.477,
+        -1.346
+      ]
+    },
+    "effect: tap enemy": {
+      "bank": 13.293,
+      "bank_gap": [
+        10.696,
+        9.75,
+        11.701
+      ],
+      "change": [
+        1.477,
+        1.221,
+        1.751
+      ],
+      "family": "effect",
+      "printed": 2.597,
+      "vocabulary": 11.816,
+      "vocabulary_gap": [
+        9.219,
+        8.352,
+        10.16
+      ]
+    },
+    "effect: tax": {
+      "bank": 0.174,
+      "bank_gap": [
+        0.174,
+        0.084,
+        0.289
+      ],
+      "change": [
+        0.174,
+        0.081,
+        0.289
+      ],
+      "family": "effect",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "effect: team cannot be blocked": {
+      "bank": 0.376,
+      "bank_gap": [
+        0.009,
+        -0.512,
+        0.359
+      ],
+      "change": [
+        0.376,
+        0.223,
+        0.556
+      ],
+      "family": "effect",
+      "printed": 0.368,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.368,
+        -0.861,
+        -0.077
+      ]
+    },
+    "effect: transform": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.613,
+        -1.062,
+        -0.28
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "effect",
+      "printed": 0.613,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.613,
+        -1.062,
+        -0.28
+      ]
+    },
+    "effect: untap": {
+      "bank": 2.172,
+      "bank_gap": [
+        0.438,
+        -0.6,
+        1.326
+      ],
+      "change": [
+        1.738,
+        1.421,
+        2.064
+      ],
+      "family": "effect",
+      "printed": 1.734,
+      "vocabulary": 0.434,
+      "vocabulary_gap": [
+        -1.3,
+        -2.252,
+        -0.458
+      ]
+    },
+    "keyword: any": {
+      "bank": 41.442,
+      "bank_gap": [
+        -2.989,
+        -6.205,
+        0.315
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 44.431,
+      "vocabulary": 41.442,
+      "vocabulary_gap": [
+        -2.989,
+        -6.205,
+        0.315
+      ]
+    },
+    "keyword: deathtouch": {
+      "bank": 3.591,
+      "bank_gap": [
+        -0.057,
+        -1.133,
+        1.019
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 3.648,
+      "vocabulary": 3.591,
+      "vocabulary_gap": [
+        -0.057,
+        -1.133,
+        1.019
+      ]
+    },
+    "keyword: defender": {
+      "bank": 1.245,
+      "bank_gap": [
+        -0.061,
+        -0.622,
+        0.517
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 1.306,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        -0.061,
+        -0.622,
+        0.517
+      ]
+    },
+    "keyword: double strike": {
+      "bank": 0.405,
+      "bank_gap": [
+        -0.047,
+        -0.321,
+        0.285
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 0.452,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.047,
+        -0.321,
+        0.285
+      ]
+    },
+    "keyword: first strike": {
+      "bank": 0.666,
+      "bank_gap": [
+        0.049,
+        -0.437,
+        0.488
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 0.617,
+      "vocabulary": 0.666,
+      "vocabulary_gap": [
+        0.049,
+        -0.437,
+        0.488
+      ]
+    },
+    "keyword: flash": {
+      "bank": 3.186,
+      "bank_gap": [
+        0.108,
+        -1.15,
+        1.376
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 3.078,
+      "vocabulary": 3.186,
+      "vocabulary_gap": [
+        0.108,
+        -1.15,
+        1.376
+      ]
+    },
+    "keyword: flying": {
+      "bank": 14.509,
+      "bank_gap": [
+        -1.072,
+        -3.03,
+        0.87
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 15.581,
+      "vocabulary": 14.509,
+      "vocabulary_gap": [
+        -1.072,
+        -3.03,
+        0.87
+      ]
+    },
+    "keyword: haste": {
+      "bank": 3.099,
+      "bank_gap": [
+        -0.427,
+        -1.307,
+        0.389
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 3.526,
+      "vocabulary": 3.099,
+      "vocabulary_gap": [
+        -0.427,
+        -1.307,
+        0.389
+      ]
+    },
+    "keyword: hexproof": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 0.072,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ]
+    },
+    "keyword: lifelink": {
+      "bank": 2.172,
+      "bank_gap": [
+        -0.145,
+        -1.048,
+        0.596
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 2.317,
+      "vocabulary": 2.172,
+      "vocabulary_gap": [
+        -0.145,
+        -1.048,
+        0.596
+      ]
+    },
+    "keyword: menace": {
+      "bank": 2.317,
+      "bank_gap": [
+        -1.061,
+        -2.436,
+        0.3
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 3.378,
+      "vocabulary": 2.317,
+      "vocabulary_gap": [
+        -1.061,
+        -2.436,
+        0.3
+      ]
+    },
+    "keyword: prowess": {
+      "bank": 0.724,
+      "bank_gap": [
+        -0.307,
+        -1.058,
+        0.345
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 1.031,
+      "vocabulary": 0.724,
+      "vocabulary_gap": [
+        -0.307,
+        -1.058,
+        0.345
+      ]
+    },
+    "keyword: reach": {
+      "bank": 4.923,
+      "bank_gap": [
+        -0.919,
+        -2.06,
+        0.1
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 5.843,
+      "vocabulary": 4.923,
+      "vocabulary_gap": [
+        -0.919,
+        -2.06,
+        0.1
+      ]
+    },
+    "keyword: trample": {
+      "bank": 5.039,
+      "bank_gap": [
+        1.632,
+        0.644,
+        2.612
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 3.407,
+      "vocabulary": 5.039,
+      "vocabulary_gap": [
+        1.632,
+        0.644,
+        2.612
+      ]
+    },
+    "keyword: vigilance": {
+      "bank": 4.054,
+      "bank_gap": [
+        -2.219,
+        -3.377,
+        -1.149
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 6.273,
+      "vocabulary": 4.054,
+      "vocabulary_gap": [
+        -2.219,
+        -3.377,
+        -1.149
+      ]
+    },
+    "keyword: ward": {
+      "bank": 1.332,
+      "bank_gap": [
+        0.151,
+        -0.685,
+        0.788
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "keyword",
+      "printed": 1.181,
+      "vocabulary": 1.332,
+      "vocabulary_gap": [
+        0.151,
+        -0.685,
+        0.788
+      ]
+    },
+    "mechanic: affinity": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.464,
+        -0.837,
+        -0.164
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.464,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.464,
+        -0.837,
+        -0.164
+      ]
+    },
+    "mechanic: afterlife": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.1,
+        -0.304,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.1,
+        -0.304,
+        -0.006
+      ]
+    },
+    "mechanic: any": {
+      "bank": 13.496,
+      "bank_gap": [
+        -6.969,
+        -16.394,
+        1.252
+      ],
+      "change": [
+        0.058,
+        0.011,
+        0.134
+      ],
+      "family": "mechanic",
+      "printed": 20.464,
+      "vocabulary": 13.438,
+      "vocabulary_gap": [
+        -7.027,
+        -16.442,
+        1.219
+      ]
+    },
+    "mechanic: bestow": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.472,
+        -1.388,
+        -0.03
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.472,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.472,
+        -1.388,
+        -0.03
+      ]
+    },
+    "mechanic: changeling": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.278,
+        -0.834,
+        -0.016
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.278,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.278,
+        -0.834,
+        -0.016
+      ]
+    },
+    "mechanic: cycling": {
+      "bank": 3.215,
+      "bank_gap": [
+        1.257,
+        -0.809,
+        3.619
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 1.958,
+      "vocabulary": 3.215,
+      "vocabulary_gap": [
+        1.257,
+        -0.809,
+        3.619
+      ]
+    },
+    "mechanic: devoid": {
+      "bank": 0.0,
+      "bank_gap": [
+        -2.096,
+        -5.722,
+        -0.166
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 2.096,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.096,
+        -5.722,
+        -0.166
+      ]
+    },
+    "mechanic: disguise": {
+      "bank": 3.881,
+      "bank_gap": [
+        1.381,
+        -3.206,
+        5.168
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 2.499,
+      "vocabulary": 3.881,
+      "vocabulary_gap": [
+        1.381,
+        -3.206,
+        5.168
+      ]
+    },
+    "mechanic: emerge": {
+      "bank": 0.0,
+      "bank_gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mechanic: exhaust": {
+      "bank": 0.174,
+      "bank_gap": [
+        -1.845,
+        -5.326,
+        0.052
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 2.019,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -1.845,
+        -5.326,
+        0.052
+      ]
+    },
+    "mechanic: exploit": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.133,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ]
+    },
+    "mechanic: fabricate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.105,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ]
+    },
+    "mechanic: kicker": {
+      "bank": 0.782,
+      "bank_gap": [
+        0.391,
+        -0.331,
+        1.113
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.391,
+      "vocabulary": 0.782,
+      "vocabulary_gap": [
+        0.391,
+        -0.331,
+        1.113
+      ]
+    },
+    "mechanic: mentor": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.148,
+        -0.432,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.148,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.432,
+        -0.01
+      ]
+    },
+    "mechanic: mobilize": {
+      "bank": 1.187,
+      "bank_gap": [
+        0.251,
+        -1.342,
+        1.635
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.937,
+      "vocabulary": 1.187,
+      "vocabulary_gap": [
+        0.251,
+        -1.342,
+        1.635
+      ]
+    },
+    "mechanic: modular": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.097,
+        -0.249,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.097,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.097,
+        -0.249,
+        -0.006
+      ]
+    },
+    "mechanic: offspring": {
+      "bank": 1.622,
+      "bank_gap": [
+        0.187,
+        -2.288,
+        2.21
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 1.434,
+      "vocabulary": 1.622,
+      "vocabulary_gap": [
+        0.187,
+        -2.288,
+        2.21
+      ]
+    },
+    "mechanic: outlast": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.136,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ]
+    },
+    "mechanic: persist": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.154,
+        -0.245,
+        -0.023
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.154,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.154,
+        -0.245,
+        -0.023
+      ]
+    },
+    "mechanic: plot": {
+      "bank": 2.375,
+      "bank_gap": [
+        -0.099,
+        -3.643,
+        3.057
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 2.474,
+      "vocabulary": 2.375,
+      "vocabulary_gap": [
+        -0.099,
+        -3.643,
+        3.057
+      ]
+    },
+    "mechanic: protection": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.151,
+        -0.367,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.151,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.367,
+        -0.007
+      ]
+    },
+    "mechanic: saddle": {
+      "bank": 0.261,
+      "bank_gap": [
+        -2.136,
+        -4.428,
+        -0.318
+      ],
+      "change": [
+        0.058,
+        0.011,
+        0.134
+      ],
+      "family": "mechanic",
+      "printed": 2.397,
+      "vocabulary": 0.203,
+      "vocabulary_gap": [
+        -2.194,
+        -4.473,
+        -0.371
+      ]
+    },
+    "mechanic: start your engines!": {
+      "bank": 0.0,
+      "bank_gap": [
+        -2.366,
+        -6.389,
+        -0.156
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 2.366,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.366,
+        -6.389,
+        -0.156
+      ]
+    },
+    "mechanic: unearth": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.172,
+        -0.557,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "mechanic",
+      "printed": 0.172,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.172,
+        -0.557,
+        -0.01
+      ]
+    },
+    "pair: activated / blink": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.666,
+        -0.01
+      ]
+    },
+    "pair: activated / bounce": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.025,
+        0.168
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.174
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: activated / cheaper": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.463,
+        -1.106,
+        -0.089
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.463,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.463,
+        -1.106,
+        -0.089
+      ]
+    },
+    "pair: activated / cheat into play": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.087,
+        -0.25,
+        0.034
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.084
+      ],
+      "family": "pair",
+      "printed": 0.116,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ]
+    },
+    "pair: activated / copy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.143,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ]
+    },
+    "pair: activated / counter spell": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.143,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.345,
+        -0.01
+      ]
+    },
+    "pair: activated / damage creature": {
+      "bank": 0.405,
+      "bank_gap": [
+        -0.215,
+        -0.789,
+        0.232
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.62,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.215,
+        -0.789,
+        0.232
+      ]
+    },
+    "pair: activated / damage player": {
+      "bank": 4.228,
+      "bank_gap": [
+        3.107,
+        2.292,
+        3.881
+      ],
+      "change": [
+        0.869,
+        0.635,
+        1.153
+      ],
+      "family": "pair",
+      "printed": 1.121,
+      "vocabulary": 3.359,
+      "vocabulary_gap": [
+        2.238,
+        1.476,
+        2.975
+      ]
+    },
+    "pair: activated / destroy artifact": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.632,
+        -0.904,
+        -0.295
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.748,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.632,
+        -0.904,
+        -0.295
+      ]
+    },
+    "pair: activated / discard your own": {
+      "bank": 0.405,
+      "bank_gap": [
+        -0.089,
+        -0.543,
+        0.301
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.495,
+      "vocabulary": 0.405,
+      "vocabulary_gap": [
+        -0.089,
+        -0.543,
+        0.301
+      ]
+    },
+    "pair: activated / draw": {
+      "bank": 2.664,
+      "bank_gap": [
+        -0.785,
+        -2.009,
+        0.18
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 3.449,
+      "vocabulary": 2.664,
+      "vocabulary_gap": [
+        -0.785,
+        -2.009,
+        0.18
+      ]
+    },
+    "pair: activated / evasion": {
+      "bank": 0.985,
+      "bank_gap": [
+        0.241,
+        -0.552,
+        0.804
+      ],
+      "change": [
+        0.985,
+        0.737,
+        1.229
+      ],
+      "family": "pair",
+      "printed": 0.744,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.744,
+        -1.498,
+        -0.259
+      ]
+    },
+    "pair: activated / fetch land": {
+      "bank": 0.29,
+      "bank_gap": [
+        0.092,
+        -0.159,
+        0.32
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.084
+      ],
+      "family": "pair",
+      "printed": 0.198,
+      "vocabulary": 0.261,
+      "vocabulary_gap": [
+        0.063,
+        -0.191,
+        0.288
+      ]
+    },
+    "pair: activated / gain keyword": {
+      "bank": 2.751,
+      "bank_gap": [
+        1.504,
+        0.841,
+        2.113
+      ],
+      "change": [
+        2.751,
+        2.335,
+        3.203
+      ],
+      "family": "pair",
+      "printed": 1.247,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.247,
+        -1.809,
+        -0.848
+      ]
+    },
+    "pair: activated / gain life": {
+      "bank": 1.245,
+      "bank_gap": [
+        0.857,
+        0.293,
+        1.333
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.388,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        0.857,
+        0.293,
+        1.333
+      ]
+    },
+    "pair: activated / graveyard hate": {
+      "bank": 0.058,
+      "bank_gap": [
+        -0.22,
+        -0.605,
+        0.014
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.278,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.22,
+        -0.605,
+        0.014
+      ]
+    },
+    "pair: activated / grow itself": {
+      "bank": 2.664,
+      "bank_gap": [
+        0.132,
+        -2.044,
+        1.369
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.532,
+      "vocabulary": 2.664,
+      "vocabulary_gap": [
+        0.132,
+        -2.044,
+        1.369
+      ]
+    },
+    "pair: activated / grow others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -2.036,
+        -3.291,
+        -1.256
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.036,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.036,
+        -3.291,
+        -1.256
+      ]
+    },
+    "pair: activated / ignore defender": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.026,
+        -0.322,
+        0.151
+      ],
+      "change": [
+        0.116,
+        0.042,
+        0.218
+      ],
+      "family": "pair",
+      "printed": 0.141,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.141,
+        -0.422,
+        -0.009
+      ]
+    },
+    "pair: activated / look at cards": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.26,
+        -0.577,
+        0.044
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.434,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.26,
+        -0.577,
+        0.044
+      ]
+    },
+    "pair: activated / lose life": {
+      "bank": 0.985,
+      "bank_gap": [
+        0.985,
+        0.747,
+        1.249
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.985,
+      "vocabulary_gap": [
+        0.985,
+        0.747,
+        1.249
+      ]
+    },
+    "pair: activated / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.45,
+        -1.133,
+        -0.022
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.45,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.45,
+        -1.133,
+        -0.022
+      ]
+    },
+    "pair: activated / make creature": {
+      "bank": 2.201,
+      "bank_gap": [
+        1.682,
+        1.175,
+        2.177
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.519,
+      "vocabulary": 2.201,
+      "vocabulary_gap": [
+        1.682,
+        1.175,
+        2.177
+      ]
+    },
+    "pair: activated / make mana": {
+      "bank": 1.564,
+      "bank_gap": [
+        -2.328,
+        -3.694,
+        -1.332
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 3.892,
+      "vocabulary": 1.564,
+      "vocabulary_gap": [
+        -2.328,
+        -3.694,
+        -1.332
+      ]
+    },
+    "pair: activated / mill": {
+      "bank": 0.434,
+      "bank_gap": [
+        0.319,
+        0.056,
+        0.519
+      ],
+      "change": [
+        0.434,
+        0.292,
+        0.602
+      ],
+      "family": "pair",
+      "printed": 0.116,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.356,
+        -0.007
+      ]
+    },
+    "pair: activated / play from top": {
+      "bank": 0.174,
+      "bank_gap": [
+        0.174,
+        0.071,
+        0.308
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        0.174,
+        0.071,
+        0.308
+      ]
+    },
+    "pair: activated / pump itself": {
+      "bank": 2.954,
+      "bank_gap": [
+        1.877,
+        1.307,
+        2.453
+      ],
+      "change": [
+        -7.993,
+        -8.536,
+        -7.423
+      ],
+      "family": "pair",
+      "printed": 1.076,
+      "vocabulary": 10.947,
+      "vocabulary_gap": [
+        9.871,
+        8.991,
+        10.708
+      ]
+    },
+    "pair: activated / pump one": {
+      "bank": 1.245,
+      "bank_gap": [
+        1.005,
+        0.605,
+        1.371
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.24,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        1.005,
+        0.605,
+        1.371
+      ]
+    },
+    "pair: activated / pump team": {
+      "bank": 0.521,
+      "bank_gap": [
+        0.08,
+        -0.296,
+        0.409
+      ],
+      "change": [
+        0.521,
+        0.368,
+        0.688
+      ],
+      "family": "pair",
+      "printed": 0.442,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.442,
+        -0.777,
+        -0.154
+      ]
+    },
+    "pair: activated / reanimate": {
+      "bank": 0.145,
+      "bank_gap": [
+        -0.421,
+        -1.014,
+        -0.036
+      ],
+      "change": [
+        0.145,
+        0.061,
+        0.254
+      ],
+      "family": "pair",
+      "printed": 0.566,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.566,
+        -1.164,
+        -0.192
+      ]
+    },
+    "pair: activated / remove creature": {
+      "bank": 0.058,
+      "bank_gap": [
+        0.058,
+        0.012,
+        0.133
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.012,
+        0.133
+      ]
+    },
+    "pair: activated / return card": {
+      "bank": 0.376,
+      "bank_gap": [
+        -0.201,
+        -0.769,
+        0.224
+      ],
+      "change": [
+        0.376,
+        0.211,
+        0.567
+      ],
+      "family": "pair",
+      "printed": 0.577,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.577,
+        -1.13,
+        -0.201
+      ]
+    },
+    "pair: activated / scry": {
+      "bank": 0.463,
+      "bank_gap": [
+        0.463,
+        0.314,
+        0.612
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        0.463,
+        0.314,
+        0.612
+      ]
+    },
+    "pair: activated / search": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.128,
+        -0.351,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.128,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.128,
+        -0.351,
+        -0.007
+      ]
+    },
+    "pair: activated / shrink enemy": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.04,
+        -0.281,
+        0.142
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.156,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.04,
+        -0.281,
+        0.142
+      ]
+    },
+    "pair: activated / store counters": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.251,
+        -0.523,
+        -0.058
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.251,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.251,
+        -0.523,
+        -0.058
+      ]
+    },
+    "pair: activated / surveil": {
+      "bank": 0.348,
+      "bank_gap": [
+        0.121,
+        -0.206,
+        0.381
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.226,
+      "vocabulary": 0.348,
+      "vocabulary_gap": [
+        0.121,
+        -0.206,
+        0.381
+      ]
+    },
+    "pair: activated / tap enemy": {
+      "bank": 3.823,
+      "bank_gap": [
+        2.781,
+        2.117,
+        3.446
+      ],
+      "change": [
+        1.072,
+        0.858,
+        1.294
+      ],
+      "family": "pair",
+      "printed": 1.042,
+      "vocabulary": 2.751,
+      "vocabulary_gap": [
+        1.709,
+        1.106,
+        2.315
+      ]
+    },
+    "pair: activated / team cannot be blocked": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.104,
+        -0.395,
+        0.037
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.084
+      ],
+      "family": "pair",
+      "printed": 0.133,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.416,
+        -0.006
+      ]
+    },
+    "pair: activated / transform": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.244,
+        -0.509,
+        -0.061
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.244,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.244,
+        -0.509,
+        -0.061
+      ]
+    },
+    "pair: activated / untap": {
+      "bank": 1.1,
+      "bank_gap": [
+        0.979,
+        0.645,
+        1.31
+      ],
+      "change": [
+        0.869,
+        0.632,
+        1.127
+      ],
+      "family": "pair",
+      "printed": 0.121,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        0.11,
+        -0.149,
+        0.313
+      ]
+    },
+    "pair: attacks / bounce": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.102,
+        -0.266,
+        -0.005
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.102,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.266,
+        -0.005
+      ]
+    },
+    "pair: attacks / cheaper": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.193,
+        -0.53,
+        -0.013
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.193,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.193,
+        -0.53,
+        -0.013
+      ]
+    },
+    "pair: attacks / damage creature": {
+      "bank": 0.29,
+      "bank_gap": [
+        0.29,
+        0.164,
+        0.444
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.29,
+      "vocabulary_gap": [
+        0.29,
+        0.164,
+        0.444
+      ]
+    },
+    "pair: attacks / damage player": {
+      "bank": 2.027,
+      "bank_gap": [
+        1.616,
+        1.15,
+        2.068
+      ],
+      "change": [
+        0.174,
+        0.081,
+        0.295
+      ],
+      "family": "pair",
+      "printed": 0.412,
+      "vocabulary": 1.853,
+      "vocabulary_gap": [
+        1.442,
+        1.008,
+        1.863
+      ]
+    },
+    "pair: attacks / discard your own": {
+      "bank": 0.058,
+      "bank_gap": [
+        -0.21,
+        -0.566,
+        0.014
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.267,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.21,
+        -0.566,
+        0.014
+      ]
+    },
+    "pair: attacks / draw": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.636,
+        -1.507,
+        -0.041
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.81,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.636,
+        -1.507,
+        -0.041
+      ]
+    },
+    "pair: attacks / evasion": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.331,
+        -0.806,
+        -0.067
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.331,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.331,
+        -0.806,
+        -0.067
+      ]
+    },
+    "pair: attacks / fetch land": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.094,
+        -0.331,
+        0.035
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.123,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.094,
+        -0.331,
+        0.035
+      ]
+    },
+    "pair: attacks / gain keyword": {
+      "bank": 0.174,
+      "bank_gap": [
+        -3.296,
+        -4.407,
+        -2.27
+      ],
+      "change": [
+        0.174,
+        0.08,
+        0.291
+      ],
+      "family": "pair",
+      "printed": 3.469,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -3.469,
+        -4.565,
+        -2.438
+      ]
+    },
+    "pair: attacks / gain life": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.101,
+        -0.443,
+        0.148
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.274,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.101,
+        -0.443,
+        0.148
+      ]
+    },
+    "pair: attacks / graveyard hate": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.083
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: attacks / grow itself": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.501,
+        -1.084,
+        -0.027
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.675,
+      "vocabulary": 0.174,
+      "vocabulary_gap": [
+        -0.501,
+        -1.084,
+        -0.027
+      ]
+    },
+    "pair: attacks / grow others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.847,
+        -1.308,
+        -0.471
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.847,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.847,
+        -1.308,
+        -0.471
+      ]
+    },
+    "pair: attacks / investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.256,
+        -0.758,
+        -0.017
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.256,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.256,
+        -0.758,
+        -0.017
+      ]
+    },
+    "pair: attacks / look at cards": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.362,
+        -0.826,
+        -0.071
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.362,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.362,
+        -0.826,
+        -0.071
+      ]
+    },
+    "pair: attacks / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.195,
+        -0.527,
+        -0.012
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.195,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.527,
+        -0.012
+      ]
+    },
+    "pair: attacks / make creature": {
+      "bank": 0.753,
+      "bank_gap": [
+        0.236,
+        -0.284,
+        0.702
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.517,
+      "vocabulary": 0.753,
+      "vocabulary_gap": [
+        0.236,
+        -0.284,
+        0.702
+      ]
+    },
+    "pair: attacks / make mana": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.122,
+        -0.353,
+        0.027
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.151,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.122,
+        -0.353,
+        0.027
+      ]
+    },
+    "pair: attacks / mill": {
+      "bank": 0.203,
+      "bank_gap": [
+        0.203,
+        0.093,
+        0.347
+      ],
+      "change": [
+        0.203,
+        0.091,
+        0.343
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: attacks / play from top": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.159,
+        -0.35,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.159,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.35,
+        -0.009
+      ]
+    },
+    "pair: attacks / protect": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.151,
+        -0.376,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.151,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.376,
+        -0.009
+      ]
+    },
+    "pair: attacks / pump itself": {
+      "bank": 0.869,
+      "bank_gap": [
+        -1.1,
+        -1.944,
+        -0.233
+      ],
+      "change": [
+        0.869,
+        0.63,
+        1.134
+      ],
+      "family": "pair",
+      "printed": 1.969,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.969,
+        -2.812,
+        -1.122
+      ]
+    },
+    "pair: attacks / pump one": {
+      "bank": 0.782,
+      "bank_gap": [
+        -0.786,
+        -1.247,
+        -0.207
+      ],
+      "change": [
+        0.463,
+        0.29,
+        0.682
+      ],
+      "family": "pair",
+      "printed": 1.568,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        -1.249,
+        -1.678,
+        -0.718
+      ]
+    },
+    "pair: attacks / pump team": {
+      "bank": 0.376,
+      "bank_gap": [
+        -0.593,
+        -1.331,
+        -0.033
+      ],
+      "change": [
+        0.29,
+        0.138,
+        0.48
+      ],
+      "family": "pair",
+      "printed": 0.969,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.882,
+        -1.597,
+        -0.351
+      ]
+    },
+    "pair: attacks / reanimate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.105,
+        -0.299,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.105,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.299,
+        -0.006
+      ]
+    },
+    "pair: attacks / remove creature": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.087
+      ]
+    },
+    "pair: attacks / sacrifice itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.148,
+        -0.47,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.148,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.47,
+        -0.009
+      ]
+    },
+    "pair: attacks / sacrifice others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.548,
+        -1.183,
+        -0.149
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.548,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.548,
+        -1.183,
+        -0.149
+      ]
+    },
+    "pair: attacks / scry": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.032,
+        -0.267,
+        0.143
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.148,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.032,
+        -0.267,
+        0.143
+      ]
+    },
+    "pair: attacks / shrink enemy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.254,
+        -0.571,
+        -0.047
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.254,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.254,
+        -0.571,
+        -0.047
+      ]
+    },
+    "pair: attacks / surveil": {
+      "bank": 0.087,
+      "bank_gap": [
+        -0.757,
+        -1.487,
+        -0.204
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.844,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.757,
+        -1.487,
+        -0.204
+      ]
+    },
+    "pair: attacks / tap enemy": {
+      "bank": 2.114,
+      "bank_gap": [
+        1.991,
+        1.573,
+        2.382
+      ],
+      "change": [
+        0.29,
+        0.162,
+        0.455
+      ],
+      "family": "pair",
+      "printed": 0.123,
+      "vocabulary": 1.825,
+      "vocabulary_gap": [
+        1.702,
+        1.306,
+        2.073
+      ]
+    },
+    "pair: attacks / team cannot be blocked": {
+      "bank": 0.203,
+      "bank_gap": [
+        0.203,
+        0.091,
+        0.348
+      ],
+      "change": [
+        0.203,
+        0.092,
+        0.356
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: attacks / transform": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.102,
+        -0.216,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.102,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.216,
+        -0.007
+      ]
+    },
+    "pair: attacks / untap": {
+      "bank": 0.203,
+      "bank_gap": [
+        -0.193,
+        -0.663,
+        0.143
+      ],
+      "change": [
+        0.203,
+        0.098,
+        0.326
+      ],
+      "family": "pair",
+      "printed": 0.396,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.396,
+        -0.866,
+        -0.092
+      ]
+    },
+    "pair: blocks / damage player": {
+      "bank": 0.0,
+      "bank_gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: blocks / pump itself": {
+      "bank": 0.174,
+      "bank_gap": [
+        0.174,
+        0.07,
+        0.31
+      ],
+      "change": [
+        0.174,
+        0.069,
+        0.31
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: connects / discard your own": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.143,
+        -0.405,
+        -0.008
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.143,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.405,
+        -0.008
+      ]
+    },
+    "pair: connects / draw": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.592,
+        -0.878,
+        -0.253
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.592,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.592,
+        -0.878,
+        -0.253
+      ]
+    },
+    "pair: connects / gain life": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.406,
+        -0.73,
+        -0.101
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.406,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.406,
+        -0.73,
+        -0.101
+      ]
+    },
+    "pair: connects / grow itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.253,
+        -0.704,
+        -0.017
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.253,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.253,
+        -0.704,
+        -0.017
+      ]
+    },
+    "pair: connects / investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: connects / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.102,
+        -0.35,
+        -0.005
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.102,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.35,
+        -0.005
+      ]
+    },
+    "pair: connects / mill": {
+      "bank": 0.261,
+      "bank_gap": [
+        0.13,
+        -0.126,
+        0.325
+      ],
+      "change": [
+        0.261,
+        0.151,
+        0.384
+      ],
+      "family": "pair",
+      "printed": 0.13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.359,
+        -0.009
+      ]
+    },
+    "pair: connects / sacrifice itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.105,
+        -0.252,
+        -0.005
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.105,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.252,
+        -0.005
+      ]
+    },
+    "pair: connects / search": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.266,
+        -0.567,
+        -0.056
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.266,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.266,
+        -0.567,
+        -0.056
+      ]
+    },
+    "pair: connects / store counters": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.105,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.289,
+        -0.006
+      ]
+    },
+    "pair: connects / surveil": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.151,
+        -0.407,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.151,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.407,
+        -0.009
+      ]
+    },
+    "pair: connects / untap": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.002,
+        0.089
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.088
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: dies / damage creature": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.512,
+        -1.003,
+        -0.108
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.628,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.512,
+        -1.003,
+        -0.108
+      ]
+    },
+    "pair: dies / damage player": {
+      "bank": 1.709,
+      "bank_gap": [
+        1.403,
+        0.775,
+        1.963
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.306,
+      "vocabulary": 1.709,
+      "vocabulary_gap": [
+        1.403,
+        0.775,
+        1.963
+      ]
+    },
+    "pair: dies / destroy artifact": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.025,
+        0.178
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.025,
+        0.178
+      ]
+    },
+    "pair: dies / discard your own": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.002,
+        0.087
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.002,
+        0.087
+      ]
+    },
+    "pair: dies / draw": {
+      "bank": 0.492,
+      "bank_gap": [
+        0.232,
+        -0.092,
+        0.519
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.26,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        0.232,
+        -0.092,
+        0.519
+      ]
+    },
+    "pair: dies / gain life": {
+      "bank": 0.145,
+      "bank_gap": [
+        -0.238,
+        -0.726,
+        0.1
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.382,
+      "vocabulary": 0.145,
+      "vocabulary_gap": [
+        -0.238,
+        -0.726,
+        0.1
+      ]
+    },
+    "pair: dies / graveyard hate": {
+      "bank": 0.058,
+      "bank_gap": [
+        0.058,
+        0.011,
+        0.131
+      ],
+      "change": [
+        0.058,
+        0.011,
+        0.137
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: dies / grow others": {
+      "bank": 0.348,
+      "bank_gap": [
+        0.195,
+        -0.17,
+        0.436
+      ],
+      "change": [
+        0.116,
+        0.042,
+        0.217
+      ],
+      "family": "pair",
+      "printed": 0.152,
+      "vocabulary": 0.232,
+      "vocabulary_gap": [
+        0.08,
+        -0.274,
+        0.292
+      ]
+    },
+    "pair: dies / investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.226,
+        -0.683,
+        -0.014
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.226,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.683,
+        -0.014
+      ]
+    },
+    "pair: dies / look at cards": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.699,
+        -1.971,
+        -0.015
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.728,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.699,
+        -1.971,
+        -0.015
+      ]
+    },
+    "pair: dies / lose life": {
+      "bank": 0.058,
+      "bank_gap": [
+        0.058,
+        0.01,
+        0.132
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.01,
+        0.132
+      ]
+    },
+    "pair: dies / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.453,
+        -1.124,
+        -0.08
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.453,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.453,
+        -1.124,
+        -0.08
+      ]
+    },
+    "pair: dies / make creature": {
+      "bank": 1.853,
+      "bank_gap": [
+        0.822,
+        0.334,
+        1.3
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.032,
+      "vocabulary": 1.853,
+      "vocabulary_gap": [
+        0.822,
+        0.334,
+        1.3
+      ]
+    },
+    "pair: dies / make mana": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.026,
+        0.182
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.026,
+        0.182
+      ]
+    },
+    "pair: dies / mill": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.026,
+        0.178
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.177
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: dies / play from top": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.002,
+        0.089
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.002,
+        0.089
+      ]
+    },
+    "pair: dies / pump one": {
+      "bank": 0.261,
+      "bank_gap": [
+        0.261,
+        0.146,
+        0.398
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.261,
+      "vocabulary_gap": [
+        0.261,
+        0.146,
+        0.398
+      ]
+    },
+    "pair: dies / pump team": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.014,
+        0.215
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.014,
+        0.215
+      ]
+    },
+    "pair: dies / reanimate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ]
+    },
+    "pair: dies / scry": {
+      "bank": 0.058,
+      "bank_gap": [
+        0.058,
+        0.011,
+        0.13
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        0.058,
+        0.011,
+        0.13
+      ]
+    },
+    "pair: dies / shrink enemy": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.086
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.086
+      ]
+    },
+    "pair: dies / store counters": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.025,
+        0.175
+      ],
+      "change": [
+        0.087,
+        0.024,
+        0.176
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: dies / surveil": {
+      "bank": 0.145,
+      "bank_gap": [
+        0.145,
+        0.06,
+        0.25
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.145,
+      "vocabulary_gap": [
+        0.145,
+        0.06,
+        0.25
+      ]
+    },
+    "pair: dies / tap enemy": {
+      "bank": 1.129,
+      "bank_gap": [
+        1.129,
+        0.844,
+        1.435
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 1.129,
+      "vocabulary_gap": [
+        1.129,
+        0.844,
+        1.435
+      ]
+    },
+    "pair: dies / untap": {
+      "bank": 0.087,
+      "bank_gap": [
+        0.087,
+        0.024,
+        0.18
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        0.087,
+        0.024,
+        0.18
+      ]
+    },
+    "pair: each turn / bounce": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.226,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ]
+    },
+    "pair: each turn / damage creature": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.146,
+        -0.41,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.146,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.146,
+        -0.41,
+        -0.01
+      ]
+    },
+    "pair: each turn / damage player": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.507,
+        -1.062,
+        -0.149
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.507,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.507,
+        -1.062,
+        -0.149
+      ]
+    },
+    "pair: each turn / discard your own": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.299,
+        -0.615,
+        -0.061
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.299,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.299,
+        -0.615,
+        -0.061
+      ]
+    },
+    "pair: each turn / draw": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.615,
+        -1.202,
+        -0.182
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.615,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.615,
+        -1.202,
+        -0.182
+      ]
+    },
+    "pair: each turn / gain keyword": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.164,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ]
+    },
+    "pair: each turn / gain life": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.358,
+        -0.844,
+        -0.072
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.358,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.358,
+        -0.844,
+        -0.072
+      ]
+    },
+    "pair: each turn / graveyard hate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.259,
+        -0.565,
+        -0.058
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.259,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.259,
+        -0.565,
+        -0.058
+      ]
+    },
+    "pair: each turn / grow itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.619,
+        -0.982,
+        -0.274
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.619,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.619,
+        -0.982,
+        -0.274
+      ]
+    },
+    "pair: each turn / grow others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.474,
+        -1.04,
+        -0.095
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.474,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.474,
+        -1.04,
+        -0.095
+      ]
+    },
+    "pair: each turn / look at cards": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.656,
+        -1.098,
+        -0.284
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.656,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.656,
+        -1.098,
+        -0.284
+      ]
+    },
+    "pair: each turn / lose life": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.575,
+        -0.009
+      ]
+    },
+    "pair: each turn / make creature": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.392,
+        -0.946,
+        -0.069
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.392,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.392,
+        -0.946,
+        -0.069
+      ]
+    },
+    "pair: each turn / mill": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.116,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.116,
+        -0.274,
+        -0.009
+      ]
+    },
+    "pair: each turn / play from top": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.156,
+        -0.433,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.156,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.156,
+        -0.433,
+        -0.009
+      ]
+    },
+    "pair: each turn / return card": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.148,
+        -0.445,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.148,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.445,
+        -0.009
+      ]
+    },
+    "pair: each turn / sacrifice itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.226,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.469,
+        -0.048
+      ]
+    },
+    "pair: each turn / search": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.105,
+        -0.309,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.105,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.105,
+        -0.309,
+        -0.007
+      ]
+    },
+    "pair: each turn / store counters": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.308,
+        -0.627,
+        -0.063
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.308,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.308,
+        -0.627,
+        -0.063
+      ]
+    },
+    "pair: each turn / surveil": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.322,
+        -0.886,
+        -0.017
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.322,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.322,
+        -0.886,
+        -0.017
+      ]
+    },
+    "pair: each turn / transform": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.164,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.164,
+        -0.476,
+        -0.01
+      ]
+    },
+    "pair: each turn / untap": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.297,
+        -0.711,
+        -0.061
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.297,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.297,
+        -0.711,
+        -0.061
+      ]
+    },
+    "pair: enters / bounce": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.305,
+        -1.783,
+        -0.825
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.305,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.305,
+        -1.783,
+        -0.825
+      ]
+    },
+    "pair: enters / cheaper": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.307,
+        -0.59,
+        -0.081
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.307,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.307,
+        -0.59,
+        -0.081
+      ]
+    },
+    "pair: enters / cheat into play": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.203,
+        -0.655,
+        -0.012
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.203,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.203,
+        -0.655,
+        -0.012
+      ]
+    },
+    "pair: enters / counter spell": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.243,
+        -0.586,
+        -0.053
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.243,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.243,
+        -0.586,
+        -0.053
+      ]
+    },
+    "pair: enters / damage creature": {
+      "bank": 1.274,
+      "bank_gap": [
+        0.38,
+        -0.349,
+        0.986
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.895,
+      "vocabulary": 1.274,
+      "vocabulary_gap": [
+        0.38,
+        -0.349,
+        0.986
+      ]
+    },
+    "pair: enters / damage player": {
+      "bank": 3.91,
+      "bank_gap": [
+        2.959,
+        2.221,
+        3.648
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.951,
+      "vocabulary": 3.91,
+      "vocabulary_gap": [
+        2.959,
+        2.221,
+        3.648
+      ]
+    },
+    "pair: enters / destroy artifact": {
+      "bank": 1.072,
+      "bank_gap": [
+        -0.137,
+        -0.862,
+        0.492
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.208,
+      "vocabulary": 1.072,
+      "vocabulary_gap": [
+        -0.137,
+        -0.862,
+        0.492
+      ]
+    },
+    "pair: enters / discard your own": {
+      "bank": 1.014,
+      "bank_gap": [
+        0.317,
+        -0.365,
+        0.91
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.697,
+      "vocabulary": 1.014,
+      "vocabulary_gap": [
+        0.317,
+        -0.365,
+        0.91
+      ]
+    },
+    "pair: enters / draw": {
+      "bank": 3.475,
+      "bank_gap": [
+        0.591,
+        -0.778,
+        1.873
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.884,
+      "vocabulary": 3.475,
+      "vocabulary_gap": [
+        0.591,
+        -0.778,
+        1.873
+      ]
+    },
+    "pair: enters / evasion": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.121,
+        -0.349,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.121,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.121,
+        -0.349,
+        -0.006
+      ]
+    },
+    "pair: enters / fetch land": {
+      "bank": 0.463,
+      "bank_gap": [
+        -0.164,
+        -0.563,
+        0.245
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.627,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.164,
+        -0.563,
+        0.245
+      ]
+    },
+    "pair: enters / gain keyword": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.04,
+        -1.712,
+        -0.421
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.04,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.04,
+        -1.712,
+        -0.421
+      ]
+    },
+    "pair: enters / gain life": {
+      "bank": 1.245,
+      "bank_gap": [
+        -1.918,
+        -2.724,
+        -0.989
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 3.163,
+      "vocabulary": 1.245,
+      "vocabulary_gap": [
+        -1.918,
+        -2.724,
+        -0.989
+      ]
+    },
+    "pair: enters / graveyard hate": {
+      "bank": 0.087,
+      "bank_gap": [
+        -0.782,
+        -1.349,
+        -0.261
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.868,
+      "vocabulary": 0.087,
+      "vocabulary_gap": [
+        -0.782,
+        -1.349,
+        -0.261
+      ]
+    },
+    "pair: enters / grow itself": {
+      "bank": 3.388,
+      "bank_gap": [
+        1.354,
+        -0.414,
+        2.564
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.034,
+      "vocabulary": 3.388,
+      "vocabulary_gap": [
+        1.354,
+        -0.414,
+        2.564
+      ]
+    },
+    "pair: enters / grow others": {
+      "bank": 0.029,
+      "bank_gap": [
+        -2.41,
+        -3.529,
+        -1.472
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.082
+      ],
+      "family": "pair",
+      "printed": 2.438,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.438,
+        -3.562,
+        -1.498
+      ]
+    },
+    "pair: enters / investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.536,
+        -1.492,
+        -0.037
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.536,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.536,
+        -1.492,
+        -0.037
+      ]
+    },
+    "pair: enters / look at cards": {
+      "bank": 0.492,
+      "bank_gap": [
+        -2.117,
+        -2.922,
+        -1.454
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.609,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        -2.117,
+        -2.922,
+        -1.454
+      ]
+    },
+    "pair: enters / lose life": {
+      "bank": 0.434,
+      "bank_gap": [
+        0.088,
+        -0.285,
+        0.387
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.346,
+      "vocabulary": 0.434,
+      "vocabulary_gap": [
+        0.088,
+        -0.285,
+        0.387
+      ]
+    },
+    "pair: enters / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.161,
+        -1.726,
+        -0.582
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.161,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.161,
+        -1.726,
+        -0.582
+      ]
+    },
+    "pair: enters / make creature": {
+      "bank": 4.228,
+      "bank_gap": [
+        1.315,
+        0.2,
+        2.262
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.913,
+      "vocabulary": 4.228,
+      "vocabulary_gap": [
+        1.315,
+        0.2,
+        2.262
+      ]
+    },
+    "pair: enters / make mana": {
+      "bank": 0.492,
+      "bank_gap": [
+        0.258,
+        -0.018,
+        0.522
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.234,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        0.258,
+        -0.018,
+        0.522
+      ]
+    },
+    "pair: enters / mill": {
+      "bank": 0.058,
+      "bank_gap": [
+        -1.927,
+        -2.671,
+        -1.175
+      ],
+      "change": [
+        0.058,
+        0.01,
+        0.132
+      ],
+      "family": "pair",
+      "printed": 1.985,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.985,
+        -2.732,
+        -1.245
+      ]
+    },
+    "pair: enters / opponent discards": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.043,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.043,
+        -1.498,
+        -0.634
+      ]
+    },
+    "pair: enters / play from top": {
+      "bank": 0.492,
+      "bank_gap": [
+        -0.258,
+        -0.691,
+        0.167
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.751,
+      "vocabulary": 0.492,
+      "vocabulary_gap": [
+        -0.258,
+        -0.691,
+        0.167
+      ]
+    },
+    "pair: enters / protect": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.136,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.136,
+        -0.365,
+        -0.009
+      ]
+    },
+    "pair: enters / pump one": {
+      "bank": 1.969,
+      "bank_gap": [
+        0.961,
+        0.401,
+        1.551
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.008,
+      "vocabulary": 1.969,
+      "vocabulary_gap": [
+        0.961,
+        0.401,
+        1.551
+      ]
+    },
+    "pair: enters / pump team": {
+      "bank": 0.463,
+      "bank_gap": [
+        -0.158,
+        -0.682,
+        0.292
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.621,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.158,
+        -0.682,
+        0.292
+      ]
+    },
+    "pair: enters / reanimate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.279,
+        -0.525,
+        -0.073
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.279,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.279,
+        -0.525,
+        -0.073
+      ]
+    },
+    "pair: enters / remove creature": {
+      "bank": 0.55,
+      "bank_gap": [
+        -0.805,
+        -1.393,
+        -0.213
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.356,
+      "vocabulary": 0.55,
+      "vocabulary_gap": [
+        -0.805,
+        -1.393,
+        -0.213
+      ]
+    },
+    "pair: enters / return card": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.969,
+        -1.643,
+        -0.471
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.969,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.969,
+        -1.643,
+        -0.471
+      ]
+    },
+    "pair: enters / return your own": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.1,
+        -0.284,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.1,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.1,
+        -0.284,
+        -0.006
+      ]
+    },
+    "pair: enters / sacrifice others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.842,
+        -1.432,
+        -0.388
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.842,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.842,
+        -1.432,
+        -0.388
+      ]
+    },
+    "pair: enters / scry": {
+      "bank": 0.811,
+      "bank_gap": [
+        0.234,
+        -0.227,
+        0.673
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.577,
+      "vocabulary": 0.811,
+      "vocabulary_gap": [
+        0.234,
+        -0.227,
+        0.673
+      ]
+    },
+    "pair: enters / search": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.809,
+        -1.389,
+        -0.329
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.809,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.809,
+        -1.389,
+        -0.329
+      ]
+    },
+    "pair: enters / shrink enemy": {
+      "bank": 0.203,
+      "bank_gap": [
+        -0.341,
+        -0.679,
+        -0.054
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.544,
+      "vocabulary": 0.203,
+      "vocabulary_gap": [
+        -0.341,
+        -0.679,
+        -0.054
+      ]
+    },
+    "pair: enters / steal": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.084,
+        -0.205,
+        -0.005
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.084,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.084,
+        -0.205,
+        -0.005
+      ]
+    },
+    "pair: enters / store counters": {
+      "bank": 0.0,
+      "bank_gap": [
+        -2.212,
+        -5.377,
+        -0.27
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 2.212,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.212,
+        -5.377,
+        -0.27
+      ]
+    },
+    "pair: enters / surveil": {
+      "bank": 0.319,
+      "bank_gap": [
+        -1.348,
+        -1.806,
+        -0.937
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.666,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        -1.348,
+        -1.806,
+        -0.937
+      ]
+    },
+    "pair: enters / tap enemy": {
+      "bank": 5.705,
+      "bank_gap": [
+        4.75,
+        3.968,
+        5.49
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.956,
+      "vocabulary": 5.705,
+      "vocabulary_gap": [
+        4.75,
+        3.968,
+        5.49
+      ]
+    },
+    "pair: enters / team cannot be blocked": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.133,
+        -0.363,
+        -0.008
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.133,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.363,
+        -0.008
+      ]
+    },
+    "pair: enters / untap": {
+      "bank": 0.116,
+      "bank_gap": [
+        -0.076,
+        -0.25,
+        0.135
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.192,
+      "vocabulary": 0.116,
+      "vocabulary_gap": [
+        -0.076,
+        -0.25,
+        0.135
+      ]
+    },
+    "pair: event / damage creature": {
+      "bank": 0.058,
+      "bank_gap": [
+        -0.101,
+        -0.305,
+        0.072
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.159,
+      "vocabulary": 0.058,
+      "vocabulary_gap": [
+        -0.101,
+        -0.305,
+        0.072
+      ]
+    },
+    "pair: event / damage player": {
+      "bank": 1.796,
+      "bank_gap": [
+        -1.739,
+        -2.561,
+        -1.066
+      ],
+      "change": [
+        0.84,
+        0.596,
+        1.118
+      ],
+      "family": "pair",
+      "printed": 3.535,
+      "vocabulary": 0.956,
+      "vocabulary_gap": [
+        -2.579,
+        -3.359,
+        -1.947
+      ]
+    },
+    "pair: event / destroy artifact": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.087
+      ]
+    },
+    "pair: event / discard your own": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.329,
+        -0.804,
+        -0.038
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.358,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.329,
+        -0.804,
+        -0.038
+      ]
+    },
+    "pair: event / draw": {
+      "bank": 1.825,
+      "bank_gap": [
+        0.08,
+        -0.895,
+        0.874
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.744,
+      "vocabulary": 1.825,
+      "vocabulary_gap": [
+        0.08,
+        -0.895,
+        0.874
+      ]
+    },
+    "pair: event / evasion": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.509,
+        -1.005,
+        -0.151
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.509,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.509,
+        -1.005,
+        -0.151
+      ]
+    },
+    "pair: event / fetch land": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.08
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.08
+      ]
+    },
+    "pair: event / gain keyword": {
+      "bank": 0.376,
+      "bank_gap": [
+        -2.052,
+        -3.157,
+        -1.21
+      ],
+      "change": [
+        0.376,
+        0.224,
+        0.557
+      ],
+      "family": "pair",
+      "printed": 2.429,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.429,
+        -3.532,
+        -1.614
+      ]
+    },
+    "pair: event / gain life": {
+      "bank": 1.709,
+      "bank_gap": [
+        0.132,
+        -0.39,
+        0.662
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.576,
+      "vocabulary": 1.709,
+      "vocabulary_gap": [
+        0.132,
+        -0.39,
+        0.662
+      ]
+    },
+    "pair: event / graveyard hate": {
+      "bank": 0.029,
+      "bank_gap": [
+        0.029,
+        0.001,
+        0.086
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        0.029,
+        0.001,
+        0.086
+      ]
+    },
+    "pair: event / grow itself": {
+      "bank": 8.022,
+      "bank_gap": [
+        4.689,
+        3.416,
+        5.941
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 3.333,
+      "vocabulary": 8.022,
+      "vocabulary_gap": [
+        4.689,
+        3.416,
+        5.941
+      ]
+    },
+    "pair: event / grow others": {
+      "bank": 0.203,
+      "bank_gap": [
+        -0.414,
+        -0.764,
+        -0.064
+      ],
+      "change": [
+        0.203,
+        0.102,
+        0.32
+      ],
+      "family": "pair",
+      "printed": 0.617,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.617,
+        -0.961,
+        -0.292
+      ]
+    },
+    "pair: event / ignore defender": {
+      "bank": 0.203,
+      "bank_gap": [
+        0.021,
+        -0.303,
+        0.25
+      ],
+      "change": [
+        0.203,
+        0.089,
+        0.358
+      ],
+      "family": "pair",
+      "printed": 0.181,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.181,
+        -0.478,
+        -0.011
+      ]
+    },
+    "pair: event / investigate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.351,
+        -0.925,
+        -0.024
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.351,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.351,
+        -0.925,
+        -0.024
+      ]
+    },
+    "pair: event / look at cards": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.574,
+        -1.113,
+        -0.201
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.574,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.574,
+        -1.113,
+        -0.201
+      ]
+    },
+    "pair: event / lose life": {
+      "bank": 0.319,
+      "bank_gap": [
+        0.022,
+        -0.359,
+        0.319
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.297,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        0.022,
+        -0.359,
+        0.319
+      ]
+    },
+    "pair: event / make artifact": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.18,
+        -0.321,
+        -0.016
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.18,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.18,
+        -0.321,
+        -0.016
+      ]
+    },
+    "pair: event / make creature": {
+      "bank": 2.404,
+      "bank_gap": [
+        0.917,
+        -0.232,
+        1.814
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.486,
+      "vocabulary": 2.404,
+      "vocabulary_gap": [
+        0.917,
+        -0.232,
+        1.814
+      ]
+    },
+    "pair: event / make mana": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.263,
+        -0.599,
+        -0.035
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.292,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.263,
+        -0.599,
+        -0.035
+      ]
+    },
+    "pair: event / mill": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.224,
+        -0.495,
+        -0.012
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.224,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.224,
+        -0.495,
+        -0.012
+      ]
+    },
+    "pair: event / play from top": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.159,
+        -0.506,
+        -0.008
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.159,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.506,
+        -0.008
+      ]
+    },
+    "pair: event / poison": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.074,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.224,
+        -0.004
+      ]
+    },
+    "pair: event / pump itself": {
+      "bank": 1.709,
+      "bank_gap": [
+        -0.479,
+        -1.498,
+        0.412
+      ],
+      "change": [
+        -6.458,
+        -7.267,
+        -5.754
+      ],
+      "family": "pair",
+      "printed": 2.187,
+      "vocabulary": 8.167,
+      "vocabulary_gap": [
+        5.979,
+        4.804,
+        7.149
+      ]
+    },
+    "pair: event / pump one": {
+      "bank": 0.463,
+      "bank_gap": [
+        -0.07,
+        -0.556,
+        0.336
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.533,
+      "vocabulary": 0.463,
+      "vocabulary_gap": [
+        -0.07,
+        -0.556,
+        0.336
+      ]
+    },
+    "pair: event / pump team": {
+      "bank": 0.319,
+      "bank_gap": [
+        0.064,
+        -0.317,
+        0.366
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.254,
+      "vocabulary": 0.319,
+      "vocabulary_gap": [
+        0.064,
+        -0.317,
+        0.366
+      ]
+    },
+    "pair: event / reanimate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.333,
+        -0.547,
+        -0.116
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.333,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.333,
+        -0.547,
+        -0.116
+      ]
+    },
+    "pair: event / remove creature": {
+      "bank": 0.0,
+      "bank_gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: event / return card": {
+      "bank": 0.087,
+      "bank_gap": [
+        -0.799,
+        -1.329,
+        -0.34
+      ],
+      "change": [
+        0.087,
+        0.015,
+        0.214
+      ],
+      "family": "pair",
+      "printed": 0.886,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.886,
+        -1.402,
+        -0.443
+      ]
+    },
+    "pair: event / scry": {
+      "bank": 0.637,
+      "bank_gap": [
+        0.361,
+        -0.055,
+        0.668
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.277,
+      "vocabulary": 0.637,
+      "vocabulary_gap": [
+        0.361,
+        -0.055,
+        0.668
+      ]
+    },
+    "pair: event / shrink enemy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.257,
+        -0.589,
+        -0.05
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.257,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.257,
+        -0.589,
+        -0.05
+      ]
+    },
+    "pair: event / steal": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.133,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.133,
+        -0.356,
+        -0.009
+      ]
+    },
+    "pair: event / store counters": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.445,
+        -0.766,
+        -0.163
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.445,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.445,
+        -0.766,
+        -0.163
+      ]
+    },
+    "pair: event / surveil": {
+      "bank": 0.55,
+      "bank_gap": [
+        -0.089,
+        -0.575,
+        0.362
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.639,
+      "vocabulary": 0.55,
+      "vocabulary_gap": [
+        -0.089,
+        -0.575,
+        0.362
+      ]
+    },
+    "pair: event / tap enemy": {
+      "bank": 1.361,
+      "bank_gap": [
+        0.8,
+        0.295,
+        1.291
+      ],
+      "change": [
+        0.261,
+        0.119,
+        0.448
+      ],
+      "family": "pair",
+      "printed": 0.562,
+      "vocabulary": 1.1,
+      "vocabulary_gap": [
+        0.539,
+        0.088,
+        1.011
+      ]
+    },
+    "pair: event / team cannot be blocked": {
+      "bank": 0.145,
+      "bank_gap": [
+        0.145,
+        0.06,
+        0.256
+      ],
+      "change": [
+        0.145,
+        0.06,
+        0.255
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: event / untap": {
+      "bank": 0.695,
+      "bank_gap": [
+        0.083,
+        -0.287,
+        0.462
+      ],
+      "change": [
+        0.666,
+        0.487,
+        0.855
+      ],
+      "family": "pair",
+      "printed": 0.612,
+      "vocabulary": 0.029,
+      "vocabulary_gap": [
+        -0.583,
+        -0.911,
+        -0.251
+      ]
+    },
+    "pair: leaves hand / damage player": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.172,
+        -0.423,
+        -0.012
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.172,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.172,
+        -0.423,
+        -0.012
+      ]
+    },
+    "pair: leaves hand / shrink enemy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.226,
+        -0.564,
+        -0.015
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.226,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.226,
+        -0.564,
+        -0.015
+      ]
+    },
+    "pair: static / cannot fight": {
+      "bank": 0.811,
+      "bank_gap": [
+        0.018,
+        -0.603,
+        0.572
+      ],
+      "change": [
+        0.811,
+        0.577,
+        1.086
+      ],
+      "family": "pair",
+      "printed": 0.793,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.793,
+        -1.375,
+        -0.321
+      ]
+    },
+    "pair: static / cheaper": {
+      "bank": 1.158,
+      "bank_gap": [
+        -0.482,
+        -1.248,
+        0.302
+      ],
+      "change": [
+        1.158,
+        0.874,
+        1.463
+      ],
+      "family": "pair",
+      "printed": 1.641,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.641,
+        -2.373,
+        -0.939
+      ]
+    },
+    "pair: static / copy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.159,
+        -0.357,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.159,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.357,
+        -0.009
+      ]
+    },
+    "pair: static / draw": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.072,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.072,
+        -0.223,
+        -0.004
+      ]
+    },
+    "pair: static / enters larger": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 1.558,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.558,
+        -2.006,
+        -0.942
+      ]
+    },
+    "pair: static / enters tapped": {
+      "bank": 0.261,
+      "bank_gap": [
+        -0.786,
+        -1.214,
+        -0.315
+      ],
+      "change": [
+        0.261,
+        0.133,
+        0.418
+      ],
+      "family": "pair",
+      "printed": 1.047,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.047,
+        -1.433,
+        -0.607
+      ]
+    },
+    "pair: static / evasion": {
+      "bank": 1.245,
+      "bank_gap": [
+        -0.194,
+        -0.894,
+        0.42
+      ],
+      "change": [
+        1.245,
+        0.98,
+        1.525
+      ],
+      "family": "pair",
+      "printed": 1.44,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.44,
+        -2.136,
+        -0.889
+      ]
+    },
+    "pair: static / force blocks": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.13,
+        -0.506,
+        0.031
+      ],
+      "change": [
+        0.029,
+        0.002,
+        0.086
+      ],
+      "family": "pair",
+      "printed": 0.159,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.159,
+        -0.535,
+        -0.01
+      ]
+    },
+    "pair: static / gain keyword": {
+      "bank": 2.259,
+      "bank_gap": [
+        -0.043,
+        -1.201,
+        0.844
+      ],
+      "change": [
+        2.259,
+        1.906,
+        2.662
+      ],
+      "family": "pair",
+      "printed": 2.302,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -2.302,
+        -3.388,
+        -1.523
+      ]
+    },
+    "pair: static / gain life": {
+      "bank": 0.058,
+      "bank_gap": [
+        0.058,
+        0.002,
+        0.178
+      ],
+      "change": [
+        0.058,
+        0.003,
+        0.165
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: static / graveyard hate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.074,
+        -0.185,
+        -0.004
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.074,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.074,
+        -0.185,
+        -0.004
+      ]
+    },
+    "pair: static / grow itself": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.181,
+        -0.508,
+        -0.011
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.181,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.181,
+        -0.508,
+        -0.011
+      ]
+    },
+    "pair: static / grow others": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.283,
+        -0.604,
+        -0.054
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.283,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.283,
+        -0.604,
+        -0.054
+      ]
+    },
+    "pair: static / ignore defender": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.264,
+        -0.559,
+        -0.053
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.264,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.264,
+        -0.559,
+        -0.053
+      ]
+    },
+    "pair: static / must attack": {
+      "bank": 0.174,
+      "bank_gap": [
+        -0.022,
+        -0.412,
+        0.208
+      ],
+      "change": [
+        0.174,
+        0.078,
+        0.295
+      ],
+      "family": "pair",
+      "printed": 0.195,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.565,
+        -0.012
+      ]
+    },
+    "pair: static / pump itself": {
+      "bank": 2.114,
+      "bank_gap": [
+        -1.198,
+        -2.388,
+        -0.201
+      ],
+      "change": [
+        -6.603,
+        -7.291,
+        -5.946
+      ],
+      "family": "pair",
+      "printed": 3.312,
+      "vocabulary": 8.717,
+      "vocabulary_gap": [
+        5.405,
+        3.953,
+        6.644
+      ]
+    },
+    "pair: static / pump one": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.472,
+        -1.364,
+        -0.031
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.472,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.472,
+        -1.364,
+        -0.031
+      ]
+    },
+    "pair: static / pump team": {
+      "bank": 1.072,
+      "bank_gap": [
+        -0.22,
+        -1.357,
+        0.473
+      ],
+      "change": [
+        1.072,
+        0.806,
+        1.36
+      ],
+      "family": "pair",
+      "printed": 1.292,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.292,
+        -2.419,
+        -0.628
+      ]
+    },
+    "pair: static / reanimate": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.195,
+        -0.426,
+        -0.043
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.195,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.195,
+        -0.426,
+        -0.043
+      ]
+    },
+    "pair: static / remove creature": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.148,
+        -0.305,
+        -0.032
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.148,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.148,
+        -0.305,
+        -0.032
+      ]
+    },
+    "pair: static / return your own": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.143,
+        -0.358,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.143,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.143,
+        -0.358,
+        -0.009
+      ]
+    },
+    "pair: static / sacrifice others": {
+      "bank": 0.087,
+      "bank_gap": [
+        -0.597,
+        -1.229,
+        -0.113
+      ],
+      "change": [
+        0.087,
+        0.025,
+        0.177
+      ],
+      "family": "pair",
+      "printed": 0.684,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.684,
+        -1.305,
+        -0.204
+      ]
+    },
+    "pair: static / shrink enemy": {
+      "bank": 0.029,
+      "bank_gap": [
+        -0.33,
+        -0.613,
+        -0.104
+      ],
+      "change": [
+        0.029,
+        0.001,
+        0.087
+      ],
+      "family": "pair",
+      "printed": 0.359,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.359,
+        -0.642,
+        -0.136
+      ]
+    },
+    "pair: static / tap enemy": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ]
+    },
+    "pair: static / tax": {
+      "bank": 0.174,
+      "bank_gap": [
+        0.174,
+        0.084,
+        0.289
+      ],
+      "change": [
+        0.174,
+        0.081,
+        0.289
+      ],
+      "family": "pair",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pair: static / team cannot be blocked": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.102,
+        -0.309,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.102,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.309,
+        -0.006
+      ]
+    },
+    "pair: static / transform": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.102,
+        -0.328,
+        -0.006
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.102,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.102,
+        -0.328,
+        -0.006
+      ]
+    },
+    "pair: static / untap": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.266,
+        -0.679,
+        -0.053
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "pair",
+      "printed": 0.266,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.266,
+        -0.679,
+        -0.053
+      ]
+    },
+    "timing: activated": {
+      "bank": 30.872,
+      "bank_gap": [
+        9.181,
+        5.242,
+        12.281
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "timing",
+      "printed": 21.691,
+      "vocabulary": 30.872,
+      "vocabulary_gap": [
+        9.181,
+        5.242,
+        12.281
+      ]
+    },
+    "timing: attacks": {
+      "bank": 8.746,
+      "bank_gap": [
+        -3.061,
+        -4.968,
+        -0.975
+      ],
+      "change": [
+        2.896,
+        2.398,
+        3.475
+      ],
+      "family": "timing",
+      "printed": 11.807,
+      "vocabulary": 5.85,
+      "vocabulary_gap": [
+        -5.957,
+        -7.865,
+        -4.001
+      ]
+    },
+    "timing: blocks": {
+      "bank": 0.174,
+      "bank_gap": [
+        0.174,
+        0.07,
+        0.31
+      ],
+      "change": [
+        0.174,
+        0.069,
+        0.31
+      ],
+      "family": "timing",
+      "printed": 0.0,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "timing: connects": {
+      "bank": 0.29,
+      "bank_gap": [
+        -1.204,
+        -1.799,
+        -0.646
+      ],
+      "change": [
+        0.29,
+        0.175,
+        0.416
+      ],
+      "family": "timing",
+      "printed": 1.494,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.494,
+        -2.067,
+        -0.949
+      ]
+    },
+    "timing: dies": {
+      "bank": 6.806,
+      "bank_gap": [
+        2.591,
+        0.208,
+        4.23
+      ],
+      "change": [
+        0.348,
+        0.196,
+        0.527
+      ],
+      "family": "timing",
+      "printed": 4.215,
+      "vocabulary": 6.458,
+      "vocabulary_gap": [
+        2.243,
+        -0.118,
+        3.914
+      ]
+    },
+    "timing: each turn": {
+      "bank": 0.0,
+      "bank_gap": [
+        -5.073,
+        -7.889,
+        -2.911
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "timing",
+      "printed": 5.073,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -5.073,
+        -7.889,
+        -2.911
+      ]
+    },
+    "timing: enters": {
+      "bank": 29.771,
+      "bank_gap": [
+        -1.685,
+        -5.735,
+        3.086
+      ],
+      "change": [
+        0.087,
+        0.024,
+        0.173
+      ],
+      "family": "timing",
+      "printed": 31.456,
+      "vocabulary": 29.684,
+      "vocabulary_gap": [
+        -1.772,
+        -5.82,
+        2.997
+      ]
+    },
+    "timing: event": {
+      "bank": 22.068,
+      "bank_gap": [
+        1.116,
+        -1.317,
+        3.885
+      ],
+      "change": [
+        -3.794,
+        -4.459,
+        -3.219
+      ],
+      "family": "timing",
+      "printed": 20.952,
+      "vocabulary": 25.862,
+      "vocabulary_gap": [
+        4.91,
+        2.466,
+        7.75
+      ]
+    },
+    "timing: leaves hand": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.398,
+        -0.986,
+        -0.027
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "timing",
+      "printed": 0.398,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.398,
+        -0.986,
+        -0.027
+      ]
+    },
+    "timing: static": {
+      "bank": 8.717,
+      "bank_gap": [
+        -5.697,
+        -7.337,
+        -4.151
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "timing",
+      "printed": 14.414,
+      "vocabulary": 8.717,
+      "vocabulary_gap": [
+        -5.697,
+        -7.337,
+        -4.151
+      ]
+    },
+    "word: any": {
+      "bank": 0.0,
+      "bank_gap": [
+        -11.359,
+        -16.647,
+        -6.999
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 11.359,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -11.359,
+        -16.647,
+        -6.999
+      ]
+    },
+    "word: bad breath": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.151,
+        -0.413,
+        -0.009
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.151,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.151,
+        -0.413,
+        -0.009
+      ]
+    },
+    "word: chef's knife": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.13,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.13,
+        -0.357,
+        -0.007
+      ]
+    },
+    "word: delirium": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.916,
+        -2.462,
+        -0.062
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.916,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.916,
+        -2.462,
+        -0.062
+      ]
+    },
+    "word: eerie": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.535,
+        -4.08,
+        -0.111
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.535,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.535,
+        -4.08,
+        -0.111
+      ]
+    },
+    "word: flurry": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.115,
+        -3.182,
+        -0.073
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.115,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.115,
+        -3.182,
+        -0.073
+      ]
+    },
+    "word: landfall": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.285,
+        -2.461,
+        -0.395
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.285,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.285,
+        -2.461,
+        -0.395
+      ]
+    },
+    "word: max speed": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.233,
+        -3.344,
+        -0.08
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.233,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.233,
+        -3.344,
+        -0.08
+      ]
+    },
+    "word: morbid": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.673,
+        -1.984,
+        -0.035
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.673,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.673,
+        -1.984,
+        -0.035
+      ]
+    },
+    "word: raid": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.855,
+        -2.486,
+        -0.048
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.855,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.855,
+        -2.486,
+        -0.048
+      ]
+    },
+    "word: rat tail": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.137,
+        -0.402,
+        -0.007
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.137,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.137,
+        -0.402,
+        -0.007
+      ]
+    },
+    "word: survival": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.329,
+        -3.806,
+        -0.088
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.329,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.329,
+        -3.806,
+        -0.088
+      ]
+    },
+    "word: threshold": {
+      "bank": 0.0,
+      "bank_gap": [
+        -1.164,
+        -2.486,
+        -0.232
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 1.164,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -1.164,
+        -2.486,
+        -0.232
+      ]
+    },
+    "word: valiant": {
+      "bank": 0.0,
+      "bank_gap": [
+        -0.835,
+        -2.126,
+        -0.052
+      ],
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family": "word",
+      "printed": 0.835,
+      "vocabulary": 0.0,
+      "vocabulary_gap": [
+        -0.835,
+        -2.126,
+        -0.052
+      ]
+    }
+  },
+  "listed": [
+    "card: one ability",
+    "card: two or more abilities",
+    "timing: enters",
+    "timing: activated",
+    "timing: event",
+    "keyword: flying",
+    "timing: static",
+    "timing: attacks",
+    "effect: gain keyword",
+    "effect: draw",
+    "effect: grow itself",
+    "card: unread text",
+    "effect: pump itself",
+    "effect: make creature",
+    "effect: damage player",
+    "effect: grow others",
+    "effect: gain life",
+    "keyword: vigilance",
+    "keyword: reach",
+    "effect: look at cards",
+    "timing: each turn",
+    "timing: dies",
+    "keyword: trample",
+    "pair: event / grow itself",
+    "pair: static / pump itself",
+    "effect: tap enemy",
+    "pair: event / pump itself",
+    "card: no ability beside keywords",
+    "pair: activated / pump itself",
+    "pair: enters / tap enemy"
+  ],
+  "repeated_text": {
+    "bank": 6.517,
+    "change": [
+      -5.841,
+      -6.484,
+      -5.201
+    ],
+    "vocabulary": 12.358
+  },
+  "samples": {
+    "generated": {
+      "cards": 3915,
+      "seeds": 40
+    },
+    "matched": {
+      "cells": 60,
+      "generated": 3453,
+      "printed": 683
+    },
+    "printed": {
+      "cards": 735,
+      "sets": 9
+    },
+    "rewritten": 954
+  },
+  "unread": {
+    "bank": 0,
+    "vocabulary": 0
+  },
+  "unsupported_mechanics": {
+    "bank": 278,
+    "vocabulary": 280
+  }
+}
