@@ -66,7 +66,7 @@ All 40 seeds passed validation for the default generator, unchanged color budget
 
 The drafts contained 1,923 plain entry triggers, 26 paid entries, **zero conditional or variable entries** and seven conditions outside entry. Only three bodies changed. None of the 92 five- and six-mana black creatures exercised either adjusted group or had a weakening effect on entry. These drafts provide little evidence about the proposed adjustments.
 
-Next, hold the designs fixed and compare candidate bodies for the eight printed weakening effects on black creatures costing five or six mana across both periods. Trace the prior frequency, historical neighbors and likelihood of the printed cost for each candidate. Check whether the loss of high-power bodies comes from sparse historical matches, payment handling or the size of the reduction before changing prices.
+The [cross-type effect study](effect_distributions.md) traces the body frequencies, historical neighbors and mana likelihoods for all eight printed examples. It tests how much price information transfers from spells and enchantments.
 
 ## Reproduction
 

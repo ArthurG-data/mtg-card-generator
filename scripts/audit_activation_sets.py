@@ -67,7 +67,11 @@ def drafts(workers, seeds=SEEDS):
 
 
 def draw(prior, likelihood, share, seed, pos):
-    weights = mix(*likelihood)[share] * np.array(list(prior.values()))
+    return sample_body(prior, mix(*likelihood)[share], seed, pos)
+
+
+def sample_body(prior, likelihood, seed, pos):
+    weights = likelihood * np.array(list(prior.values()))
     if weights.sum() <= 0:
         return None
     rng = Random(f"{seed}:{pos}:color-body")
@@ -83,6 +87,15 @@ def activation_policy(text, row, choices):
 
 
 def paired(draft, choices, *, assign=activation_policy):
+    def likelihoods(idx, text, row, weights):
+        grid = mix(*weights)
+        return {k: grid[i] for k, i in assign(text, row, choices).items()}
+
+    return replay(draft, likelihoods)
+
+
+def replay(draft, likelihoods):
+    """Use identical random draws and validate the complete draft under each policy."""
     from models.mana_layers import ability_text
 
     seed, frame, draw_seed, priced = draft
@@ -99,10 +112,10 @@ def paired(draft, choices, *, assign=activation_policy):
             "rarity": card["rarity_name"],
             "default": audit.starting(card),
         }
-        for policy, share in assign(text, r, choices).items():
+        for policy, likelihood in likelihoods(idx, text, r, weights).items():
             if policy not in frames:
                 frames[policy] = frame.copy()
-            pair = draw(prior, weights, share, draw_seed, pos)
+            pair = sample_body(prior, likelihood, draw_seed, pos)
             r[policy] = pair or r["default"]
             if pair:
                 p, t = pair[0] - delta, pair[1] - delta
