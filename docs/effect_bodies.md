@@ -90,7 +90,7 @@ Using the [same validation groups](color_validation.md), 3,418 slots matched acr
 
 The full-draft check has limited sensitivity to draw. Restricting both sides to creatures with draw left **no** group with at least five printed examples at the same casting color, cost and rarity. Pooling colors left only one group, four-mana commons, covering 23 generated slots. The exact-pair adjustment reduced distance there from 0.783 to 0.739. That narrow result cannot validate the policy across costs or colors.
 
-The next test should replay the same printed draw designs with and without their secondary effects, separating unconditional draw, draw followed by discard and draw with a payment or condition. Compare against the original and pooled draw priors. Use rolling earlier-year fits to increase the number of distinct designs contributing to the check. Additional random seeds alone cannot address the shortage of comparable printed designs.
+The [draw variants study](draw_variants.md) uses rolling annual fits to compare draw prerequisites, secondary effects and payment order. It tests whether to share body frequencies and mana adjustments across those designs.
 
 ## Reproduction
 
