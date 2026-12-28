@@ -55,6 +55,24 @@ def snapshot(row):
                 )
         if trace["body"] != [p, t] or trace["ledger"]["remainder"]:
             raise ValueError("Budget ledger disagrees with the printed body")
+    elif trace is not None and "starting_body" in trace:
+        from models.starting_size import counters
+
+        state = counters(row["oracle_text"])
+        if (
+            trace["body"] != [p, t]
+            or trace["entry_counters"] != state.at_entry
+            or state.on_entry(p, t) != tuple(trace["starting_body"])
+            or not isclose(
+                trace["availability"] * trace["mana_probability"],
+                trace["probability"] * trace["normalizer"],
+            )
+            or not all(
+                0 < trace[k] <= 1
+                for k in ("availability", "mana_probability", "probability")
+            )
+        ):
+            raise ValueError("Color budget disagrees with the selected body")
     elif trace is not None:
         if not isclose(trace["kit_cost"], row["kit_stat_cost"]):
             raise ValueError("Stat trace disagrees with the selected feature cost")
