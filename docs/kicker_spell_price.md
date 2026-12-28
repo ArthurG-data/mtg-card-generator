@@ -1,0 +1,15 @@
+# Does a spell price forecast the cost of a kicked effect?
+
+## Plan
+
+Follow-up to the [kicker price test](kicker_price.md) at `d15386d`. That test found that the fixed creature model prices a kicked entry effect 1.6 mana too low, and that 16 effect kicks with an identical earlier instant or sorcery cost about what that spell costs. Exact text reaches only 16 of the 43 effect designs. This study builds a spell price that covers any effect text and tests it on all of them. Keep it offline, keep production defaults and the `color_power_v2` forecasts fixed and leave the seven reserved expansions closed.
+
+1. **Fix the spells.** Use common and uncommon instants and sorceries from the development catalogue, as selected in the [effect study](effect_distributions.md). Keep spells whose rules text is one paragraph once reminder text is dropped, because a kicked effect is one paragraph. Report how many are kept.
+2. **Write three spell prices.** Each forecasts the mana value of a spell from its rules text, its speed and its colours, using only spells from earlier years. It never sees the number of coloured symbols, because the forecast must not know the cost.
+   - *Effects*: a ridge on the effects, amounts and unread text that the package reader finds.
+   - *Words*: a ridge on the words and word pairs of the text.
+   - *Nearest*: the mean mana value of the ten earlier spells with the closest wording.
+3. **Choose one on spells alone.** Forecast the printed one-paragraph spells of 2010–19, 2020–23 and 2024–June 2025 with fits on earlier years. Choose the price with the lowest squared error, and report the mean of earlier spells as the reference. No kicker cost is used for this choice. Settings are fixed before the kicker costs are scored.
+4. **Forecast the kicker cost.** Price each kicked effect as a sorcery in the creature's colours, or as an instant when the creature has flash, with a fit on spells from years before the design. The main test is the 28 effect designs scored in the kicker price test, against the same one cost for every kicker. Score squared error with 90% intervals from reweighting whole printed sets. Also report the bias, the correlation, and the share within one mana after rounding to at least one mana.
+5. **Add two wider checks.** Score all 43 effect designs, since spells exist for every year. There the reference is the mean kicker cost of the other sets, which favours the reference. Report the 16 designs with an exact spell separately, and the exact spell cost with the chosen price as fallback.
+6. **Decide and apply.** Call the spell price useful if it beats one cost on the 28 scored designs with an interval that excludes zero. If it does, replay the five kicker sets from seeds 521–560: set the kicker cost to the rounded spell price of the kicked paragraph, at least one mana, and price the body from the plain card. Compare the costs with printed effect kicks and with the hand rule on identical slots, and check validation and read-back. If it does not, leave the hand rule and report what the spell price gets right and wrong. Leave merged results as they are. Deliver code, tests, saved results and graphs.
