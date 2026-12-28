@@ -1,0 +1,2316 @@
+{
+  "before_2024": {
+    "apart": 0.4089,
+    "domains": {
+      "bodies": {
+        "forecast": [
+          0.0003,
+          0.04,
+          0.9598
+        ],
+        "instances": 14,
+        "price": 0.1464,
+        "price_apart": 0.2715,
+        "relations": {
+          "apart": 14,
+          "carrier": 0,
+          "linked": 0
+        }
+      },
+      "cards": {
+        "forecast": [
+          0.0,
+          0.2275,
+          0.7724
+        ],
+        "instances": 117,
+        "price": 0.4354,
+        "price_apart": 0.0445,
+        "relations": {
+          "apart": 90,
+          "carrier": 0,
+          "linked": 27
+        }
+      },
+      "combat": {
+        "forecast": [
+          0.0,
+          0.0353,
+          0.9647
+        ],
+        "instances": 470,
+        "price": 0.0288,
+        "price_apart": 0.0409,
+        "relations": {
+          "apart": 454,
+          "carrier": 0,
+          "linked": 16
+        }
+      },
+      "drawback": {
+        "forecast": [
+          0.012,
+          0.0209,
+          0.9671
+        ],
+        "instances": 79,
+        "price": -1.1319,
+        "price_apart": -1.2039,
+        "relations": {
+          "apart": 77,
+          "carrier": 1,
+          "linked": 1
+        }
+      },
+      "growth": {
+        "forecast": [
+          0.0,
+          0.0933,
+          0.9067
+        ],
+        "instances": 164,
+        "price": 0.2806,
+        "price_apart": 0.2704,
+        "relations": {
+          "apart": 149,
+          "carrier": 0,
+          "linked": 15
+        }
+      },
+      "identity": {
+        "forecast": [
+          0.0,
+          0.0073,
+          0.9926
+        ],
+        "instances": 99,
+        "price": -0.0015,
+        "price_apart": -0.2429,
+        "relations": {
+          "apart": 99,
+          "carrier": 0,
+          "linked": 0
+        }
+      },
+      "life": {
+        "forecast": [
+          0.0004,
+          0.0543,
+          0.9454
+        ],
+        "instances": 9,
+        "price": 0.0167,
+        "price_apart": 0.0351,
+        "relations": {
+          "apart": 9,
+          "carrier": 0,
+          "linked": 0
+        }
+      },
+      "mana": {
+        "forecast": [
+          0.0001,
+          0.0448,
+          0.9552
+        ],
+        "instances": 79,
+        "price": 0.7326,
+        "price_apart": 0.9048,
+        "relations": {
+          "apart": 76,
+          "carrier": 0,
+          "linked": 3
+        }
+      },
+      "other": {
+        "forecast": [
+          0.001,
+          0.1519,
+          0.8471
+        ],
+        "instances": 0,
+        "price": 0.0,
+        "price_apart": 0.0,
+        "relations": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        }
+      },
+      "recursion": {
+        "forecast": [
+          0.0,
+          0.0559,
+          0.9441
+        ],
+        "instances": 116,
+        "price": 0.1479,
+        "price_apart": 0.2401,
+        "relations": {
+          "apart": 110,
+          "carrier": 0,
+          "linked": 6
+        }
+      },
+      "removal": {
+        "forecast": [
+          0.001,
+          0.1519,
+          0.8471
+        ],
+        "instances": 0,
+        "price": 0.0,
+        "price_apart": 0.0,
+        "relations": {
+          "apart": 0,
+          "carrier": 0,
+          "linked": 0
+        }
+      },
+      "timing": {
+        "forecast": [
+          0.0,
+          0.4257,
+          0.5743
+        ],
+        "instances": 382,
+        "price": -0.2317,
+        "price_apart": -0.0127,
+        "relations": {
+          "apart": 218,
+          "carrier": 0,
+          "linked": 164
+        }
+      }
+    },
+    "mechanics": {
+      "affinity": 0.1186,
+      "afflict": -0.1536,
+      "afterlife": 0.5093,
+      "amplify": 0.6197,
+      "annihilator": -0.3832,
+      "ascend": -0.3503,
+      "assist": 0.3487,
+      "backup": 0.0375,
+      "banding": 0.0745,
+      "bargain": -0.2734,
+      "battle cry": -0.3303,
+      "bestow": -0.4932,
+      "blitz": 0.0764,
+      "bloodthirst": 0.3021,
+      "bushido": 0.3249,
+      "cascade": 0.231,
+      "champion": -0.1866,
+      "changeling": -0.1522,
+      "convoke": 0.1667,
+      "cumulative upkeep": -0.2444,
+      "cycling": -0.631,
+      "dash": -0.2264,
+      "delve": 0.5648,
+      "dethrone": 0.2102,
+      "devoid": -0.4857,
+      "devour": 0.4322,
+      "dredge": -0.2406,
+      "echo": 0.0604,
+      "embalm": -0.4015,
+      "emerge": 0.4842,
+      "encore": -0.2776,
+      "enlist": -0.0798,
+      "eternalize": 0.0572,
+      "evoke": 0.7877,
+      "evolve": -0.1561,
+      "exalted": 0.1584,
+      "exploit": -0.4694,
+      "extort": 0.0167,
+      "fabricate": 0.4574,
+      "fading": 0.2998,
+      "fear": 0.3365,
+      "flanking": -0.4244,
+      "foretell": 0.203,
+      "graft": -0.5151,
+      "haunt": 0.324,
+      "hideaway": -0.2847,
+      "improvise": -0.1382,
+      "indestructible": 1.0289,
+      "infect": 0.2498,
+      "ingest": -0.6261,
+      "intimidate": 0.3961,
+      "kicker": -0.5905,
+      "landwalk": 0.0739,
+      "madness": 0.1512,
+      "megamorph": 0.1525,
+      "melee": 0.4024,
+      "mentor": -0.6786,
+      "modular": -0.4246,
+      "morph": 0.3532,
+      "multikicker": -0.5937,
+      "myriad": -0.363,
+      "ninjutsu": 0.1595,
+      "outlast": -0.5683,
+      "partner": 1.0439,
+      "persist": -0.155,
+      "phasing": -0.6468,
+      "protection": -0.1233,
+      "provoke": 0.2941,
+      "prowl": -0.0051,
+      "rampage": 0.0314,
+      "reconfigure": -0.3301,
+      "reinforce": -0.7473,
+      "renown": -0.3816,
+      "riot": 0.0976,
+      "ripple": -0.0527,
+      "scavenge": 0.12,
+      "shadow": -0.187,
+      "shroud": -0.2653,
+      "skulk": -0.5028,
+      "soulbond": -0.0825,
+      "soulshift": 0.8274,
+      "spectacle": -0.5039,
+      "split second": -0.0573,
+      "sunburst": 1.5828,
+      "surge": -0.3033,
+      "suspend": 0.8616,
+      "toxic": -0.4054,
+      "training": 0.2657,
+      "transmute": 0.008,
+      "tribute": 0.2957,
+      "undying": 0.535,
+      "unearth": -0.4776,
+      "unleash": -0.3385,
+      "vanishing": -0.4143,
+      "wither": 0.0116
+    },
+    "named": 0.4233,
+    "relation_only": {
+      "apart": 0.4244,
+      "tied": -0.0382
+    },
+    "tied": -0.0611
+  },
+  "implementations": {
+    "domains": {
+      "bodies": {
+        "activation": {
+          "designs": 30,
+          "error": 0.0969,
+          "mean": 0.3745
+        },
+        "entry": {
+          "designs": 107,
+          "error": 0.1079,
+          "mean": 1.1313
+        },
+        "mechanic": {
+          "designs": 11,
+          "error": 0.232,
+          "mean": 0.633
+        },
+        "trigger": {
+          "designs": 108,
+          "error": 0.0799,
+          "mean": 0.7768
+        }
+      },
+      "cards": {
+        "activation": {
+          "designs": 78,
+          "error": 0.065,
+          "mean": 0.2014
+        },
+        "entry": {
+          "designs": 104,
+          "error": 0.0769,
+          "mean": 0.635
+        },
+        "mechanic": {
+          "designs": 25,
+          "error": 0.1078,
+          "mean": 0.2927
+        },
+        "static": {
+          "designs": 5,
+          "error": 0.262,
+          "mean": 0.837
+        },
+        "trigger": {
+          "designs": 140,
+          "error": 0.061,
+          "mean": 0.5706
+        }
+      },
+      "combat": {
+        "mechanic": {
+          "designs": 62,
+          "error": 0.0825,
+          "mean": 0.5882
+        }
+      },
+      "drawback": {
+        "mechanic": {
+          "designs": 1,
+          "error": 0.0,
+          "mean": -0.9301
+        }
+      },
+      "growth": {
+        "activation": {
+          "designs": 49,
+          "error": 0.1009,
+          "mean": 0.4045
+        },
+        "entry": {
+          "designs": 59,
+          "error": 0.1344,
+          "mean": 1.1976
+        },
+        "mechanic": {
+          "designs": 72,
+          "error": 0.0832,
+          "mean": 0.5385
+        },
+        "static": {
+          "designs": 42,
+          "error": 0.1199,
+          "mean": 0.7338
+        },
+        "trigger": {
+          "designs": 144,
+          "error": 0.054,
+          "mean": 0.6652
+        }
+      },
+      "identity": {
+        "mechanic": {
+          "designs": 4,
+          "error": 0.2641,
+          "mean": -0.3041
+        }
+      },
+      "life": {
+        "activation": {
+          "designs": 24,
+          "error": 0.0996,
+          "mean": 0.1584
+        },
+        "entry": {
+          "designs": 69,
+          "error": 0.0656,
+          "mean": 0.6331
+        },
+        "mechanic": {
+          "designs": 7,
+          "error": 0.1899,
+          "mean": 0.336
+        },
+        "static": {
+          "designs": 1,
+          "error": 0.0,
+          "mean": 0.9917
+        },
+        "trigger": {
+          "designs": 61,
+          "error": 0.0853,
+          "mean": 0.37
+        }
+      },
+      "mana": {
+        "activation": {
+          "designs": 69,
+          "error": 0.0722,
+          "mean": 0.2954
+        },
+        "entry": {
+          "designs": 18,
+          "error": 0.1465,
+          "mean": 0.8549
+        },
+        "mechanic": {
+          "designs": 29,
+          "error": 0.1848,
+          "mean": 1.0982
+        },
+        "trigger": {
+          "designs": 7,
+          "error": 0.206,
+          "mean": 0.6516
+        }
+      },
+      "other": {
+        "activation": {
+          "designs": 454,
+          "error": 0.032,
+          "mean": 0.3329
+        },
+        "entry": {
+          "designs": 449,
+          "error": 0.0422,
+          "mean": 0.787
+        },
+        "static": {
+          "designs": 415,
+          "error": 0.046,
+          "mean": 0.2501
+        },
+        "trigger": {
+          "designs": 608,
+          "error": 0.0327,
+          "mean": 0.431
+        }
+      },
+      "recursion": {
+        "mechanic": {
+          "designs": 20,
+          "error": 0.2013,
+          "mean": 0.6477
+        }
+      },
+      "removal": {
+        "activation": {
+          "designs": 52,
+          "error": 0.1137,
+          "mean": 0.4889
+        },
+        "entry": {
+          "designs": 107,
+          "error": 0.0851,
+          "mean": 1.0195
+        },
+        "static": {
+          "designs": 1,
+          "error": 0.0,
+          "mean": 3.1063
+        },
+        "trigger": {
+          "designs": 44,
+          "error": 0.1062,
+          "mean": 0.6706
+        }
+      },
+      "timing": {
+        "mechanic": {
+          "designs": 43,
+          "error": 0.0982,
+          "mean": 0.5501
+        }
+      }
+    },
+    "mechanics": {
+      "cycling": {
+        "designs": 22,
+        "domain": "cards",
+        "error": 0.1195,
+        "mean": 0.2837
+      },
+      "fabricate": {
+        "designs": 10,
+        "domain": "growth",
+        "error": 0.2508,
+        "mean": 1.1198
+      },
+      "infect": {
+        "designs": 14,
+        "domain": "combat",
+        "error": 0.1873,
+        "mean": 0.7286
+      },
+      "morph": {
+        "designs": 13,
+        "domain": "timing",
+        "error": 0.1445,
+        "mean": 0.8655
+      }
+    }
+  },
+  "price": {
+    "base": {
+      "cost": "mechanic",
+      "domain": "named",
+      "joint": "relation",
+      "mechanic": "domain",
+      "named": "free",
+      "relation": "named"
+    },
+    "difference": {
+      "all": {
+        "cost": {
+          "score": 0.765942,
+          "vs_base": [
+            -0.015991,
+            -0.050281,
+            0.014036
+          ]
+        },
+        "designs": 949,
+        "domain": {
+          "score": 0.797698,
+          "vs_base": [
+            -0.057851,
+            -0.104562,
+            -0.015169
+          ]
+        },
+        "free": {
+          "score": 0.917383,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.771491,
+          "vs_base": [
+            -0.046011,
+            -0.090721,
+            -0.003636
+          ]
+        },
+        "mechanic": {
+          "score": 0.781934,
+          "vs_base": [
+            -0.015764,
+            -0.050481,
+            0.01463
+          ]
+        },
+        "named": {
+          "score": 0.855549,
+          "vs_base": [
+            -0.061834,
+            -0.128603,
+            -0.003938
+          ]
+        },
+        "relation": {
+          "score": 0.817502,
+          "vs_base": [
+            -0.038047,
+            -0.063299,
+            -0.014855
+          ]
+        },
+        "sets": 67
+      },
+      "new": {
+        "cost": {
+          "score": 0.787808,
+          "vs_base": [
+            -0.012825,
+            -0.062742,
+            0.032462
+          ]
+        },
+        "designs": 611,
+        "domain": {
+          "score": 0.7699,
+          "vs_base": [
+            -0.039757,
+            -0.100954,
+            0.013279
+          ]
+        },
+        "free": {
+          "score": 0.888911,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.763042,
+          "vs_base": [
+            -0.025926,
+            -0.08469,
+            0.028542
+          ]
+        },
+        "mechanic": {
+          "score": 0.800633,
+          "vs_base": [
+            0.030733,
+            0.007765,
+            0.054852
+          ]
+        },
+        "named": {
+          "score": 0.809656,
+          "vs_base": [
+            -0.079255,
+            -0.161977,
+            -0.011409
+          ]
+        },
+        "relation": {
+          "score": 0.788968,
+          "vs_base": [
+            -0.020688,
+            -0.049677,
+            0.007056
+          ]
+        },
+        "sets": 47
+      },
+      "seen": {
+        "cost": {
+          "score": 0.726416,
+          "vs_base": [
+            -0.021715,
+            -0.055179,
+            0.010328
+          ]
+        },
+        "designs": 338,
+        "domain": {
+          "score": 0.847948,
+          "vs_base": [
+            -0.090561,
+            -0.182669,
+            -0.014833
+          ]
+        },
+        "free": {
+          "score": 0.968853,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.786764,
+          "vs_base": [
+            -0.082318,
+            -0.173971,
+            -0.006345
+          ]
+        },
+        "mechanic": {
+          "score": 0.748132,
+          "vs_base": [
+            -0.099816,
+            -0.163141,
+            -0.035853
+          ]
+        },
+        "named": {
+          "score": 0.938509,
+          "vs_base": [
+            -0.030344,
+            -0.125804,
+            0.06389
+          ]
+        },
+        "relation": {
+          "score": 0.869082,
+          "vs_base": [
+            -0.069428,
+            -0.108856,
+            -0.033086
+          ]
+        },
+        "sets": 52
+      }
+    },
+    "differences": "estimate, p05, p95 by printed set, against the base fit",
+    "fits": [
+      "free",
+      "named",
+      "domain",
+      "mechanic",
+      "cost",
+      "relation",
+      "joint"
+    ],
+    "folds": {
+      "2010": {
+        "designs": 2955,
+        "difference": {
+          "all": {
+            "cost": {
+              "score": 0.881101,
+              "vs_base": [
+                -0.005537,
+                -0.061831,
+                0.03656
+              ]
+            },
+            "designs": 546,
+            "domain": {
+              "score": 0.859481,
+              "vs_base": [
+                -0.064324,
+                -0.130889,
+                -0.005496
+              ]
+            },
+            "free": {
+              "score": 1.019454,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.871678,
+              "vs_base": [
+                -0.050211,
+                -0.112993,
+                0.006063
+              ]
+            },
+            "mechanic": {
+              "score": 0.886638,
+              "vs_base": [
+                0.027157,
+                -0.006806,
+                0.060132
+              ]
+            },
+            "named": {
+              "score": 0.923805,
+              "vs_base": [
+                -0.09565,
+                -0.182981,
+                -0.018459
+              ]
+            },
+            "relation": {
+              "score": 0.921889,
+              "vs_base": [
+                -0.001916,
+                -0.026219,
+                0.021808
+              ]
+            },
+            "sets": 41
+          },
+          "new": {
+            "cost": {
+              "score": 0.917152,
+              "vs_base": [
+                0.002297,
+                -0.070681,
+                0.064205
+              ]
+            },
+            "designs": 402,
+            "domain": {
+              "score": 0.859293,
+              "vs_base": [
+                -0.071603,
+                -0.160278,
+                0.001877
+              ]
+            },
+            "free": {
+              "score": 1.029414,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.881905,
+              "vs_base": [
+                -0.049999,
+                -0.13819,
+                0.02303
+              ]
+            },
+            "mechanic": {
+              "score": 0.914855,
+              "vs_base": [
+                0.055562,
+                0.022798,
+                0.089433
+              ]
+            },
+            "named": {
+              "score": 0.930896,
+              "vs_base": [
+                -0.098518,
+                -0.216104,
+                -0.00875
+              ]
+            },
+            "relation": {
+              "score": 0.931904,
+              "vs_base": [
+                0.001008,
+                -0.031114,
+                0.027491
+              ]
+            },
+            "sets": 32
+          },
+          "seen": {
+            "cost": {
+              "score": 0.780459,
+              "vs_base": [
+                -0.027405,
+                -0.084393,
+                0.017784
+              ]
+            },
+            "designs": 144,
+            "domain": {
+              "score": 0.860006,
+              "vs_base": [
+                -0.044003,
+                -0.220372,
+                0.05811
+              ]
+            },
+            "free": {
+              "score": 0.991651,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.843127,
+              "vs_base": [
+                -0.050804,
+                -0.219078,
+                0.061424
+              ]
+            },
+            "mechanic": {
+              "score": 0.807864,
+              "vs_base": [
+                -0.052141,
+                -0.144933,
+                0.022637
+              ]
+            },
+            "named": {
+              "score": 0.904009,
+              "vs_base": [
+                -0.087642,
+                -0.178218,
+                0.011639
+              ]
+            },
+            "relation": {
+              "score": 0.893931,
+              "vs_base": [
+                -0.010078,
+                -0.054233,
+                0.021562
+              ]
+            },
+            "sets": 27
+          }
+        },
+        "drift": -0.2657,
+        "new_mechanics": [
+          "afflict",
+          "afterlife",
+          "annihilator",
+          "ascend",
+          "assist",
+          "battle cry",
+          "bestow",
+          "dash",
+          "delve",
+          "dethrone",
+          "devoid",
+          "embalm",
+          "emerge",
+          "eternalize",
+          "evolve",
+          "exploit",
+          "extort",
+          "fabricate",
+          "hideaway",
+          "improvise",
+          "infect",
+          "ingest",
+          "megamorph",
+          "melee",
+          "mentor",
+          "multikicker",
+          "outlast",
+          "partner",
+          "renown",
+          "riot",
+          "scavenge",
+          "skulk",
+          "soulbond",
+          "spectacle",
+          "surge",
+          "tribute",
+          "undying",
+          "unleash"
+        ],
+        "price": {
+          "all": {
+            "cost": {
+              "score": 0.885158,
+              "vs_base": [
+                -0.038747,
+                -0.095727,
+                -0.001927
+              ]
+            },
+            "designs": 546,
+            "domain": {
+              "score": 0.896437,
+              "vs_base": [
+                0.009449,
+                -0.052039,
+                0.066581
+              ]
+            },
+            "free": {
+              "score": 0.869517,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.906314,
+              "vs_base": [
+                0.025831,
+                -0.03897,
+                0.085722
+              ]
+            },
+            "mechanic": {
+              "score": 0.923905,
+              "vs_base": [
+                0.027468,
+                -0.023675,
+                0.072143
+              ]
+            },
+            "named": {
+              "score": 0.886988,
+              "vs_base": [
+                0.017472,
+                -0.046892,
+                0.080699
+              ]
+            },
+            "relation": {
+              "score": 0.880483,
+              "vs_base": [
+                -0.006506,
+                -0.034238,
+                0.023145
+              ]
+            },
+            "sets": 41
+          },
+          "new": {
+            "cost": {
+              "score": 0.904075,
+              "vs_base": [
+                -0.051774,
+                -0.127433,
+                0.010702
+              ]
+            },
+            "designs": 402,
+            "domain": {
+              "score": 0.892621,
+              "vs_base": [
+                0.005557,
+                -0.075771,
+                0.086868
+              ]
+            },
+            "free": {
+              "score": 0.874776,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.919202,
+              "vs_base": [
+                0.027223,
+                -0.060574,
+                0.109863
+              ]
+            },
+            "mechanic": {
+              "score": 0.955849,
+              "vs_base": [
+                0.063229,
+                0.020677,
+                0.101967
+              ]
+            },
+            "named": {
+              "score": 0.887064,
+              "vs_base": [
+                0.012288,
+                -0.075541,
+                0.086938
+              ]
+            },
+            "relation": {
+              "score": 0.891979,
+              "vs_base": [
+                0.004915,
+                -0.027041,
+                0.036681
+              ]
+            },
+            "sets": 32
+          },
+          "seen": {
+            "cost": {
+              "score": 0.832349,
+              "vs_base": [
+                -0.00238,
+                -0.06801,
+                0.069223
+              ]
+            },
+            "designs": 144,
+            "domain": {
+              "score": 0.907092,
+              "vs_base": [
+                0.020315,
+                -0.121645,
+                0.115577
+              ]
+            },
+            "free": {
+              "score": 0.854834,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.870334,
+              "vs_base": [
+                0.021945,
+                -0.117373,
+                0.126721
+              ]
+            },
+            "mechanic": {
+              "score": 0.834728,
+              "vs_base": [
+                -0.072363,
+                -0.220945,
+                0.032584
+              ]
+            },
+            "named": {
+              "score": 0.886777,
+              "vs_base": [
+                0.031943,
+                -0.026381,
+                0.1077
+              ]
+            },
+            "relation": {
+              "score": 0.848389,
+              "vs_base": [
+                -0.038388,
+                -0.107571,
+                0.004477
+              ]
+            },
+            "sets": 27
+          }
+        },
+        "training": 2964,
+        "with_mechanic": 546
+      },
+      "2020": {
+        "designs": 1599,
+        "difference": {
+          "all": {
+            "cost": {
+              "score": 0.625444,
+              "vs_base": [
+                -0.010831,
+                -0.042862,
+                0.025125
+              ]
+            },
+            "designs": 237,
+            "domain": {
+              "score": 0.7511,
+              "vs_base": [
+                -0.072757,
+                -0.157586,
+                0.028164
+              ]
+            },
+            "free": {
+              "score": 0.910123,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.696221,
+              "vs_base": [
+                -0.057284,
+                -0.141787,
+                0.039762
+              ]
+            },
+            "mechanic": {
+              "score": 0.636275,
+              "vs_base": [
+                -0.114825,
+                -0.192265,
+                -0.039797
+              ]
+            },
+            "named": {
+              "score": 0.823857,
+              "vs_base": [
+                -0.086266,
+                -0.186846,
+                0.025206
+              ]
+            },
+            "relation": {
+              "score": 0.753505,
+              "vs_base": [
+                -0.070352,
+                -0.120303,
+                -0.026464
+              ]
+            },
+            "sets": 17
+          },
+          "new": {
+            "cost": {
+              "score": 0.597587,
+              "vs_base": [
+                -0.01805,
+                -0.064507,
+                0.009699
+              ]
+            },
+            "designs": 101,
+            "domain": {
+              "score": 0.652975,
+              "vs_base": [
+                0.013519,
+                -0.082899,
+                0.109541
+              ]
+            },
+            "free": {
+              "score": 0.817561,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.656465,
+              "vs_base": [
+                0.015964,
+                -0.076732,
+                0.109722
+              ]
+            },
+            "mechanic": {
+              "score": 0.615637,
+              "vs_base": [
+                -0.037339,
+                -0.083827,
+                -0.009745
+              ]
+            },
+            "named": {
+              "score": 0.639457,
+              "vs_base": [
+                -0.178105,
+                -0.300925,
+                -0.088528
+              ]
+            },
+            "relation": {
+              "score": 0.640501,
+              "vs_base": [
+                0.001044,
+                -0.019226,
+                0.016584
+              ]
+            },
+            "sets": 10
+          },
+          "seen": {
+            "cost": {
+              "score": 0.646132,
+              "vs_base": [
+                -0.00547,
+                -0.05028,
+                0.057665
+              ]
+            },
+            "designs": 136,
+            "domain": {
+              "score": 0.823972,
+              "vs_base": [
+                -0.136829,
+                -0.249469,
+                0.010001
+              ]
+            },
+            "free": {
+              "score": 0.978864,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.725745,
+              "vs_base": [
+                -0.111682,
+                -0.233783,
+                0.032736
+              ]
+            },
+            "mechanic": {
+              "score": 0.651602,
+              "vs_base": [
+                -0.172371,
+                -0.272406,
+                -0.058585
+              ]
+            },
+            "named": {
+              "score": 0.960801,
+              "vs_base": [
+                -0.018063,
+                -0.186423,
+                0.160139
+              ]
+            },
+            "relation": {
+              "score": 0.837427,
+              "vs_base": [
+                -0.123374,
+                -0.201281,
+                -0.059865
+              ]
+            },
+            "sets": 16
+          }
+        },
+        "drift": -0.3699,
+        "new_mechanics": [
+          "backup",
+          "bargain",
+          "blitz",
+          "encore",
+          "enlist",
+          "foretell",
+          "myriad",
+          "reconfigure",
+          "toxic",
+          "training"
+        ],
+        "price": {
+          "all": {
+            "cost": {
+              "score": 0.743564,
+              "vs_base": [
+                -0.008902,
+                -0.073327,
+                0.053679
+              ]
+            },
+            "designs": 237,
+            "domain": {
+              "score": 0.908664,
+              "vs_base": [
+                -0.022828,
+                -0.105365,
+                0.091047
+              ]
+            },
+            "free": {
+              "score": 0.812197,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.84287,
+              "vs_base": [
+                0.008662,
+                -0.0681,
+                0.11394
+              ]
+            },
+            "mechanic": {
+              "score": 0.752466,
+              "vs_base": [
+                -0.156197,
+                -0.280229,
+                -0.041232
+              ]
+            },
+            "named": {
+              "score": 0.931492,
+              "vs_base": [
+                0.119294,
+                0.032175,
+                0.207228
+              ]
+            },
+            "relation": {
+              "score": 0.834209,
+              "vs_base": [
+                -0.097283,
+                -0.166451,
+                -0.03457
+              ]
+            },
+            "sets": 17
+          },
+          "new": {
+            "cost": {
+              "score": 0.640539,
+              "vs_base": [
+                -0.039644,
+                -0.101079,
+                -0.004004
+              ]
+            },
+            "designs": 101,
+            "domain": {
+              "score": 0.721041,
+              "vs_base": [
+                0.061547,
+                -0.026866,
+                0.171265
+              ]
+            },
+            "free": {
+              "score": 0.616451,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.730435,
+              "vs_base": [
+                0.075832,
+                0.001118,
+                0.18324
+              ]
+            },
+            "mechanic": {
+              "score": 0.680182,
+              "vs_base": [
+                -0.040858,
+                -0.097143,
+                -0.006811
+              ]
+            },
+            "named": {
+              "score": 0.659493,
+              "vs_base": [
+                0.043042,
+                -0.061995,
+                0.126307
+              ]
+            },
+            "relation": {
+              "score": 0.654603,
+              "vs_base": [
+                -0.00489,
+                -0.045508,
+                0.019248
+              ]
+            },
+            "sets": 10
+          },
+          "seen": {
+            "cost": {
+              "score": 0.820075,
+              "vs_base": [
+                0.013928,
+                -0.070428,
+                0.119809
+              ]
+            },
+            "designs": 136,
+            "domain": {
+              "score": 1.048001,
+              "vs_base": [
+                -0.085489,
+                -0.192668,
+                0.086713
+              ]
+            },
+            "free": {
+              "score": 0.957568,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.92637,
+              "vs_base": [
+                -0.041222,
+                -0.150621,
+                0.116021
+              ]
+            },
+            "mechanic": {
+              "score": 0.806148,
+              "vs_base": [
+                -0.241854,
+                -0.415294,
+                -0.049692
+              ]
+            },
+            "named": {
+              "score": 1.133491,
+              "vs_base": [
+                0.175923,
+                0.031719,
+                0.319142
+              ]
+            },
+            "relation": {
+              "score": 0.967592,
+              "vs_base": [
+                -0.165899,
+                -0.275854,
+                -0.075641
+              ]
+            },
+            "sets": 16
+          }
+        },
+        "training": 5919,
+        "with_mechanic": 237
+      },
+      "2024": {
+        "designs": 735,
+        "difference": {
+          "all": {
+            "cost": {
+              "score": 0.58776,
+              "vs_base": [
+                -0.057745,
+                -0.09431,
+                -0.021529
+              ]
+            },
+            "designs": 166,
+            "domain": {
+              "score": 0.661011,
+              "vs_base": [
+                -0.015283,
+                -0.064614,
+                0.030809
+              ]
+            },
+            "free": {
+              "score": 0.592023,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.549425,
+              "vs_base": [
+                -0.016101,
+                -0.057986,
+                0.021208
+              ]
+            },
+            "mechanic": {
+              "score": 0.645505,
+              "vs_base": [
+                -0.015507,
+                -0.048172,
+                0.008876
+              ]
+            },
+            "named": {
+              "score": 0.676294,
+              "vs_base": [
+                0.084272,
+                -0.012997,
+                0.143304
+              ]
+            },
+            "relation": {
+              "score": 0.565525,
+              "vs_base": [
+                -0.110769,
+                -0.138605,
+                -0.070354
+              ]
+            },
+            "sets": 9
+          },
+          "new": {
+            "cost": {
+              "score": 0.484255,
+              "vs_base": [
+                -0.064224,
+                -0.108728,
+                -0.013803
+              ]
+            },
+            "designs": 108,
+            "domain": {
+              "score": 0.546506,
+              "vs_base": [
+                0.02896,
+                -0.013676,
+                0.114394
+              ]
+            },
+            "free": {
+              "score": 0.432654,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.420277,
+              "vs_base": [
+                0.024501,
+                -0.003469,
+                0.100354
+              ]
+            },
+            "mechanic": {
+              "score": 0.548478,
+              "vs_base": [
+                0.001972,
+                -0.033087,
+                0.016626
+              ]
+            },
+            "named": {
+              "score": 0.517546,
+              "vs_base": [
+                0.084892,
+                0.032297,
+                0.121005
+              ]
+            },
+            "relation": {
+              "score": 0.395776,
+              "vs_base": [
+                -0.12177,
+                -0.156023,
+                -0.060358
+              ]
+            },
+            "sets": 5
+          },
+          "seen": {
+            "cost": {
+              "score": 0.780493,
+              "vs_base": [
+                -0.045682,
+                -0.082661,
+                -0.024976
+              ]
+            },
+            "designs": 58,
+            "domain": {
+              "score": 0.874229,
+              "vs_base": [
+                -0.097666,
+                -0.181396,
+                -0.032124
+              ]
+            },
+            "free": {
+              "score": 0.888778,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.789906,
+              "vs_base": [
+                -0.091704,
+                -0.174381,
+                -0.021775
+              ]
+            },
+            "mechanic": {
+              "score": 0.826175,
+              "vs_base": [
+                -0.048054,
+                -0.084815,
+                0.034975
+              ]
+            },
+            "named": {
+              "score": 0.971895,
+              "vs_base": [
+                0.083117,
+                -0.168899,
+                0.190357
+              ]
+            },
+            "relation": {
+              "score": 0.881611,
+              "vs_base": [
+                -0.090284,
+                -0.122892,
+                -0.031812
+              ]
+            },
+            "sets": 9
+          }
+        },
+        "drift": -0.3199,
+        "new_mechanics": [
+          "disguise",
+          "exhaust",
+          "mobilize",
+          "offspring",
+          "plot",
+          "saddle",
+          "start your engines!"
+        ],
+        "price": {
+          "all": {
+            "cost": {
+              "score": 0.792826,
+              "vs_base": [
+                -0.06419,
+                -0.128823,
+                0.004789
+              ]
+            },
+            "designs": 166,
+            "domain": {
+              "score": 0.914617,
+              "vs_base": [
+                0.004182,
+                -0.044616,
+                0.063025
+              ]
+            },
+            "free": {
+              "score": 0.661373,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.749173,
+              "vs_base": [
+                0.013941,
+                -0.028095,
+                0.058997
+              ]
+            },
+            "mechanic": {
+              "score": 0.857015,
+              "vs_base": [
+                -0.057601,
+                -0.146827,
+                -0.003429
+              ]
+            },
+            "named": {
+              "score": 0.910435,
+              "vs_base": [
+                0.249062,
+                0.162697,
+                0.323309
+              ]
+            },
+            "relation": {
+              "score": 0.735232,
+              "vs_base": [
+                -0.175202,
+                -0.22605,
+                -0.09807
+              ]
+            },
+            "sets": 9
+          },
+          "new": {
+            "cost": {
+              "score": 0.665176,
+              "vs_base": [
+                -0.108702,
+                -0.172343,
+                -0.03971
+              ]
+            },
+            "designs": 108,
+            "domain": {
+              "score": 0.764509,
+              "vs_base": [
+                0.031892,
+                -0.032363,
+                0.155866
+              ]
+            },
+            "free": {
+              "score": 0.508754,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 0.551041,
+              "vs_base": [
+                0.045675,
+                0.005452,
+                0.15
+              ]
+            },
+            "mechanic": {
+              "score": 0.773878,
+              "vs_base": [
+                0.009369,
+                -0.038983,
+                0.032361
+              ]
+            },
+            "named": {
+              "score": 0.732617,
+              "vs_base": [
+                0.223864,
+                0.167189,
+                0.258236
+              ]
+            },
+            "relation": {
+              "score": 0.505366,
+              "vs_base": [
+                -0.227251,
+                -0.292094,
+                -0.113396
+              ]
+            },
+            "sets": 5
+          },
+          "seen": {
+            "cost": {
+              "score": 1.030517,
+              "vs_base": [
+                0.018695,
+                -0.052676,
+                0.056889
+              ]
+            },
+            "designs": 58,
+            "domain": {
+              "score": 1.194128,
+              "vs_base": [
+                -0.047415,
+                -0.119473,
+                0.048404
+              ]
+            },
+            "free": {
+              "score": 0.94556,
+              "vs_base": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "joint": {
+              "score": 1.118108,
+              "vs_base": [
+                -0.045151,
+                -0.122009,
+                0.059392
+              ]
+            },
+            "mechanic": {
+              "score": 1.011822,
+              "vs_base": [
+                -0.182306,
+                -0.244237,
+                -0.058751
+              ]
+            },
+            "named": {
+              "score": 1.241543,
+              "vs_base": [
+                0.295983,
+                0.070148,
+                0.400578
+              ]
+            },
+            "relation": {
+              "score": 1.16326,
+              "vs_base": [
+                -0.078283,
+                -0.11676,
+                -0.011271
+              ]
+            },
+            "sets": 9
+          }
+        },
+        "training": 7518,
+        "with_mechanic": 166
+      }
+    },
+    "overall": {
+      "all": {
+        "cost": {
+          "score": 0.833646,
+          "vs_base": [
+            -0.035744,
+            -0.074193,
+            -0.003656
+          ]
+        },
+        "designs": 949,
+        "domain": {
+          "score": 0.902671,
+          "vs_base": [
+            0.000467,
+            -0.043254,
+            0.045066
+          ]
+        },
+        "free": {
+          "score": 0.818793,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.862983,
+          "vs_base": [
+            0.019464,
+            -0.026538,
+            0.063939
+          ]
+        },
+        "mechanic": {
+          "score": 0.86939,
+          "vs_base": [
+            -0.03328,
+            -0.085192,
+            0.012178
+          ]
+        },
+        "named": {
+          "score": 0.902204,
+          "vs_base": [
+            0.08341,
+            0.029917,
+            0.135593
+          ]
+        },
+        "relation": {
+          "score": 0.843519,
+          "vs_base": [
+            -0.058685,
+            -0.095711,
+            -0.026079
+          ]
+        },
+        "sets": 67
+      },
+      "new": {
+        "cost": {
+          "score": 0.818284,
+          "vs_base": [
+            -0.059832,
+            -0.110693,
+            -0.015625
+          ]
+        },
+        "designs": 611,
+        "domain": {
+          "score": 0.841613,
+          "vs_base": [
+            0.019467,
+            -0.035672,
+            0.077353
+          ]
+        },
+        "free": {
+          "score": 0.767376,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.822923,
+          "vs_base": [
+            0.03852,
+            -0.021607,
+            0.099463
+          ]
+        },
+        "mechanic": {
+          "score": 0.878116,
+          "vs_base": [
+            0.036503,
+            0.006412,
+            0.065375
+          ]
+        },
+        "named": {
+          "score": 0.822146,
+          "vs_base": [
+            0.05477,
+            -0.012701,
+            0.111711
+          ]
+        },
+        "relation": {
+          "score": 0.784403,
+          "vs_base": [
+            -0.037743,
+            -0.083818,
+            0.003265
+          ]
+        },
+        "sets": 47
+      },
+      "seen": {
+        "cost": {
+          "score": 0.861416,
+          "vs_base": [
+            0.007798,
+            -0.04189,
+            0.062297
+          ]
+        },
+        "designs": 338,
+        "domain": {
+          "score": 1.013044,
+          "vs_base": [
+            -0.033879,
+            -0.111661,
+            0.04677
+          ]
+        },
+        "free": {
+          "score": 0.911739,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "score": 0.935399,
+          "vs_base": [
+            -0.014985,
+            -0.092324,
+            0.064332
+          ]
+        },
+        "mechanic": {
+          "score": 0.853617,
+          "vs_base": [
+            -0.159426,
+            -0.25761,
+            -0.059377
+          ]
+        },
+        "named": {
+          "score": 1.046923,
+          "vs_base": [
+            0.135184,
+            0.050754,
+            0.220357
+          ]
+        },
+        "relation": {
+          "score": 0.950383,
+          "vs_base": [
+            -0.09654,
+            -0.152053,
+            -0.04957
+          ]
+        },
+        "sets": 52
+      }
+    },
+    "unit": "squared error in mana on creatures with a named mechanic"
+  },
+  "relation": {
+    "overall": {
+      "all": {
+        "designs": 975,
+        "domain": {
+          "score": 0.292405,
+          "vs_base": [
+            -0.066042,
+            -0.116846,
+            -0.021741
+          ]
+        },
+        "mechanic": {
+          "score": 0.246044,
+          "vs_base": [
+            -0.046361,
+            -0.078726,
+            -0.023129
+          ]
+        },
+        "pooled": {
+          "score": 0.358447,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "sets": 67
+      },
+      "new": {
+        "designs": 618,
+        "domain": {
+          "score": 0.294986,
+          "vs_base": [
+            -0.041741,
+            -0.099877,
+            0.016372
+          ]
+        },
+        "mechanic": {
+          "score": 0.294986,
+          "vs_base": [
+            0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        "pooled": {
+          "score": 0.336727,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "sets": 47
+      },
+      "seen": {
+        "designs": 357,
+        "domain": {
+          "score": 0.287938,
+          "vs_base": [
+            -0.108109,
+            -0.193784,
+            -0.037082
+          ]
+        },
+        "mechanic": {
+          "score": 0.161321,
+          "vs_base": [
+            -0.126617,
+            -0.193054,
+            -0.071765
+          ]
+        },
+        "pooled": {
+          "score": 0.396047,
+          "vs_base": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "sets": 54
+      }
+    },
+    "steps": [
+      "pooled",
+      "domain",
+      "mechanic"
+    ],
+    "unit": "multiclass Brier per named mechanic on a card"
+  },
+  "taxonomy": {
+    "effects": {
+      "artifact_enchantment_removal": "removal",
+      "counters": "growth",
+      "creature_removal": "removal",
+      "draw": "cards",
+      "graveyard_hate": "removal",
+      "lifegain": "life",
+      "loot_rummage": "cards",
+      "ramp": "mana",
+      "scry_surveil": "cards",
+      "tokens": "bodies"
+    },
+    "mechanics": {
+      "bodies": [
+        "afterlife",
+        "mobilize",
+        "myriad",
+        "offspring"
+      ],
+      "cards": [
+        "cascade",
+        "cycling",
+        "hideaway",
+        "ripple",
+        "transmute"
+      ],
+      "combat": [
+        "afflict",
+        "annihilator",
+        "banding",
+        "battle cry",
+        "bushido",
+        "dethrone",
+        "enlist",
+        "exalted",
+        "fear",
+        "flanking",
+        "indestructible",
+        "infect",
+        "ingest",
+        "intimidate",
+        "landwalk",
+        "melee",
+        "protection",
+        "provoke",
+        "rampage",
+        "saddle",
+        "shadow",
+        "shroud",
+        "skulk",
+        "soulbond",
+        "toxic",
+        "wither"
+      ],
+      "drawback": [
+        "champion",
+        "cumulative upkeep",
+        "echo",
+        "fading",
+        "phasing",
+        "vanishing"
+      ],
+      "growth": [
+        "amplify",
+        "backup",
+        "bloodthirst",
+        "devour",
+        "evolve",
+        "exhaust",
+        "fabricate",
+        "graft",
+        "mentor",
+        "modular",
+        "outlast",
+        "reinforce",
+        "renown",
+        "riot",
+        "sunburst",
+        "training",
+        "tribute",
+        "unleash"
+      ],
+      "identity": [
+        "ascend",
+        "changeling",
+        "devoid",
+        "partner",
+        "split second"
+      ],
+      "life": [
+        "extort"
+      ],
+      "mana": [
+        "affinity",
+        "assist",
+        "convoke",
+        "delve",
+        "emerge",
+        "improvise",
+        "prowl",
+        "spectacle",
+        "surge"
+      ],
+      "recursion": [
+        "dredge",
+        "embalm",
+        "encore",
+        "eternalize",
+        "haunt",
+        "persist",
+        "scavenge",
+        "soulshift",
+        "undying",
+        "unearth"
+      ],
+      "removal": [],
+      "timing": [
+        "bargain",
+        "bestow",
+        "blitz",
+        "dash",
+        "disguise",
+        "evoke",
+        "exploit",
+        "foretell",
+        "kicker",
+        "madness",
+        "megamorph",
+        "morph",
+        "multikicker",
+        "ninjutsu",
+        "plot",
+        "reconfigure",
+        "start your engines!",
+        "suspend"
+      ]
+    },
+    "unassigned": []
+  }
+}

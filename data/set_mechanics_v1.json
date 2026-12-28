@@ -1,0 +1,4074 @@
+{
+  "drafts": {
+    "bodies": {
+      "cards": 3915,
+      "cells": 60,
+      "linked": {
+        "brier": 0.8668087504502151,
+        "five_plus": 0.06516072980017376,
+        "power": 2.4190558934260062,
+        "toughness": 2.630466261222126,
+        "tv": 0.46283449293959067
+      },
+      "matched": 3453,
+      "paragraphs": {
+        "brier": 0.8654134133816823,
+        "five_plus": 0.05994787141615986,
+        "power": 2.405444540978859,
+        "toughness": 2.6035331595713873,
+        "tv": 0.4590919019455048
+      },
+      "printed": {
+        "five_plus": 0.06140716350252815,
+        "power": 2.477147238326103,
+        "toughness": 2.6407557688440444
+      },
+      "recent": {
+        "brier": 0.8675466660681943,
+        "five_plus": 0.06023747465971619,
+        "power": 2.3932812047494934,
+        "toughness": 2.5986099044309294,
+        "tv": 0.4610374151638243
+      },
+      "vocabulary": {
+        "brier": 0.8663294988411896,
+        "five_plus": 0.059658268172603536,
+        "power": 2.3793802490587894,
+        "toughness": 2.58673617144512,
+        "tv": 0.46132406527799014
+      }
+    },
+    "body_change": {
+      "by_mechanic": {
+        "cycling, apart": {
+          "cards": 124,
+          "mean_change": [
+            0.024,
+            -0.049,
+            0.105
+          ]
+        },
+        "disguise, apart": {
+          "cards": 106,
+          "mean_change": [
+            -0.67,
+            -0.86,
+            -0.386
+          ]
+        },
+        "disguise, tied": {
+          "cards": 43,
+          "mean_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "exhaust, held": {
+          "cards": 6,
+          "mean_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "kicker, tied": {
+          "cards": 31,
+          "mean_change": [
+            -0.194,
+            -0.468,
+            0.014
+          ]
+        },
+        "mobilize, apart": {
+          "cards": 48,
+          "mean_change": [
+            -0.583,
+            -0.788,
+            -0.363
+          ]
+        },
+        "offspring, apart": {
+          "cards": 60,
+          "mean_change": [
+            -0.467,
+            -0.656,
+            -0.331
+          ]
+        },
+        "plot, apart": {
+          "cards": 90,
+          "mean_change": [
+            -0.5,
+            -0.773,
+            -0.278
+          ]
+        },
+        "saddle, tied": {
+          "cards": 8,
+          "mean_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "by_price": {
+        "earlier years, apart": {
+          "cards": 124,
+          "mean_change": [
+            0.024,
+            -0.049,
+            0.105
+          ]
+        },
+        "earlier years, tied": {
+          "cards": 31,
+          "mean_change": [
+            -0.194,
+            -0.468,
+            0.014
+          ]
+        },
+        "relation, apart": {
+          "cards": 304,
+          "mean_change": [
+            -0.566,
+            -0.698,
+            -0.436
+          ]
+        },
+        "relation, held": {
+          "cards": 6,
+          "mean_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "relation, tied": {
+          "cards": 51,
+          "mean_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "note": "power plus toughness, vocabulary minus paragraphs, p05, p95 by seed"
+    },
+    "body_tv_change_from_linked_90": {
+      "paragraphs": [
+        -0.011335040251201177,
+        0.003192592740681162
+      ],
+      "recent": [
+        -0.009364417817875592,
+        0.007562720716598173
+      ],
+      "vocabulary": [
+        -0.009277530535348355,
+        0.0067831141285181135
+      ]
+    },
+    "body_tv_change_from_recent_90": {
+      "paragraphs": [
+        -0.007366931847516661,
+        0.001984635352672135
+      ],
+      "vocabulary": [
+        -0.0062066960666966155,
+        0.0063337463272880755
+      ]
+    },
+    "cards": 3915,
+    "count_entry": {
+      "change_from_linked_90": {
+        "paragraphs": [
+          -0.13214519871190894,
+          -0.05492589115489873
+        ],
+        "recent": [
+          -0.1547752981038046,
+          -0.07918192971876585
+        ],
+        "vocabulary": [
+          -0.15721715461321353,
+          -0.0994930299510598
+        ]
+      },
+      "change_from_recent_90": {
+        "paragraphs": [
+          0.013980827591753021,
+          0.033640741035841984
+        ],
+        "vocabulary": [
+          -0.03360283966203837,
+          0.008748985793464373
+        ]
+      },
+      "tv": {
+        "linked": 0.378564,
+        "paragraphs": 0.298593,
+        "recent": 0.26771,
+        "vocabulary": 0.243006
+      }
+    },
+    "designs": {
+      "cycling": {
+        "achieved": 26,
+        "achieved_percent_by_set": [
+          2.1,
+          4.8,
+          4.8,
+          6.9,
+          7.5
+        ],
+        "assigned": 26,
+        "mechanics": {
+          "cycling": {
+            "assigned": 26,
+            "relations": {
+              "apart": 26
+            },
+            "unsupported": {}
+          }
+        },
+        "requested_percent": 5.0,
+        "sets": 5,
+        "slots": 499,
+        "unsupported": 0,
+        "weights": {
+          "cycling": 1
+        }
+      },
+      "disguise": {
+        "achieved": 149,
+        "achieved_percent_by_set": [
+          30.3,
+          31.4,
+          32.0,
+          33.0,
+          34.0
+        ],
+        "assigned": 149,
+        "mechanics": {
+          "disguise": {
+            "assigned": 149,
+            "relations": {
+              "apart": 106,
+              "tied": 43
+            },
+            "unsupported": {}
+          }
+        },
+        "requested_percent": 30.0,
+        "sets": 5,
+        "slots": 463,
+        "unsupported": 0,
+        "weights": {
+          "disguise": 1
+        }
+      },
+      "exhaust, saddle and cycling": {
+        "achieved": 108,
+        "achieved_percent_by_set": [
+          16.7,
+          20.2,
+          22.8,
+          22.9,
+          29.3
+        ],
+        "assigned": 253,
+        "mechanics": {
+          "cycling": {
+            "assigned": 98,
+            "relations": {
+              "apart": 98
+            },
+            "unsupported": {}
+          },
+          "exhaust": {
+            "assigned": 103,
+            "relations": {
+              "held": 6
+            },
+            "unsupported": {
+              "no activated paragraph": 97
+            }
+          },
+          "saddle": {
+            "assigned": 52,
+            "relations": {
+              "tied": 4
+            },
+            "unsupported": {
+              "no attack paragraph": 48
+            }
+          }
+        },
+        "requested_percent": 50.0,
+        "sets": 5,
+        "slots": 484,
+        "unsupported": 145,
+        "weights": {
+          "cycling": 2,
+          "exhaust": 2,
+          "saddle": 1
+        }
+      },
+      "kicker": {
+        "achieved": 31,
+        "achieved_percent_by_set": [
+          3.8,
+          3.9,
+          6.7,
+          7.2,
+          8.8
+        ],
+        "assigned": 109,
+        "mechanics": {
+          "kicker": {
+            "assigned": 109,
+            "relations": {
+              "tied": 31
+            },
+            "unsupported": {
+              "no entry paragraph": 78
+            }
+          }
+        },
+        "requested_percent": 20.0,
+        "sets": 5,
+        "slots": 511,
+        "unsupported": 78,
+        "weights": {
+          "kicker": 1
+        }
+      },
+      "mobilize": {
+        "achieved": 48,
+        "achieved_percent_by_set": [
+          6.8,
+          8.3,
+          10.4,
+          11.7,
+          12.6
+        ],
+        "assigned": 48,
+        "mechanics": {
+          "mobilize": {
+            "assigned": 48,
+            "relations": {
+              "apart": 48
+            },
+            "unsupported": {}
+          }
+        },
+        "requested_percent": 8.0,
+        "sets": 5,
+        "slots": 474,
+        "unsupported": 0,
+        "weights": {
+          "mobilize": 1
+        }
+      },
+      "none": {
+        "achieved": 0,
+        "achieved_percent_by_set": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "assigned": 0,
+        "mechanics": {},
+        "requested_percent": 0.0,
+        "sets": 5,
+        "slots": 499,
+        "unsupported": 0,
+        "weights": {}
+      },
+      "offspring": {
+        "achieved": 60,
+        "achieved_percent_by_set": [
+          5.6,
+          7.8,
+          13.5,
+          16.0,
+          17.8
+        ],
+        "assigned": 60,
+        "mechanics": {
+          "offspring": {
+            "assigned": 60,
+            "relations": {
+              "apart": 60
+            },
+            "unsupported": {}
+          }
+        },
+        "requested_percent": 13.0,
+        "sets": 5,
+        "slots": 494,
+        "unsupported": 0,
+        "weights": {
+          "offspring": 1
+        }
+      },
+      "plot and saddle": {
+        "achieved": 94,
+        "achieved_percent_by_set": [
+          14.3,
+          15.3,
+          21.6,
+          21.9,
+          23.1
+        ],
+        "assigned": 151,
+        "mechanics": {
+          "plot": {
+            "assigned": 90,
+            "relations": {
+              "apart": 90
+            },
+            "unsupported": {}
+          },
+          "saddle": {
+            "assigned": 61,
+            "relations": {
+              "tied": 4
+            },
+            "unsupported": {
+              "no attack paragraph": 57
+            }
+          }
+        },
+        "requested_percent": 30.0,
+        "sets": 5,
+        "slots": 491,
+        "unsupported": 57,
+        "weights": {
+          "plot": 3,
+          "saddle": 2
+        }
+      }
+    },
+    "editable": 2168,
+    "examples": {
+      "cycling: apart": [
+        {
+          "after": "Flying\nWhenever this creature attacks, tap target creature an opponent controls and put a stun counter on it.\nCycling {2}",
+          "before": "Flying\nWhenever this creature attacks, tap target creature an opponent controls and put a stun counter on it.",
+          "body_after": [
+            1,
+            2
+          ],
+          "body_before": [
+            1,
+            2
+          ],
+          "cost": "{1}{U}",
+          "rarity": "common",
+          "seed": 521
+        },
+        {
+          "after": "{1}{B}, {T}, Pay 1 life: You gain 1 life.\nCycling {2}",
+          "before": "{1}{B}, {T}, Pay 1 life: You gain 1 life.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{2}{B}",
+          "rarity": "common",
+          "seed": 521
+        },
+        {
+          "after": "Reach, haste\nWhenever this creature attacks, you may discard a card. If you do, draw a card.\nCycling {2}",
+          "before": "Reach, haste\nWhenever this creature attacks, you may discard a card. If you do, draw a card.",
+          "body_after": [
+            3,
+            2
+          ],
+          "body_before": [
+            3,
+            2
+          ],
+          "cost": "{3}{R}",
+          "rarity": "uncommon",
+          "seed": 521
+        },
+        {
+          "after": "Flying\nWhenever this creature attacks, tap target creature an opponent controls.\nCycling {2}",
+          "before": "Flying\nWhenever this creature attacks, tap target creature an opponent controls.",
+          "body_after": [
+            4,
+            3
+          ],
+          "body_before": [
+            4,
+            3
+          ],
+          "cost": "{2}{R}{W}",
+          "rarity": "uncommon",
+          "seed": 521
+        }
+      ],
+      "disguise: apart": [
+        {
+          "after": "Vigilance\nWhen this creature dies, draw a card.\nDisguise {5}{U}",
+          "before": "Vigilance\nWhen this creature dies, draw a card.",
+          "body_after": [
+            3,
+            3
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{4}{U}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "As long as you control an artifact, this creature gets +2/+0.\nDisguise {5}{R}",
+          "before": "As long as you control an artifact, this creature gets +2/+0.",
+          "body_after": [
+            4,
+            3
+          ],
+          "body_before": [
+            4,
+            3
+          ],
+          "cost": "{4}{R}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "Deathtouch\nWhen this creature dies, each opponent loses 2 life.\nDisguise {4}{B}",
+          "before": "Deathtouch\nWhen this creature dies, each opponent loses 2 life.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{3}{B}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "Deathtouch, flying\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.\nDisguise {1}{B}",
+          "before": "Deathtouch, flying\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{B}",
+          "rarity": "common",
+          "seed": 525
+        }
+      ],
+      "disguise: tied": [
+        {
+          "after": "Disguise {3}{R}\nWhen this creature is turned face up, this creature deals 2 damage to target creature an opponent controls.\nWhenever another creature you control dies, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+          "before": "When this creature enters, this creature deals 2 damage to target creature an opponent controls.\nWhenever another creature you control dies, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
+          "body_after": [
+            3,
+            3
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{2}{R}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "Disguise {3}{U}\nWhen this creature is turned face up, create a 1/1 blue Illusion creature token.",
+          "before": "When this creature enters, create a 1/1 blue Illusion creature token.",
+          "body_after": [
+            3,
+            3
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{2}{U}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "Disguise {5}{W}\nWhen this creature is turned face up, tap target creature an opponent controls.",
+          "before": "When this creature enters, tap target creature an opponent controls.",
+          "body_after": [
+            3,
+            5
+          ],
+          "body_before": [
+            3,
+            5
+          ],
+          "cost": "{4}{W}",
+          "rarity": "common",
+          "seed": 525
+        },
+        {
+          "after": "Vigilance\nDisguise {3}{W}\nWhen this creature is turned face up, tap target creature an opponent controls.",
+          "before": "Vigilance\nWhen this creature enters, tap target creature an opponent controls.",
+          "body_after": [
+            2,
+            4
+          ],
+          "body_before": [
+            2,
+            4
+          ],
+          "cost": "{2}{W}",
+          "rarity": "common",
+          "seed": 525
+        }
+      ],
+      "exhaust: held": [
+        {
+          "after": "Exhaust \u2014 {2}{G}: Put a +1/+1 counter on this creature.",
+          "before": "{2}{G}, {T}: Put a +1/+1 counter on this creature.",
+          "body_after": [
+            4,
+            4
+          ],
+          "body_before": [
+            4,
+            4
+          ],
+          "cost": "{3}{G}",
+          "rarity": "common",
+          "seed": 527
+        },
+        {
+          "after": "Exhaust \u2014 {1}{R}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+          "before": "{1}{R}, {T}: Exile the top card of your library. Until the end of your next turn, you may play that card.",
+          "body_after": [
+            3,
+            3
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{2}{R}",
+          "rarity": "uncommon",
+          "seed": 527
+        },
+        {
+          "after": "Reach\nExhaust \u2014 {1}{G}: Create a 1/1 green Saproling creature token.",
+          "before": "Reach\n{1}{G}, {T}: Create a 1/1 green Saproling creature token.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{2}{G}",
+          "rarity": "uncommon",
+          "seed": 535
+        },
+        {
+          "after": "Vigilance\nExhaust \u2014 {1}{U}: Draw a card, then discard a card.",
+          "before": "Vigilance\n{1}{U}, {T}: Draw a card, then discard a card.",
+          "body_after": [
+            3,
+            1
+          ],
+          "body_before": [
+            3,
+            1
+          ],
+          "cost": "{2}{U}",
+          "rarity": "common",
+          "seed": 543
+        }
+      ],
+      "exhaust: no activated paragraph": [
+        {
+          "after": "When this creature dies, create a 1/1 blue Illusion creature token.",
+          "before": "When this creature dies, create a 1/1 blue Illusion creature token.",
+          "body_after": [
+            2,
+            1
+          ],
+          "body_before": [
+            2,
+            1
+          ],
+          "cost": "{2}{U}",
+          "rarity": "common",
+          "seed": 527
+        },
+        {
+          "after": "When this creature enters, target creature you control gets +1/+1 until end of turn.",
+          "before": "When this creature enters, target creature you control gets +1/+1 until end of turn.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{2}{G}",
+          "rarity": "common",
+          "seed": 527
+        },
+        {
+          "after": "Flash",
+          "before": "Flash",
+          "body_after": [
+            2,
+            3
+          ],
+          "body_before": [
+            2,
+            3
+          ],
+          "cost": "{2}{B}",
+          "rarity": "common",
+          "seed": 527
+        },
+        {
+          "after": "When this creature enters, destroy target artifact or enchantment.\n{1}{G}, {T}, Pay 1 life: Create a 1/1 green Saproling creature token.",
+          "before": "When this creature enters, destroy target artifact or enchantment.\n{1}{G}, {T}, Pay 1 life: Create a 1/1 green Saproling creature token.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{1}{G}",
+          "rarity": "common",
+          "seed": 527
+        }
+      ],
+      "kicker: no entry paragraph": [
+        {
+          "after": "Flying\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "before": "Flying\nWhenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{R}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "before": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "body_after": [
+            2,
+            3
+          ],
+          "body_before": [
+            2,
+            3
+          ],
+          "cost": "{U}{B}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "{T}: Add one mana of any color.",
+          "before": "{T}: Add one mana of any color.",
+          "body_after": [
+            3,
+            3
+          ],
+          "body_before": [
+            3,
+            3
+          ],
+          "cost": "{4}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "When this creature dies, create a 2/2 black Zombie creature token.",
+          "before": "When this creature dies, create a 2/2 black Zombie creature token.",
+          "body_after": [
+            7,
+            6
+          ],
+          "body_before": [
+            7,
+            6
+          ],
+          "cost": "{5}{B}{B}",
+          "rarity": "common",
+          "seed": 524
+        }
+      ],
+      "kicker: tied": [
+        {
+          "after": "Flying\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls.",
+          "before": "Flying\nWhen this creature enters, tap target creature an opponent controls.",
+          "body_after": [
+            3,
+            2
+          ],
+          "body_before": [
+            3,
+            2
+          ],
+          "cost": "{1}{W}{B}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "Flash\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls.",
+          "before": "Flash\nWhen this creature enters, tap target creature an opponent controls.",
+          "body_after": [
+            3,
+            2
+          ],
+          "body_before": [
+            3,
+            2
+          ],
+          "cost": "{2}{W}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "Kicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life.",
+          "before": "When this creature enters, each opponent loses 2 life.",
+          "body_after": [
+            4,
+            3
+          ],
+          "body_before": [
+            4,
+            3
+          ],
+          "cost": "{3}{B}",
+          "rarity": "common",
+          "seed": 524
+        },
+        {
+          "after": "Lifelink\nKicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life.",
+          "before": "Lifelink\nWhen this creature enters, each opponent loses 2 life.",
+          "body_after": [
+            4,
+            3
+          ],
+          "body_before": [
+            2,
+            4
+          ],
+          "cost": "{4}{B}",
+          "rarity": "common",
+          "seed": 524
+        }
+      ],
+      "mobilize: apart": [
+        {
+          "after": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.\nAs long as you control an artifact, this creature gets +1/+0.\nMobilize 1",
+          "before": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.\nAs long as you control an artifact, this creature gets +1/+0.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{1}{U}",
+          "rarity": "common",
+          "seed": 522
+        },
+        {
+          "after": "When this creature enters, if you control another creature, put a +1/+1 counter on this creature.\nMobilize 1",
+          "before": "When this creature enters, if you control another creature, put a +1/+1 counter on this creature.",
+          "body_after": [
+            0,
+            1
+          ],
+          "body_before": [
+            0,
+            4
+          ],
+          "cost": "{1}{G}",
+          "rarity": "common",
+          "seed": 522
+        },
+        {
+          "after": "Flying\n{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.\nMobilize 2",
+          "before": "Flying\n{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.",
+          "body_after": [
+            3,
+            4
+          ],
+          "body_before": [
+            3,
+            6
+          ],
+          "cost": "{5}{W}{W}",
+          "rarity": "common",
+          "seed": 522
+        },
+        {
+          "after": "Whenever this creature attacks, tap target creature an opponent controls.\nMobilize 2",
+          "before": "Whenever this creature attacks, tap target creature an opponent controls.",
+          "body_after": [
+            3,
+            6
+          ],
+          "body_before": [
+            3,
+            6
+          ],
+          "cost": "{4}{W}",
+          "rarity": "common",
+          "seed": 522
+        }
+      ],
+      "offspring: apart": [
+        {
+          "after": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.\nOffspring {1}",
+          "before": "Whenever you cast a noncreature spell, this creature gets +1/+0 until end of turn. This ability triggers only once each turn.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{1}{W}",
+          "rarity": "common",
+          "seed": 523
+        },
+        {
+          "after": "Flying\nWhen this creature enters, tap target creature an opponent controls and put a stun counter on it.\nOffspring {2}",
+          "before": "Flying\nWhen this creature enters, tap target creature an opponent controls and put a stun counter on it.",
+          "body_after": [
+            3,
+            2
+          ],
+          "body_before": [
+            3,
+            2
+          ],
+          "cost": "{2}{U}",
+          "rarity": "common",
+          "seed": 523
+        },
+        {
+          "after": "Lifelink\nOffspring {1}",
+          "before": "Lifelink",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{1}{W}",
+          "rarity": "common",
+          "seed": 523
+        },
+        {
+          "after": "Defender\nWhen this creature enters, draw a card.\nOffspring {2}",
+          "before": "Defender\nWhen this creature enters, draw a card.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{3}",
+          "rarity": "uncommon",
+          "seed": 523
+        }
+      ],
+      "plot: apart": [
+        {
+          "after": "When this creature dies, tap target creature an opponent controls and put a stun counter on it.\nPlot {1}{U}",
+          "before": "When this creature dies, tap target creature an opponent controls and put a stun counter on it.",
+          "body_after": [
+            1,
+            3
+          ],
+          "body_before": [
+            1,
+            3
+          ],
+          "cost": "{1}{U}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.\nPlot {2}{U}",
+          "before": "{2}: This creature gets +0/+1 until end of turn. Activate only once each turn.",
+          "body_after": [
+            2,
+            1
+          ],
+          "body_before": [
+            2,
+            3
+          ],
+          "cost": "{2}{U}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "Flying\nPlot {1}{W}",
+          "before": "Flying",
+          "body_after": [
+            2,
+            1
+          ],
+          "body_before": [
+            1,
+            3
+          ],
+          "cost": "{1}{W}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "Plot {2}{G}",
+          "before": "",
+          "body_after": [
+            1,
+            3
+          ],
+          "body_before": [
+            2,
+            4
+          ],
+          "cost": "{2}{G}",
+          "rarity": "common",
+          "seed": 526
+        }
+      ],
+      "saddle: no attack paragraph": [
+        {
+          "after": "Trample\nAs long as you control an artifact, this creature gets +2/+0.",
+          "before": "Trample\nAs long as you control an artifact, this creature gets +2/+0.",
+          "body_after": [
+            4,
+            1
+          ],
+          "body_before": [
+            4,
+            1
+          ],
+          "cost": "{2}{R}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "When this creature enters, target creature you control gets +1/+1 until end of turn.",
+          "before": "When this creature enters, target creature you control gets +1/+1 until end of turn.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{G}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "Flying\nWhenever you cast a creature spell, you gain 2 life. This ability triggers only once each turn.",
+          "before": "Flying\nWhenever you cast a creature spell, you gain 2 life. This ability triggers only once each turn.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{W}",
+          "rarity": "common",
+          "seed": 526
+        },
+        {
+          "after": "Whenever another creature enters under your control, this creature deals 2 damage to target creature an opponent controls.",
+          "before": "Whenever another creature enters under your control, this creature deals 2 damage to target creature an opponent controls.",
+          "body_after": [
+            1,
+            2
+          ],
+          "body_before": [
+            1,
+            2
+          ],
+          "cost": "{R}",
+          "rarity": "common",
+          "seed": 526
+        }
+      ],
+      "saddle: tied": [
+        {
+          "after": "Saddle 1\nWhenever this creature attacks while saddled, this creature deals 1 damage to each opponent.",
+          "before": "Whenever this creature attacks, this creature deals 1 damage to each opponent.",
+          "body_after": [
+            2,
+            1
+          ],
+          "body_before": [
+            2,
+            1
+          ],
+          "cost": "{1}{R}",
+          "rarity": "common",
+          "seed": 534
+        },
+        {
+          "after": "Saddle 2\nWhenever this creature attacks while saddled, target creature you control gets +1/+1 until end of turn.",
+          "before": "Whenever this creature attacks, target creature you control gets +1/+1 until end of turn.",
+          "body_after": [
+            2,
+            3
+          ],
+          "body_before": [
+            2,
+            3
+          ],
+          "cost": "{2}{G}",
+          "rarity": "common",
+          "seed": 543
+        },
+        {
+          "after": "Saddle 1\nWhenever this creature attacks while saddled, you gain 2 life.",
+          "before": "Whenever this creature attacks, you gain 2 life.",
+          "body_after": [
+            1,
+            1
+          ],
+          "body_before": [
+            1,
+            1
+          ],
+          "cost": "{1}{B}",
+          "rarity": "common",
+          "seed": 550
+        },
+        {
+          "after": "Vigilance, trample\nSaddle 1\nWhenever this creature attacks while saddled, create a 1/1 green Saproling creature token.",
+          "before": "Vigilance, trample\nWhenever this creature attacks, create a 1/1 green Saproling creature token.",
+          "body_after": [
+            2,
+            2
+          ],
+          "body_before": [
+            2,
+            2
+          ],
+          "cost": "{1}{G}",
+          "rarity": "uncommon",
+          "seed": 550
+        }
+      ]
+    },
+    "gap_90": "generated minus printed, p05, p95",
+    "matched": {
+      "cells": 60,
+      "generated": 3453,
+      "printed": 683
+    },
+    "paired": {
+      "note": "per 100 creature slots on the same seeds, second minus first, p05, p95",
+      "paragraphs minus recent": {
+        "blank": [
+          0.664,
+          0.425,
+          0.964
+        ],
+        "conditional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycling": [
+          -7.918,
+          -8.517,
+          -7.363
+        ],
+        "entry": [
+          -0.281,
+          -0.777,
+          0.239
+        ],
+        "mechanic": [
+          -7.918,
+          -8.517,
+          -7.363
+        ],
+        "multiple_paragraphs": [
+          -1.686,
+          -2.525,
+          -0.861
+        ],
+        "multiple_rules": [
+          -5.67,
+          -6.357,
+          -5.08
+        ],
+        "multiple_with_payload": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "repeat_draw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "repeatable": [
+          -0.485,
+          -1.142,
+          0.138
+        ],
+        "repeated_text": [
+          2.428,
+          1.921,
+          2.961
+        ],
+        "tag_draw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unconditional": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "vocabulary minus linked": {
+        "blank": [
+          -11.341,
+          -12.455,
+          -10.266
+        ],
+        "conditional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycling": [
+          3.167,
+          1.674,
+          5.137
+        ],
+        "entry": [
+          -6.232,
+          -7.511,
+          -4.998
+        ],
+        "mechanic": [
+          13.18,
+          10.653,
+          15.804
+        ],
+        "multiple_paragraphs": [
+          -2.886,
+          -3.837,
+          -1.991
+        ],
+        "multiple_rules": [
+          6.973,
+          4.808,
+          9.319
+        ],
+        "multiple_with_payload": [
+          4.751,
+          3.84,
+          5.71
+        ],
+        "repeat_draw": [
+          -0.051,
+          -0.149,
+          -0.003
+        ],
+        "repeatable": [
+          10.677,
+          9.529,
+          11.806
+        ],
+        "repeated_text": [
+          3.729,
+          2.884,
+          4.541
+        ],
+        "tag_draw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unconditional": [
+          -0.026,
+          -0.077,
+          -0.001
+        ]
+      },
+      "vocabulary minus paragraphs": {
+        "blank": [
+          -0.307,
+          -0.476,
+          -0.172
+        ],
+        "conditional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycling": [
+          3.167,
+          1.674,
+          5.137
+        ],
+        "entry": [
+          -1.098,
+          -2.055,
+          -0.428
+        ],
+        "mechanic": [
+          13.18,
+          10.653,
+          15.804
+        ],
+        "multiple_paragraphs": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "multiple_rules": [
+          9.86,
+          7.938,
+          11.892
+        ],
+        "multiple_with_payload": [
+          4.751,
+          3.84,
+          5.71
+        ],
+        "repeat_draw": [
+          -0.051,
+          -0.149,
+          -0.003
+        ],
+        "repeatable": [
+          -0.153,
+          -0.301,
+          -0.056
+        ],
+        "repeated_text": [
+          -2.613,
+          -3.222,
+          -2.067
+        ],
+        "tag_draw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unconditional": [
+          -0.026,
+          -0.077,
+          -0.001
+        ]
+      },
+      "vocabulary minus recent": {
+        "blank": [
+          0.358,
+          0.101,
+          0.645
+        ],
+        "conditional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cycling": [
+          -4.751,
+          -6.287,
+          -2.838
+        ],
+        "entry": [
+          -1.379,
+          -2.404,
+          -0.533
+        ],
+        "mechanic": [
+          5.262,
+          2.819,
+          7.868
+        ],
+        "multiple_paragraphs": [
+          -1.686,
+          -2.525,
+          -0.861
+        ],
+        "multiple_rules": [
+          4.189,
+          2.191,
+          6.215
+        ],
+        "multiple_with_payload": [
+          4.751,
+          3.84,
+          5.71
+        ],
+        "repeat_draw": [
+          -0.051,
+          -0.149,
+          -0.003
+        ],
+        "repeatable": [
+          -0.639,
+          -1.291,
+          -0.015
+        ],
+        "repeated_text": [
+          -0.185,
+          -0.833,
+          0.464
+        ],
+        "tag_draw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unconditional": [
+          -0.026,
+          -0.077,
+          -0.001
+        ]
+      }
+    },
+    "paragraph_entry": {
+      "change_from_linked_90": {
+        "paragraphs": [
+          -0.14605234299265227,
+          -0.07567245940691728
+        ],
+        "recent": [
+          -0.13692618435178663,
+          -0.06998915192857746
+        ],
+        "vocabulary": [
+          -0.14500280618748332,
+          -0.07548258428463059
+        ]
+      },
+      "change_from_recent_90": {
+        "paragraphs": [
+          -0.016742653163679566,
+          0.001673801816703126
+        ],
+        "vocabulary": [
+          -0.015770473530757972,
+          0.0024426876898283514
+        ]
+      },
+      "tv": {
+        "linked": 0.343187,
+        "paragraphs": 0.230292,
+        "recent": 0.231139,
+        "vocabulary": 0.23033
+      }
+    },
+    "printed_diversity": {
+      "extra_copies": 1,
+      "extra_percent": 0.138,
+      "texts": 723
+    },
+    "printed_mechanic_percent_by_set": {
+      "BLB": 13.0,
+      "DFT": 57.1,
+      "DSK": 5.1,
+      "FDN": 1.6,
+      "FIN": 13.3,
+      "MH3": 41.3,
+      "MKM": 29.2,
+      "OTJ": 29.5,
+      "TDM": 7.9
+    },
+    "rates": "per 100 matched cards, slices ordered printed then generated",
+    "seeds": [
+      521,
+      560
+    ],
+    "surcharge": 0.4244,
+    "variants": {
+      "linked": {
+        "diversity": {
+          "extra_copies": 260,
+          "extra_percent": 8.629,
+          "texts": 3013
+        },
+        "entry_gradient_gap": [
+          -9.168,
+          -14.91,
+          -3.066
+        ],
+        "fallback": 31,
+        "new_body": 0,
+        "new_text": 0,
+        "rates": {
+          "activation": {
+            "gap_90": [
+              3.91,
+              -0.093,
+              7.08
+            ],
+            "generated": 25.601,
+            "hits": 884,
+            "printed": 21.691,
+            "printed_hits": 146
+          },
+          "apart": {
+            "gap_90": [
+              -10.643,
+              -15.944,
+              -6.316
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 10.643,
+            "printed_hits": 74
+          },
+          "blank": {
+            "gap_90": [
+              12.704,
+              11.616,
+              13.877
+            ],
+            "generated": 12.945,
+            "hits": 447,
+            "printed": 0.241,
+            "printed_hits": 2
+          },
+          "conditional": {
+            "gap_90": [
+              -0.434,
+              -1.113,
+              0.184
+            ],
+            "generated": 0.492,
+            "hits": 17,
+            "printed": 0.927,
+            "printed_hits": 7
+          },
+          "cycling": {
+            "gap_90": [
+              -1.033,
+              -2.546,
+              -0.079
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 1.033,
+            "printed_hits": 7
+          },
+          "entry": {
+            "gap_90": [
+              5.676,
+              2.087,
+              10.497
+            ],
+            "generated": 34.781,
+            "hits": 1201,
+            "printed": 29.105,
+            "printed_hits": 202
+          },
+          "entry_without_payload": {
+            "gap_90": [
+              4.772,
+              2.358,
+              7.048
+            ],
+            "generated": 16.797,
+            "hits": 580,
+            "printed": 12.024,
+            "printed_hits": 86
+          },
+          "held": {
+            "gap_90": [
+              -2.019,
+              -5.538,
+              -0.141
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 2.019,
+            "printed_hits": 13
+          },
+          "mechanic": {
+            "gap_90": [
+              -20.464,
+              -29.587,
+              -12.924
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 20.464,
+            "printed_hits": 139
+          },
+          "multiple_entries": {
+            "gap_90": [
+              0.116,
+              0.041,
+              0.214
+            ],
+            "generated": 0.116,
+            "hits": 4,
+            "printed": 0.0,
+            "printed_hits": 0
+          },
+          "multiple_paragraphs": {
+            "gap_90": [
+              -3.833,
+              -9.06,
+              0.324
+            ],
+            "generated": 17.405,
+            "hits": 601,
+            "printed": 21.238,
+            "printed_hits": 151
+          },
+          "multiple_rules": {
+            "gap_90": [
+              -19.423,
+              -28.14,
+              -11.505
+            ],
+            "generated": 17.405,
+            "hits": 601,
+            "printed": 36.828,
+            "printed_hits": 257
+          },
+          "multiple_with_payload": {
+            "gap_90": [
+              -14.814,
+              -20.038,
+              -9.907
+            ],
+            "generated": 6.082,
+            "hits": 210,
+            "printed": 20.896,
+            "printed_hits": 142
+          },
+          "multiple_without_payload": {
+            "gap_90": [
+              -4.609,
+              -8.599,
+              -0.925
+            ],
+            "generated": 11.323,
+            "hits": 391,
+            "printed": 15.932,
+            "printed_hits": 115
+          },
+          "no_paragraph": {
+            "gap_90": [
+              18.369,
+              15.793,
+              20.694
+            ],
+            "generated": 22.676,
+            "hits": 783,
+            "printed": 4.307,
+            "printed_hits": 29
+          },
+          "no_tag_rules": {
+            "gap_90": [
+              -17.876,
+              -19.998,
+              -15.214
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 17.876,
+            "printed_hits": 126
+          },
+          "one": {
+            "gap_90": [
+              -1.675,
+              -9.729,
+              6.791
+            ],
+            "generated": 59.919,
+            "hits": 2069,
+            "printed": 61.594,
+            "printed_hits": 415
+          },
+          "repeat_draw": {
+            "gap_90": [
+              -1.192,
+              -2.394,
+              0.132
+            ],
+            "generated": 4.721,
+            "hits": 163,
+            "printed": 5.912,
+            "printed_hits": 39
+          },
+          "repeatable": {
+            "gap_90": [
+              -4.995,
+              -8.05,
+              -2.021
+            ],
+            "generated": 48.306,
+            "hits": 1668,
+            "printed": 53.301,
+            "printed_hits": 362
+          },
+          "second_from_mechanic": {
+            "gap_90": [
+              -15.59,
+              -21.545,
+              -9.573
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 15.59,
+            "printed_hits": 106
+          },
+          "tag_draw": {
+            "gap_90": [
+              -1.668,
+              -2.801,
+              -0.501
+            ],
+            "generated": 6.342,
+            "hits": 219,
+            "printed": 8.01,
+            "printed_hits": 55
+          },
+          "tied": {
+            "gap_90": [
+              -8.317,
+              -14.415,
+              -3.515
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 8.317,
+            "printed_hits": 56
+          },
+          "unconditional": {
+            "gap_90": [
+              0.839,
+              0.341,
+              1.313
+            ],
+            "generated": 1.245,
+            "hits": 43,
+            "printed": 0.406,
+            "printed_hits": 3
+          },
+          "zero": {
+            "gap_90": [
+              21.098,
+              19.758,
+              22.704
+            ],
+            "generated": 22.676,
+            "hits": 783,
+            "printed": 1.578,
+            "printed_hits": 11
+          }
+        },
+        "raw": {
+          "activation": 983,
+          "apart": 0,
+          "blank": 503,
+          "conditional": 21,
+          "cycling": 0,
+          "entry": 1381,
+          "entry_without_payload": 666,
+          "held": 0,
+          "mechanic": 0,
+          "multiple_entries": 5,
+          "multiple_paragraphs": 690,
+          "multiple_rules": 690,
+          "multiple_with_payload": 241,
+          "multiple_without_payload": 449,
+          "no_paragraph": 902,
+          "no_tag_rules": 0,
+          "one": 2323,
+          "repeat_draw": 175,
+          "repeatable": 1862,
+          "second_from_mechanic": 0,
+          "tag_draw": 250,
+          "tied": 0,
+          "unconditional": 56,
+          "zero": 902
+        },
+        "slices": {
+          "band 1-2": {
+            "conditional": [
+              0.321,
+              0.0
+            ],
+            "entry": [
+              17.866,
+              29.211
+            ],
+            "multiple_rules": [
+              37.206,
+              19.727
+            ],
+            "unconditional": [
+              0.387,
+              1.138
+            ]
+          },
+          "band 3+": {
+            "conditional": [
+              1.3,
+              0.796
+            ],
+            "entry": [
+              36.043,
+              38.22
+            ],
+            "multiple_rules": [
+              36.595,
+              15.972
+            ],
+            "unconditional": [
+              0.418,
+              1.311
+            ]
+          },
+          "color B": {
+            "conditional": [
+              1.354,
+              0.87
+            ],
+            "entry": [
+              32.613,
+              36.174
+            ],
+            "multiple_rules": [
+              33.428,
+              18.609
+            ],
+            "unconditional": [
+              0.0,
+              1.217
+            ]
+          },
+          "color C": {
+            "conditional": [
+              0.0,
+              1.408
+            ],
+            "entry": [
+              45.976,
+              39.437
+            ],
+            "multiple_rules": [
+              45.976,
+              15.493
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color G": {
+            "conditional": [
+              1.497,
+              0.774
+            ],
+            "entry": [
+              30.591,
+              35.294
+            ],
+            "multiple_rules": [
+              39.859,
+              15.635
+            ],
+            "unconditional": [
+              0.0,
+              2.322
+            ]
+          },
+          "color R": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              22.781,
+              32.605
+            ],
+            "multiple_rules": [
+              33.709,
+              19.664
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color U": {
+            "conditional": [
+              1.873,
+              0.364
+            ],
+            "entry": [
+              31.934,
+              36.364
+            ],
+            "multiple_rules": [
+              34.809,
+              14.909
+            ],
+            "unconditional": [
+              0.828,
+              1.273
+            ]
+          },
+          "color W": {
+            "conditional": [
+              0.711,
+              0.503
+            ],
+            "entry": [
+              31.936,
+              36.745
+            ],
+            "multiple_rules": [
+              35.513,
+              17.953
+            ],
+            "unconditional": [
+              1.59,
+              1.846
+            ]
+          },
+          "color multi": {
+            "conditional": [
+              0.0,
+              0.238
+            ],
+            "entry": [
+              20.402,
+              29.524
+            ],
+            "multiple_rules": [
+              44.205,
+              18.095
+            ],
+            "unconditional": [
+              0.0,
+              0.714
+            ]
+          },
+          "mana 1": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.944,
+              27.016
+            ],
+            "multiple_rules": [
+              39.13,
+              17.339
+            ],
+            "unconditional": [
+              0.0,
+              0.403
+            ]
+          },
+          "mana 2": {
+            "conditional": [
+              0.396,
+              0.0
+            ],
+            "entry": [
+              19.007,
+              29.72
+            ],
+            "multiple_rules": [
+              36.761,
+              20.28
+            ],
+            "unconditional": [
+              0.477,
+              1.308
+            ]
+          },
+          "mana 3": {
+            "conditional": [
+              0.359,
+              0.509
+            ],
+            "entry": [
+              32.065,
+              35.198
+            ],
+            "multiple_rules": [
+              38.705,
+              17.192
+            ],
+            "unconditional": [
+              0.463,
+              0.916
+            ]
+          },
+          "mana 4": {
+            "conditional": [
+              2.853,
+              1.19
+            ],
+            "entry": [
+              36.596,
+              36.756
+            ],
+            "multiple_rules": [
+              34.675,
+              12.202
+            ],
+            "unconditional": [
+              0.651,
+              1.339
+            ]
+          },
+          "mana 5": {
+            "conditional": [
+              0.716,
+              0.86
+            ],
+            "entry": [
+              36.84,
+              45.272
+            ],
+            "multiple_rules": [
+              31.379,
+              20.057
+            ],
+            "unconditional": [
+              0.0,
+              2.006
+            ]
+          },
+          "mana 6": {
+            "conditional": [
+              1.951,
+              0.763
+            ],
+            "entry": [
+              60.935,
+              49.618
+            ],
+            "multiple_rules": [
+              44.501,
+              15.267
+            ],
+            "unconditional": [
+              0.0,
+              2.29
+            ]
+          },
+          "rarity common": {
+            "conditional": [
+              0.995,
+              0.623
+            ],
+            "entry": [
+              31.944,
+              38.09
+            ],
+            "multiple_rules": [
+              32.266,
+              17.021
+            ],
+            "unconditional": [
+              0.728,
+              1.401
+            ]
+          },
+          "rarity uncommon": {
+            "conditional": [
+              0.84,
+              0.328
+            ],
+            "entry": [
+              25.52,
+              30.603
+            ],
+            "multiple_rules": [
+              42.589,
+              17.89
+            ],
+            "unconditional": [
+              0.0,
+              1.048
+            ]
+          }
+        }
+      },
+      "paragraphs": {
+        "diversity": {
+          "extra_copies": 546,
+          "extra_percent": 14.971,
+          "texts": 3647
+        },
+        "entry_gradient_gap": [
+          -2.073,
+          -7.514,
+          3.773
+        ],
+        "fallback": 31,
+        "new_body": 615,
+        "new_text": 1687,
+        "rates": {
+          "activation": {
+            "gap_90": [
+              9.354,
+              5.419,
+              12.451
+            ],
+            "generated": 31.045,
+            "hits": 1072,
+            "printed": 21.691,
+            "printed_hits": 146
+          },
+          "apart": {
+            "gap_90": [
+              -10.643,
+              -15.944,
+              -6.316
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 10.643,
+            "printed_hits": 74
+          },
+          "blank": {
+            "gap_90": [
+              1.554,
+              1.086,
+              2.018
+            ],
+            "generated": 1.796,
+            "hits": 62,
+            "printed": 0.241,
+            "printed_hits": 2
+          },
+          "conditional": {
+            "gap_90": [
+              -0.434,
+              -1.113,
+              0.184
+            ],
+            "generated": 0.492,
+            "hits": 17,
+            "printed": 0.927,
+            "printed_hits": 7
+          },
+          "cycling": {
+            "gap_90": [
+              -1.033,
+              -2.546,
+              -0.079
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 1.033,
+            "printed_hits": 7
+          },
+          "entry": {
+            "gap_90": [
+              0.579,
+              -3.052,
+              5.381
+            ],
+            "generated": 29.684,
+            "hits": 1025,
+            "printed": 29.105,
+            "printed_hits": 202
+          },
+          "entry_without_payload": {
+            "gap_90": [
+              -0.325,
+              -2.636,
+              1.902
+            ],
+            "generated": 11.7,
+            "hits": 404,
+            "printed": 12.024,
+            "printed_hits": 86
+          },
+          "held": {
+            "gap_90": [
+              -2.019,
+              -5.538,
+              -0.141
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 2.019,
+            "printed_hits": 13
+          },
+          "mechanic": {
+            "gap_90": [
+              -20.464,
+              -29.587,
+              -12.924
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 20.464,
+            "printed_hits": 139
+          },
+          "multiple_entries": {
+            "gap_90": [
+              0.116,
+              0.041,
+              0.214
+            ],
+            "generated": 0.116,
+            "hits": 4,
+            "printed": 0.0,
+            "printed_hits": 0
+          },
+          "multiple_paragraphs": {
+            "gap_90": [
+              -6.845,
+              -12.027,
+              -2.735
+            ],
+            "generated": 14.393,
+            "hits": 497,
+            "printed": 21.238,
+            "printed_hits": 151
+          },
+          "multiple_rules": {
+            "gap_90": [
+              -22.435,
+              -31.012,
+              -14.362
+            ],
+            "generated": 14.393,
+            "hits": 497,
+            "printed": 36.828,
+            "printed_hits": 257
+          },
+          "multiple_with_payload": {
+            "gap_90": [
+              -14.814,
+              -20.038,
+              -9.907
+            ],
+            "generated": 6.082,
+            "hits": 210,
+            "printed": 20.896,
+            "printed_hits": 142
+          },
+          "multiple_without_payload": {
+            "gap_90": [
+              -7.621,
+              -11.573,
+              -4.016
+            ],
+            "generated": 8.312,
+            "hits": 287,
+            "printed": 15.932,
+            "printed_hits": 115
+          },
+          "no_paragraph": {
+            "gap_90": [
+              2.181,
+              -0.249,
+              4.089
+            ],
+            "generated": 6.487,
+            "hits": 224,
+            "printed": 4.307,
+            "printed_hits": 29
+          },
+          "no_tag_rules": {
+            "gap_90": [
+              -6.727,
+              -9.046,
+              -4.094
+            ],
+            "generated": 11.15,
+            "hits": 385,
+            "printed": 17.876,
+            "printed_hits": 126
+          },
+          "one": {
+            "gap_90": [
+              17.525,
+              9.438,
+              25.761
+            ],
+            "generated": 79.12,
+            "hits": 2732,
+            "printed": 61.594,
+            "printed_hits": 415
+          },
+          "repeat_draw": {
+            "gap_90": [
+              -1.192,
+              -2.394,
+              0.132
+            ],
+            "generated": 4.721,
+            "hits": 163,
+            "printed": 5.912,
+            "printed_hits": 39
+          },
+          "repeatable": {
+            "gap_90": [
+              5.865,
+              2.908,
+              8.853
+            ],
+            "generated": 59.166,
+            "hits": 2043,
+            "printed": 53.301,
+            "printed_hits": 362
+          },
+          "second_from_mechanic": {
+            "gap_90": [
+              -15.59,
+              -21.545,
+              -9.573
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 15.59,
+            "printed_hits": 106
+          },
+          "tag_draw": {
+            "gap_90": [
+              -1.668,
+              -2.801,
+              -0.501
+            ],
+            "generated": 6.342,
+            "hits": 219,
+            "printed": 8.01,
+            "printed_hits": 55
+          },
+          "tied": {
+            "gap_90": [
+              -8.317,
+              -14.415,
+              -3.515
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 8.317,
+            "printed_hits": 56
+          },
+          "unconditional": {
+            "gap_90": [
+              0.839,
+              0.341,
+              1.313
+            ],
+            "generated": 1.245,
+            "hits": 43,
+            "printed": 0.406,
+            "printed_hits": 3
+          },
+          "zero": {
+            "gap_90": [
+              4.909,
+              4.022,
+              5.88
+            ],
+            "generated": 6.487,
+            "hits": 224,
+            "printed": 1.578,
+            "printed_hits": 11
+          }
+        },
+        "raw": {
+          "activation": 1202,
+          "apart": 0,
+          "blank": 71,
+          "conditional": 21,
+          "cycling": 0,
+          "entry": 1180,
+          "entry_without_payload": 465,
+          "held": 0,
+          "mechanic": 0,
+          "multiple_entries": 5,
+          "multiple_paragraphs": 577,
+          "multiple_rules": 577,
+          "multiple_with_payload": 241,
+          "multiple_without_payload": 336,
+          "no_paragraph": 268,
+          "no_tag_rules": 430,
+          "one": 3070,
+          "repeat_draw": 175,
+          "repeatable": 2286,
+          "second_from_mechanic": 0,
+          "tag_draw": 250,
+          "tied": 0,
+          "unconditional": 56,
+          "zero": 268
+        },
+        "slices": {
+          "band 1-2": {
+            "conditional": [
+              0.321,
+              0.0
+            ],
+            "entry": [
+              17.866,
+              19.727
+            ],
+            "multiple_rules": [
+              37.206,
+              15.933
+            ],
+            "unconditional": [
+              0.387,
+              1.138
+            ]
+          },
+          "band 3+": {
+            "conditional": [
+              1.3,
+              0.796
+            ],
+            "entry": [
+              36.043,
+              35.831
+            ],
+            "multiple_rules": [
+              36.595,
+              13.443
+            ],
+            "unconditional": [
+              0.418,
+              1.311
+            ]
+          },
+          "color B": {
+            "conditional": [
+              1.354,
+              0.87
+            ],
+            "entry": [
+              32.613,
+              30.957
+            ],
+            "multiple_rules": [
+              33.428,
+              14.783
+            ],
+            "unconditional": [
+              0.0,
+              1.217
+            ]
+          },
+          "color C": {
+            "conditional": [
+              0.0,
+              1.408
+            ],
+            "entry": [
+              45.976,
+              25.352
+            ],
+            "multiple_rules": [
+              45.976,
+              5.634
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color G": {
+            "conditional": [
+              1.497,
+              0.774
+            ],
+            "entry": [
+              30.591,
+              33.282
+            ],
+            "multiple_rules": [
+              39.859,
+              11.3
+            ],
+            "unconditional": [
+              0.0,
+              2.322
+            ]
+          },
+          "color R": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              22.781,
+              24.034
+            ],
+            "multiple_rules": [
+              33.709,
+              13.445
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color U": {
+            "conditional": [
+              1.873,
+              0.364
+            ],
+            "entry": [
+              31.934,
+              33.455
+            ],
+            "multiple_rules": [
+              34.809,
+              14.727
+            ],
+            "unconditional": [
+              0.828,
+              1.273
+            ]
+          },
+          "color W": {
+            "conditional": [
+              0.711,
+              0.503
+            ],
+            "entry": [
+              31.936,
+              30.034
+            ],
+            "multiple_rules": [
+              35.513,
+              13.591
+            ],
+            "unconditional": [
+              1.59,
+              1.846
+            ]
+          },
+          "color multi": {
+            "conditional": [
+              0.0,
+              0.238
+            ],
+            "entry": [
+              20.402,
+              25.714
+            ],
+            "multiple_rules": [
+              44.205,
+              22.143
+            ],
+            "unconditional": [
+              0.0,
+              0.714
+            ]
+          },
+          "mana 1": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.944,
+              16.935
+            ],
+            "multiple_rules": [
+              39.13,
+              10.887
+            ],
+            "unconditional": [
+              0.0,
+              0.403
+            ]
+          },
+          "mana 2": {
+            "conditional": [
+              0.396,
+              0.0
+            ],
+            "entry": [
+              19.007,
+              20.374
+            ],
+            "multiple_rules": [
+              36.761,
+              17.103
+            ],
+            "unconditional": [
+              0.477,
+              1.308
+            ]
+          },
+          "mana 3": {
+            "conditional": [
+              0.359,
+              0.509
+            ],
+            "entry": [
+              32.065,
+              30.417
+            ],
+            "multiple_rules": [
+              38.705,
+              14.344
+            ],
+            "unconditional": [
+              0.463,
+              0.916
+            ]
+          },
+          "mana 4": {
+            "conditional": [
+              2.853,
+              1.19
+            ],
+            "entry": [
+              36.596,
+              36.31
+            ],
+            "multiple_rules": [
+              34.675,
+              13.988
+            ],
+            "unconditional": [
+              0.651,
+              1.339
+            ]
+          },
+          "mana 5": {
+            "conditional": [
+              0.716,
+              0.86
+            ],
+            "entry": [
+              36.84,
+              47.564
+            ],
+            "multiple_rules": [
+              31.379,
+              11.748
+            ],
+            "unconditional": [
+              0.0,
+              2.006
+            ]
+          },
+          "mana 6": {
+            "conditional": [
+              1.951,
+              0.763
+            ],
+            "entry": [
+              60.935,
+              42.748
+            ],
+            "multiple_rules": [
+              44.501,
+              8.397
+            ],
+            "unconditional": [
+              0.0,
+              2.29
+            ]
+          },
+          "rarity common": {
+            "conditional": [
+              0.995,
+              0.623
+            ],
+            "entry": [
+              31.944,
+              31.604
+            ],
+            "multiple_rules": [
+              32.266,
+              9.497
+            ],
+            "unconditional": [
+              0.728,
+              1.401
+            ]
+          },
+          "rarity uncommon": {
+            "conditional": [
+              0.84,
+              0.328
+            ],
+            "entry": [
+              25.52,
+              27.261
+            ],
+            "multiple_rules": [
+              42.589,
+              20.577
+            ],
+            "unconditional": [
+              0.0,
+              1.048
+            ]
+          }
+        }
+      },
+      "recent": {
+        "diversity": {
+          "extra_copies": 474,
+          "extra_percent": 12.543,
+          "texts": 3779
+        },
+        "entry_gradient_gap": [
+          -2.196,
+          -7.498,
+          3.657
+        ],
+        "fallback": 31,
+        "new_body": 650,
+        "new_text": 1751,
+        "rates": {
+          "activation": {
+            "gap_90": [
+              9.673,
+              5.764,
+              12.797
+            ],
+            "generated": 31.364,
+            "hits": 1083,
+            "printed": 21.691,
+            "printed_hits": 146
+          },
+          "apart": {
+            "gap_90": [
+              -2.882,
+              -8.35,
+              1.472
+            ],
+            "generated": 7.761,
+            "hits": 268,
+            "printed": 10.643,
+            "printed_hits": 74
+          },
+          "blank": {
+            "gap_90": [
+              0.975,
+              0.547,
+              1.369
+            ],
+            "generated": 1.216,
+            "hits": 42,
+            "printed": 0.241,
+            "printed_hits": 2
+          },
+          "conditional": {
+            "gap_90": [
+              -0.434,
+              -1.113,
+              0.184
+            ],
+            "generated": 0.492,
+            "hits": 17,
+            "printed": 0.927,
+            "printed_hits": 7
+          },
+          "cycling": {
+            "gap_90": [
+              6.729,
+              5.106,
+              7.969
+            ],
+            "generated": 7.761,
+            "hits": 268,
+            "printed": 1.033,
+            "printed_hits": 7
+          },
+          "entry": {
+            "gap_90": [
+              0.579,
+              -3.059,
+              5.504
+            ],
+            "generated": 29.684,
+            "hits": 1025,
+            "printed": 29.105,
+            "printed_hits": 202
+          },
+          "entry_without_payload": {
+            "gap_90": [
+              -0.325,
+              -2.696,
+              1.951
+            ],
+            "generated": 11.7,
+            "hits": 404,
+            "printed": 12.024,
+            "printed_hits": 86
+          },
+          "held": {
+            "gap_90": [
+              -2.019,
+              -5.538,
+              -0.141
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 2.019,
+            "printed_hits": 13
+          },
+          "mechanic": {
+            "gap_90": [
+              -12.703,
+              -21.79,
+              -5.154
+            ],
+            "generated": 7.761,
+            "hits": 268,
+            "printed": 20.464,
+            "printed_hits": 139
+          },
+          "multiple_entries": {
+            "gap_90": [
+              0.116,
+              0.041,
+              0.214
+            ],
+            "generated": 0.116,
+            "hits": 4,
+            "printed": 0.0,
+            "printed_hits": 0
+          },
+          "multiple_paragraphs": {
+            "gap_90": [
+              -5.194,
+              -10.546,
+              -1.104
+            ],
+            "generated": 16.044,
+            "hits": 554,
+            "printed": 21.238,
+            "printed_hits": 151
+          },
+          "multiple_rules": {
+            "gap_90": [
+              -17.077,
+              -25.755,
+              -9.011
+            ],
+            "generated": 19.751,
+            "hits": 682,
+            "printed": 36.828,
+            "printed_hits": 257
+          },
+          "multiple_with_payload": {
+            "gap_90": [
+              -14.814,
+              -20.038,
+              -9.907
+            ],
+            "generated": 6.082,
+            "hits": 210,
+            "printed": 20.896,
+            "printed_hits": 142
+          },
+          "multiple_without_payload": {
+            "gap_90": [
+              -2.263,
+              -6.3,
+              1.272
+            ],
+            "generated": 13.669,
+            "hits": 472,
+            "printed": 15.932,
+            "printed_hits": 115
+          },
+          "no_paragraph": {
+            "gap_90": [
+              3.31,
+              0.867,
+              5.255
+            ],
+            "generated": 7.617,
+            "hits": 263,
+            "printed": 4.307,
+            "printed_hits": 29
+          },
+          "no_tag_rules": {
+            "gap_90": [
+              -4.091,
+              -6.395,
+              -1.398
+            ],
+            "generated": 13.785,
+            "hits": 476,
+            "printed": 17.876,
+            "printed_hits": 126
+          },
+          "one": {
+            "gap_90": [
+              15.093,
+              7.153,
+              23.506
+            ],
+            "generated": 76.687,
+            "hits": 2648,
+            "printed": 61.594,
+            "printed_hits": 415
+          },
+          "repeat_draw": {
+            "gap_90": [
+              -1.192,
+              -2.394,
+              0.132
+            ],
+            "generated": 4.721,
+            "hits": 163,
+            "printed": 5.912,
+            "printed_hits": 39
+          },
+          "repeatable": {
+            "gap_90": [
+              5.923,
+              2.902,
+              8.85
+            ],
+            "generated": 59.224,
+            "hits": 2045,
+            "printed": 53.301,
+            "printed_hits": 362
+          },
+          "second_from_mechanic": {
+            "gap_90": [
+              -11.883,
+              -17.929,
+              -5.879
+            ],
+            "generated": 3.707,
+            "hits": 128,
+            "printed": 15.59,
+            "printed_hits": 106
+          },
+          "tag_draw": {
+            "gap_90": [
+              -1.668,
+              -2.801,
+              -0.501
+            ],
+            "generated": 6.342,
+            "hits": 219,
+            "printed": 8.01,
+            "printed_hits": 55
+          },
+          "tied": {
+            "gap_90": [
+              -8.317,
+              -14.415,
+              -3.515
+            ],
+            "generated": 0.0,
+            "hits": 0,
+            "printed": 8.317,
+            "printed_hits": 56
+          },
+          "unconditional": {
+            "gap_90": [
+              0.839,
+              0.341,
+              1.313
+            ],
+            "generated": 1.245,
+            "hits": 43,
+            "printed": 0.406,
+            "printed_hits": 3
+          },
+          "zero": {
+            "gap_90": [
+              1.984,
+              1.178,
+              2.921
+            ],
+            "generated": 3.562,
+            "hits": 123,
+            "printed": 1.578,
+            "printed_hits": 11
+          }
+        },
+        "raw": {
+          "activation": 1221,
+          "apart": 310,
+          "blank": 45,
+          "conditional": 21,
+          "cycling": 310,
+          "entry": 1191,
+          "entry_without_payload": 476,
+          "held": 0,
+          "mechanic": 310,
+          "multiple_entries": 5,
+          "multiple_paragraphs": 643,
+          "multiple_rules": 799,
+          "multiple_with_payload": 241,
+          "multiple_without_payload": 558,
+          "no_paragraph": 290,
+          "no_tag_rules": 531,
+          "one": 2980,
+          "repeat_draw": 175,
+          "repeatable": 2305,
+          "second_from_mechanic": 156,
+          "tag_draw": 250,
+          "tied": 0,
+          "unconditional": 56,
+          "zero": 136
+        },
+        "slices": {
+          "band 1-2": {
+            "conditional": [
+              0.321,
+              0.0
+            ],
+            "entry": [
+              17.866,
+              19.803
+            ],
+            "multiple_rules": [
+              37.206,
+              20.637
+            ],
+            "unconditional": [
+              0.387,
+              1.138
+            ]
+          },
+          "band 3+": {
+            "conditional": [
+              1.3,
+              0.796
+            ],
+            "entry": [
+              36.043,
+              35.785
+            ],
+            "multiple_rules": [
+              36.595,
+              19.204
+            ],
+            "unconditional": [
+              0.418,
+              1.311
+            ]
+          },
+          "color B": {
+            "conditional": [
+              1.354,
+              0.87
+            ],
+            "entry": [
+              32.613,
+              29.739
+            ],
+            "multiple_rules": [
+              33.428,
+              19.13
+            ],
+            "unconditional": [
+              0.0,
+              1.217
+            ]
+          },
+          "color C": {
+            "conditional": [
+              0.0,
+              1.408
+            ],
+            "entry": [
+              45.976,
+              25.352
+            ],
+            "multiple_rules": [
+              45.976,
+              7.042
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color G": {
+            "conditional": [
+              1.497,
+              0.774
+            ],
+            "entry": [
+              30.591,
+              32.817
+            ],
+            "multiple_rules": [
+              39.859,
+              16.254
+            ],
+            "unconditional": [
+              0.0,
+              2.322
+            ]
+          },
+          "color R": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              22.781,
+              24.538
+            ],
+            "multiple_rules": [
+              33.709,
+              18.824
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color U": {
+            "conditional": [
+              1.873,
+              0.364
+            ],
+            "entry": [
+              31.934,
+              34.0
+            ],
+            "multiple_rules": [
+              34.809,
+              21.818
+            ],
+            "unconditional": [
+              0.828,
+              1.273
+            ]
+          },
+          "color W": {
+            "conditional": [
+              0.711,
+              0.503
+            ],
+            "entry": [
+              31.936,
+              29.362
+            ],
+            "multiple_rules": [
+              35.513,
+              18.121
+            ],
+            "unconditional": [
+              1.59,
+              1.846
+            ]
+          },
+          "color multi": {
+            "conditional": [
+              0.0,
+              0.238
+            ],
+            "entry": [
+              20.402,
+              27.619
+            ],
+            "multiple_rules": [
+              44.205,
+              29.048
+            ],
+            "unconditional": [
+              0.0,
+              0.714
+            ]
+          },
+          "mana 1": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.944,
+              17.742
+            ],
+            "multiple_rules": [
+              39.13,
+              15.726
+            ],
+            "unconditional": [
+              0.0,
+              0.403
+            ]
+          },
+          "mana 2": {
+            "conditional": [
+              0.396,
+              0.0
+            ],
+            "entry": [
+              19.007,
+              20.28
+            ],
+            "multiple_rules": [
+              36.761,
+              21.776
+            ],
+            "unconditional": [
+              0.477,
+              1.308
+            ]
+          },
+          "mana 3": {
+            "conditional": [
+              0.359,
+              0.509
+            ],
+            "entry": [
+              32.065,
+              30.112
+            ],
+            "multiple_rules": [
+              38.705,
+              19.837
+            ],
+            "unconditional": [
+              0.463,
+              0.916
+            ]
+          },
+          "mana 4": {
+            "conditional": [
+              2.853,
+              1.19
+            ],
+            "entry": [
+              36.596,
+              37.054
+            ],
+            "multiple_rules": [
+              34.675,
+              19.94
+            ],
+            "unconditional": [
+              0.651,
+              1.339
+            ]
+          },
+          "mana 5": {
+            "conditional": [
+              0.716,
+              0.86
+            ],
+            "entry": [
+              36.84,
+              47.564
+            ],
+            "multiple_rules": [
+              31.379,
+              16.619
+            ],
+            "unconditional": [
+              0.0,
+              2.006
+            ]
+          },
+          "mana 6": {
+            "conditional": [
+              1.951,
+              0.763
+            ],
+            "entry": [
+              60.935,
+              40.458
+            ],
+            "multiple_rules": [
+              44.501,
+              17.557
+            ],
+            "unconditional": [
+              0.0,
+              2.29
+            ]
+          },
+          "rarity common": {
+            "conditional": [
+              0.995,
+              0.623
+            ],
+            "entry": [
+              31.944,
+              31.085
+            ],
+            "multiple_rules": [
+              32.266,
+              12.974
+            ],
+            "unconditional": [
+              0.728,
+              1.401
+            ]
+          },
+          "rarity uncommon": {
+            "conditional": [
+              0.84,
+              0.328
+            ],
+            "entry": [
+              25.52,
+              27.916
+            ],
+            "multiple_rules": [
+              42.589,
+              28.309
+            ],
+            "unconditional": [
+              0.0,
+              1.048
+            ]
+          }
+        }
+      },
+      "vocabulary": {
+        "diversity": {
+          "extra_copies": 457,
+          "extra_percent": 12.358,
+          "texts": 3698
+        },
+        "entry_gradient_gap": [
+          -3.239,
+          -8.814,
+          2.822
+        ],
+        "fallback": 31,
+        "new_body": 713,
+        "new_text": 1975,
+        "rates": {
+          "activation": {
+            "gap_90": [
+              9.181,
+              5.242,
+              12.281
+            ],
+            "generated": 30.872,
+            "hits": 1066,
+            "printed": 21.691,
+            "printed_hits": 146
+          },
+          "apart": {
+            "gap_90": [
+              0.535,
+              -5.271,
+              5.7
+            ],
+            "generated": 11.179,
+            "hits": 386,
+            "printed": 10.643,
+            "printed_hits": 74
+          },
+          "blank": {
+            "gap_90": [
+              1.207,
+              0.766,
+              1.613
+            ],
+            "generated": 1.448,
+            "hits": 50,
+            "printed": 0.241,
+            "printed_hits": 2
+          },
+          "conditional": {
+            "gap_90": [
+              -0.434,
+              -1.113,
+              0.184
+            ],
+            "generated": 0.492,
+            "hits": 17,
+            "printed": 0.927,
+            "printed_hits": 7
+          },
+          "cycling": {
+            "gap_90": [
+              2.182,
+              0.01,
+              4.541
+            ],
+            "generated": 3.215,
+            "hits": 111,
+            "printed": 1.033,
+            "printed_hits": 7
+          },
+          "entry": {
+            "gap_90": [
+              -0.521,
+              -4.162,
+              4.372
+            ],
+            "generated": 28.584,
+            "hits": 987,
+            "printed": 29.105,
+            "printed_hits": 202
+          },
+          "entry_without_payload": {
+            "gap_90": [
+              -0.788,
+              -3.153,
+              1.474
+            ],
+            "generated": 11.237,
+            "hits": 388,
+            "printed": 12.024,
+            "printed_hits": 86
+          },
+          "held": {
+            "gap_90": [
+              -1.845,
+              -5.326,
+              0.052
+            ],
+            "generated": 0.174,
+            "hits": 6,
+            "printed": 2.019,
+            "printed_hits": 13
+          },
+          "mechanic": {
+            "gap_90": [
+              -7.027,
+              -16.442,
+              1.219
+            ],
+            "generated": 13.438,
+            "hits": 464,
+            "printed": 20.464,
+            "printed_hits": 139
+          },
+          "multiple_entries": {
+            "gap_90": [
+              0.116,
+              0.041,
+              0.214
+            ],
+            "generated": 0.116,
+            "hits": 4,
+            "printed": 0.0,
+            "printed_hits": 0
+          },
+          "multiple_paragraphs": {
+            "gap_90": [
+              -6.845,
+              -12.027,
+              -2.735
+            ],
+            "generated": 14.393,
+            "hits": 497,
+            "printed": 21.238,
+            "printed_hits": 151
+          },
+          "multiple_rules": {
+            "gap_90": [
+              -12.386,
+              -21.355,
+              -3.897
+            ],
+            "generated": 24.443,
+            "hits": 844,
+            "printed": 36.828,
+            "printed_hits": 257
+          },
+          "multiple_with_payload": {
+            "gap_90": [
+              -9.949,
+              -15.142,
+              -4.911
+            ],
+            "generated": 10.947,
+            "hits": 378,
+            "printed": 20.896,
+            "printed_hits": 142
+          },
+          "multiple_without_payload": {
+            "gap_90": [
+              -2.437,
+              -6.577,
+              1.448
+            ],
+            "generated": 13.496,
+            "hits": 466,
+            "printed": 15.932,
+            "printed_hits": 115
+          },
+          "no_paragraph": {
+            "gap_90": [
+              2.354,
+              -0.107,
+              4.285
+            ],
+            "generated": 6.661,
+            "hits": 230,
+            "printed": 4.307,
+            "printed_hits": 29
+          },
+          "no_tag_rules": {
+            "gap_90": [
+              -4.902,
+              -7.246,
+              -2.174
+            ],
+            "generated": 12.974,
+            "hits": 448,
+            "printed": 17.876,
+            "printed_hits": 126
+          },
+          "one": {
+            "gap_90": [
+              8.837,
+              0.405,
+              17.546
+            ],
+            "generated": 70.432,
+            "hits": 2432,
+            "printed": 61.594,
+            "printed_hits": 415
+          },
+          "repeat_draw": {
+            "gap_90": [
+              -1.25,
+              -2.436,
+              0.085
+            ],
+            "generated": 4.663,
+            "hits": 161,
+            "printed": 5.912,
+            "printed_hits": 39
+          },
+          "repeatable": {
+            "gap_90": [
+              5.691,
+              2.746,
+              8.676
+            ],
+            "generated": 58.992,
+            "hits": 2037,
+            "printed": 53.301,
+            "printed_hits": 362
+          },
+          "second_from_mechanic": {
+            "gap_90": [
+              -5.541,
+              -11.849,
+              0.916
+            ],
+            "generated": 10.049,
+            "hits": 347,
+            "printed": 15.59,
+            "printed_hits": 106
+          },
+          "tag_draw": {
+            "gap_90": [
+              -1.668,
+              -2.801,
+              -0.501
+            ],
+            "generated": 6.342,
+            "hits": 219,
+            "printed": 8.01,
+            "printed_hits": 55
+          },
+          "tied": {
+            "gap_90": [
+              -6.232,
+              -12.332,
+              -1.322
+            ],
+            "generated": 2.085,
+            "hits": 72,
+            "printed": 8.317,
+            "printed_hits": 56
+          },
+          "unconditional": {
+            "gap_90": [
+              0.81,
+              0.322,
+              1.276
+            ],
+            "generated": 1.216,
+            "hits": 42,
+            "printed": 0.406,
+            "printed_hits": 3
+          },
+          "zero": {
+            "gap_90": [
+              3.548,
+              2.724,
+              4.443
+            ],
+            "generated": 5.126,
+            "hits": 177,
+            "printed": 1.578,
+            "printed_hits": 11
+          }
+        },
+        "raw": {
+          "activation": 1196,
+          "apart": 428,
+          "blank": 59,
+          "conditional": 21,
+          "cycling": 124,
+          "entry": 1137,
+          "entry_without_payload": 447,
+          "held": 6,
+          "mechanic": 516,
+          "multiple_entries": 5,
+          "multiple_paragraphs": 577,
+          "multiple_rules": 963,
+          "multiple_with_payload": 427,
+          "multiple_without_payload": 536,
+          "no_paragraph": 274,
+          "no_tag_rules": 499,
+          "one": 2735,
+          "repeat_draw": 173,
+          "repeatable": 2280,
+          "second_from_mechanic": 386,
+          "tag_draw": 250,
+          "tied": 82,
+          "unconditional": 55,
+          "zero": 217
+        },
+        "slices": {
+          "band 1-2": {
+            "conditional": [
+              0.321,
+              0.0
+            ],
+            "entry": [
+              17.866,
+              19.347
+            ],
+            "multiple_rules": [
+              37.206,
+              23.748
+            ],
+            "unconditional": [
+              0.387,
+              1.138
+            ]
+          },
+          "band 3+": {
+            "conditional": [
+              1.3,
+              0.796
+            ],
+            "entry": [
+              36.043,
+              34.286
+            ],
+            "multiple_rules": [
+              36.595,
+              24.871
+            ],
+            "unconditional": [
+              0.418,
+              1.265
+            ]
+          },
+          "color B": {
+            "conditional": [
+              1.354,
+              0.87
+            ],
+            "entry": [
+              32.613,
+              30.261
+            ],
+            "multiple_rules": [
+              33.428,
+              24.522
+            ],
+            "unconditional": [
+              0.0,
+              1.217
+            ]
+          },
+          "color C": {
+            "conditional": [
+              0.0,
+              1.408
+            ],
+            "entry": [
+              45.976,
+              23.944
+            ],
+            "multiple_rules": [
+              45.976,
+              12.676
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color G": {
+            "conditional": [
+              1.497,
+              0.774
+            ],
+            "entry": [
+              30.591,
+              32.198
+            ],
+            "multiple_rules": [
+              39.859,
+              22.136
+            ],
+            "unconditional": [
+              0.0,
+              2.322
+            ]
+          },
+          "color R": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              22.781,
+              22.689
+            ],
+            "multiple_rules": [
+              33.709,
+              24.37
+            ],
+            "unconditional": [
+              0.0,
+              0.0
+            ]
+          },
+          "color U": {
+            "conditional": [
+              1.873,
+              0.364
+            ],
+            "entry": [
+              31.934,
+              32.727
+            ],
+            "multiple_rules": [
+              34.809,
+              24.182
+            ],
+            "unconditional": [
+              0.828,
+              1.273
+            ]
+          },
+          "color W": {
+            "conditional": [
+              0.711,
+              0.503
+            ],
+            "entry": [
+              31.936,
+              28.523
+            ],
+            "multiple_rules": [
+              35.513,
+              24.497
+            ],
+            "unconditional": [
+              1.59,
+              1.846
+            ]
+          },
+          "color multi": {
+            "conditional": [
+              0.0,
+              0.238
+            ],
+            "entry": [
+              20.402,
+              24.524
+            ],
+            "multiple_rules": [
+              44.205,
+              30.238
+            ],
+            "unconditional": [
+              0.0,
+              0.476
+            ]
+          },
+          "mana 1": {
+            "conditional": [
+              0.0,
+              0.0
+            ],
+            "entry": [
+              12.944,
+              16.532
+            ],
+            "multiple_rules": [
+              39.13,
+              17.339
+            ],
+            "unconditional": [
+              0.0,
+              0.403
+            ]
+          },
+          "mana 2": {
+            "conditional": [
+              0.396,
+              0.0
+            ],
+            "entry": [
+              19.007,
+              20.0
+            ],
+            "multiple_rules": [
+              36.761,
+              25.234
+            ],
+            "unconditional": [
+              0.477,
+              1.308
+            ]
+          },
+          "mana 3": {
+            "conditional": [
+              0.359,
+              0.509
+            ],
+            "entry": [
+              32.065,
+              29.298
+            ],
+            "multiple_rules": [
+              38.705,
+              26.144
+            ],
+            "unconditional": [
+              0.463,
+              0.916
+            ]
+          },
+          "mana 4": {
+            "conditional": [
+              2.853,
+              1.19
+            ],
+            "entry": [
+              36.596,
+              34.524
+            ],
+            "multiple_rules": [
+              34.675,
+              25.446
+            ],
+            "unconditional": [
+              0.651,
+              1.19
+            ]
+          },
+          "mana 5": {
+            "conditional": [
+              0.716,
+              0.86
+            ],
+            "entry": [
+              36.84,
+              45.559
+            ],
+            "multiple_rules": [
+              31.379,
+              21.777
+            ],
+            "unconditional": [
+              0.0,
+              2.006
+            ]
+          },
+          "mana 6": {
+            "conditional": [
+              1.951,
+              0.763
+            ],
+            "entry": [
+              60.935,
+              40.458
+            ],
+            "multiple_rules": [
+              44.501,
+              20.611
+            ],
+            "unconditional": [
+              0.0,
+              2.29
+            ]
+          },
+          "rarity common": {
+            "conditional": [
+              0.995,
+              0.623
+            ],
+            "entry": [
+              31.944,
+              30.669
+            ],
+            "multiple_rules": [
+              32.266,
+              20.187
+            ],
+            "unconditional": [
+              0.728,
+              1.401
+            ]
+          },
+          "rarity uncommon": {
+            "conditional": [
+              0.84,
+              0.328
+            ],
+            "entry": [
+              25.52,
+              25.95
+            ],
+            "multiple_rules": [
+              42.589,
+              29.817
+            ],
+            "unconditional": [
+              0.0,
+              0.983
+            ]
+          }
+        }
+      }
+    }
+  },
+  "vocabulary": {
+    "cycling": {
+      "delivery": "own line",
+      "domain": "cards",
+      "earlier_designs": 97,
+      "price": "earlier years",
+      "relations": [
+        "apart"
+      ]
+    },
+    "disguise": {
+      "delivery": "entry paragraph",
+      "domain": "timing",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "tied",
+        "apart"
+      ]
+    },
+    "exhaust": {
+      "delivery": "activated paragraph",
+      "domain": "growth",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "held"
+      ]
+    },
+    "kicker": {
+      "delivery": "entry paragraph",
+      "domain": "timing",
+      "earlier_designs": 76,
+      "price": "earlier years",
+      "relations": [
+        "tied"
+      ]
+    },
+    "mobilize": {
+      "delivery": "own line",
+      "domain": "bodies",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "apart"
+      ]
+    },
+    "offspring": {
+      "delivery": "own line",
+      "domain": "bodies",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "apart"
+      ]
+    },
+    "plot": {
+      "delivery": "own line",
+      "domain": "timing",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "apart"
+      ]
+    },
+    "saddle": {
+      "delivery": "attack paragraph",
+      "domain": "combat",
+      "earlier_designs": 0,
+      "price": "relation",
+      "relations": [
+        "tied"
+      ]
+    }
+  }
+}
