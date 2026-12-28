@@ -1,0 +1,1641 @@
+{
+  "checks": {
+    "all": {
+      "designs": 39,
+      "kicked": [
+        1.2557,
+        0.958,
+        1.599
+      ],
+      "plain": [
+        0.0984,
+        0.0538,
+        0.1314
+      ]
+    },
+    "before_2010_in_sample": {
+      "designs": 28,
+      "kicked": [
+        1.3778,
+        1.2144,
+        1.5784
+      ],
+      "plain": [
+        0.4214,
+        0.2918,
+        0.5176
+      ]
+    },
+    "body": {
+      "designs": 11,
+      "kicked": [
+        0.3725,
+        0.1715,
+        0.507
+      ],
+      "plain": [
+        -0.1869,
+        -0.3244,
+        -0.0787
+      ]
+    },
+    "effect": {
+      "designs": 28,
+      "kicked": [
+        1.6026,
+        1.1466,
+        2.2215
+      ],
+      "plain": [
+        0.2105,
+        0.1525,
+        0.2618
+      ]
+    }
+  },
+  "cost": {
+    "all": {
+      "designs": 39,
+      "mean_cost": 2.641,
+      "mean_effect_price": 1.4837,
+      "pearson": 0.4428,
+      "rounded_exact": 14,
+      "rounded_within_one": 28,
+      "sets": 5,
+      "spearman": 0.4502,
+      "squared_error": {
+        "effect": 2.6099,
+        "line": 3.6805,
+        "one": 1.5644
+      },
+      "vs_one": {
+        "effect": [
+          1.0455,
+          -0.3486,
+          2.5832
+        ],
+        "line": [
+          2.1162,
+          1.1273,
+          3.0474
+        ]
+      }
+    },
+    "body": {
+      "designs": 11,
+      "mean_cost": 3.3636,
+      "mean_effect_price": 2.8043,
+      "pearson": 0.2287,
+      "rounded_exact": 3,
+      "rounded_within_one": 11,
+      "sets": 3,
+      "spearman": 0.2714,
+      "squared_error": {
+        "effect": 0.7995,
+        "line": 0.7454,
+        "one": 0.6129
+      },
+      "vs_one": {
+        "effect": [
+          0.1867,
+          -0.0004,
+          0.299
+        ],
+        "line": [
+          0.1326,
+          -0.0413,
+          0.2776
+        ]
+      }
+    },
+    "effect": {
+      "designs": 28,
+      "mean_cost": 2.3571,
+      "mean_effect_price": 0.965,
+      "pearson": 0.2402,
+      "rounded_exact": 11,
+      "rounded_within_one": 17,
+      "sets": 5,
+      "spearman": 0.2949,
+      "squared_error": {
+        "effect": 3.3211,
+        "line": 4.8336,
+        "one": 1.9382
+      },
+      "vs_one": {
+        "effect": [
+          1.3829,
+          -0.4275,
+          3.8584
+        ],
+        "line": [
+          2.8955,
+          1.6996,
+          4.4051
+        ]
+      }
+    }
+  },
+  "designs": [
+    {
+      "cost": 2,
+      "effect": null,
+      "effect_price": 1.339,
+      "kicked_price": 3.277,
+      "kind": "body",
+      "mv": 2,
+      "name": "Ardent Soldier",
+      "period": 2010,
+      "plain_price": 1.938,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": "destroy target land.",
+      "effect_price": 1.24,
+      "kicked_price": 3.364,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Benalish Emissary",
+      "period": 2010,
+      "plain_price": 2.124,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 3.252,
+      "kicked_price": 5.418,
+      "kind": "body",
+      "mv": 3,
+      "name": "Benalish Lancer",
+      "period": 2010,
+      "plain_price": 2.166,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 3.616,
+      "kicked_price": 4.952,
+      "kind": "body",
+      "mv": 1,
+      "name": "Duskwalker",
+      "period": 2010,
+      "plain_price": 1.336,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 3.346,
+      "kicked_price": 4.502,
+      "kind": "body",
+      "mv": 1,
+      "name": "Faerie Squadron",
+      "period": 2010,
+      "plain_price": 1.156,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 1.367,
+      "kicked_price": 3.789,
+      "kind": "body",
+      "mv": 3,
+      "name": "Kavu Aggressor",
+      "period": 2010,
+      "plain_price": 2.422,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 8,
+      "effect": null,
+      "effect_price": 5.539,
+      "kicked_price": 7.118,
+      "kind": "body",
+      "mv": 1,
+      "name": "Llanowar Elite",
+      "period": 2010,
+      "plain_price": 1.579,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 1.305,
+      "kicked_price": 4.538,
+      "kind": "body",
+      "mv": 3,
+      "name": "Pincer Spider",
+      "period": 2010,
+      "plain_price": 3.233,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 3.462,
+      "kicked_price": 5.378,
+      "kind": "body",
+      "mv": 2,
+      "name": "Pouncing Kavu",
+      "period": 2010,
+      "plain_price": 1.917,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": "destroy target nonblack creature. it can't be regenerated.",
+      "effect_price": 0.783,
+      "kicked_price": 1.831,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Shivan Emissary",
+      "period": 2010,
+      "plain_price": 1.048,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": "destroy target enchantment.",
+      "effect_price": 1.179,
+      "kicked_price": 2.996,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Tolarian Emissary",
+      "period": 2010,
+      "plain_price": 1.818,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": "return target permanent to its owner's hand.",
+      "effect_price": 1.522,
+      "kicked_price": 3.769,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Urborg Emissary",
+      "period": 2010,
+      "plain_price": 2.247,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 1.006,
+      "kicked_price": 2.862,
+      "kind": "body",
+      "mv": 1,
+      "name": "Urborg Skeleton",
+      "period": 2010,
+      "plain_price": 1.855,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": "destroy target artifact. it can't be regenerated.",
+      "effect_price": 1.444,
+      "kicked_price": 3.602,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Verduran Emissary",
+      "period": 2010,
+      "plain_price": 2.158,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 2,
+      "effect": null,
+      "effect_price": 4.421,
+      "kicked_price": 6.195,
+      "kind": "body",
+      "mv": 4,
+      "name": "Vodalian Serpent",
+      "period": 2010,
+      "plain_price": 1.774,
+      "rarity": "common",
+      "scored": false,
+      "set": "INV",
+      "spell_price": null,
+      "year": 2000
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 3.011,
+      "kicked_price": 7.53,
+      "kind": "body",
+      "mv": 4,
+      "name": "Kavu Primarch",
+      "period": 2010,
+      "plain_price": 4.518,
+      "rarity": "common",
+      "scored": false,
+      "set": "FUT",
+      "spell_price": null,
+      "year": 2007
+    },
+    {
+      "cost": 3,
+      "effect": "draw two cards.",
+      "effect_price": 0.812,
+      "kicked_price": 3.496,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Citanul Woodreaders",
+      "period": 2010,
+      "plain_price": 2.684,
+      "rarity": "common",
+      "scored": false,
+      "set": "PLC",
+      "spell_price": 3.0,
+      "year": 2007
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 3.544,
+      "kicked_price": 6.198,
+      "kind": "body",
+      "mv": 4,
+      "name": "Pouncing Wurm",
+      "period": 2010,
+      "plain_price": 2.655,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "PLC",
+      "spell_price": null,
+      "year": 2007
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 2.243,
+      "kicked_price": 4.205,
+      "kind": "body",
+      "mv": 2,
+      "name": "Aether Figment",
+      "period": 2010,
+      "plain_price": 1.962,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 1,
+      "effect": "target player sacrifices a creature of their choice.",
+      "effect_price": 0.523,
+      "kicked_price": 2.544,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Gatekeeper of Malakir",
+      "period": 2010,
+      "plain_price": 2.021,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": 2.0,
+      "year": 2009
+    },
+    {
+      "cost": 1,
+      "effect": "creatures you control get +1/+0 and gain haste until end of turn.",
+      "effect_price": 0.842,
+      "kicked_price": 2.009,
+      "kind": "effect",
+      "mv": 1,
+      "name": "Goblin Bushwhacker",
+      "period": 2010,
+      "plain_price": 1.167,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 1,
+      "effect": "destroy target nonbasic land.",
+      "effect_price": 1.384,
+      "kicked_price": 3.272,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Goblin Ruinblaster",
+      "period": 2010,
+      "plain_price": 1.888,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 3,
+      "effect": "destroy target creature.",
+      "effect_price": 0.481,
+      "kicked_price": 3.747,
+      "kind": "effect",
+      "mv": 4,
+      "name": "Heartstabber Mosquito",
+      "period": 2010,
+      "plain_price": 3.265,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "effect": "target creature gains flying until end of turn.",
+      "effect_price": 0.793,
+      "kicked_price": 2.879,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Kor Aeronaut",
+      "period": 2010,
+      "plain_price": 2.086,
+      "rarity": "uncommon",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "effect": "destroy target noncreature permanent.",
+      "effect_price": 1.468,
+      "kicked_price": 4.557,
+      "kind": "effect",
+      "mv": 4,
+      "name": "Mold Shambler",
+      "period": 2010,
+      "plain_price": 3.089,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 3,
+      "effect": "destroy target creature with flying.",
+      "effect_price": 0.484,
+      "kicked_price": 2.975,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Oran-Rief Recluse",
+      "period": 2010,
+      "plain_price": 2.492,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": 3.0,
+      "year": 2009
+    },
+    {
+      "cost": 5,
+      "effect": "tap up to three target permanents.",
+      "effect_price": 0.777,
+      "kicked_price": 2.971,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Tempest Owl",
+      "period": 2010,
+      "plain_price": 2.194,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 2,
+      "effect": "it deals 2 damage to target creature.",
+      "effect_price": 1.04,
+      "kicked_price": 3.449,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Torch Slinger",
+      "period": 2010,
+      "plain_price": 2.409,
+      "rarity": "common",
+      "scored": false,
+      "set": "ZEN",
+      "spell_price": null,
+      "year": 2009
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 2.831,
+      "forecast": {
+        "effect": 2.831,
+        "line": 2.831,
+        "one": 2.821
+      },
+      "kicked_price": 5.681,
+      "kind": "body",
+      "mv": 3,
+      "name": "Academy Drake",
+      "period": 2010,
+      "plain_price": 2.85,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": null,
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 2.513,
+      "forecast": {
+        "effect": 2.513,
+        "line": 2.513,
+        "one": 2.821
+      },
+      "kicked_price": 6.034,
+      "kind": "body",
+      "mv": 4,
+      "name": "Baloth Gorger",
+      "period": 2010,
+      "plain_price": 3.521,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": null,
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "effect": "each opponent discards two cards.",
+      "effect_price": 0.759,
+      "forecast": {
+        "effect": 0.759,
+        "line": 0.759,
+        "one": 2.821,
+        "spell": 4.0
+      },
+      "kicked_price": 3.005,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Caligo Skin-Witch",
+      "period": 2010,
+      "plain_price": 2.246,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": 4.0,
+      "year": 2018
+    },
+    {
+      "cost": 2,
+      "effect": "return target artifact card from your graveyard to your hand.",
+      "effect_price": 1.271,
+      "forecast": {
+        "effect": 1.271,
+        "line": 1.271,
+        "one": 2.821,
+        "spell": 1.0
+      },
+      "kicked_price": 5.731,
+      "kind": "effect",
+      "mv": 5,
+      "name": "Excavation Elephant",
+      "period": 2010,
+      "plain_price": 4.46,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": 1.0,
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "effect": "return target instant or sorcery card from your graveyard to your hand.",
+      "effect_price": 1.244,
+      "forecast": {
+        "effect": 1.244,
+        "line": 1.244,
+        "one": 2.821,
+        "spell": 3.0
+      },
+      "kicked_price": 3.389,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Ghitu Chronicler",
+      "period": 2010,
+      "plain_price": 2.145,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": 3.0,
+      "year": 2018
+    },
+    {
+      "cost": 4,
+      "effect": "gain control of target creature until end of turn. untap that creature. it gains haste until end of turn.",
+      "effect_price": 1.065,
+      "forecast": {
+        "effect": 1.065,
+        "line": 1.065,
+        "one": 2.821,
+        "spell": 3.0
+      },
+      "kicked_price": 4.078,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Keldon Overseer",
+      "period": 2010,
+      "plain_price": 3.013,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": 3.0,
+      "year": 2018
+    },
+    {
+      "cost": 5,
+      "effect": "you gain 10 life.",
+      "effect_price": 1.108,
+      "forecast": {
+        "effect": 1.108,
+        "line": 1.108,
+        "one": 2.821
+      },
+      "kicked_price": 3.553,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Krosan Druid",
+      "period": 2010,
+      "plain_price": 2.445,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": null,
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "effect": "create two 1/1 white soldier creature tokens.",
+      "effect_price": 1.3,
+      "forecast": {
+        "effect": 1.3,
+        "line": 1.3,
+        "one": 2.821,
+        "spell": 2.0
+      },
+      "kicked_price": 3.862,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Sergeant-at-Arms",
+      "period": 2010,
+      "plain_price": 2.562,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": 2.0,
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 2.607,
+      "forecast": {
+        "effect": 2.607,
+        "line": 2.607,
+        "one": 2.821
+      },
+      "kicked_price": 4.169,
+      "kind": "body",
+      "mv": 1,
+      "name": "Stronghold Confessor",
+      "period": 2010,
+      "plain_price": 1.562,
+      "rarity": "common",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": null,
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 3.651,
+      "forecast": {
+        "effect": 3.651,
+        "line": 3.651,
+        "one": 2.821
+      },
+      "kicked_price": 5.902,
+      "kind": "body",
+      "mv": 2,
+      "name": "Untamed Kavu",
+      "period": 2010,
+      "plain_price": 2.25,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DOM",
+      "spell_price": null,
+      "year": 2018
+    },
+    {
+      "cost": 3,
+      "effect": "return up to one other target creature to its owner's hand.",
+      "effect_price": 1.336,
+      "forecast": {
+        "effect": 1.336,
+        "line": 3.696,
+        "one": 3.026
+      },
+      "kicked_price": 4.309,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Cunning Geysermage",
+      "period": 2020,
+      "plain_price": 2.973,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 3.588,
+      "forecast": {
+        "effect": 3.588,
+        "line": 3.262,
+        "one": 3.026
+      },
+      "kicked_price": 5.257,
+      "kind": "body",
+      "mv": 2,
+      "name": "Ghastly Gloomhunter",
+      "period": 2020,
+      "plain_price": 1.67,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 2.175,
+      "forecast": {
+        "effect": 2.175,
+        "line": 3.535,
+        "one": 3.026
+      },
+      "kicked_price": 4.826,
+      "kind": "body",
+      "mv": 2,
+      "name": "Gnarlid Colony",
+      "period": 2020,
+      "plain_price": 2.651,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "effect": "tap up to two target creatures.",
+      "effect_price": 0.963,
+      "forecast": {
+        "effect": 0.963,
+        "line": 3.768,
+        "one": 3.026,
+        "spell": 2.0
+      },
+      "kicked_price": 2.006,
+      "kind": "effect",
+      "mv": 1,
+      "name": "Kitesail Cleric",
+      "period": 2020,
+      "plain_price": 1.043,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": 2.0,
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 2.201,
+      "forecast": {
+        "effect": 2.201,
+        "line": 3.53,
+        "one": 3.026
+      },
+      "kicked_price": 4.819,
+      "kind": "body",
+      "mv": 2,
+      "name": "Moss-Pit Skeleton",
+      "period": 2020,
+      "plain_price": 2.618,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 2,
+      "effect": "return target card with a kicker ability from your graveyard to your hand.",
+      "effect_price": 1.551,
+      "forecast": {
+        "effect": 1.551,
+        "line": 3.655,
+        "one": 3.026
+      },
+      "kicked_price": 3.873,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Murasa Sproutling",
+      "period": 2020,
+      "plain_price": 2.322,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 2,
+      "effect": "it gains haste until end of turn.",
+      "effect_price": 0.724,
+      "forecast": {
+        "effect": 0.724,
+        "line": 3.814,
+        "one": 3.026
+      },
+      "kicked_price": 4.879,
+      "kind": "effect",
+      "mv": 4,
+      "name": "Scorch Rider",
+      "period": 2020,
+      "plain_price": 4.154,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 2.779,
+      "forecast": {
+        "effect": 2.779,
+        "line": 3.418,
+        "one": 3.026
+      },
+      "kicked_price": 6.367,
+      "kind": "body",
+      "mv": 3,
+      "name": "Skyclave Sentinel",
+      "period": 2020,
+      "plain_price": 3.588,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": null,
+      "year": 2020
+    },
+    {
+      "cost": 3,
+      "effect": "all creatures able to block target creature this turn do so.",
+      "effect_price": 0.379,
+      "forecast": {
+        "effect": 0.379,
+        "line": 3.88,
+        "one": 3.026,
+        "spell": 4.0
+      },
+      "kicked_price": 2.232,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Taunting Arbormage",
+      "period": 2020,
+      "plain_price": 1.852,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": 4.0,
+      "year": 2020
+    },
+    {
+      "cost": 4,
+      "effect": "return target instant or sorcery card from your graveyard to your hand.",
+      "effect_price": 1.632,
+      "forecast": {
+        "effect": 1.632,
+        "line": 3.639,
+        "one": 3.026,
+        "spell": 3.0
+      },
+      "kicked_price": 3.3,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Tazeem Roilmage",
+      "period": 2020,
+      "plain_price": 1.668,
+      "rarity": "common",
+      "scored": true,
+      "set": "ZNR",
+      "spell_price": 3.0,
+      "year": 2020
+    },
+    {
+      "cost": 1,
+      "effect": "target land becomes an island for as long as this creature remains on the battlefield.",
+      "effect_price": 0.104,
+      "forecast": {
+        "effect": 0.104,
+        "line": 3.933,
+        "one": 3.026
+      },
+      "kicked_price": 1.259,
+      "kind": "effect",
+      "mv": 1,
+      "name": "Tide Shaper",
+      "period": 2020,
+      "plain_price": 1.155,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "MH2",
+      "spell_price": null,
+      "year": 2021
+    },
+    {
+      "cost": 1,
+      "effect": "return target creature card with mana value 3 or less from your graveyard to the battlefield. it gains haste. sacrifice it at the beginning of the next end step.",
+      "effect_price": 0.889,
+      "forecast": {
+        "effect": 0.889,
+        "line": 3.782,
+        "one": 3.026
+      },
+      "kicked_price": 3.238,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Balduvian Atrocity",
+      "period": 2020,
+      "plain_price": 2.35,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "discard your hand, then draw two cards.",
+      "effect_price": 0.739,
+      "forecast": {
+        "effect": 0.739,
+        "line": 3.811,
+        "one": 3.026,
+        "spell": 2.0
+      },
+      "kicked_price": 2.311,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Battlewing Mystic",
+      "period": 2020,
+      "plain_price": 1.572,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": 2.0,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "each player sacrifices a creature of their choice.",
+      "effect_price": 1.221,
+      "forecast": {
+        "effect": 1.221,
+        "line": 3.718,
+        "one": 3.026,
+        "spell": 1.0
+      },
+      "kicked_price": 3.284,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Benalish Sleeper",
+      "period": 2020,
+      "plain_price": 2.063,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": 1.0,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "creatures you control gain menace until end of turn.",
+      "effect_price": 0.721,
+      "forecast": {
+        "effect": 0.721,
+        "line": 3.815,
+        "one": 3.026
+      },
+      "kicked_price": 3.684,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Bog Badger",
+      "period": 2020,
+      "plain_price": 2.963,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 3,
+      "effect": "it deals x damage to any target, where x is the number of attacking creatures.",
+      "effect_price": 1.566,
+      "forecast": {
+        "effect": 1.566,
+        "line": 3.652,
+        "one": 3.026
+      },
+      "kicked_price": 3.787,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Cleaving Skyrider",
+      "period": 2020,
+      "plain_price": 2.221,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 4,
+      "effect": "create a token that's a copy of target creature you control.",
+      "effect_price": 0.364,
+      "forecast": {
+        "effect": 0.364,
+        "line": 3.883,
+        "one": 3.026
+      },
+      "kicked_price": 2.141,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Elvish Hydromancer",
+      "period": 2020,
+      "plain_price": 1.777,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 3,
+      "effect": "return target creature an opponent controls to its owner's hand.",
+      "effect_price": 0.293,
+      "forecast": {
+        "effect": 0.293,
+        "line": 3.897,
+        "one": 3.026
+      },
+      "kicked_price": 1.879,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Ghitu Amplifier",
+      "period": 2020,
+      "plain_price": 1.586,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "put a +1/+1 counter on target creature you control.",
+      "effect_price": 1.022,
+      "forecast": {
+        "effect": 1.022,
+        "line": 3.757,
+        "one": 3.026
+      },
+      "kicked_price": 2.947,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Juniper Order Rootweaver",
+      "period": 2020,
+      "plain_price": 1.925,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "effect": "create two 1/1 white soldier creature tokens.",
+      "effect_price": 1.288,
+      "forecast": {
+        "effect": 1.288,
+        "line": 3.705,
+        "one": 3.026,
+        "spell": 2.0
+      },
+      "kicked_price": 4.528,
+      "kind": "effect",
+      "mv": 3,
+      "name": "Keldon Strike Team",
+      "period": 2020,
+      "plain_price": 3.24,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": 2.0,
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "effect": "return target creature card from your graveyard to your hand.",
+      "effect_price": 1.68,
+      "forecast": {
+        "effect": 1.68,
+        "line": 3.63,
+        "one": 3.026,
+        "spell": 1.5
+      },
+      "kicked_price": 4.093,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Phyrexian Missionary",
+      "period": 2020,
+      "plain_price": 2.413,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": 1.5,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "create a 1/1 white soldier creature token.",
+      "effect_price": 0.475,
+      "forecast": {
+        "effect": 0.475,
+        "line": 3.862,
+        "one": 3.026
+      },
+      "kicked_price": 4.383,
+      "kind": "effect",
+      "mv": 4,
+      "name": "Phyrexian Warhorse",
+      "period": 2020,
+      "plain_price": 3.908,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 4,
+      "effect": null,
+      "effect_price": 3.028,
+      "forecast": {
+        "effect": 3.028,
+        "line": 3.37,
+        "one": 3.026
+      },
+      "kicked_price": 4.888,
+      "kind": "body",
+      "mv": 1,
+      "name": "Pixie Illusionist",
+      "period": 2020,
+      "plain_price": 1.86,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "effect": null,
+      "effect_price": 2.785,
+      "forecast": {
+        "effect": 2.785,
+        "line": 3.417,
+        "one": 3.026
+      },
+      "kicked_price": 6.972,
+      "kind": "body",
+      "mv": 5,
+      "name": "Shalai's Acolyte",
+      "period": 2020,
+      "plain_price": 4.187,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "search your library for a land card with a basic land type, reveal it, put it into your hand, then shuffle.",
+      "effect_price": 0.327,
+      "forecast": {
+        "effect": 0.327,
+        "line": 3.89,
+        "one": 3.026
+      },
+      "kicked_price": 2.216,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Sprouting Goblin",
+      "period": 2020,
+      "plain_price": 1.889,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 3,
+      "effect": null,
+      "effect_price": 2.69,
+      "forecast": {
+        "effect": 2.69,
+        "line": 3.435,
+        "one": 3.026
+      },
+      "kicked_price": 3.988,
+      "kind": "body",
+      "mv": 1,
+      "name": "Viashino Branchrider",
+      "period": 2020,
+      "plain_price": 1.299,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "effect": "look at the top three cards of your library. put one of them into your hand and the rest on the bottom of your library in any order.",
+      "effect_price": 0.989,
+      "forecast": {
+        "effect": 0.989,
+        "line": 3.763,
+        "one": 3.026,
+        "spell": 2.0
+      },
+      "kicked_price": 2.861,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Vineshaper Prodigy",
+      "period": 2020,
+      "plain_price": 1.872,
+      "rarity": "common",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": 2.0,
+      "year": 2022
+    },
+    {
+      "cost": 1,
+      "effect": "it gets +1/+1 and gains haste until end of turn.",
+      "effect_price": 0.602,
+      "forecast": {
+        "effect": 0.602,
+        "line": 3.838,
+        "one": 3.026
+      },
+      "kicked_price": 2.968,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Yavimaya Iconoclast",
+      "period": 2020,
+      "plain_price": 2.366,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "DMU",
+      "spell_price": null,
+      "year": 2022
+    },
+    {
+      "cost": 2,
+      "effect": "return target nonland permanent card with mana value 2 or less from your graveyard to the battlefield.",
+      "effect_price": 1.407,
+      "forecast": {
+        "effect": 1.407,
+        "line": 2.615,
+        "one": 2.727
+      },
+      "kicked_price": 3.331,
+      "kind": "effect",
+      "mv": 2,
+      "name": "Sun-Blessed Healer",
+      "period": 2024,
+      "plain_price": 1.924,
+      "rarity": "uncommon",
+      "scored": true,
+      "set": "FDN",
+      "spell_price": null,
+      "year": 2024
+    }
+  ],
+  "entry_reference": {
+    "all": {
+      "cost_minus_price": [
+        0.0596,
+        0.0,
+        0.117
+      ],
+      "creatures": 1305,
+      "sets": 74
+    },
+    "kicker_sets": {
+      "cost_minus_price": [
+        0.2212,
+        0.053,
+        0.4596
+      ],
+      "creatures": 92,
+      "sets": 5
+    }
+  },
+  "intervals": "estimate, p05, p95 from reweighting whole printed sets",
+  "periods": [
+    2010,
+    2020,
+    2024
+  ],
+  "replay": {
+    "cards": 31,
+    "examples": [
+      {
+        "cost": "{1}{W}{B}",
+        "paragraphs": [
+          3,
+          2
+        ],
+        "plain": [
+          3,
+          3
+        ],
+        "seed": 524,
+        "text": "Flying\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls.",
+        "whole": [
+          3,
+          2
+        ]
+      },
+      {
+        "cost": "{2}{W}",
+        "paragraphs": [
+          3,
+          2
+        ],
+        "plain": [
+          3,
+          2
+        ],
+        "seed": 524,
+        "text": "Flash\nKicker {1}{W}\nWhen this creature enters, if it was kicked, tap target creature an opponent controls.",
+        "whole": [
+          3,
+          2
+        ]
+      },
+      {
+        "cost": "{3}{B}",
+        "paragraphs": [
+          4,
+          3
+        ],
+        "plain": [
+          3,
+          5
+        ],
+        "seed": 524,
+        "text": "Kicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life.",
+        "whole": [
+          4,
+          3
+        ]
+      },
+      {
+        "cost": "{4}{B}",
+        "paragraphs": [
+          2,
+          4
+        ],
+        "plain": [
+          3,
+          4
+        ],
+        "seed": 524,
+        "text": "Lifelink\nKicker {2}{B}\nWhen this creature enters, if it was kicked, each opponent loses 2 life.",
+        "whole": [
+          4,
+          3
+        ]
+      },
+      {
+        "cost": "{2}{W}",
+        "paragraphs": [
+          2,
+          2
+        ],
+        "plain": [
+          2,
+          2
+        ],
+        "seed": 524,
+        "text": "Flying\nKicker {1}{W}\nWhen this creature enters, if it was kicked, put a +1/+1 counter on this creature.",
+        "whole": [
+          2,
+          2
+        ]
+      },
+      {
+        "cost": "{2}{G}",
+        "paragraphs": [
+          2,
+          2
+        ],
+        "plain": [
+          3,
+          3
+        ],
+        "seed": 524,
+        "text": "Kicker {1}{G}\nWhen this creature enters, if it was kicked, put a +1/+1 counter on this creature.",
+        "whole": [
+          2,
+          2
+        ]
+      }
+    ],
+    "mean_power_plus_toughness": {
+      "paragraphs": 5.806,
+      "plain": 6.581,
+      "whole": 5.613
+    },
+    "plain_minus_paragraphs": [
+      0.774,
+      0.248,
+      1.19
+    ],
+    "plain_minus_whole": [
+      0.968,
+      0.409,
+      1.275
+    ],
+    "seeds": [
+      524,
+      532,
+      540,
+      548,
+      556
+    ],
+    "whole_minus_paragraphs": [
+      -0.194,
+      -0.496,
+      0.02
+    ]
+  },
+  "sample": {
+    "by_kind": {
+      "body": 24,
+      "effect": 43
+    },
+    "by_set": {
+      "DMU": 17,
+      "DOM": 10,
+      "FDN": 1,
+      "FUT": 1,
+      "INV": 15,
+      "MH2": 1,
+      "PLC": 2,
+      "ZEN": 10,
+      "ZNR": 10
+    },
+    "designs": 67,
+    "left_out": {
+      "changes a cast trigger": 1,
+      "cost is not mana": 1,
+      "kick not read": 3,
+      "multikicker": 10,
+      "two costs": 6,
+      "variable cost": 1
+    },
+    "scored": 39
+  },
+  "spells": {
+    "cost_minus_spell": [
+      0.2188,
+      -0.109,
+      0.536
+    ],
+    "effect_designs": 43,
+    "matched": 16,
+    "scored": {
+      "designs": 13,
+      "mean_cost": 2.6923,
+      "sets": 3,
+      "squared_error": {
+        "effect": 3.7314,
+        "one": 1.3227,
+        "spell": 0.6346
+      },
+      "vs_one": {
+        "effect": [
+          2.4087,
+          -0.6271,
+          4.916
+        ],
+        "spell": [
+          -0.6881,
+          -1.6246,
+          0.2281
+        ]
+      }
+    },
+    "sets": 5,
+    "within_one": 16
+  }
+}
