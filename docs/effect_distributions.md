@@ -104,7 +104,7 @@ The pre-2024 fit ran on 40 new paired seeds, 321–360. All nine variants passed
 | Draw only, half creature-only | 56 | 0.4628 |
 | Draw only, half partial | 50 | 0.4636 |
 
-For draw alone the cross-type blend changed distance by +0.00085 versus the creature-only blend (90% interval −0.00029 to +0.00168). Fully replacing current prices with shared or partial effects worsened distance. Keep these distributions as evidence for design analysis. The next useful experiment is to test whether the frequency of starting bodies depends on the effect family after controlling for color and rarity, using a separate estimate of mana given that body to avoid counting cost twice.
+For draw alone the cross-type blend changed distance by +0.00085 versus the creature-only blend (90% interval −0.00029 to +0.00168). Fully replacing current prices with shared or partial effects worsened distance. Keep these distributions as evidence for design analysis. The [follow-up study](effect_bodies.md) tests whether earlier body frequencies by effect family improve predictions while keeping mana prices fixed.
 
 ## Reproduction
 
