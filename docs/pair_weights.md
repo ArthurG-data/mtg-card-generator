@@ -116,7 +116,7 @@ A gap is the variant minus print. Both changes are on the same seeds.
 | Untap | 1.7 | 2.2 | 2.5 | 2.5 | +0.8 (−0.3 to +1.7) | +0.3 (−0.3 to +1.0) | +0.0 (−0.2 to +0.3) |
 | Damage creature | 2.4 | 2.1 | 2.7 | 2.8 | +0.3 (−0.8 to +1.3) | +0.6 (+0.4 to +0.8) | +0.1 (+0.0 to +0.1) |
 
-Three common kinds end more than one creature per 100 further from print than before, each inside the allowance of 2: the boost by 1.99, the trigger on attacking by 1.71 and a keyword for a cost by 1.68. With the last study's weights the same three were at 1.70, 1.71 and 2.35.
+Three kinds end more than one creature per 100 further from print than before, each inside the allowance of 2: the boost by 1.99, the trigger on attacking by 1.71 and a keyword for a cost by 1.68. With the last study's weights the same three were at 1.70, 1.71 and 2.35. The rule judges kinds on at least 5 creatures per 100 in print or in either variant it compares. A keyword for a cost is now at 4.4, under that line, and it would pass if it were judged.
 
 ## Where the boost and the keyword arrive
 
