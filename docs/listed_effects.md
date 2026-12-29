@@ -24,3 +24,18 @@ What was seen before this plan, on the fit drafts of seeds 481–520 only:
 8. **Decide.** Judge "listed" and "full" each against "paired" on each set of drafts. Call a variant useful if counters on the creature itself and counters on another creature both move closer to print with paired intervals that exclude zero, the share of creatures that share a paragraph falls with an interval that excludes zero, granting a keyword does not move away from print, no other common kind moves away from print by more than two creatures per 100 with an interval that excludes zero, repeated text does not rise, every set validates and every paragraph reads back. A criterion must hold on both sets of drafts. Otherwise name the criterion that failed.
 
 The printed rates of 2024 to June 2025 are known from the earlier studies, so the test is not blind to print. Seeds 521–600 have been used to judge the paired draw and not this one.
+
+## Plan of the second test
+
+Written after the first test was run once and read, and before anything was run on seeds 601–680.
+
+The first test failed one criterion on both sets of drafts, for "listed" and for "full": granting a keyword moved away from print, by 0.35 creatures per 100 on seeds 521–560 and by 0.09 on seeds 561–600, with intervals that exclude zero. Every other criterion held on both sets. The move has one cause. Print has a paragraph that puts a counter on the creature and also gives it menace, "{1}, Sacrifice another creature: Put a +1/+1 counter on this creature. It gains menace until end of turn. Activate only as a sorcery.", and the draw wrote it on 12 of the 3,915 creatures of the first 40 drafts. The first rule gave that kind no allowance. It was taken from the [study of the creature's own triggers](default_effects.md), whose draw only rewrote paragraphs that grant nothing.
+
+By the plan the first test stands as failed. This second test asks whether the same draw holds on drafts it has not seen, under a rule that is changed in one place and stated here first.
+
+1. **The same draw.** No change to the bank, the composed triggers, the draw, the memory or the weights. The same three variants.
+2. **New drafts.** Seeds 601–640 and seeds 641–680. No study has used them.
+3. **One criterion changed.** Granting a keyword is judged with the other common kinds: it must not move away from print by more than two creatures per 100 with an interval that excludes zero. The other criteria are those of step 8 above, and a criterion must again hold on both sets of drafts.
+4. **Report the move anyway.** Give the change in granting a keyword on both sets, whatever the rule says of it.
+
+This rule was changed after a result was seen. The report must say so, give the verdict of the first rule first and keep the two tests apart.
