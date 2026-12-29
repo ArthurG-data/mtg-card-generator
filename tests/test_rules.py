@@ -220,8 +220,9 @@ def test_bundled_rows_and_held_out_forecasts():
     actual = backtest()["2020_onward"]
     assert actual["all"]["cards"] == 2317
     for setting, loss in actual["all"]["error"].items():
+        # The fit differs by about one part in a million between CI runners.
         assert loss == pytest.approx(
-            saved["periods"]["2020_onward"]["all"]["error"][setting]
+            saved["periods"]["2020_onward"]["all"]["error"][setting], rel=1e-5
         )
     assert actual["all"]["error"]["rules"] < actual["all"]["error"]["words"]
     assert saved["generated"]["same_cards"]
