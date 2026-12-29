@@ -1,0 +1,45 @@
+# Can drawn paragraphs be kept within the creature's price?
+
+## Plan
+
+Follow-up to the [study of listed effects](listed_effects.md). Its "wider" draw writes paragraphs with a listed effect from print, with sound composed triggers, defined artifact tokens and backing off to a part. It prefers a paragraph printed within one mana value of the card and takes another when none is. Nothing stops a four-mana or five-mana ability from landing on a one-mana creature, and nothing checks that the fixed `color_power_v2` price can pay for the text with a legal body. This study compares bounding by printed mana value, pricing under the fixed `color_power_v2` model, and combining both. Keep it offline, keep production defaults and the `color_power_v2` forecasts fixed and leave the seven reserved expansions closed.
+
+What was seen before this plan, on the 2,985 printed creatures of 2016 to 2023 and the fit drafts of seeds 481–520 only (nothing was run on seeds 761–840):
+
+- On 2016 to 2023 print, expected mana value at a 1/1 body under the fixed `color_power_v2` model exceeds the card's mana value by more than 0.50 on 3.5 of 100 creatures, by more than 0.75 on 1.3 (99th percentile +0.79) and by more than 1.00 on 0.4. At the card's actual starting body, 2.0 of 100 exceed +1.00 (99th percentile +1.07).
+- On the 40 fit drafts (3,939 creatures; 1,780 with a listed effect; 2,010 listed paragraphs), "wider" rewrites 1,697 paragraphs. Of those, 233 come from more than one mana value away in print: 55 strictly above `mv + 1` (such as "When this creature enters, it deals 2 damage to any target." on a one-mana creature, or "{T}: Create a Treasure token." on a two-mana one) and 178 strictly below `mv - 1` (cheap abilities on five-mana or larger creatures).
+- Composed triggers currently carry only their clause's printed mana value; 120 of 1,978 composed entries have a lead whose minimum printed mana value exceeds the clause's.
+- At a 1/1 body, 185 of the 1,697 paragraphs "wider" writes produce a card with `E[mv | 1/1] - mv > 0.50`, 97 exceed `+0.75` and 50 exceed `+1.00`. Across all 1,780 listed-effect creatures (including those left in the generator's wording), 5.45 of 100 exceed `+0.75` and 2.64 exceed `+1.00` at 1/1; after `ColorBudget` redraws bodies, 8.15 of 100 exceed `+1.00` at their actual starting body (against 9.21 in the paired draw and 2.0 in 2016–2023 print).
+- Eleven policies were checked without redrawing bodies on seeds 481–520 against 2016–2023 print:
+  - Requiring `|p.mv - mv| <= 1` (`near`) drops 210 rewrites, shifts abilities for a cost down by 2.1 creatures per 100 and triggers on entering up by 1.4 (mostly by rejecting cheap abilities on large creatures), and still writes 164 paragraphs above `+0.50` and 43 above `+1.00` at 1/1 (such as a one-mana creature with Trample and "When this creature enters, draw a card.").
+  - Pricing alone (`E[mv | 1/1] <= mv + 0.50` or `+0.75`) eliminates model-overpriced rewrites, but leaves 31 to 41 rewrites printed above `mv + 1` where neighbor averaging prices rare high-mana triggers low (such as a five-mana attack-damage trigger on a one-mana creature, or a seven-mana token activation on a two-mana creature).
+  - Combining a one-sided printed mana-value ceiling (`p.mv <= mv + 1`, with composed `mv = max(clause_mv, min_lead_mv)`) and the `color_power_v2` price ceiling at `+0.75` (`bounded`) eliminates both `min_mv > mv + 1` (0 of 1,573 rewrites) and `E[mv | 1/1] - mv > 0.75` (0 of 1,573), keeps 1,573 of 1,697 rewrites, moves no common kind by more than 0.6 from "wider" (triggers on entering −0.5, abilities for a cost +0.2), and lowers all-listed creatures above `+0.75` from 5.45 to 3.60 per 100 (−1.85, −2.35 to −1.40) and above `+1.00` from 2.64 to 1.74 (−0.90, −1.38 to −0.41). Reading the twelve highest-priced rewritten cards showed no broken designs.
+  - A rescue fallback that replaced overpriced generator paragraphs with another timing was dropped because it shifted triggers on entering (−1.5) and abilities for a cost (+1.6) too far from print.
+- Seventeen distinct paragraphs in the merged and listed banks have a lower-case cost word after a comma before `: ` (such as `{1}, sacrifice another creature:`). Capitalizing cost words after a comma changes zero readings or model features and is included in the new variants while leaving "paired" and "wider" unchanged.
+
+1. **Composed mana value and cost casing.** Give each composed trigger `mv = max(clause.mv, min_lead_mv)`, where `min_lead_mv` is the lowest printed mana value of any kept paragraph with that lead and timing. Capitalize words after `, ` inside the cost before `: ` via an opt-in flag so earlier audits stay identical.
+2. **Exact card-level pricing under the fixed `color_power_v2` model.** Fit the `color_power_v2` stages once on `training_rows()` with `year < 2024` (verified to match `models.mana_layers.forecast(COLOR_POWER, ...)` to `< 1e-12`). For a creature and a candidate paragraph replacing row `i`, compute the card's expected mana value at a starting body of `1/1`, keeping the creature's cost, rarity, types, keywords and other paragraphs intact.
+3. **Five variants on identical drafts, no new weights.**
+   - `paired`: the confirmed paired draw (reference for the listed-effects census rule).
+   - `wider`: the baseline of the third test of [listed_effects.md](listed_effects.md), unchanged.
+   - `near`: `wider` with step 1, requiring `|p.mv - mv| <= 1` before picking a kept paragraph or part.
+   - `priced`: `wider` with steps 1–2, requiring `E[mv | 1/1, trial] <= card_mv + 0.75` before picking a kept paragraph or part (no hard printed mana-value gate).
+   - `bounded`: `wider` with steps 1–2, requiring both `p.mv <= card_mv + 1` (one-sided printed ceiling) and `E[mv | 1/1, trial] <= card_mv + 0.75`.
+   All variants keep the same set memory, part backoff, and weights of the paired draw. When no candidate satisfies the bound, the generator's paragraph is kept as before.
+4. **Two sets of fresh unseen drafts.** Seeds 761–800 and seeds 801–840. No study has used them (earlier studies used up through 760). Set mechanics and body redrawing (`ColorBudget(2024)`) run identically across all five variants.
+5. **Measure.**
+   - Full census against printed creatures of 2024 to June 2025 on matched slots, with 90% intervals and paired changes against both `paired` and `wider`.
+   - Sharing a paragraph within a set, repeated rules text, unread text, set validation, body fallbacks, unsupported set mechanics, starting power plus toughness change, and written-paragraph accounting (`paragraphs`, `rewritten`, `wrote a part`, `nothing kept does it`, `not read back`, `repeated within the set`).
+   - Strength measures with paired 90% seed-bootstrap intervals against `wider`:
+     - Rewritten listed paragraphs with `min_mv > card_mv + 1` (and also `min_mv > card_mv` and `|mv_diff| > 1`), where `min_mv` uses step 1's composed mana value.
+     - Rewritten listed paragraphs whose card has `E[mv | 1/1] - card_mv > 0.75` (and also `> 0.50` and `> 1.00`).
+     - All listed-effect creatures (rewritten or kept) with `E[mv | 1/1] - card_mv > 0.75` and `> 1.00`, and with actual redrawn starting body `E[mv | actual] - card_mv > 1.00`.
+6. **Decide.** Judge each of `near`, `priced` and `bounded` on each set of drafts. A variant passes only if every criterion below holds on **both** seeds 761–800 and seeds 801–840:
+   - Passes the full decision rule of the third test of [listed_effects.md](listed_effects.md) against `paired` (grow itself and grow others closer to print with intervals excluding zero, sharing falls, no other common kind moves away from print by more than 2 creatures per 100 with an interval excluding zero, repeated text does not rise, every set validates, zero unread text).
+   - Keeps `wider`'s census: no common kind moves away from print by more than 1.0 creature per 100 relative to `wider` with a paired 90% interval excluding zero, and creatures sharing a paragraph do not rise by more than 1.0 per 100 relative to `wider` with an interval excluding zero.
+   - Eliminates high-MV transfers: rewritten paragraphs with `min_mv > card_mv + 1` equal 0 (and fall relative to `wider` with an interval excluding zero).
+   - Eliminates model-overpriced rewrites: rewritten paragraphs with `E[mv | 1/1] - card_mv > 0.75` equal 0 (and fall relative to `wider` with an interval excluding zero).
+   - Lowers overpriced listed-effect creatures overall: all listed-effect creatures with `E[mv | 1/1] - card_mv > 0.75` fall relative to `wider` with a paired 90% interval excluding zero.
+7. **Report the rest whatever the rule says.** Report `E[mv | 1/1] - card_mv > 1.00`, `E[mv | actual] - card_mv > 1.00`, granting a keyword, triggers on entering, abilities for a cost, the kind that moves furthest from `wider`, and read both representative changed cards and the highest-priced remaining cards before reporting.
+
+The printed rates of 2024 to June 2025 are known from earlier studies, so the test is not blind to print. Seeds 761–840 have never been generated.
