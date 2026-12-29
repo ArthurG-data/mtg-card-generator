@@ -61,10 +61,11 @@ def build(cards, types):
     return Bank(train, found, kept), found, kept, dropped
 
 
-def replay(frames, cards, bank, seeds=SEEDS, rewrite=None):
+def replay(frames, cards, bank, seeds=SEEDS, rewrite=None, listed=None):
     """The merged `vocabulary` variant beside the same variant filled from the bank.
 
     `rewrite` may change a refilled creature before its set mechanic is applied.
+    `listed` may change a creature with a listed effect, which the bank leaves alone.
     """
     extra = surcharge()
     merged = alternatives(frames, cards, seeds)
@@ -93,6 +94,8 @@ def replay(frames, cards, bank, seeds=SEEDS, rewrite=None):
                 card = change(c, target, bank, key)
                 if rewrite:
                     card = rewrite(c, card, target, key)
+            elif listed:
+                card = listed(c, card, key)
             name = assign(plan, key)
             if name:
                 result = apply(card, VOCABULARY[name], extra)

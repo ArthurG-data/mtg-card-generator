@@ -98,8 +98,30 @@ def written(card, target):
     return out + [None] * (n - len(out))
 
 
+class Memory:
+    """The paragraphs already written in the set that is being drawn.
+
+    A key starts with the seed of the set and the position of the creature.
+    """
+
+    def __init__(self):
+        self.place = None
+        self.texts = set()
+
+    def of(self, key):
+        seed, pos = key.split(":")[:2]
+        place = (seed, int(pos))
+        if self.place is None or seed != self.place[0] or place[1] < self.place[1]:
+            self.texts = set()
+        self.place = place
+        return self.texts
+
+
 class Own:
     """Printed paragraphs by the trigger they replace, drawn in the printed mix."""
+
+    # A shared Memory keeps a set from printing one paragraph twice. Off by default.
+    memory = None
 
     def __init__(self, found, kept, allowed=TIMINGS):
         self.mix = defaultdict(Counter)
@@ -155,12 +177,28 @@ class Own:
             for d in choices
         ]
         found = Random(f"{key}:does").choices(choices, weights=weights)[0]
-        fit = [p for p in fit if p.does == found]
+        return self.worded([p for p in fit if p.does == found], at, key)
+
+    def worded(self, fit, at, key):
+        """One wording among paragraphs that do the same thing.
+
+        A set memory asks for a wording the set does not have yet. The effect is
+        already drawn, so the memory does not change how often it is written.
+        """
+        written = self.memory.of(key) if self.memory else None
+        if written:
+            if fresh := [p for p in fit if p.text not in written]:
+                fit = fresh
+            else:
+                self.status[f"{at}: repeated within the set"] += 1
         texts = Counter(p.text for p in fit)
         choices = sorted(texts)
-        return Random(f"{key}:text").choices(
+        text = Random(f"{key}:text").choices(
             choices, weights=[texts[t] for t in choices]
         )[0]
+        if written is not None:
+            written.add(text)
+        return text
 
     def redraw(self, card, changed, target, key):
         """The changed creature with each of its own triggers drawn from print."""

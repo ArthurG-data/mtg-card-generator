@@ -211,13 +211,13 @@ def report(cards, samples, fallback, first, second, train, weights, history):
     }
 
 
-def redrawn(made, workers):
+def redrawn(made, workers, trio=TRIO):
     """Redraw the bodies of every variant and validate every set."""
     samples = []
     fallback = Counter()
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for group, counts in pool.map(
-            partial(banked.batch, pair=TRIO),
+            partial(banked.batch, pair=trio),
             [made[i::workers] for i in range(workers)],
         ):
             samples.extend(group)
