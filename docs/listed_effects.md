@@ -40,6 +40,30 @@ By the plan the first test stands as failed. This second test asks whether the s
 
 This rule was changed after a result was seen. The report must say so, give the verdict of the first rule first and keep the two tests apart.
 
+## Plan of the third test
+
+Written after the report of the first two tests was published, and before anything was run on seeds 681–760.
+
+The draw of the first two tests composes triggers that are not sound cards. This was found by reading its examples and its bank after the report. On seeds 601–640, of the 1,528 paragraphs it wrote:
+
+- 51 give something at a step of every turn that print only gives on an event, such as "At the beginning of combat on your turn, draw a card."
+- 7 set themselves off, such as "Whenever you gain life, you gain 2 life."
+- 17 say "it" with nothing to point at.
+
+One more composed trigger has a dead creature fight. All of them join a kept lead to the clause of another trigger. So the rise in triggers at a step of each turn in the first two tests was not a gain, and the other gains have to be shown again without these triggers.
+
+What was seen on the fit drafts of seeds 481–520 before this plan: two versions of the changes below were run there, and the rule for a dead creature was added after the second without another run. With sound composing a counter on the creature itself goes from 14.7 to 11.2 against 9.7 in print, a counter on another creature from 0.7 to 4.3 against 6.4, and creatures sharing a paragraph from 38.6 to 26.7. Triggers at a step of each turn stay at 0.2. With the two additions of step 2 those counters reach 10.1 and 5.3, creating an artifact token goes from none to 2.9 against 2.5, creating a creature from 11.1 to 8.2 against 6.9, and the paragraphs that keep the generator's wording fall from 601 to 311 of 2,010. No common kind ends more than 1.1 further from print.
+
+1. **Compose only sound triggers.** A clause stays on a trigger that happens as often: once, on the creature's own entry or death, at a step of every turn, or on an event. Drop a clause that causes what its new lead waits for, a clause whose "it" has nothing to point at, a clause that needs the creature after its own death and a limit of once a turn on a trigger at a step.
+2. **Give the draw more to write.** Keep paragraphs that create a Treasure, Food or Clue token. The bank dropped them because an artifact creature carries those words as a subtype. The word is masked only where the token is created. And when no kept paragraph does all of what was drawn, write the largest part of it that a kept paragraph does and nothing else, drawn by its printed share among parts of equal size.
+3. **Three variants on identical drafts, no new weights.** "Paired" is the confirmed draw. "Sound" is the "full" variant of the first two tests with step 1. "Wider" adds step 2.
+4. **New drafts.** Seeds 681–720 and seeds 721–760. No study has used them.
+5. **Measure as before.** Add how many paragraphs with a listed effect the draw rewrites and how many keep the generator's wording.
+6. **Decide.** Judge "sound" and "wider" each against "paired" on each set of drafts by the rule of the second test. "Wider" must also bring creating an artifact token and creating a creature closer to print than "sound" does, with paired intervals that exclude zero. A criterion must hold on both sets. If "sound" fails, the gains of the first two tests rested on unsound triggers, and the report must say so.
+7. **Report the rest whatever the rule says.** Granting a keyword, triggers at a step of each turn and the kind that moves furthest from print.
+
+The rules of step 1 are about wording and timing. They do not ask how strong a composed trigger is, and nothing here measures play.
+
 ## Decision
 
 **By the first rule no, and by the second yes. On seeds 521–600 both variants fail one criterion on both sets of drafts: granting a keyword ends 0.35 and 0.09 creatures per 100 further from print, where the plan allowed nothing. On seeds 601–680, which no study had generated, the unchanged draw passes every criterion of the rule as revised before those drafts were run. The first rule would have failed there too, by 0.06 and 0.14. On all four sets of 40 drafts a counter on the creature itself falls from about 14 creatures per 100 to 10 or 11 against 10 in print, a counter on another creature rises from under 1 to more than 4 against 6 to 7, and creatures that share a paragraph with another of their set fall from 36 to 40 per 100 to 23 or 24. Use the "full" variant as the baseline of the next offline studies.**
