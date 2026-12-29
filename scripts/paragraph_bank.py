@@ -147,19 +147,25 @@ def printed_case(text):
     return SYMBOL.sub(lambda m: "{" + m.group(1).upper() + "}", text)
 
 
-def portable(found, types):
-    """Paragraphs that can move to another card, and why the others cannot."""
+def portable(found, types, payload=False, mask=None, lead_sets=LEAD_SETS):
+    """Paragraphs that can move to another card, and why the others cannot.
+
+    `payload` says whether the paragraphs carry one of the generator's listed effects.
+    `mask` may hide words that say nothing about the card a paragraph is on, before
+    the paragraph is compared with others and searched for a creature type.
+    """
     found = list(found)
     leads, clauses = defaultdict(set), defaultdict(set)
     parts = []
-    for p in found:
-        lead, clause = split(p.kind, p.text)
+    shown = [mask(p.text) if mask else p.text for p in found]
+    for p, text in zip(found, shown, strict=True):
+        lead, clause = split(p.kind, text)
         key = (p.kind, cost_pattern(lead)), (p.kind, pattern(clause))
         leads[key[0]].add(p.group)
         clauses[key[1]].add(p.group)
         parts.append(key)
     kept, dropped = [], Counter()
-    for p, (lead, clause) in zip(found, parts, strict=True):
+    for p, text, (lead, clause) in zip(found, shown, parts, strict=True):
         if p.unread or not p.does:
             reason = "unread text"
         elif p.word:
@@ -168,11 +174,11 @@ def portable(found, types):
             reason = "card name"
         elif not all(PAYABLE.fullmatch(s) for s in symbols(p.text)):
             reason = "other symbol"
-        elif creature_type(p.text, types):
+        elif creature_type(text, types):
             reason = "creature type"
         elif any(when == HAND for when, _ in p.does):
             reason = "trigger from the hand"
-        elif len(leads[lead]) < LEAD_SETS:
+        elif len(leads[lead]) < lead_sets:
             reason = "rare lead"
         elif len(clauses[clause]) < CLAUSE_SETS:
             reason = "rare clause"
@@ -180,7 +186,7 @@ def portable(found, types):
             written = printed_case(p.text)
             again = describe(written)
             same = does(written) == (p.does, False)
-            if again.kinds == (p.kind,) and not again.payload and same:
+            if again.kinds == (p.kind,) and again.payload == payload and same:
                 kept.append(p._replace(text=written))
                 continue
             reason = "reads back differently"
