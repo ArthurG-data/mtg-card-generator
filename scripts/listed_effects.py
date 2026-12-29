@@ -161,7 +161,7 @@ def twice(lead, clause):
     )
 
 
-def composed(leads, clauses, found, strict=False):
+def composed(leads, clauses, found, strict=False, lead_mv=False, costs=False):
     """Triggers made of a kept lead and the clause of another printed trigger.
 
     The pair of timing and effect must be in print, in as many sets as a clause
@@ -170,6 +170,8 @@ def composed(leads, clauses, found, strict=False):
     turn, and the other way. It also drops a clause whose "it" has nothing to point
     at, a clause that needs the creature after its death, a limit of once a turn on
     a trigger at a step and a clause that causes what its lead waits for.
+    `lead_mv` sets the composed trigger's mana value to at least the lowest
+    printed mana value of its lead.
     """
     printed = defaultdict(set)
     for p in found:
@@ -177,10 +179,14 @@ def composed(leads, clauses, found, strict=False):
             printed[pair].add(p.group)
     known = {pair for pair, groups in printed.items() if len(groups) >= CLAUSE_SETS}
     heads = Counter()
+    lead_min = {}
     for p in leads:
         lead = split(p.kind, p.text)[0]
         if p.kind in TRIGGERS and timing(p) and not MIXED.search(lead):
-            heads[p.kind, lead, timing(p)] += 1
+            key = (p.kind, lead, timing(p))
+            heads[key] += 1
+            if key not in lead_min or p.mv < lead_min[key]:
+                lead_min[key] = p.mv
     seen = {p.text for p in clauses} | {p.text for p in leads}
     out = []
     for p in clauses:
@@ -201,7 +207,9 @@ def composed(leads, clauses, found, strict=False):
                 or feeds(lead, clause)
             ):
                 continue
-            text = named(printed_case(f"{lead} {clause[0].lower()}{clause[1:]}"))
+            text = named(
+                printed_case(f"{lead} {clause[0].lower()}{clause[1:]}", costs=costs)
+            )
             if text in seen:
                 continue
             desc = describe(text)
@@ -216,7 +224,8 @@ def composed(leads, clauses, found, strict=False):
             ):
                 continue
             seen.add(text)
-            made = Paragraph(kind, pairs, text, p.group, p.color, False, False, p.mv)
+            mv = max(p.mv, lead_min[kind, lead, when]) if lead_mv else p.mv
+            made = Paragraph(kind, pairs, text, p.group, p.color, False, False, mv)
             out.extend([made] * min(COPIES, n))
     return out
 
