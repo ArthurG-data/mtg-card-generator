@@ -41,13 +41,15 @@ def clear(triple):
     return low > 0 or high < 0
 
 
-def kinds(source):
+def changed(source, pair, heading, title, columns, legend):
+    """Print, the variant before and the variant after, for kinds that changed."""
+    before, after = pair
     found = source["kinds"]
     matched = source["samples"]["matched"]
     listed = [k for k in source["listed"] if abs(found[k]["change"][0]) >= SHOWN]
     fig, ax, text = canvas(
-        "01    /    WHAT THE FILL PARAGRAPHS DO",
-        "The boost returns to its printed rate",
+        heading,
+        title,
         "Common and uncommon creatures per 100 with each kind of rule",
     )
     top = 30
@@ -58,18 +60,18 @@ def kinds(source):
     for i in range(6):
         ax.plot([x(i * top / 5)] * 2, [15, 69], color=TRACK, lw=1)
         text(x(i * top / 5), 71.5, f"{i * top / 5:g}", 10, MUTED, align="center")
-    text(86, 71.5, "Fixed", 10, MUTED, align="right")
-    text(96, 71.5, "Drawn", 10, MUTED, align="right")
+    text(86, 71.5, columns[0], 10, MUTED, align="right")
+    text(96, 71.5, columns[1], 10, MUTED, align="right")
     step = min(5.3, 51 / len(listed))
     for i, name in enumerate(listed):
         at = 66 - step * i
         v = found[name]
         text(4, at, label(name), 11, INK, True)
-        low, high = sorted((v["printed"], v[OLD_NAME], v[NEW_NAME]))[::2]
+        low, high = sorted((v["printed"], v[before], v[after]))[::2]
         ax.plot([x(low), x(high)], [at, at], color=TRACK, lw=3)
         ax.scatter(x(v["printed"]), at, s=46, marker="s", color=OLD, zorder=3)
         ax.scatter(
-            x(v[OLD_NAME]),
+            x(v[before]),
             at,
             s=44,
             marker="D",
@@ -78,8 +80,8 @@ def kinds(source):
             lw=1.4,
             zorder=4,
         )
-        ax.scatter(x(v[NEW_NAME]), at, s=50, marker="o", color=NEW, zorder=5)
-        for column, key in ((86, f"{OLD_NAME}_gap"), (96, f"{NEW_NAME}_gap")):
+        ax.scatter(x(v[after]), at, s=50, marker="o", color=NEW, zorder=5)
+        for column, key in ((86, f"{before}_gap"), (96, f"{after}_gap")):
             bold = clear(v[key])
             text(
                 column, at, signed(v[key][0]), 10, INK if bold else MUTED, bold, "right"
@@ -87,9 +89,9 @@ def kinds(source):
     ax.scatter(5, 8.5, s=46, marker="s", color=OLD)
     text(7, 8.5, "Printed, 2024 to June 2025", 10, MUTED)
     ax.scatter(31, 8.5, s=44, marker="D", facecolor="none", edgecolor=MUTED, lw=1.4)
-    text(33, 8.5, "Fixed templates", 10, MUTED)
-    ax.scatter(48, 8.5, s=50, marker="o", color=NEW)
-    text(50, 8.5, "Paragraphs drawn from print", 10, MUTED)
+    text(33, 8.5, legend[0], 10, MUTED)
+    ax.scatter(legend[2], 8.5, s=50, marker="o", color=NEW)
+    text(legend[2] + 2, 8.5, legend[1], 10, MUTED)
     text(
         4,
         3,
@@ -99,6 +101,17 @@ def kinds(source):
         MUTED,
     )
     return fig
+
+
+def kinds(source):
+    return changed(
+        source,
+        (OLD_NAME, NEW_NAME),
+        "01    /    WHAT THE FILL PARAGRAPHS DO",
+        "The boost returns to its printed rate",
+        ("Fixed", "Drawn"),
+        ("Fixed templates", "Paragraphs drawn from print", 48),
+    )
 
 
 def coverage(source):

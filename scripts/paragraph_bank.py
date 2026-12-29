@@ -25,6 +25,8 @@ CLAUSE_SETS = 2
 # Pooled observations added to a colour's own counts, as the count pilot does.
 BACKOFF = 20
 KINDS = ("activation", "event", "other")
+# An entry trigger. The count pilot never fills one, so the bank leaves it out.
+ENTRY = "entry"
 # Cycling or discarding the card. The creature would need that rule as well.
 HAND = "leaves hand"
 GRANTED = sorted(
@@ -54,6 +56,8 @@ class Paragraph(NamedTuple):
     color: str
     word: bool
     unread: bool
+    # Mana value of the creature it was printed on.
+    mv: int = 0
 
 
 def lines(text):
@@ -71,12 +75,12 @@ def does(text):
     return found, bool(trace["unread"])
 
 
-def collect(rows):
+def collect(rows, kinds=KINDS):
     """Every paragraph that could fill a slot, with its labels."""
     for r in rows:
         for line in lines(r["text"]):
             desc = describe(line)
-            if len(desc.kinds) != 1 or desc.kinds[0] not in KINDS or desc.payload:
+            if len(desc.kinds) != 1 or desc.kinds[0] not in kinds or desc.payload:
                 continue
             found, unread = does(line)
             yield Paragraph(
@@ -87,6 +91,7 @@ def collect(rows):
                 r["color"],
                 bool(ABILITY_WORD.match(line)),
                 unread,
+                int(r.get("mv", 0)),
             )
 
 
@@ -96,7 +101,7 @@ def split(kind, text):
     if kind == "activation":
         lead, _, clause = text.partition(": ")
         return lead + ":", clause
-    if kind == "event":
+    if kind in ("event", ENTRY):
         lead, _, clause = text.partition(", ")
         return lead + ",", clause
     if found := LEADING.match(text):

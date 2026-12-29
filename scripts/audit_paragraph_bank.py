@@ -61,8 +61,11 @@ def build(cards, types):
     return Bank(train, found, kept), found, kept, dropped
 
 
-def replay(frames, cards, bank, seeds=SEEDS):
-    """The merged `vocabulary` variant beside the same variant filled from the bank."""
+def replay(frames, cards, bank, seeds=SEEDS, rewrite=None):
+    """The merged `vocabulary` variant beside the same variant filled from the bank.
+
+    `rewrite` may change a refilled creature before its set mechanic is applied.
+    """
     extra = surcharge()
     merged = alternatives(frames, cards, seeds)
     for (seed, draw_seed, variants, notes, priced), (frame, _) in zip(
@@ -86,7 +89,10 @@ def replay(frames, cards, bank, seeds=SEEDS):
             if editable(c):
                 # The count pilot's choice of how many paragraphs and whether one
                 # is an entry trigger is read back from the text it wrote.
-                card = change(c, describe(old["oracle_text"]).state, bank, key)
+                target = describe(old["oracle_text"]).state
+                card = change(c, target, bank, key)
+                if rewrite:
+                    card = rewrite(c, card, target, key)
             name = assign(plan, key)
             if name:
                 result = apply(card, VOCABULARY[name], extra)
@@ -112,9 +118,9 @@ def rules(card):
     return text if isinstance(text, str) else ""
 
 
-def observe(seed, variants, notes):
+def observe(seed, variants, notes, pair=METHODS):
     out = []
-    frames = [variants[m] for m in METHODS]
+    frames = [variants[m] for m in pair]
     for idx, *cards in zip(
         frames[0].index, *(f.to_dict("records") for f in frames), strict=True
     ):
@@ -135,27 +141,27 @@ def observe(seed, variants, notes):
                 "pips": pips,
                 "rarity": base["rarity_name"],
                 "cost": base["mana_cost"],
-                "text": {m: rules(c) for m, c in zip(METHODS, cards, strict=True)},
+                "text": {m: rules(c) for m, c in zip(pair, cards, strict=True)},
                 "body": {
                     m: [int(x) for x in audit.starting(c)]
-                    for m, c in zip(METHODS, cards, strict=True)
+                    for m, c in zip(pair, cards, strict=True)
                 },
                 "unsupported": {
-                    m: "unsupported" in notes[m].get(idx, {}) for m in METHODS
+                    m: "unsupported" in notes[m].get(idx, {}) for m in pair
                 },
             }
         )
     return out
 
 
-def batch(drafts):
+def batch(drafts, pair=METHODS):
     budget = ColorBudget(audit.YEAR)
     cache = {}
     rows = []
     status = Counter()
     for seed, draw_seed, variants, notes, priced in drafts:
         status.update(rebuild(budget, draw_seed, variants, cache, priced))
-        rows.extend(observe(seed, variants, notes))
+        rows.extend(observe(seed, variants, notes, pair))
         print("Validated", seed, flush=True)
     return rows, status
 
@@ -186,8 +192,9 @@ def paired(old, new, cells, names):
     return {k: interval(estimate[j], draws[:, j]) for j, k in enumerate(names)}
 
 
-def census(reference, old, new):
+def census(reference, old, new, pair=METHODS):
     """Matched rates and gaps of both variants, and the change between them."""
+    before, after = pair
     names = sorted(
         set().union(*(v for rows in (reference, old, new) for *_, v in rows))
     )
@@ -203,10 +210,10 @@ def census(reference, old, new):
         out[name] = {
             "family": name.partition(": ")[0],
             "printed": x["printed"],
-            OLD: x["generated"],
-            f"{OLD}_gap": x["gap_90"],
-            NEW: y["generated"],
-            f"{NEW}_gap": y["gap_90"],
+            before: x["generated"],
+            f"{before}_gap": x["gap_90"],
+            after: y["generated"],
+            f"{after}_gap": y["gap_90"],
             "change": change_[name],
         }
     return out, {k: a[k] for k in ("cells", "printed", "generated")}
@@ -217,29 +224,32 @@ def settled(triple):
     return low > 0 or high < 0
 
 
-def closer(found):
+def closer(found, pair=METHODS):
     """How far the new variant moved toward print. Positive is closer."""
-    return round(abs(found[f"{OLD}_gap"][0]) - abs(found[f"{NEW}_gap"][0]), 3)
+    before, after = pair
+    return round(abs(found[f"{before}_gap"][0]) - abs(found[f"{after}_gap"][0]), 3)
 
 
-def listed(found):
+def listed(found, pair=METHODS):
     """Kinds common in print or in either variant, without the pooled rows."""
+    before, after = pair
     return sorted(
         (
             k
             for k, v in found.items()
-            if not k.endswith(": any") and max(v["printed"], v[OLD], v[NEW]) >= COMMON
+            if not k.endswith(": any")
+            and max(v["printed"], v[before], v[after]) >= COMMON
         ),
         key=lambda k: -found[k]["printed"],
     )
 
 
-def repeated(samples):
+def repeated(samples, pair=METHODS):
     """Extra copies per 100 nonblank rules texts within a set, and the change."""
     seeds = sorted({r["seed"] for r in samples})
     totals = np.zeros((len(seeds), 4))
     for i, seed in enumerate(seeds):
-        for j, m in enumerate(METHODS):
+        for j, m in enumerate(pair):
             d = diversity((seed, r["text"][m]) for r in samples if r["seed"] == seed)
             totals[i, 2 * j : 2 * j + 2] = d["texts"], d["extra_copies"]
 
@@ -248,20 +258,21 @@ def repeated(samples):
 
     base, draws = rates(totals.sum(0)), rates(seed_draws(totals))
     return {
-        OLD: round(float(base[0]), 3),
-        NEW: round(float(base[1]), 3),
+        pair[0]: round(float(base[0]), 3),
+        pair[1]: round(float(base[1]), 3),
         "change": interval(base[1] - base[0], draws[:, 1] - draws[:, 0]),
     }
 
 
-def bodies(samples):
+def bodies(samples, pair=METHODS):
     """Starting power plus toughness on the creatures whose text changed."""
+    before, after = pair
     seeds = sorted({r["seed"] for r in samples})
     totals = np.zeros((len(seeds), 3))
     for r in samples:
-        if r["text"][OLD] != r["text"][NEW]:
+        if r["text"][before] != r["text"][after]:
             row = totals[seeds.index(r["seed"])]
-            row += 1, sum(r["body"][OLD]), sum(r["body"][NEW])
+            row += 1, sum(r["body"][before]), sum(r["body"][after])
 
     def means(t):
         return t[..., 1:] / t[..., :1]
@@ -269,44 +280,44 @@ def bodies(samples):
     base, draws = means(totals.sum(0)), means(seed_draws(totals))
     return {
         "creatures": int(totals[:, 0].sum()),
-        OLD: round(float(base[0]), 3),
-        NEW: round(float(base[1]), 3),
+        before: round(float(base[0]), 3),
+        after: round(float(base[1]), 3),
         "change": interval(base[1] - base[0], draws[:, 1] - draws[:, 0]),
     }
 
 
-def examples(samples):
+def examples(samples, pair=METHODS):
     """The first rewritten creatures of the first seeds, one line each."""
     out = []
     for r in samples:
-        if r["text"][OLD] != r["text"][NEW] and len(out) < EXAMPLES:
+        if r["text"][pair[0]] != r["text"][pair[1]] and len(out) < EXAMPLES:
             out.append(
                 {
                     "seed": r["seed"],
                     "cost": r["cost"],
-                    **{m: r["text"][m] for m in METHODS},
-                    **{f"{m}_body": r["body"][m] for m in METHODS},
+                    **{m: r["text"][m] for m in pair},
+                    **{f"{m}_body": r["body"][m] for m in pair},
                 }
             )
     return out
 
 
-def decide(found, repeats, status):
+def decide(found, repeats, status, pair=METHODS, wanted=TARGETS):
     """The plan's criteria, each with what was measured."""
-    names = listed(found)
+    names = listed(found, pair)
     targets = {
         k: {
-            "closer": closer(found[k]),
+            "closer": closer(found[k], pair),
             "change": found[k]["change"],
-            "passed": closer(found[k]) > 0 and settled(found[k]["change"]),
+            "passed": closer(found[k], pair) > 0 and settled(found[k]["change"]),
         }
-        for k in TARGETS
+        for k in wanted
     }
     away = [
         k
         for k in names
-        if k not in TARGETS
-        and -closer(found[k]) > MOVED
+        if k not in wanted
+        and -closer(found[k], pair) > MOVED
         and settled(found[k]["change"])
     ]
     criteria = {
