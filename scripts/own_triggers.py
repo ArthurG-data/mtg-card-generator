@@ -64,11 +64,14 @@ def standalone(kept):
 
 
 def scale(does, weights):
-    """The weight of a paragraph: the geometric mean over the effects it has."""
-    found = sorted({effect for _, effect in does})
+    """The weight of a paragraph: the geometric mean over its timing and effect pairs.
+
+    A pair without a weight of its own takes the weight of its effect.
+    """
+    found = sorted(set(does))
     product = 1.0
-    for effect in found:
-        product *= weights.get(effect, 1.0)
+    for pair in found:
+        product *= weights.get(pair, weights.get(pair[1], 1.0))
     return product ** (1 / len(found)) if found else 1.0
 
 
