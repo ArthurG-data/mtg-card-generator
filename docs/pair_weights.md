@@ -1,0 +1,16 @@
+# Do weights per timing and effect bring a keyword for a cost back to print?
+
+## Plan
+
+Follow-up to the [effect weights](effect_weights.md). One weight per effect brought the temporary boost back within the allowance and failed narrowly on a new kind: a keyword for a cost ended at 5.1 per 100 against 1.2 in print, because the weight that raises static keywords raises those for a cost with them. This study fits the weights per timing and effect. Keep it offline, keep production defaults and the `color_power_v2` forecasts fixed and leave the seven reserved expansions closed.
+
+1. **Fit on other drafts.** Seeds 481–520 again, and print of 2016 to 2023, with the census on matched slots.
+2. **One weight per timing and effect.** A pair such as "for a cost, grant a keyword" gets its own weight. So does each effect, and a pair that has no weight of its own uses the weight of its effect. Fit a weight only for what a kept paragraph writes and what is on at least 20 printed creatures and on at least 20 generated creatures that the draw may write.
+3. **Aim the draw at what is left for it.** Creatures with a listed effect are not rewritten, and they carry some of these effects. The update is the printed rate minus the rate on those creatures, divided by the rate on the creatures the draw may write. As before, each step stays between one half and two, there are three rounds and the product stays between one quarter and four. A paragraph with several pairs takes the geometric mean of their weights.
+4. **Replay on identical drafts.** Seeds 521–560. Three variants on the same drafts: the merged bank variant, the draw with the saved weights of the last study and the draw with the new weights. Set mechanics are assigned as before. Bodies are redrawn from the fixed price of the new text with the same draw for each position. Report unsupported slots and body fallbacks.
+5. **Measure with the census.** Matched slots against printed creatures of 2024 to June 2025, creatures per 100 with 90% intervals from reweighting sets and seeds, and paired changes on the same seeds. Add repeated rules text within a set and the change in power plus toughness on the rewritten creatures.
+6. **Decide.** Compare the new draw with the merged bank variant under the criteria of the last two studies. Call it useful if tapping an opposing creature, damage to a player and abilities for a cost all move closer to print with paired intervals that exclude zero, granting a keyword does not move away from print, no other common kind moves away from print by more than two creatures per 100 with an interval that excludes zero, repeated text does not rise, every set validates and every paragraph reads back. Otherwise name the criterion that failed. Report the change from the last study's draw beside it. Deliver code, tests, saved results, the fitted weights and graphs.
+
+This is the fourth draw judged on seeds 521–560 against the same print, and each was designed after the last one's result. The criteria have not changed since the draw of the mix of triggers. The test is not blind.
+
+The last report advised leaving alone the effects the draw barely writes. Step 3 replaces that advice: the update measures how much of an effect the draw writes and scales the step by it.
