@@ -281,3 +281,60 @@ def test_a_trigger_at_a_step_needs_no_limit_of_once_a_turn():
     assert listed.twice("at the beginning of your upkeep,", limit)
     assert not listed.twice("whenever you gain life,", limit)
     assert not listed.twice("at the beginning of your upkeep,", "you gain 1 life.")
+
+
+def test_a_trigger_must_not_set_itself_off():
+    token = "create a 1/1 white soldier creature token."
+    thopter = "create a 1/1 colorless thopter artifact creature token with flying."
+
+    assert listed.feeds("whenever you gain life,", "you gain 1 life.")
+    assert listed.feeds("whenever you gain life,", "scry 1 and you gain 2 life.")
+    assert listed.feeds("whenever another creature you control enters,", token)
+    assert listed.feeds("whenever an artifact you control enters,", thopter)
+    assert listed.feeds(
+        "whenever an artifact you control enters,", "create a treasure token."
+    )
+    # Its own entry happens once, and a counter is not a gain of life.
+    assert not listed.feeds("when this creature enters,", token)
+    assert not listed.feeds("whenever you gain life,", "put a +1/+1 counter on it.")
+    assert not listed.feeds(
+        "whenever you draw your second card each turn,", "draw a card."
+    )
+
+
+def test_strict_composing_drops_a_trigger_that_sets_itself_off():
+    cast = "whenever you cast a noncreature spell, you gain 1 life."
+    rows = [printed(f"{GROW}\n{cast}", group) for group in ("AAA", "BBB", "CCC")]
+    found, kept = collected(rows)
+    loop = "Whenever you gain life, you gain 1 life."
+
+    assert loop in {p.text for p in listed.composed(kept, kept, found)}
+    assert loop not in {p.text for p in listed.composed(kept, kept, found, True)}
+
+
+def test_strict_composing_keeps_an_event_clause_off_a_step_of_every_turn():
+    upkeep = "at the beginning of your upkeep, scry 1."
+    cast = "whenever you cast a noncreature spell, scry 2."
+    rows = [
+        printed(f"{upkeep}\n{cast}\n{GROW}", group) for group in ("AAA", "BBB", "CCC")
+    ]
+    found, kept = collected(rows)
+    free = "At the beginning of your upkeep, scry 2."
+
+    assert listed.side("at the beginning of your upkeep,", "each turn") == "step"
+    assert listed.side("whenever you gain life,", "event") == "event"
+    assert listed.side("when this creature dies,", "dies") == "once"
+    assert free in {p.text for p in listed.composed(kept, kept, found)}
+    strict = {p.text for p in listed.composed(kept, kept, found, True)}
+    assert free not in strict
+    assert "Whenever you gain life, scry 2." in strict
+
+
+def test_a_dead_creature_does_not_fight_or_grow():
+    dies = "when this creature dies,"
+
+    assert listed.gone(dies, "you may have it fight target creature you don't control.")
+    assert listed.gone(dies, "put a +1/+1 counter on this creature.")
+    assert not listed.gone(dies, "it deals 2 damage to any target.")
+    assert not listed.gone(dies, "put a +1/+1 counter on target creature.")
+    assert not listed.gone("when this creature enters,", "put a +1/+1 counter on it.")

@@ -45,22 +45,22 @@ TARGETS = ("effect: grow itself", "effect: grow others")
 SHARED = "creatures sharing a paragraph fell"
 
 
-def build(cards, types, wider=False):
+def build(cards, types, strict=False, tokens=False):
     """The merged bank and draw, and the paragraphs with a listed effect.
 
-    `wider` also keeps paragraphs that create a defined artifact token and drops
-    composed triggers whose "it" has nothing to point at.
+    `strict` composes only sound triggers. `tokens` also keeps paragraphs that
+    create an artifact token the rules define.
     """
     bank, train, found, kept = single.build(cards, types)
     earlier = [r for r in printed_rows(cards) if WINDOW <= r["year"] < audit.YEAR]
     seen = list(collect(paragraphs_only(earlier)))
-    mask = masked_wide if wider else masked
+    mask = masked_wide if tokens else masked
     held, dropped = portable(seen, set(types), payload=True, mask=mask)
     held, more = standalone([p._replace(text=named(p.text)) for p in held])
     # Clauses may come from paragraphs whose lead is too rare to keep whole.
     loose, _ = portable(seen, set(types), payload=True, mask=mask, lead_sets=1)
     loose, _ = standalone([p._replace(text=named(p.text)) for p in loose])
-    made = composed([*kept, *held], loose, seen, strict=wider)
+    made = composed([*kept, *held], loose, seen, strict=strict)
     return (bank, train, found, kept, seen, held, made), dropped + more
 
 

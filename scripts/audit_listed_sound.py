@@ -1,4 +1,4 @@
-"""Draft replay of the listed draw with more that it can write."""
+"""Draft replay of the listed draw with sound composed triggers, and with more to write."""
 
 import argparse
 import json
@@ -17,18 +17,20 @@ from scripts.pair_weights import saved
 
 FIT = {"fit": range(481, 521)}
 SETS = {"first": range(681, 721), "second": range(721, 761)}
-FULL, TOKENS, WIDER = "full", "tokens", "wider"
-TRIO = (FULL, TOKENS, WIDER)
-NEW = (TOKENS, WIDER)
-TARGETS = ("effect: make artifact", "effect: make creature")
-SHARED = "shared paragraphs did not rise"
+PAIRED, SOUND, WIDER = first.PAIRED, "sound", "wider"
+TRIO = (PAIRED, SOUND, WIDER)
+NEW = (SOUND, WIDER)
+# What the wider draw must bring closer to print than the sound draw does.
+MORE = ("effect: make artifact", "effect: make creature")
+WROTE = "creating an artifact and a creature closer than the sound draw"
 
 
-def draws(parts, wide, variant, weights):
-    """Each variant's bank and draws. All three share the memory of the full draw."""
-    if variant == FULL:
-        return parts, first.draws(parts, first.FULL, weights)
-    return wide, first.draws(wide, first.FULL, weights, back_off=variant == WIDER)
+def draws(sound, wide, variant, weights):
+    """Each variant's bank and draws. The listed draws share their memory."""
+    if variant == PAIRED:
+        return sound, first.draws(sound, PAIRED, weights)
+    parts = wide if variant == WIDER else sound
+    return parts, first.draws(parts, first.FULL, weights, back_off=variant == WIDER)
 
 
 def replay(frames, cards, made, seeds):
@@ -46,15 +48,31 @@ def replay(frames, cards, made, seeds):
         )
 
 
-def decide(rates, samples, pair):
-    """The criteria for one variant against the full draw."""
-    repeats = banked.repeated(samples, pair)
-    unread = sum("card: unread text" in v for *_, v in banked.records(samples, pair[1]))
-    status = {"valid": True, "read back": unread == 0}
-    result = banked.decide(rates, repeats, status, pair, TARGETS)
-    share = first.shared(samples, pair)
-    result["criteria"][SHARED] = share["change"][1] <= 0
-    result["useful"] = all(result["criteria"].values())
+def more(rates):
+    """Whether the wider draw is closer to print than the sound draw where it adds."""
+    return {
+        k: {
+            "closer": banked.closer(
+                {**rates[k], "change": rates[k]["step"]}, (SOUND, WIDER)
+            ),
+            "step": rates[k]["step"],
+            "passed": abs(rates[k][f"{WIDER}_gap"][0])
+            < abs(rates[k][f"{SOUND}_gap"][0])
+            and banked.settled(rates[k]["step"]),
+        }
+        for k in MORE
+    }
+
+
+def decide(rates, samples, new):
+    """The rule of the second test against the paired draw, and one more for "wider"."""
+    result, repeats, share, unread = first.decide(
+        rates, samples, (PAIRED, new), steady=False
+    )
+    if new == WIDER:
+        result["more"] = more(rates)
+        result["criteria"][WROTE] = all(v["passed"] for v in result["more"].values())
+        result["useful"] = all(result["criteria"].values())
     return result, repeats, share, unread
 
 
@@ -74,23 +92,24 @@ def measured(cards, samples, fallback, made):
     """One set of drafts: the census, both decisions and the checks."""
     reference = printed([r for r in cards if r["year"] >= audit.YEAR])
     rows = {m: banked.records(samples, m) for m in TRIO}
-    out = {"variants": {}, "written": {FULL: written(made[FULL][1][1].status)}}
+    out = {"variants": {}, "written": {}}
     for new in NEW:
         other = next(m for m in NEW if m != new)
-        rates, matched = mixed.census(reference, rows, (FULL, other, new))
-        decision, repeats, share, unread = decide(rates, samples, (FULL, new))
+        rates, matched = mixed.census(reference, rows, (PAIRED, other, new))
+        decision, repeats, share, unread = decide(rates, samples, new)
+        status = made[new][1][1].status
         out["matched"] = matched
-        out["written"][new] = written(made[new][1][1].status)
+        out["written"][new] = written(status)
         out["variants"][new] = {
             "kinds": rates,
-            "listed": mixed.listed(rates, (FULL, other, new)),
+            "listed": mixed.listed(rates, (PAIRED, other, new)),
             "decision": decision,
             "repeated_text": repeats,
             "sharing": share,
-            "bodies": banked.bodies(samples, (FULL, new)),
+            "bodies": banked.bodies(samples, (PAIRED, new)),
             "unread": unread,
-            "rewritten": sum(r["text"][FULL] != r["text"][new] for r in samples),
-            "draw": dict(sorted(made[new][1][1].status.items())),
+            "rewritten": sum(r["text"][PAIRED] != r["text"][new] for r in samples),
+            "draw": dict(sorted(status.items())),
         }
     out["generated"] = {
         "cards": len(samples),
@@ -100,16 +119,17 @@ def measured(cards, samples, fallback, made):
     out["unsupported_mechanics"] = {
         m: sum(r["unsupported"][m] for r in samples) for m in TRIO
     }
-    # The first creatures the wider draw changed.
-    out["examples"] = mixed.examples(samples, (TOKENS, FULL, WIDER))[:12]
+    # The first creatures the wider draw writes otherwise than the sound draw.
+    out["examples"] = mixed.examples(samples, (PAIRED, SOUND, WIDER))[:12]
     return out
 
 
 def agreed(found):
     """Each variant's verdict. A criterion must hold on every set of drafts."""
-    criteria = next(iter(found.values()))["variants"][WIDER]["decision"]["criteria"]
     out = {}
     for v in NEW:
+        first_set = next(iter(found.values()))
+        criteria = first_set["variants"][v]["decision"]["criteria"]
         held = {
             c: {k: found[k]["variants"][v]["decision"]["criteria"][c] for k in found}
             for c in criteria
@@ -123,12 +143,12 @@ def run(path, workers, sets=None):
     sets = sets or SETS
     cards = [r for r in catalogue(path)[2] if r["host"] == "Creature"]
     types = banked.creature_types(path)
-    parts, dropped = first.build(cards, types)
-    wide, lost = first.build(cards, types, wider=True)
+    sound, dropped = first.build(cards, types, strict=True)
+    wide, lost = first.build(cards, types, strict=True, tokens=True)
     weights = confirmation.weights(confirmation.first())
     out = {
         "bank": {
-            FULL: first.bank_report(parts, dropped),
+            SOUND: first.bank_report(sound, dropped),
             WIDER: first.bank_report(wide, lost),
         },
         "weights": {"source": confirmation.FIRST, "values": saved(weights)},
@@ -136,7 +156,7 @@ def run(path, workers, sets=None):
         "sets": {},
     }
     for key, seeds in sets.items():
-        made = {m: draws(parts, wide, m, weights) for m in TRIO}
+        made = {m: draws(sound, wide, m, weights) for m in TRIO}
         found = list(replay(single.drafts(seeds), cards, made, seeds))
         samples, fallback = paired.redrawn(found, workers, TRIO)
         out["sets"][key] = {

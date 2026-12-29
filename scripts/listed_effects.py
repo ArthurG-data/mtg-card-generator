@@ -109,6 +109,51 @@ def dangling(lead, clause):
     return not own or bool(NOUN.search(lead.lower().replace("this creature", "")))
 
 
+# What a lead waits for, and a clause that causes it. Such a trigger sets itself off.
+FEEDS = tuple(
+    (re.compile(lead), re.compile(clause))
+    for lead, clause in (
+        (r"\byou gain life\b", r"\byou gain \S+ life\b"),
+        (r"(?<!this )\bcreatures? (?:you control )?enters\b", r"\bcreature tokens?\b"),
+        (
+            r"\bartifacts? (?:you control )?enters\b",
+            r"\b(?:artifact|treasure|food|clue)\b[^.]*\btokens?\b",
+        ),
+        (r"\byou draw a card\b", r"\bdraws? \S+ cards?\b"),
+        (r"\byou discard\b", r"\bdiscards? \S+ cards?\b"),
+        (r"\bcounters? (?:is|are) put on\b", r"\bput \S+ \S+ counters?\b"),
+        (r"\blands? (?:you control )?enters\b", r"\bonto the battlefield\b"),
+        (r"\byou sacrifice\b", r"\bsacrifices? "),
+    )
+)
+
+
+def feeds(lead, clause):
+    """Whether the clause causes the event the lead waits for."""
+    lead, clause = lead.lower(), clause.lower()
+    return any(a.search(lead) and b.search(clause) for a, b in FEEDS)
+
+
+# What a clause asks of the creature that only a creature on the battlefield can do.
+PRESENT = re.compile(
+    r"\b(?:it|this creature) (?:fights?|gets|gains)\b|\bhave it fight\b"
+    r"|\bcounters? on (?:it|this creature)\b|\b(?:un)?tap (?:it|this creature)\b",
+    re.IGNORECASE,
+)
+
+
+def gone(lead, clause):
+    """Whether the clause needs the creature after the death the lead waits for."""
+    return "this creature dies" in lead.lower() and bool(PRESENT.search(clause))
+
+
+def side(lead, when):
+    """How often a trigger happens: once, at a step of every turn, or on an event."""
+    if when in ONCE:
+        return "once"
+    return "step" if lead.lower().startswith("at the beginning") else "event"
+
+
 def twice(lead, clause):
     """Whether the clause limits to once a turn a trigger that a step already limits."""
     return lead.lower().startswith("at the beginning") and clause.lower().endswith(
@@ -121,8 +166,10 @@ def composed(leads, clauses, found, strict=False):
 
     The pair of timing and effect must be in print, in as many sets as a clause
     pattern needs, and the whole must read back with the same listed effects.
-    `strict` also drops a clause whose "it" has nothing to point at, and a limit of
-    once a turn on a trigger at a step.
+    `strict` keeps a clause printed on an event off a trigger at a step of every
+    turn, and the other way. It also drops a clause whose "it" has nothing to point
+    at, a clause that needs the creature after its death, a limit of once a turn on
+    a trigger at a step and a clause that causes what its lead waits for.
     """
     printed = defaultdict(set)
     for p in found:
@@ -139,14 +186,20 @@ def composed(leads, clauses, found, strict=False):
     for p in clauses:
         if p.kind not in TRIGGERS or not timing(p):
             continue
-        clause = split(p.kind, p.text)[1]
+        source, clause = split(p.kind, p.text)
         if BACK.search(clause) or clause.lower().startswith(("if ", "you may pay")):
             continue
         wanted = families(p.text)
         for (kind, lead, when), n in sorted(heads.items()):
             if (when in ONCE) != (timing(p) in ONCE):
                 continue
-            if strict and (dangling(lead, clause) or twice(lead, clause)):
+            if strict and (
+                side(lead, when) != side(source, timing(p))
+                or dangling(lead, clause)
+                or gone(lead, clause)
+                or twice(lead, clause)
+                or feeds(lead, clause)
+            ):
                 continue
             text = named(printed_case(f"{lead} {clause[0].lower()}{clause[1:]}"))
             if text in seen:
