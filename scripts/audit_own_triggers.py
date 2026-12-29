@@ -97,14 +97,14 @@ def draws(status):
     return out
 
 
-def decide(found, repeats, status):
+def decide(found, repeats, status, pair=PAIR, wanted=TARGETS):
     """The plan's criteria. The merged rule plus one kind that must hold still."""
-    result = banked.decide(found, repeats, status, PAIR, TARGETS)
+    result = banked.decide(found, repeats, status, pair, wanted)
     steady = found[STEADY]
-    held = banked.closer(steady, PAIR) >= 0 or not banked.settled(steady["change"])
+    held = banked.closer(steady, pair) >= 0 or not banked.settled(steady["change"])
     result["steady"] = {
         "kind": STEADY,
-        "closer": banked.closer(steady, PAIR),
+        "closer": banked.closer(steady, pair),
         "change": steady["change"],
     }
     result["criteria"]["granting a keyword did not move away"] = held

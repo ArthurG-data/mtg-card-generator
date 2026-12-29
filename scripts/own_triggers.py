@@ -63,12 +63,12 @@ def standalone(kept):
     return out, dropped
 
 
-def role(paragraph):
+def role(paragraph, allowed=TIMINGS):
     """The trigger a printed paragraph can stand in for, if it has one timing."""
     timings = {when for when, _ in paragraph.does}
     if len(timings) == 1:
         (when,) = timings
-        if when in TIMINGS.get(paragraph.kind, ()):
+        if when in allowed.get(paragraph.kind, ()):
             return when
     return None
 
@@ -89,16 +89,16 @@ def written(card, target):
 class Own:
     """Printed paragraphs by the trigger they replace, drawn in the printed mix."""
 
-    def __init__(self, found, kept):
+    def __init__(self, found, kept, allowed=TIMINGS):
         self.mix = defaultdict(Counter)
         self.whole = defaultdict(Counter)
         for p in found:
-            if at := role(p):
+            if at := role(p, allowed):
                 self.mix[at, p.color][p.does] += 1
                 self.whole[at][p.does] += 1
         self.kept = defaultdict(list)
         for p in kept:
-            if at := role(p):
+            if at := role(p, allowed):
                 self.kept[at].append(p)
         self.status = Counter()
 
@@ -114,9 +114,12 @@ class Own:
         ]
 
     def draw(self, card, tag, key):
-        """A paragraph for one trigger, or None when no kept paragraph fits."""
-        at = ROLES[tag]
-        fit = self.options(card, at)
+        """A paragraph for one of the generator's tags, or None when none fits."""
+        return self.pick(card, ROLES[tag], f"{key}:{tag}")
+
+    def pick(self, card, at, key, used=()):
+        """A paragraph for one trigger that the card does not have yet, or None."""
+        fit = [p for p in self.options(card, at) if p.text not in used]
         if not fit:
             self.status[f"{at}: no paragraph fits"] += 1
             return None
@@ -134,11 +137,11 @@ class Own:
         local, whole = self.mix[at, group], self.whole[at]
         choices = sorted({p.does for p in fit})
         weights = [local[d] + BACKOFF * whole[d] / whole.total() for d in choices]
-        found = Random(f"{key}:{tag}:does").choices(choices, weights=weights)[0]
+        found = Random(f"{key}:does").choices(choices, weights=weights)[0]
         fit = [p for p in fit if p.does == found]
         texts = Counter(p.text for p in fit)
         choices = sorted(texts)
-        return Random(f"{key}:{tag}:text").choices(
+        return Random(f"{key}:text").choices(
             choices, weights=[texts[t] for t in choices]
         )[0]
 
