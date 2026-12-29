@@ -91,9 +91,10 @@ class Table:
 class Mix:
     """Every paragraph of an editable creature drawn again, roles first."""
 
-    def __init__(self, train, found, kept):
+    def __init__(self, train, found, kept, weights=None):
         self.table = Table(train)
         self.own = own.Own(found, kept, TIMINGS)
+        self.own.weights = dict(weights or {})
         # The redraw of the generator's own triggers, for creatures no role fits.
         self.spare = own.Own(found, kept)
         self.status = Counter()

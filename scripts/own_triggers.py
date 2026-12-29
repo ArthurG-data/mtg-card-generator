@@ -63,6 +63,15 @@ def standalone(kept):
     return out, dropped
 
 
+def scale(does, weights):
+    """The weight of a paragraph: the geometric mean over the effects it has."""
+    found = sorted({effect for _, effect in does})
+    product = 1.0
+    for effect in found:
+        product *= weights.get(effect, 1.0)
+    return product ** (1 / len(found)) if found else 1.0
+
+
 def role(paragraph, allowed=TIMINGS):
     """The trigger a printed paragraph can stand in for, if it has one timing."""
     timings = {when for when, _ in paragraph.does}
@@ -100,6 +109,8 @@ class Own:
         for p in kept:
             if at := role(p, allowed):
                 self.kept[at].append(p)
+        # Fitted weights by effect. Without them the printed mix is drawn as it is.
+        self.weights = {}
         self.status = Counter()
 
     def options(self, card, at):
@@ -136,7 +147,10 @@ class Own:
             self.status[f"{at}: printed in another colour"] += 1
         local, whole = self.mix[at, group], self.whole[at]
         choices = sorted({p.does for p in fit})
-        weights = [local[d] + BACKOFF * whole[d] / whole.total() for d in choices]
+        weights = [
+            (local[d] + BACKOFF * whole[d] / whole.total()) * scale(d, self.weights)
+            for d in choices
+        ]
         found = Random(f"{key}:does").choices(choices, weights=weights)[0]
         fit = [p for p in fit if p.does == found]
         texts = Counter(p.text for p in fit)

@@ -72,29 +72,30 @@ def replay(frames, cards, bank, own, mix, seeds=SEEDS):
         )
 
 
-def census(reference, rows):
+def census(reference, rows, trio=TRIO):
     """Matched rates and gaps of the three variants, and the two paired changes."""
+    first, second, last = trio
     names = sorted(
         set().union(*(v for group in (reference, *rows.values()) for *_, v in group))
     )
     left = table(reference, names)
     checks = {m: compare(left, table(found, names)) for m, found in rows.items()}
     seen = Counter(key for _, key, _ in reference)
-    cells = {key for _, key, _ in rows[BANK] if seen[key] >= 5}
-    change = banked.paired(rows[BANK], rows[MIX], cells, names)
-    step = banked.paired(rows[OWN], rows[MIX], cells, names)
+    cells = {key for _, key, _ in rows[first] if seen[key] >= 5}
+    change = banked.paired(rows[first], rows[last], cells, names)
+    step = banked.paired(rows[second], rows[last], cells, names)
     out = {}
     for kind in names:
         out[kind] = {
             "family": kind.partition(": ")[0],
-            "printed": checks[BANK]["rates"][kind]["printed"],
+            "printed": checks[first]["rates"][kind]["printed"],
             "change": change[kind],
             "step": step[kind],
         }
-        for m in TRIO:
+        for m in trio:
             out[kind][m] = checks[m]["rates"][kind]["generated"]
             out[kind][f"{m}_gap"] = checks[m]["rates"][kind]["gap_90"]
-    return out, {k: checks[BANK][k] for k in ("cells", "printed", "generated")}
+    return out, {k: checks[first][k] for k in ("cells", "printed", "generated")}
 
 
 def unmatched(reference, names):
@@ -103,14 +104,14 @@ def unmatched(reference, names):
     return {k: round(100 * seen[k] / len(reference), 3) for k in names}
 
 
-def listed(found):
+def listed(found, trio=TRIO):
     """Kinds common in print or in a variant, without the pooled rows."""
     return sorted(
         (
             k
             for k, v in found.items()
             if not k.endswith(": any")
-            and max(v["printed"], *(v[m] for m in TRIO)) >= COMMON
+            and max(v["printed"], *(v[m] for m in trio)) >= COMMON
         ),
         key=lambda k: -found[k]["printed"],
     )
@@ -144,14 +145,14 @@ def shares(texts):
     return {**out, "none": round(100 * seen[None] / total, 1), "paragraphs": total}
 
 
-def written(cards, train, samples):
+def written(cards, train, samples, trio=TRIO):
     """Those shares in print before and after, and on the creatures the draw changed."""
     fresh = printed_rows([r for r in cards if r["year"] >= audit.YEAR])
-    rows = [r for r in samples if r["text"][BANK] != r["text"][MIX]]
+    rows = [r for r in samples if r["text"][trio[0]] != r["text"][trio[-1]]]
     return {
         "earlier": shares(r["text"] for r in train),
         "printed": shares(r["text"] for r in fresh if not r["desc"].payload),
-        **{m: shares(r["text"][m] for r in rows) for m in TRIO},
+        **{m: shares(r["text"][m] for r in rows) for m in trio},
     }
 
 
@@ -188,17 +189,17 @@ def draws(status):
     return out
 
 
-def examples(samples):
+def examples(samples, trio=TRIO):
     """The first creatures the new draw changed, with all three texts."""
     out = []
     for r in samples:
-        if r["text"][OWN] != r["text"][MIX] and len(out) < EXAMPLES:
+        if r["text"][trio[1]] != r["text"][trio[2]] and len(out) < EXAMPLES:
             out.append(
                 {
                     "seed": r["seed"],
                     "cost": r["cost"],
-                    **{m: r["text"][m] for m in TRIO},
-                    **{f"{m}_body": r["body"][m] for m in TRIO},
+                    **{m: r["text"][m] for m in trio},
+                    **{f"{m}_body": r["body"][m] for m in trio},
                 }
             )
     return out
