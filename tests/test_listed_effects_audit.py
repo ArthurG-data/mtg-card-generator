@@ -15,9 +15,10 @@ from scripts import (
 from scripts import audit_listed_effects as audit
 from scripts import audit_pair_weights as paired
 from scripts import audit_pair_weights_confirmation as confirmation
-from scripts.listed_effects_figures import AGAIN, FIRST, figures, rows
 
 ROOT = Path(__file__).resolve().parents[1]
+FIRST = "data/listed_effects_v1.json"
+AGAIN = "data/listed_effects_again_v1.json"
 KEYWORD = "effect: gain keyword"
 STILL = "granting a keyword did not move away"
 AWAY = "no other kind moved away"
@@ -135,21 +136,3 @@ def test_every_set_of_drafts_reads_back_and_shares_fewer_paragraphs(first, again
                 assert made["repeated_text"]["change"][0] < 0
                 for target in audit.TARGETS:
                     assert made["decision"]["targets"][target]["passed"]
-
-
-def test_the_figures_are_rebuilt_from_the_saved_results(first, again, tmp_path):
-    found = rows(first, again)
-
-    assert len(found) == 12
-    assert [seeds for _, seeds, *_ in found[:4]] == [
-        [521, 560],
-        [561, 600],
-        [601, 640],
-        [641, 680],
-    ]
-    made = figures(tmp_path)
-    assert [path.name for path in made] == [
-        "listed-effects-kinds.png",
-        "listed-effects-targets.png",
-    ]
-    assert all(path.stat().st_size > 20_000 for path in made)

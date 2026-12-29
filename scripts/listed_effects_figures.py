@@ -1,64 +1,64 @@
-"""Rebuild the figures of the listed draw from the committed audits."""
+"""Rebuild the figures of the listed draw from the committed audit of the third test."""
 
 import argparse
 import json
 from pathlib import Path
 
-from scripts.audit_listed_effects import FULL, PAIRED, TARGETS
+from scripts.audit_listed_effects import TARGETS
+from scripts.audit_listed_sound import MORE, PAIRED, WIDER
 from scripts.draw_figures import INK, MUTED, NEW, OLD, TRACK, canvas
 from scripts.paragraph_bank_figures import changed
 
 ROOT = Path(__file__).resolve().parents[1]
-FIRST = "data/listed_effects_v1.json"
-AGAIN = "data/listed_effects_again_v1.json"
-SHOWN = "third"
+SAVED = "data/listed_effects_sound_v1.json"
+SHOWN = "first"
 TOP = 40
 NAMES = {
     TARGETS[0]: "Grow itself (counters)",
     TARGETS[1]: "Grow others (counters)",
+    MORE[1]: "Make creature",
+    MORE[0]: "Make artifact",
     "sharing": "Shares a paragraph",
 }
 
 
-def kinds(again):
-    found = again["sets"][SHOWN]
-    source = {
-        "kinds": found["variants"][FULL]["kinds"],
-        "listed": found["variants"][FULL]["listed"],
-        "samples": {"matched": found["matched"]},
-    }
+def kinds(source):
+    found = source["sets"][SHOWN]
     low, high = found["seeds"]
     return changed(
-        source,
-        (PAIRED, FULL),
+        {
+            "kinds": found["variants"][WIDER]["kinds"],
+            "listed": found["variants"][WIDER]["listed"],
+            "samples": {"matched": found["matched"]},
+        },
+        (PAIRED, WIDER),
         f"01    /    WHAT CREATURES DO, NEW DRAFTS OF SEEDS {low} TO {high}",
-        "Counters move to print's split between itself and others",
-        ("Before", "Drawn"),
+        "Counters and created creatures move to print",
+        ("Before", "Wider"),
         ("Listed effects from fixed templates", "Listed effects drawn from print", 66),
     )
 
 
-def rows(first, again):
+def rows(source):
     """Each measure on each set of drafts: seeds, print, before and after."""
     out = []
     for name in NAMES:
-        for source in (first, again):
-            for found in sorted(source["sets"].values(), key=lambda f: f["seeds"]):
-                made = found["variants"][FULL]
-                if name == "sharing":
-                    share = made["sharing"]
-                    values = source["printed_sharing"], share[PAIRED], share[FULL]
-                else:
-                    v = made["kinds"][name]
-                    values = v["printed"], v[PAIRED], v[FULL]
-                out.append((name, found["seeds"], *values))
+        for found in sorted(source["sets"].values(), key=lambda f: f["seeds"]):
+            made = found["variants"][WIDER]
+            if name == "sharing":
+                share = made["sharing"]
+                values = source["printed_sharing"], share[PAIRED], share[WIDER]
+            else:
+                v = made["kinds"][name]
+                values = v["printed"], v[PAIRED], v[WIDER]
+            out.append((name, found["seeds"], *values))
     return out
 
 
-def targets(first, again):
+def targets(source):
     fig, ax, text = canvas(
-        "02    /    THE THREE MEASURES ON FOUR SETS OF DRAFTS",
-        "The same change on every set of 40 drafts",
+        "02    /    FIVE MEASURES ON BOTH SETS OF NEW DRAFTS",
+        "The same change on both sets of 40 drafts",
         "Common and uncommon creatures per 100, before and after the listed effects"
         " are drawn from print",
     )
@@ -70,14 +70,14 @@ def targets(first, again):
         ax.plot([x(i * TOP / 4)] * 2, [15, 69], color=TRACK, lw=1)
         text(x(i * TOP / 4), 71.5, f"{i * TOP / 4:g}", 10, MUTED, align="center")
     text(86, 71.5, "Before", 10, MUTED, align="right")
-    text(96, 71.5, "Drawn", 10, MUTED, align="right")
-    found = rows(first, again)
-    step = 49 / len(found)
-    gap = 1.2
+    text(96, 71.5, "Wider", 10, MUTED, align="right")
+    found = rows(source)
+    step = 45 / len(found)
+    gap = 1.6
     for i, (name, seeds, printed, before, after) in enumerate(found):
-        group = i // 4
-        at = 65.5 - step * i - gap * group + gap
-        if i % 4 == 0:
+        group = i // 2
+        at = 66 - step * i - gap * group
+        if i % 2 == 0:
             text(4, at, NAMES[name], 11, INK, True)
         text(34.5, at, f"{seeds[0]} to {seeds[1]}", 9, MUTED, align="right")
         low, high = sorted((printed, before, after))[::2]
@@ -102,15 +102,11 @@ def targets(first, again):
     text(33, 8.5, "Listed effects from fixed templates", 10, MUTED)
     ax.scatter(66, 8.5, s=50, marker="o", color=NEW)
     text(68, 8.5, "Listed effects drawn from print", 10, MUTED)
-    low, high = (
-        again["sets"][SHOWN]["seeds"][0],
-        max(found["seeds"][1] for found in again["sets"].values()),
-    )
     text(
         4,
         3,
-        f"Left: the seeds of each set of drafts. Seeds {low} to {high} were first"
-        " generated for the second test. Sharing is within a set.",
+        "Left: the seeds of each set of drafts, first generated for this test."
+        " Sharing is with another creature of the same set.",
         10,
         MUTED,
     )
@@ -119,11 +115,10 @@ def targets(first, again):
 
 def figures(out):
     out.mkdir(parents=True, exist_ok=True)
-    first = json.loads((ROOT / FIRST).read_bytes())
-    again = json.loads((ROOT / AGAIN).read_bytes())
+    source = json.loads((ROOT / SAVED).read_bytes())
     made = [out / "listed-effects-kinds.png", out / "listed-effects-targets.png"]
-    kinds(again).savefig(made[0])
-    targets(first, again).savefig(made[1])
+    kinds(source).savefig(made[0])
+    targets(source).savefig(made[1])
     return made
 
 

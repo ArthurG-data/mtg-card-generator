@@ -66,7 +66,107 @@ The rules of step 1 are about wording and timing. They do not ask how strong a c
 
 ## Decision
 
-**By the first rule no, and by the second yes. On seeds 521–600 both variants fail one criterion on both sets of drafts: granting a keyword ends 0.35 and 0.09 creatures per 100 further from print, where the plan allowed nothing. On seeds 601–680, which no study had generated, the unchanged draw passes every criterion of the rule as revised before those drafts were run. The first rule would have failed there too, by 0.06 and 0.14. On all four sets of 40 drafts a counter on the creature itself falls from about 14 creatures per 100 to 10 or 11 against 10 in print, a counter on another creature rises from under 1 to more than 4 against 6 to 7, and creatures that share a paragraph with another of their set fall from 36 to 40 per 100 to 23 or 24. Use the "full" variant as the baseline of the next offline studies.**
+**Yes for the "wider" draw of the third test, and no for the draws before it. The draw of the first two tests composed triggers that are not sound cards, so it should not be used whatever its rates. The third test composes only sound triggers and runs on seeds 681–760, which no study had generated. Its "sound" variant fails one criterion on one set of drafts: triggers on entering end 2.3 creatures per 100 further from print on seeds 681–720, where the rule allows 2. Its "wider" variant, which also writes Treasure, Food and Clue tokens and the part of a rarer paragraph that a kept one does, passes every criterion on both sets. A counter on the creature itself falls from 15 creatures per 100 to 10 against 10 in print, a counter on another creature rises from under 1 to more than 5 against 6 to 7, creating a creature falls from 11 or 12 to 8 against 7, and creatures that share a paragraph with another of their set fall from 37 or 38 to 22 or 23. Use "wider" as the baseline of the next offline studies. The rule is the one changed after the first test, and no test here asks how strong a drawn paragraph is on the card that gets it.**
+
+The two sets of 40 drafts have 4,049 and 3,872 common and uncommon creatures, and 3,571 and 3,439 of them fill slots matched to the same 683 printed creatures of 2024 to June 2025. Rates are creatures per 100. "Before" is the paired draw. Intervals are 90% and paired on the same seeds. Two values are seeds 681–720 and seeds 721–760 in that order.
+
+1. **The gains of the first two tests hold with sound triggers.** With "sound", a counter on the creature itself goes from 15.3 and 14.9 to 11.3 and 10.8, a counter on another creature from 0.6 and 0.5 to 4.6 and 4.7, and creatures sharing a paragraph from 37.4 and 38.0 to 23.5 and 22.1. All three changes have intervals that exclude zero on both sets. They did not rest on the unsound triggers.
+2. **"Sound" alone fails on triggers on entering.** They fall from 29.8 to 27.5 against 31.1 in print on seeds 681–720, which is 2.3 further from print with an interval that excludes zero. On seeds 721–760 they end 1.7 further, inside the allowance. "Wider" writes 1.2 more entry triggers per 100 than "sound" on both sets.
+3. **"Wider" passes every criterion on both sets.** A counter on the creature itself ends at 10.3 and 9.9 against 9.8 and 9.9 (changes −5.0, −5.7 to −4.3, and −5.1, −5.8 to −4.4). A counter on another creature ends at 5.5 and 5.7 against 6.3 and 6.7 (+5.0, +4.3 to +5.7, and +5.1, +4.5 to +5.8). Neither gap to print is left with an interval that excludes zero.
+4. **Creating a creature comes down and artifact tokens appear.** Creating a creature goes from 10.7 and 12.1 to 7.8 and 8.2 against 6.8. Creating an artifact token goes from none to 2.9 and 3.9 against 2.4 and 2.6. On seeds 721–760 that is 1.3 above print with an interval that excludes zero (+0.2 to +2.5).
+5. **Almost four in ten fewer creatures share a paragraph.** With "wider", from 37.4 and 38.0 to 23.4 and 22.5 (−14.0, −15.5 to −12.5, and −15.5, −17.0 to −14.0). Print has 7.4. Repeated rules text falls from 5.05 and 5.41 creatures per 100 to 2.63 and 2.25.
+6. **No common kind moves more than 1.1 away with "wider".** Triggers on entering end 1.1 and 0.6 further from print, abilities for a cost 0.7 and 0.5, looking at cards 0.7 and 0.6. Granting a keyword ends 0.22 and 0.12 further, with intervals that exclude zero, so the rule of the first test would fail again.
+7. **Triggers at a step of each turn stay near none.** 0.2 against 4.9 to 5.1 in print. The 1.0 to 1.2 of the first two tests came from composed triggers that the third plan rules out.
+8. **"Wider" leaves about half as many paragraphs in the generator's wording as "sound".** Of 2,086 and 1,995 paragraphs with a listed effect, "sound" leaves 566 and 613 as the generator wrote them because nothing kept does what was drawn. "Wider" leaves 317 and 324, and writes 139 and 152 as the part a kept paragraph does. Four paragraphs of seeds 681–720 stay as generated in both variants because the card did not read back as before with the new paragraph.
+9. **The checks hold.** All 80 generated sets validate in every variant and no text is unread. Bodies fall back on 17 and 29 creatures, the same in every variant. The creatures "wider" rewrites start 0.06 and 0.07 higher in power plus toughness, with intervals that exclude zero (+0.01 to +0.11 and +0.02 to +0.12).
+
+![Printed and generated creatures per 100 on the new drafts of seeds 681 to 720 for the kinds that changed](distributions/listed-effects-kinds.png)
+
+## The third test on both sets of drafts
+
+Each cell gives before, "sound" and "wider". "Print" is the printed rate on the two sets, which differ a little because each set of drafts fills the matched slots in its own proportions.
+
+| Kind | Print | Seeds 681–720 | Seeds 721–760 |
+|---|---:|---:|---:|
+| Grow itself (counters) | 9.8, 9.9 | 15.3 → 11.3 → 10.3 | 14.9 → 10.8 → 9.9 |
+| Grow others (counters) | 6.3, 6.7 | 0.6 → 4.6 → 5.5 | 0.5 → 4.7 → 5.7 |
+| Make creature | 6.8, 6.8 | 10.7 → 10.7 → 7.8 | 12.1 → 12.1 → 8.2 |
+| Make artifact | 2.4, 2.6 | 0.0 → 0.0 → 2.9 | 0.0 → 0.0 → 3.9 |
+| Shares a paragraph | 7.4 | 37.4 → 23.5 → 23.4 | 38.0 → 22.1 → 22.5 |
+| Gain keyword | 10.7, 10.6 | 12.3 → 12.5 → 12.5 | 11.4 → 11.5 → 11.5 |
+| Trigger on entering | 31.1, 31.5 | 29.8 → 27.5 → 28.8 | 30.7 → 28.9 → 30.1 |
+| Trigger on another event | 21.0, 20.8 | 24.2 → 22.7 → 21.5 | 23.3 → 22.2 → 20.5 |
+| Event / grow itself | 3.5, 3.4 | 8.5 → 7.1 → 6.5 | 9.1 → 7.2 → 6.6 |
+| Ability for a cost | 21.8, 22.2 | 24.1 → 25.2 → 24.8 | 23.4 → 23.7 → 23.9 |
+| Trigger on attacking | 11.7, 11.5 | 6.9 → 7.8 → 8.1 | 6.5 → 7.6 → 8.0 |
+| Trigger at a step of each turn | 5.1, 4.9 | 0.0 → 0.2 → 0.2 | 0.0 → 0.2 → 0.2 |
+| Damage player | 6.8, 6.7 | 5.1 → 6.7 → 6.7 | 4.6 → 6.0 → 6.0 |
+| Draw | 10.4, 10.1 | 8.9 → 9.6 → 9.7 | 8.3 → 8.9 → 8.9 |
+| Look at cards | 5.3, 5.3 | 1.0 → 0.4 → 0.3 | 0.9 → 0.3 → 0.3 |
+| Two or more abilities | 37.4, 36.7 | 24.5 → 24.6 → 24.6 | 23.6 → 23.9 → 23.9 |
+
+Sharing a paragraph is measured within a set and on all its common and uncommon creatures that have a paragraph. The other rows are on matched slots.
+
+What "wider" adds to "sound" on the same seeds, with paired intervals:
+
+| Measure | Seeds 681–720 | Seeds 721–760 |
+|---|---:|---:|
+| Make artifact | +2.9 (+2.4 to +3.4) | +3.9 (+3.4 to +4.4) |
+| Make creature | −2.9 (−3.4 to −2.4) | −3.9 (−4.4 to −3.4) |
+| Grow itself | −1.0 (−1.2 to −0.7) | −1.0 (−1.3 to −0.7) |
+| Grow others | +1.0 (+0.7 to +1.2) | +1.0 (+0.7 to +1.3) |
+| Trigger on entering | +1.2 (+0.9 to +1.6) | +1.2 (+0.7 to +1.7) |
+| Trigger on another event | −1.1 (−1.5 to −0.8) | −1.6 (−2.1 to −1.1) |
+
+![Counters, created creatures and artifacts and shared paragraphs on both sets of new drafts](distributions/listed-effects-targets.png)
+
+## What the wider draw can write
+
+Printed paragraphs of 2016 to 2023 by listed effect, as in the first two tests, and what the third test keeps and composes. The kept paragraphs differ only for tokens: 30 more create a Treasure, Food or Clue token.
+
+| Listed effect | Printed | Kept | Wordings | Composed, sound | Composed, wider |
+|---|---:|---:|---:|---:|---:|
+| Tokens | 240 | 92 | 63 | 244 | 271 |
+| Counters | 227 | 55 | 18 | 38 | 38 |
+| Draw | 143 | 44 | 16 | 26 | 26 |
+| Lifegain | 124 | 48 | 28 | 47 | 47 |
+| Creature removal | 96 | 28 | 19 | 68 | 68 |
+| Ramp | 96 | 45 | 12 | 1 | 1 |
+| Scry and surveil | 66 | 46 | 20 | 22 | 22 |
+| Loot and rummage | 45 | 23 | 10 | 0 | 0 |
+| Artifact and enchantment removal | 16 | 3 | 2 | 0 | 0 |
+| Graveyard hate | 6 | 0 | 0 | 0 | 0 |
+| Two or more of them | 57 | 6 | 4 | 13 | 13 |
+| All | 1,116 | 390 | 192 | 459 | 486 |
+
+Sound composing drops 101 of the 560 triggers the first two tests composed. The 486 composed triggers of "wider" were checked again after the test against three rules of step 1: none sets itself off, none says "it" with nothing to point at and none needs the creature after its death.
+
+With "wider", nothing kept does what was drawn for 12 or 13 of 100 token paragraphs, where "sound" has 41 and 47, and for 17 or 18 of 100 counter paragraphs, where "sound" has 27 and 29. Loot and rummage are at 24 and 33 of 100, where "sound" has 32 and 44. Artifact and enchantment removal stays at 79 and 72, and graveyard hate at all of them.
+
+## Examples
+
+The first ten saved creatures, four of seed 681 and six of seed 682, that "wider" writes otherwise than "sound", with their starting bodies.
+
+| Cost | Before | Sound | Wider |
+|---|---|---|---|
+| {3}{B} | Flying. {2}{B}, {T}, Pay 1 life: You gain 3 life. (1/2) | Flying. Whenever another creature you control dies, this creature deals 1 damage to each opponent and you gain 1 life. (1/2) | Flying. Whenever another creature you control dies, each opponent loses 1 life and you gain 1 life. (1/2) |
+| {4}{U} | Flying. Whenever another creature enters under your control, put a +1/+1 counter on this creature. This ability triggers only once each turn. (3/2) | Flying. Whenever another creature enters under your control, put a +1/+1 counter on this creature. This ability triggers only once each turn. (3/2) | Flying. When this creature dies, put a +1/+1 counter on target creature you control. (4/4) |
+| {10} | Defender. When this creature enters, draw a card. {4}, {T}, Pay 1 life: Create a 1/1 colorless Thopter artifact creature token with flying. (1/10) | Defender. When this creature dies, draw a card. {4}, {T}, Pay 1 life: Create a 1/1 colorless Thopter artifact creature token with flying. (1/10) | Defender. When this creature dies, draw a card. When this creature enters, create a Treasure token. (1/10) |
+| {G}{W} | {1}{W}, {T}, Pay 1 life: Put a +1/+1 counter on this creature. (2/3) | Whenever this creature becomes tapped, put a +1/+1 counter on this creature. This ability triggers only once each turn. (2/3) | Whenever this creature becomes tapped, put a +1/+1 counter on this creature. (2/3) |
+| {2}{W} | Vigilance. When this creature enters, destroy target artifact or enchantment. {1}{W}, {T}, Pay 1 life: You gain 2 life. (1/4) | Vigilance. When this creature enters, destroy target artifact or enchantment. {1}{W}, {T}, Pay 1 life: You gain 2 life. (1/4) | Vigilance. When this creature enters, destroy target artifact or enchantment. {W}, {T}: You gain 2 life. (1/1) |
+| {R} | {1}{R}, {T}: Create a 1/1 red Goblin creature token. Whenever another creature you control dies, put a +1/+1 counter on this creature. This ability triggers only once each turn. (1/1) | {1}{R}, {T}: Create a 1/1 red Goblin creature token. Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. (1/1) | {T}: Create a Treasure token. Whenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature. (1/1) |
+| {U} | When this creature dies, draw a card. Whenever another creature you control dies, put a +1/+1 counter on this creature. This ability triggers only once each turn. (1/1) | {3}{U}: Draw a card. Whenever another creature you control dies, put a +1/+1 counter on this creature. This ability triggers only once each turn. (1/1) | {3}{U}: Draw a card. When this creature enters, put a +1/+1 counter on target creature. (1/1) |
+| {G} | {1}{G}, {T}: You gain 2 life. (0/2) | {1}{G}, {T}: You gain 2 life. (0/2) | {T}: You gain 1 life. (0/2) |
+| {1}{B} | {1}{B}, {T}, Pay 1 life: Create a 2/2 black Zombie creature token. (2/2) | {1}{B}, {T}, Pay 1 life: Create a 2/2 black Zombie creature token. (2/2) | When this creature enters, create a Treasure token. (2/2) |
+| {1}{U} | Flying. When this creature enters, draw a card, then discard a card. (1/1) | Flying. When this creature enters, draw a card, then discard a card. (1/1) | Flying. When this creature enters, you may discard a card. If you do, draw a card. (1/1) |
+
+The sixth creature shows what no test here checks. "{T}: Create a Treasure token." is kept from one printed creature, a 1/4 of mana value 4, and the draw wrote it on a 1/1 of mana value 1. The draw prefers a paragraph printed within one of the card's mana value and takes another when none is. On seeds 681–720, 263 of the 1,724 new paragraphs "wider" wrote come from further away, and that paragraph is six of them. Bodies are redrawn from the fixed price of the new text, which is how the fifth creature loses three points of toughness for a cheaper ability.
+
+## The first two tests
+
+This is the report of the first two tests as it was published, without its two figures. Its draw is the one the third test replaces. Read its rates with the plan of the third test in mind: the triggers at a step of each turn, and a part of every other row, came from composed triggers that are not sound cards.
+
+By the first rule no, and by the second yes. On seeds 521–600 both variants fail one criterion on both sets of drafts: granting a keyword ends 0.35 and 0.09 creatures per 100 further from print, where the plan allowed nothing. On seeds 601–680, which no study had generated, the unchanged draw passes every criterion of the rule as revised before those drafts were run. The first rule would have failed there too, by 0.06 and 0.14. On all four sets of 40 drafts a counter on the creature itself falls from about 14 creatures per 100 to 10 or 11 against 10 in print, a counter on another creature rises from under 1 to more than 4 against 6 to 7, and creatures that share a paragraph with another of their set fall from 36 to 40 per 100 to 23 or 24. The report of these two tests recommended the "full" variant. The third test withdraws that.
 
 The bank has 1,116 printed paragraphs with a listed effect, of which 360 can move to another card, in 180 wordings. Composing adds 560 triggers. Each set of 40 drafts has 3,894 to 3,915 common and uncommon creatures, and 3,409 to 3,453 of them fill slots matched to the same 683 printed creatures of 2024 to June 2025. Rates are creatures per 100. "Before" is the paired draw, "listed" adds the draw of this study and "full" also shares its memory with the paired draw. Intervals are 90% and paired on the same seeds.
 
@@ -79,9 +179,7 @@ The bank has 1,116 printed paragraphs with a listed effect, of which 360 can mov
 7. **The checks hold.** Repeated rules text falls from 5.1 to 5.8 before to 2.3 to 2.9 with "full". All 160 generated sets validate in every variant and no text is unread. Bodies fall back on 19 to 31 creatures a set of drafts, the same in every variant within one. The rewritten creatures start 0.02 to 0.08 higher in power plus toughness, and only the interval of seeds 521–560 excludes zero (+0.02 to +0.14).
 8. **Three paragraphs in ten keep the generator's wording.** Of 1,960 to 2,100 paragraphs with a listed effect in a set of drafts, 552 to 603 draw something no kept or composed paragraph does. Those keep the generator's paragraph, as planned, so the kept ones do not take their share.
 
-![Printed and generated creatures per 100 on the new drafts of seeds 601 to 640 for the kinds that changed](distributions/listed-effects-kinds.png)
-
-## The four sets of drafts
+### The four sets of drafts
 
 "Print" is the range of the printed rate over the four sets. It differs a little between them because each set of drafts fills the matched slots in its own proportions. Each cell gives before and after with the "full" variant.
 
@@ -118,9 +216,7 @@ The changes the rule judges, with their intervals:
 | Gain keyword | +0.35 (+0.22 to +0.49) | +0.09 (+0.02 to +0.18) | +0.06 (+0.004 to +0.17) | +0.14 (+0.06 to +0.25) |
 | Furthest other kind moved away | 0.6, entering | 0.6, for a cost | 1.4, entering | 1.8, entering |
 
-![Counters on the creature itself, counters on another creature and shared paragraphs on the four sets of drafts](distributions/listed-effects-targets.png)
-
-## What the draw can write
+### What that draw could write
 
 Printed paragraphs of 2016 to 2023 by listed effect: how many print has, how many can move to another card, in how many wordings, and how many triggers were composed from their parts.
 
@@ -145,7 +241,7 @@ On seeds 601–640 the 3,913 creatures include 1,837 with a listed effect, which
 
 How often nothing kept does what was drawn differs by effect. On the four sets it is 43 to 46 of 100 paragraphs for tokens, 25 or 26 for counters, 35 to 52 for loot and rummage, 57 to 71 for artifact and enchantment removal and all of them for graveyard hate.
 
-## Examples
+### Examples of that draw
 
 The first ten creatures of seed 601 that the listed draw changed, with their starting bodies. "Full" writes the same text on all ten.
 
@@ -166,35 +262,37 @@ The last one shows a defect of the composed triggers. Its clause says "it", and 
 
 ## Recommendation
 
-1. **Use the "full" variant as the baseline of the next offline studies.** Its gains have the same size on four sets of 40 drafts, two of them unseen. "Listed" has the same rates and shares more paragraphs. Whether the draw becomes a production default is a separate decision. This replay measures frequency and validation and not play.
-2. **Accept the move in granting a keyword.** It is 0.06 to 0.35 creatures per 100, and where the texts were read it comes from one printed paragraph. The excess of keywords for a cost is the paired draw's, at 3.4 to 4.4 against 1.2 to 1.3 in print, and is better treated there.
-3. **Drop the composed triggers that set themselves off, and a composed clause that says "it" when its new lead names nothing.** Both are small changes to the rule for composing, and they need a replay because they change what is drawn. Do this before the draw is used for anything but frequencies.
-4. **Widen what can be written next.** Three paragraphs in ten keep the generator's wording because nothing kept does what print would do. Tokens and counters lose the most, and triggers at a step of each turn, on attacking and that look at cards stay 4 to 5 per 100 under print.
-5. **Then the choice of effect and the count of abilities.** Creating a creature is on 11 or 12 creatures per 100 against 7 in print, and this draw keeps the generator's choice of effect. Two or more abilities are on 23 to 25 against 37.
-6. **Give every kind its allowance in the plan.** The first rule failed on a move of a tenth of a creature per 100. A rule with no allowance fails on any move that 40 drafts can measure.
+1. **Use the "wider" variant as the baseline of the next offline studies.** It passes the rule on two sets of 40 drafts it had not seen, with sound triggers. Whether the draw becomes a production default is a separate decision. This replay measures frequency and validation and not play.
+2. **Bound the strength of a drawn paragraph next.** Fifteen of 100 written paragraphs come from a creature more than one mana value away from the card that gets them, and nothing checks that the price that redraws the body covers the difference. Require a paragraph printed near the card's mana value, or price the paragraph, before the draw is used for play.
+3. **Then widen what can be written again.** One paragraph in six still keeps the generator's wording. Triggers on attacking stay 3.5 per 100 under print, triggers at a step of each turn and looking at cards 5 under, and creating a creature 1.0 and 1.4 above.
+4. **Accept the move in granting a keyword.** It is 0.1 to 0.4 creatures per 100 on all six sets of drafts. The excess of keywords for a cost is the paired draw's.
+5. **Read the texts before a draw is reported.** The first two tests measured rates on text that no rule had checked for sense. Three kinds of unsound trigger were found by reading examples after the report.
+6. **Give every kind its allowance in the plan.** The first rule failed on a move of a tenth of a creature per 100.
 
 ## Deviations from the plan
 
-- The rule was changed after a result was seen. The first test failed, the cause was read from the texts of seeds 521–560 and the second plan was committed before anything was run on seeds 601–680. The two verdicts are given apart, and the first rule applied to the new drafts fails as well.
-- The epic names seeds 521–560 for evaluation drafts. This study adds seeds 561–600, which the [confirmation of the paired draw](pair_weights_confirmation.md) had used, and seeds 601–680.
-- What was tried on seeds 481–520 before the first plan is listed in it. The plan was revised once before the first test, when the first two versions of the draw were dropped.
+- The rule was changed after a result was seen. The first test failed, the cause was read from the texts of seeds 521–560 and the second plan was committed before anything was run on seeds 601–680. The first rule applied to the later drafts fails as well, on all six sets.
+- The report of the first two tests was published before the unsound triggers were found. The third plan was committed and published before anything was run on seeds 681–760. The third test was run twice, and the two result files are identical.
+- The plan of the third test says that a failure of "sound" would mean the earlier gains rested on unsound triggers. "Sound" fails, and on another criterion: its gains hold on both sets, and triggers on entering move 2.3 away on one.
+- The epic names seeds 521–560 for evaluation drafts. This study adds seeds 561–600, which the [confirmation of the paired draw](pair_weights_confirmation.md) had used, and seeds 601–760.
+- What was tried on seeds 481–520 before the first and the third plan is listed in them. The first plan was revised once before the first test.
 - The first test was read once. Then the machine restarted during the second test and the result file of the first was lost, so both were run from the start. The first test gave the numbers already quoted in the second plan.
-- The examples saved by the first full runs were creatures the listed draw had not changed. The selection was corrected and both tests were run again, twice. No other saved value changed.
-- Four merged modules gained options that default to the old behaviour: masked words and the number of sets a lead needs in the paragraph bank, a hook for creatures with a listed effect in the replay, a memory in the draw of own triggers and the list of variants in the redraw of bodies. The "before" column equals the saved results of the last two studies on seeds 521–560 and 561–600, rates and intervals, and a test checks it. The audit of the confirmation was also rebuilt with the changed modules and is identical to its saved file.
-- After the tests, the composed triggers that say "it" and those that set themselves off were counted in a replay of the text of seeds 601–640.
-- After the tests, the tags the draw drops were counted on seeds 521–526. Nearly all name the timing of the paragraph that was replaced. A "draw" tag is dropped on about one creature in three drafts.
+- The examples saved by the first full runs of the first two tests were creatures the listed draw had not changed. The selection was corrected and both tests were run again, twice. No other saved value changed.
+- Four merged modules gained options that default to the old behaviour: masked words and the number of sets a lead needs in the paragraph bank, a hook for creatures with a listed effect in the replay, a memory in the draw of own triggers and the list of variants in the redraw of bodies. The "before" column of the first two tests equals the saved results of the last two studies on seeds 521–560 and 561–600, rates and intervals, and a test checks it. The audit of the confirmation was also rebuilt with the changed modules and is identical to its saved file.
+- After the tests, texts were replayed without bodies to count things the audits do not save: the unsound triggers on seeds 601–640, the tags the draw drops on seeds 521–526, the paragraphs written far from their printed mana value on seeds 681–720 and the soundness of the composed triggers of "wider". Nearly all dropped tags name the timing of the paragraph that was replaced. A "draw" tag is dropped on about one creature in three drafts.
 
 ## Limits
 
-- The verdict rests on a rule changed after a result. By the rule as first planned the draw fails on all four sets of drafts, each time on a move of 0.06 to 0.35 creatures per 100 in granting a keyword.
-- The tests are blind to the drafts of seeds 601–680 and not to print. The printed rates of 2024 to June 2025 were known from the earlier studies.
-- Triggers on entering and abilities for a cost move 1.3 to 1.8 further from print on the new drafts, under the allowance of 2 and well above the 0.6 of the first two sets. On those drafts the intervals of their gaps to print include zero.
+- The verdict rests on a rule changed after a result. By the rule as first planned every draw here fails on all six sets of drafts, each time on a move of 0.1 to 0.4 creatures per 100 in granting a keyword.
+- The rules for sound composing were written after reading what the first draw composed. They are about wording and timing. Another kind of unsound trigger may be left that nobody has read yet.
+- Nothing checks strength. A paragraph can land on a much cheaper creature than print gives it to, and a composed trigger can be stronger than its parts were where they were printed.
+- The tests are blind to the drafts and not to print. The printed rates of 2024 to June 2025 were known from the earlier studies.
+- Creating an artifact token ends above print on one set of drafts, 3.9 against 2.6, with an interval that excludes zero.
 - The draw keeps the generator's choice of effect. It cannot bring an effect closer to print that the generator picks too often or too rarely.
-- Looking at cards moves 0.4 to 0.8 further from print. The drawn paragraphs surveil less and scry more than the generator's: surveil falls from 1.4 to 1.8 creatures per 100 to 0.7 to 1.3 against 3.6 to 3.8 in print, and scry rises from 2.1 to 2.6 to 2.7 to 3.3 against 1.0 to 1.2.
-- Twenty-four of the 560 composed triggers set themselves off: five like "Whenever you gain life, you gain 1 life." and nineteen like "Whenever another creature you control enters, create a 1/1 colorless Spirit creature token." They are 7 of the 1,528 paragraphs the draw wrote on seeds 601–640. The rule for composing does not ask whether a clause causes the event its new lead waits for. This was found after the report was first published, and the draw was left as tested.
-- Seven composed triggers say "it" with nothing to point at, about one written paragraph in 100. They were found in the examples after both tests, and the draw was left as tested. Cost words after a comma are in lower case, as the merged bank writes them.
+- Looking at cards moves 0.6 or 0.7 further from print, as in the first two tests.
 - A created creature keeps the colour and type print gave it. The colour must be one of the card's. The type is not checked against the creature types of the generated set.
-- Slots whose set mechanic is not supported are within one of the paired draw on three sets of drafts and 9 more on seeds 641–680, 284 against 275.
+- Cost words after a comma are in lower case, as the merged bank writes them.
+- Slots whose set mechanic is not supported are 294 before and 292 with "wider" on seeds 681–720, and 265 and 253 on seeds 721–760.
 - Sharing a paragraph within a set is still three times as common as in print.
 - The replay is offline. Production defaults and the `color_power_v2` forecasts are unchanged, and nothing here measures play.
 
@@ -203,6 +301,7 @@ The last one shows a defect of the composed triggers. Its clause says "it", and 
 ```
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_listed_effects --catalog /path/to/atlas/input/tagged.json --out data/listed_effects_v1.json --workers 4
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_listed_effects --catalog /path/to/atlas/input/tagged.json --out data/listed_effects_again_v1.json --workers 4 --again
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m scripts.audit_listed_sound --catalog /path/to/atlas/input/tagged.json --out data/listed_effects_sound_v1.json --workers 4
 python -m scripts.listed_effects_figures
-python -m pytest -q tests/test_listed_effects.py tests/test_listed_effects_audit.py
+python -m pytest -q tests/test_listed_effects.py tests/test_listed_effects_audit.py tests/test_listed_sound_audit.py
 ```
