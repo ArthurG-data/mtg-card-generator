@@ -39,6 +39,18 @@ def masked(text):
     return TOKEN.sub(lambda m: f"{m.group(1)} made {m.group(4)}", text)
 
 
+# Artifact tokens the rules define, which any set may create. An artifact creature
+# may carry the same word as a subtype. That does not make it a creature type.
+MADE = re.compile(
+    r"(\bcreate [^.]*?)\b(?:treasure|food|clue)( tokens?\b)", re.IGNORECASE
+)
+
+
+def masked_wide(text):
+    """`masked`, and the name of a defined artifact token the paragraph creates."""
+    return MADE.sub(lambda m: f"{m.group(1)}made{m.group(2)}", masked(text))
+
+
 def token_colours(text):
     """The colours of the creatures a paragraph creates."""
     return {
@@ -65,6 +77,13 @@ BACK = re.compile(
     r"\b(?:that|those|this way|if you do|when you do|instead|its|they|them|their)\b",
     re.IGNORECASE,
 )
+# "It" in a clause, the nouns it can point at, and what else a lead may name.
+IT = re.compile(r"\b(?:it|it's)\b", re.IGNORECASE)
+NOUN = re.compile(
+    r"\b(?:creature|card|token|permanent|spell|land|artifact|enchantment|player"
+    r"|opponent)s?\b",
+    re.IGNORECASE,
+)
 # Leads that are two triggers in one, or that end the creature in another way.
 MIXED = re.compile(r"\b(?:or dies|or blocks|leaves the battlefield)\b", re.IGNORECASE)
 # A composed paragraph counts as often as its lead is kept, up to this.
@@ -77,11 +96,33 @@ def timing(paragraph):
     return next(iter(found)) if len(found) == 1 else None
 
 
-def composed(leads, clauses, found):
+def dangling(lead, clause):
+    """Whether "it" in the clause has nothing to point at after this lead.
+
+    A noun earlier in the clause is something to point at. So is the creature itself
+    when the lead names it and nothing else.
+    """
+    found = IT.search(clause)
+    if not found or NOUN.search(clause[: found.start()]):
+        return False
+    own = lead.lower().count("this creature") == 1
+    return not own or bool(NOUN.search(lead.lower().replace("this creature", "")))
+
+
+def twice(lead, clause):
+    """Whether the clause limits to once a turn a trigger that a step already limits."""
+    return lead.lower().startswith("at the beginning") and clause.lower().endswith(
+        "this ability triggers only once each turn."
+    )
+
+
+def composed(leads, clauses, found, strict=False):
     """Triggers made of a kept lead and the clause of another printed trigger.
 
     The pair of timing and effect must be in print, in as many sets as a clause
     pattern needs, and the whole must read back with the same listed effects.
+    `strict` also drops a clause whose "it" has nothing to point at, and a limit of
+    once a turn on a trigger at a step.
     """
     printed = defaultdict(set)
     for p in found:
@@ -104,6 +145,8 @@ def composed(leads, clauses, found):
         wanted = families(p.text)
         for (kind, lead, when), n in sorted(heads.items()):
             if (when in ONCE) != (timing(p) in ONCE):
+                continue
+            if strict and (dangling(lead, clause) or twice(lead, clause)):
                 continue
             text = named(printed_case(f"{lead} {clause[0].lower()}{clause[1:]}"))
             if text in seen:
@@ -163,7 +206,8 @@ class Listed(Own):
     The generator's choice of effect is kept. Its wording and its timing are drawn.
     """
 
-    def __init__(self, found, kept, more=()):
+    def __init__(self, found, kept, more=(), back_off=False):
+        self.back_off = back_off
         self.mix = defaultdict(Counter)
         self.whole = defaultdict(Counter)
         for p in found:
@@ -205,9 +249,12 @@ class Listed(Own):
             for d in choices
         ]
         found = Random(f"{key}:does").choices(choices, weights=weights)[0]
-        fit = [
-            p for p in self.options(card, at) if p.does == found and p.text not in used
-        ]
+        options = [p for p in self.options(card, at) if p.text not in used]
+        fit = [p for p in options if p.does == found]
+        if not fit and self.back_off:
+            fit = self.part(options, found, dict(zip(choices, weights)), key)
+            if fit:
+                self.status[f"{at}: wrote a part of it"] += 1
         if not fit:
             self.status[f"{at}: no kept paragraph does it"] += 1
             return None
@@ -217,6 +264,25 @@ class Listed(Own):
         if own := [p for p in fit if p.color == group or p.color in card["colors"]]:
             fit = own
         return self.worded(fit, at, key)
+
+    @staticmethod
+    def part(options, found, weights, key):
+        """Paragraphs that do the largest part of what was drawn, and nothing else.
+
+        Print's rarer paragraphs often do one common thing and one more. When no
+        kept paragraph does it all, one that does the common thing keeps the timing
+        and the effect in their printed share.
+        """
+        wanted = set(found)
+        parts = {p.does for p in options if p.does and set(p.does) < wanted}
+        if not parts:
+            return []
+        size = max(len(d) for d in parts)
+        largest = sorted(d for d in parts if len(d) == size)
+        chosen = Random(f"{key}:part").choices(
+            largest, weights=[weights.get(d, 0) or 1e-9 for d in largest]
+        )[0]
+        return [p for p in options if p.does == chosen]
 
     def rewrite(self, card, changed, key):
         """The creature with each paragraph that carries a listed effect drawn again."""

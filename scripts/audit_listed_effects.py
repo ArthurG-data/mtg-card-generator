@@ -26,6 +26,7 @@ from scripts.listed_effects import (
     families,
     label,
     masked,
+    masked_wide,
     named,
 )
 from scripts.own_triggers import Memory, standalone
@@ -44,27 +45,32 @@ TARGETS = ("effect: grow itself", "effect: grow others")
 SHARED = "creatures sharing a paragraph fell"
 
 
-def build(cards, types):
-    """The merged bank and draw, and the paragraphs with a listed effect."""
+def build(cards, types, wider=False):
+    """The merged bank and draw, and the paragraphs with a listed effect.
+
+    `wider` also keeps paragraphs that create a defined artifact token and drops
+    composed triggers whose "it" has nothing to point at.
+    """
     bank, train, found, kept = single.build(cards, types)
     earlier = [r for r in printed_rows(cards) if WINDOW <= r["year"] < audit.YEAR]
     seen = list(collect(paragraphs_only(earlier)))
-    held, dropped = portable(seen, set(types), payload=True, mask=masked)
+    mask = masked_wide if wider else masked
+    held, dropped = portable(seen, set(types), payload=True, mask=mask)
     held, more = standalone([p._replace(text=named(p.text)) for p in held])
     # Clauses may come from paragraphs whose lead is too rare to keep whole.
-    loose, _ = portable(seen, set(types), payload=True, mask=masked, lead_sets=1)
+    loose, _ = portable(seen, set(types), payload=True, mask=mask, lead_sets=1)
     loose, _ = standalone([p._replace(text=named(p.text)) for p in loose])
-    made = composed([*kept, *held], loose, seen)
+    made = composed([*kept, *held], loose, seen, strict=wider)
     return (bank, train, found, kept, seen, held, made), dropped + more
 
 
-def draws(parts, variant, weights):
+def draws(parts, variant, weights, back_off=False):
     """The draw of the editable creatures and the draw of the listed ones, if any."""
     _, train, found, kept, seen, held, made = parts
     mix = Mix(train, found, kept, weights)
     if variant == PAIRED:
         return mix, None
-    listed = Listed(seen, held, made)
+    listed = Listed(seen, held, made, back_off=back_off)
     listed.memory = Memory()
     if variant == FULL:
         mix.own.memory = mix.spare.memory = listed.memory

@@ -203,3 +203,81 @@ def test_a_memory_starts_again_with_each_set():
     memory.of("6:1").add("b")
     # The same set drawn again starts empty too.
     assert memory.of("6:0") == set()
+
+
+def test_it_needs_something_to_point_at():
+    own = "when this creature enters,"
+    turn = "at the beginning of combat on your turn,"
+    other = "whenever another creature you control dies,"
+    grow = "put a +1/+1 counter on it."
+
+    # The creature itself, when the lead names it and nothing else.
+    assert not listed.dangling(own, grow)
+    assert listed.dangling(turn, grow)
+    assert listed.dangling(other, grow)
+    assert listed.dangling("whenever this creature blocks a creature,", grow)
+    # A noun earlier in the clause.
+    assert not listed.dangling(turn, "target creature gets +1/+0. it gains haste.")
+    assert not listed.dangling(turn, "you gain 1 life.")
+
+
+def test_strict_composing_drops_a_clause_whose_it_points_at_nothing():
+    attack = "whenever this creature attacks, put a +1/+1 counter on it."
+    rows = [printed(f"{attack}\n{GROW}", group) for group in ("AAA", "BBB", "CCC")]
+    found, kept = collected(rows)
+    loose = "Whenever you gain life, put a +1/+1 counter on it."
+
+    assert loose in {p.text for p in listed.composed(kept, kept, found)}
+    assert loose not in {p.text for p in listed.composed(kept, kept, found, True)}
+
+
+def test_a_defined_artifact_token_is_masked_only_where_it_is_created():
+    made = "when this creature enters, create a treasure token."
+    spent = "sacrifice a food: draw a card."
+
+    assert listed.masked_wide(made) == "when this creature enters, create a made token."
+    assert listed.masked_wide("create two tapped clue tokens.") == (
+        "create two tapped made tokens."
+    )
+    assert listed.masked_wide(spent) == spent
+    rows = [printed(made, group) for group in ("AAA", "BBB", "CCC")]
+    found = list(listed.collect(rows))
+    assert bank.portable(found, {"treasure"}, True, listed.masked)[0] == []
+    kept, _ = bank.portable(found, {"treasure"}, True, listed.masked_wide)
+    assert {p.text for p in kept} == {
+        "When this creature enters, create a Treasure token."
+    }
+
+
+def test_backing_off_writes_the_part_a_kept_paragraph_does():
+    both = (
+        "whenever you gain life, put a +1/+1 counter on this creature. it gains"
+        " menace until end of turn."
+    )
+    rows = [printed(f"{both}\n{GROW}", group) for group in ("AAA", "BBB", "CCC")]
+    found, kept = collected(rows)
+    only = [p for p in kept if "menace" not in p.text]
+    text = "When this creature enters, put a +1/+1 counter on this creature."
+    grown = "Whenever you gain life, put a +1/+1 counter on this creature."
+
+    plain = listed.Listed(found, only)
+    wide = listed.Listed(found, only, back_off=True)
+    seen = {m: set() for m in ("plain", "wide")}
+    for i in range(40):
+        seen["plain"].add(
+            plain.rewrite(card(), card(text=text), f"7:{i}")["oracle_text"]
+        )
+        seen["wide"].add(wide.rewrite(card(), card(text=text), f"7:{i}")["oracle_text"])
+
+    assert seen["plain"] == {text, grown}
+    assert seen["wide"] == {grown}
+    assert wide.status["counters: wrote a part of it"] > 5
+    assert wide.status["counters: no kept paragraph does it"] == 0
+
+
+def test_a_trigger_at_a_step_needs_no_limit_of_once_a_turn():
+    limit = "put a +1/+1 counter on this creature. this ability triggers only once each turn."
+
+    assert listed.twice("at the beginning of your upkeep,", limit)
+    assert not listed.twice("whenever you gain life,", limit)
+    assert not listed.twice("at the beginning of your upkeep,", "you gain 1 life.")
