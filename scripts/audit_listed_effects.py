@@ -195,7 +195,8 @@ def measured(cards, samples, fallback, made, steady=True):
     out["unsupported_mechanics"] = {
         m: sum(r["unsupported"][m] for r in samples) for m in TRIO
     }
-    out["examples"] = mixed.examples(samples, (PAIRED, LISTED, FULL))[:12]
+    # The first creatures the listed draw changed.
+    out["examples"] = mixed.examples(samples, (FULL, PAIRED, LISTED))[:12]
     return out
 
 

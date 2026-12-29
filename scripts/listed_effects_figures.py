@@ -43,7 +43,7 @@ def rows(first, again):
     out = []
     for name in NAMES:
         for source in (first, again):
-            for found in source["sets"].values():
+            for found in sorted(source["sets"].values(), key=lambda f: f["seeds"]):
                 made = found["variants"][FULL]
                 if name == "sharing":
                     share = made["sharing"]
