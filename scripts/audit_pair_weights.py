@@ -127,7 +127,8 @@ def replay(frames, cards, bank, first, second, seeds=SEEDS):
         )
 
 
-def report(cards, samples, fallback, first, second, train, weights, history):
+def measured(cards, samples, fallback, first, second, train, seeds=SEEDS):
+    """Everything the replay shows. The weights are reported beside it."""
     reference = printed([r for r in cards if r["year"] >= audit.YEAR])
     before = printed([r for r in cards if WINDOW <= r["year"] < audit.YEAR])
     rows = {m: banked.records(samples, m) for m in TRIO}
@@ -150,7 +151,7 @@ def report(cards, samples, fallback, first, second, train, weights, history):
                 "cards": len(before),
                 "sets": len({g for g, *_ in before}),
             },
-            "generated": {"cards": len(samples), "seeds": len(SEEDS)},
+            "generated": {"cards": len(samples), "seeds": len(seeds)},
             "matched": matched,
             "rewritten": {
                 "from_bank": sum(r["text"][BANK] != r["text"][PAIRED] for r in samples),
@@ -158,16 +159,6 @@ def report(cards, samples, fallback, first, second, train, weights, history):
                     r["text"][FITTED] != r["text"][PAIRED] for r in samples
                 ),
             },
-        },
-        "weights": {
-            "seeds": [FIT_SEEDS.start, FIT_SEEDS.stop - 1],
-            "window": [WINDOW, audit.YEAR - 1],
-            "rounds": ROUNDS,
-            "enough": ENOUGH,
-            "step_limits": list(STEP),
-            "total_limits": list(TOTAL),
-            "fitted": fitting(weights, history),
-            "values": saved(weights),
         },
         "draws": {
             m: {
@@ -204,14 +195,24 @@ def report(cards, samples, fallback, first, second, train, weights, history):
     }
 
 
-def run(path, workers):
-    cards = [r for r in catalogue(path)[2] if r["host"] == "Creature"]
-    bank, train, found, kept = single.build(cards, banked.creature_types(path))
-    weights, history = fit(single.drafts(FIT_SEEDS), cards, bank, train, found, kept)
-    print("Fitted", saved(weights), flush=True)
-    first = Mix(train, found, kept, last_weights())
-    second = Mix(train, found, kept, weights)
-    made = list(replay(single.drafts(SEEDS), cards, bank, first, second))
+def report(cards, samples, fallback, first, second, train, weights, history):
+    return {
+        **measured(cards, samples, fallback, first, second, train),
+        "weights": {
+            "seeds": [FIT_SEEDS.start, FIT_SEEDS.stop - 1],
+            "window": [WINDOW, audit.YEAR - 1],
+            "rounds": ROUNDS,
+            "enough": ENOUGH,
+            "step_limits": list(STEP),
+            "total_limits": list(TOTAL),
+            "fitted": fitting(weights, history),
+            "values": saved(weights),
+        },
+    }
+
+
+def redrawn(made, workers):
+    """Redraw the bodies of every variant and validate every set."""
     samples = []
     fallback = Counter()
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -222,6 +223,18 @@ def run(path, workers):
             samples.extend(group)
             fallback.update(counts)
     samples.sort(key=lambda r: r["seed"])
+    return samples, fallback
+
+
+def run(path, workers):
+    cards = [r for r in catalogue(path)[2] if r["host"] == "Creature"]
+    bank, train, found, kept = single.build(cards, banked.creature_types(path))
+    weights, history = fit(single.drafts(FIT_SEEDS), cards, bank, train, found, kept)
+    print("Fitted", saved(weights), flush=True)
+    first = Mix(train, found, kept, last_weights())
+    second = Mix(train, found, kept, weights)
+    made = list(replay(single.drafts(SEEDS), cards, bank, first, second))
+    samples, fallback = redrawn(made, workers)
     return report(cards, samples, fallback, first, second, train, weights, history)
 
 
