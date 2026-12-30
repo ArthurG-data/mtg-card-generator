@@ -282,16 +282,21 @@ class BoundedListed(Listed):
         mv_mode=None,
         price_tol=None,
         scorer=None,
+        rescue_over=None,
     ):
         if mv_mode not in MV_MODES:
             raise ValueError(f"Unknown mv_mode: {mv_mode}")
         if price_tol is not None and scorer is None:
             raise ValueError("price_tol requires a PriceModel scorer")
+        if rescue_over is not None and (scorer is None or price_tol is None):
+            raise ValueError("rescue_over requires both price_tol and a PriceModel scorer")
         super().__init__(found, kept, more, back_off=back_off)
         self.mv_mode = mv_mode
         self.price_tol = price_tol
         self.scorer = scorer
+        self.rescue_over = rescue_over
         self.rewrites = []
+        self.rescues = []
 
     def _within_mv(self, options, mv):
         if self.mv_mode == "near":
@@ -299,6 +304,27 @@ class BoundedListed(Listed):
         if self.mv_mode == "ceil1":
             return [p for p in options if p.mv <= mv + NEAR]
         return options
+
+    def _rescue_pool(self, card, rows, index, options, mv, group):
+        """Own-color affordable paragraphs in `options` when current text exceeds `rescue_over`."""
+        cur_score = self.scorer.score(card, "\n".join(rows))
+        if cur_score <= mv + self.rescue_over:
+            return []
+        own_opts = [
+            p for p in options if p.color == group or p.color in card["colors"]
+        ]
+        if not own_opts:
+            return []
+        limit = mv + self.price_tol
+        cands = sorted({p.text for p in own_opts})
+        full_texts = [
+            "\n".join([*rows[:index], t, *rows[index + 1 :]]) for t in cands
+        ]
+        scores = self.scorer.score_many(card, full_texts)
+        affordable = {
+            t for t, val in zip(cands, scores, strict=True) if val <= limit
+        }
+        return [p for p in own_opts if p.text in affordable]
 
     def pick_for_row(self, card, rows, index, at, key, used=()):
         """Draw a paragraph replacing `rows[index]`, respecting strength bounds."""
@@ -314,7 +340,7 @@ class BoundedListed(Listed):
             for d in choices
         ]
         found = Random(f"{key}:does").choices(choices, weights=weights)[0]
-        options = self._within_mv(
+        mv_options = self._within_mv(
             [p for p in self.options(card, at) if p.text not in used], mv
         )
         if self.price_tol is not None:
@@ -323,7 +349,7 @@ class BoundedListed(Listed):
             candidates = sorted(
                 {
                     p.text
-                    for p in options
+                    for p in mv_options
                     if p.does == found
                     or (self.back_off and p.does and set(p.does) < wanted)
                 }
@@ -335,12 +361,27 @@ class BoundedListed(Listed):
             affordable = {
                 t for t, val in zip(candidates, scores, strict=True) if val <= limit
             }
-            options = [p for p in options if p.text in affordable]
+            options = [p for p in mv_options if p.text in affordable]
+        else:
+            options = mv_options
         fit = [p for p in options if p.does == found]
         if not fit and self.back_off:
             fit = self.part(options, found, dict(zip(choices, weights)), key)
             if fit:
                 self.status[f"{at}: wrote a part of it"] += 1
+        rescued = False
+        if not fit and self.rescue_over is not None:
+            pool = self._rescue_pool(card, rows, index, mv_options, mv, group)
+            if pool:
+                weight_by_does = dict(zip(choices, weights))
+                p_choices = sorted({p.does for p in pool})
+                p_weights = [weight_by_does.get(d, 1e-6) for d in p_choices]
+                rescued_does = Random(f"{key}:rescue_does").choices(
+                    p_choices, weights=p_weights
+                )[0]
+                fit = [p for p in pool if p.does == rescued_does]
+                self.status[f"{at}: rescued"] += 1
+                rescued = True
         if not fit:
             self.status[f"{at}: no kept paragraph does it"] += 1
             return None
@@ -349,7 +390,19 @@ class BoundedListed(Listed):
             fit = near
         if own := [p for p in fit if p.color == group or p.color in card["colors"]]:
             fit = own
-        return self.worded(fit, at, key)
+        chosen = self.worded(fit, at, key)
+        if rescued:
+            self.rescues.append(
+                {
+                    "seed": int(key.split(":")[0]),
+                    "mv": mv,
+                    "cost": card["mana_cost"],
+                    "family": at,
+                    "old": rows[index],
+                    "new": chosen,
+                }
+            )
+        return chosen
 
     def rewrite(self, card, changed, key):
         """The creature with each listed-effect paragraph drawn within bounds."""
