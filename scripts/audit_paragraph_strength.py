@@ -32,7 +32,7 @@ from scripts.listed_effects import (
     masked_wide,
     named,
 )
-from scripts.own_triggers import Memory, standalone
+from scripts.own_triggers import COLLECTED, Memory, standalone
 from scripts.pair_weights import saved
 from scripts.paragraph_bank import WINDOW, Bank, collect, portable
 from scripts.paragraph_strength import (
@@ -66,11 +66,16 @@ CRITERIA_NAMES = (
 def build_capped(cards, types):
     """Wider bank with lead-aware composed mana values and capitalised cost words."""
     earlier = [r for r in cards if r["year"] < audit.YEAR]
-    train = paragraphs_only([r for r in printed_rows(earlier) if not r["desc"].payload])
-    found = list(collect(r for r in train if r["year"] >= WINDOW))
+    all_train = paragraphs_only(
+        [r for r in printed_rows(earlier) if not r["desc"].payload]
+    )
+    train = [r for r in all_train if r["year"] >= WINDOW]
+    bank_found = list(collect(train))
+    bank_kept, _ = portable(bank_found, set(types), costs=True)
+    bank = Bank(all_train, bank_found, bank_kept)
+    found = list(collect(train, COLLECTED))
     kept, _ = portable(found, set(types), costs=True)
     kept, _ = standalone(kept)
-    bank = Bank(train, found, kept)
     recent = [r for r in printed_rows(cards) if WINDOW <= r["year"] < audit.YEAR]
     seen = list(collect_listed(paragraphs_only(recent)))
     held, dropped = portable(

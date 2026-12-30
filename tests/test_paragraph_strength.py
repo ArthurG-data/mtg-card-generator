@@ -257,3 +257,58 @@ def test_bounded_listed_requires_scorer_for_price_tol():
         BoundedListed([], [], price_tol=0.75, scorer=None)
     with pytest.raises(ValueError):
         BoundedListed([], [], mv_mode="bogus")
+
+
+def test_build_capped_matches_wider_bank_structure():
+    # Build synthetic cards across pre-WINDOW (2015) and WINDOW (2020-2022) sets
+    # including a non-listed static/activation/event paragraph and a listed paragraph.
+    cards = []
+    for i, code in enumerate(("S1", "S2", "S3")):
+        year = 2020 + i
+        cards.append(
+            {
+                "set": code,
+                "year": year,
+                "host": "Creature",
+                "mv": 2,
+                "pips": "G",
+                "rarity": "common",
+                "text": "{1}, sacrifice another creature: This creature gets +2/+2 until end of turn.",
+                "keywords": [],
+            }
+        )
+        cards.append(
+            {
+                "set": code,
+                "year": year,
+                "host": "Creature",
+                "mv": 3,
+                "pips": "U",
+                "rarity": "common",
+                "text": "When this creature enters, draw a card.",
+                "keywords": [],
+            }
+        )
+    # Include a pre-WINDOW card (2014) to verify train is filtered to >= WINDOW.
+    cards.append(
+        {
+            "set": "OLD",
+            "year": 2014,
+            "host": "Creature",
+            "mv": 2,
+            "pips": "W",
+            "rarity": "common",
+            "text": "When this creature enters, tap target creature an opponent controls.",
+            "keywords": [],
+        }
+    )
+    wide, lost_w = listed_audit.build(cards, set(), strict=True, tokens=True)
+    capped, lost_c = strength_audit.build_capped(cards, set())
+    assert lost_w == lost_c
+    for i in range(1, 7):
+        assert len(wide[i]) == len(capped[i])
+    assert [p.text.lower() for p in wide[3]] == [p.text.lower() for p in capped[3]]
+    assert [p.text.lower() for p in wide[5]] == [p.text.lower() for p in capped[5]]
+    assert any("Sacrifice another creature:" in p.text for p in capped[3])
+    assert not any("Sacrifice another creature:" in p.text for p in wide[3])
+
