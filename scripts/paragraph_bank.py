@@ -41,6 +41,8 @@ CONDITION = r"(?:as long as|during) [^,.]+"
 LEADING = re.compile(rf"({CONDITION}), (.*)")
 TRAILING = re.compile(rf"(.*?) ({CONDITION})\.$")
 SENTENCE = re.compile(r"(^|[.:] )([a-z])")
+# Words after a comma in an activation cost, such as "{1}, Sacrifice ...:".
+COST_WORD = re.compile(r"(, )([a-z])")
 # Subtypes that print capitalises and that a paragraph may name on any card.
 NAMES = re.compile(
     r"\b(?:plains|island|swamp|mountain|forest|equipment|aura|vehicle|treasure|food"
@@ -140,14 +142,20 @@ def symbols(text):
     return SYMBOL.findall(text)
 
 
-def printed_case(text):
-    """Sentence case and upper case symbols, as the generator writes rules."""
+def printed_case(text, costs=False):
+    """Sentence case and upper case symbols, as the generator writes rules.
+
+    `costs` also capitalises cost words after a comma before ": ".
+    """
     text = SENTENCE.sub(lambda m: m.group(1) + m.group(2).upper(), text)
+    if costs and ": " in text:
+        cost, sep, body = text.partition(": ")
+        text = COST_WORD.sub(lambda m: m.group(1) + m.group(2).upper(), cost) + sep + body
     text = NAMES.sub(lambda m: m.group(0).capitalize(), text)
     return SYMBOL.sub(lambda m: "{" + m.group(1).upper() + "}", text)
 
 
-def portable(found, types, payload=False, mask=None, lead_sets=LEAD_SETS):
+def portable(found, types, payload=False, mask=None, lead_sets=LEAD_SETS, costs=False):
     """Paragraphs that can move to another card, and why the others cannot.
 
     `payload` says whether the paragraphs carry one of the generator's listed effects.
@@ -183,7 +191,7 @@ def portable(found, types, payload=False, mask=None, lead_sets=LEAD_SETS):
         elif len(clauses[clause]) < CLAUSE_SETS:
             reason = "rare clause"
         else:
-            written = printed_case(p.text)
+            written = printed_case(p.text, costs=costs)
             again = describe(written)
             same = does(written) == (p.does, False)
             if again.kinds == (p.kind,) and again.payload == payload and same:
