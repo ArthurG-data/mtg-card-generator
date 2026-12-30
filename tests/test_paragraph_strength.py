@@ -102,9 +102,29 @@ def test_price_model_matches_exact_color_power_v2():
     queries = []
     for stage in (0, 1, 2):
         queries.extend([r for r in scorer.train if r["stage"] == stage][-5:])
-    exact = forecast(COLOR_POWER, scorer.train, queries)[-1] @ SUPPORT
-    fast = scorer.expected_mvs(queries)
-    assert np.max(np.abs(exact - fast)) < 1e-12
+    exact_probs = forecast(COLOR_POWER, scorer.train, queries)[-1]
+    fast_probs = scorer.probabilities(queries)
+    assert np.max(np.abs(exact_probs - fast_probs)) < 1e-13
+    assert np.max(np.abs(exact_probs @ SUPPORT - scorer.expected_mvs(queries))) < 1e-12
+
+
+def test_rebuild_fast_matches_exact_rebuild():
+    from generation.color_budget import ColorBudget
+    from scripts import audit_color_generation as audit
+    from scripts import audit_effect_weights as single
+    from scripts.audit_set_mechanics import rebuild
+
+    frame, draw_seed = next(iter(single.drafts(range(481, 482))))
+    budget = ColorBudget(audit.YEAR)
+    scorer = PriceModel(audit.YEAR)
+    exact_variants = {"base": frame.copy()}
+    fast_variants = {"base": frame.copy()}
+    exact_fb = rebuild(budget, draw_seed, exact_variants, {}, {})
+    fast_fb = strength_audit.rebuild_fast(
+        budget, scorer, draw_seed, fast_variants, {}, {}
+    )
+    assert exact_fb == fast_fb
+    assert exact_variants["base"].equals(fast_variants["base"])
 
 
 def test_bounded_listed_unbounded_matches_listed_exactly():

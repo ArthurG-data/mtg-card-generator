@@ -4,7 +4,6 @@ from collections import defaultdict
 from random import Random
 
 import numpy as np
-from scipy.spatial.distance import cdist
 from scipy.special import ndtr, stdtr
 from sklearn.feature_extraction import DictVectorizer
 
@@ -34,7 +33,7 @@ MV_MODES = (None, "near", "ceil1")
 
 
 class PriceModel:
-    """Exact pre-fitted color_power_v2 expected-mana-value scorer."""
+    """Exact pre-fitted color_power_v2 distribution and expected-mana-value scorer."""
 
     def __init__(self, year=audit.YEAR):
         self.year = year
@@ -50,7 +49,7 @@ class PriceModel:
             if stage == 2:
                 loc = probs @ SUPPORT
             fit = np.flatnonzero(stages == stage)
-            vec = DictVectorizer(sparse=False)
+            vec = DictVectorizer(sparse=(stage == 2))
             x = vec.fit_transform(
                 features(self.train[i], stage, layer, body="green_power", era=True)
                 for i in fit
@@ -77,13 +76,15 @@ class PriceModel:
                 else:
                     self.s1 = (vec, beta, spread, thresholds.copy())
             else:
-                self.s2 = (vec, x, y[fit] - loc[fit])
+                x_t = x.T.tocsc()
+                x_n2 = np.asarray(x.multiply(x).sum(axis=1)).ravel()
+                self.s2 = (vec, x_t, x_n2, y[fit] - loc[fit])
         self._cache = {}
 
-    def expected_mvs(self, rows):
-        """Exact color_power_v2 expected mana value for each query row."""
+    def probabilities(self, rows):
+        """Exact color_power_v2 mana-value distribution for each query row."""
         if not rows:
-            return np.array([], dtype=float)
+            return np.zeros((0, len(SUPPORT)), dtype=float)
         low = np.array([max(1, len(r["pips"])) for r in rows])
         loc = np.zeros(len(rows))
         vec0, beta0, spread0, thr0 = self.s0
@@ -106,30 +107,44 @@ class PriceModel:
             cdf1 = ndtr((thr1 - loc[use1, None]) / spread1)
             cdf1[CUTS < low[use1, None]] = 0
             probs[use1] = np.diff(cdf1, axis=1, prepend=0.0, append=1.0)
-        prior_ev = probs @ SUPPORT
         use2 = np.array([r["stage"] == 2 for r in rows])
-        out = prior_ev.copy()
         if use2.any():
-            vec2, x2, res2 = self.s2
+            prior_ev = probs @ SUPPORT
+            vec2, x2_t, x2_n2, res2 = self.s2
             idx2 = np.flatnonzero(use2)
             q2 = vec2.transform(
                 features(rows[i], 2, "neighbors", body="green_power", era=True)
                 for i in idx2
             )
-            k = min(15, len(x2))
+            q2_n2 = np.asarray(q2.multiply(q2).sum(axis=1)).ravel()
+            result = np.zeros((len(idx2), len(SUPPORT)))
+            k = min(15, len(res2))
+            prior2 = prior_ev[idx2]
+            low2 = low[idx2]
             for start in range(0, len(idx2), 256):
                 sl = slice(start, start + 256)
-                d = cdist(q2[sl], x2, "sqeuclidean")
+                d = np.maximum(
+                    0.0,
+                    q2_n2[sl, None] + x2_n2[None, :] - 2.0 * (q2[sl] @ x2_t).toarray(),
+                )
                 max_d = np.partition(d, k - 1, axis=1)[:, k - 1]
                 ii, jj = np.nonzero(d <= max_d[:, None] + 1e-10)
                 w = 1.0 / (0.25 + d[ii, jj])
-                v = np.clip(
-                    prior_ev[idx2[sl]][ii] + res2[jj], low[idx2[sl]][ii], SUPPORT[-1]
+                v = np.clip(prior2[sl][ii] + res2[jj], low2[sl][ii], SUPPORT[-1])
+                integer = v.astype(int)
+                part = v - integer
+                np.add.at(result[sl], (ii, integer - 1), w * (1 - part))
+                np.add.at(
+                    result[sl], (ii, np.minimum(integer, len(SUPPORT) - 1)), w * part
                 )
-                num = np.bincount(ii, weights=w * v, minlength=len(idx2[sl]))
-                den = np.bincount(ii, weights=w, minlength=len(idx2[sl]))
-                out[idx2[sl]] = num / den
-        return out
+            probs[idx2] = result / result.sum(axis=1, keepdims=True)
+        return probs
+
+    def expected_mvs(self, rows):
+        """Exact color_power_v2 expected mana value for each query row."""
+        if not rows:
+            return np.array([], dtype=float)
+        return self.probabilities(rows) @ SUPPORT
 
     def row(self, cost, mv, rarity, keywords, front, text, pt=NEUTRAL_BODY):
         """A color_power_v2 query row for one creature at starting body `pt`."""
@@ -155,24 +170,73 @@ class PriceModel:
         )
         return None if built is None else dict(built, pt=tuple(pt))
 
-    def score(self, card, text, pt=NEUTRAL_BODY):
-        """Expected mana value of `card` with `text` at starting body `pt`."""
+    def score_many(self, card, texts, pt=NEUTRAL_BODY):
+        """Batch expected mana values of `card` across candidate `texts` at `pt`."""
+        if not texts:
+            return []
         front = tuple(
             t
             for t in card["type_line"].split(" — ")[0].split()
             if t in {"Creature", "Artifact", "Enchantment"}
         )
         keywords = tuple(sorted(card["keywords"]))
-        key = (card["mana_cost"], card["rarity_name"], keywords, front, text, tuple(pt))
-        if key not in self._cache:
-            mv, _ = mana(card["mana_cost"])
-            built = self.row(
-                card["mana_cost"], mv, card["rarity_name"], keywords, front, text, pt
-            )
-            self._cache[key] = (
-                float("inf") if built is None else float(self.expected_mvs([built])[0])
-            )
-        return self._cache[key]
+        body = tuple(pt)
+        keys = [
+            (card["mana_cost"], card["rarity_name"], keywords, front, text, body)
+            for text in texts
+        ]
+        missing = {}
+        mv = None
+        for key, text in zip(keys, texts, strict=True):
+            if key not in self._cache and key not in missing:
+                if mv is None:
+                    mv, _ = mana(card["mana_cost"])
+                built = self.row(
+                    card["mana_cost"], mv, card["rarity_name"], keywords, front, text, body
+                )
+                if built is None:
+                    self._cache[key] = float("inf")
+                else:
+                    missing[key] = built
+        if missing:
+            vals = self.expected_mvs(list(missing.values()))
+            for key, val in zip(missing, vals, strict=True):
+                self._cache[key] = float(val)
+        return [self._cache[key] for key in keys]
+
+    def score(self, card, text, pt=NEUTRAL_BODY):
+        """Expected mana value of `card` with `text` at starting body `pt`."""
+        return self.score_many(card, [text], pt)[0]
+
+    def warm_samples(self, samples, methods, bodies=(NEUTRAL_BODY, None)):
+        """Batch-populate cache for all `(sample, method, body)` queries."""
+        missing = {}
+        for sample in samples:
+            front = tuple(sample["front"])
+            keywords = tuple(sorted(sample["keywords"]))
+            for method in methods:
+                text = sample["text"][method]
+                for pt in bodies:
+                    body = tuple(sample["body"][method] if pt is None else pt)
+                    key = (sample["cost"], sample["rarity"], keywords, front, text, body)
+                    if key not in self._cache and key not in missing:
+                        built = self.row(
+                            sample["cost"],
+                            sample["mv"],
+                            sample["rarity"],
+                            keywords,
+                            front,
+                            text,
+                            body,
+                        )
+                        if built is None:
+                            self._cache[key] = float("inf")
+                        else:
+                            missing[key] = built
+        if missing:
+            vals = self.expected_mvs(list(missing.values()))
+            for key, val in zip(missing, vals, strict=True):
+                self._cache[key] = float(val)
 
     def score_sample(self, sample, method, pt=None):
         """Expected mana value of an audit sample under `method` at starting body `pt`."""
@@ -256,18 +320,20 @@ class BoundedListed(Listed):
         if self.price_tol is not None:
             limit = mv + self.price_tol
             wanted = set(found)
-            candidates = {
-                p.text
-                for p in options
-                if p.does == found or (self.back_off and p.does and set(p.does) < wanted)
-            }
+            candidates = sorted(
+                {
+                    p.text
+                    for p in options
+                    if p.does == found
+                    or (self.back_off and p.does and set(p.does) < wanted)
+                }
+            )
+            full_texts = [
+                "\n".join([*rows[:index], t, *rows[index + 1 :]]) for t in candidates
+            ]
+            scores = self.scorer.score_many(card, full_texts)
             affordable = {
-                t
-                for t in candidates
-                if self.scorer.score(
-                    card, "\n".join([*rows[:index], t, *rows[index + 1 :]])
-                )
-                <= limit
+                t for t, val in zip(candidates, scores, strict=True) if val <= limit
             }
             options = [p for p in options if p.text in affordable]
         fit = [p for p in options if p.does == found]

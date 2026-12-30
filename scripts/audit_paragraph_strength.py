@@ -6,10 +6,12 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
+from random import Random
 
 import numpy as np
 
 from generation.color_budget import ColorBudget
+from generation.validators import validate_generated_set
 from models.vanilla_budget import mana
 from scripts import audit_color_generation as audit
 from scripts import audit_effect_weights as single
@@ -21,7 +23,7 @@ from scripts import audit_trigger_mix as mixed
 from scripts.audit_ability_census import printed
 from scripts.audit_effect_distributions import catalogue
 from scripts.audit_linked_creature_effects import eligible
-from scripts.audit_set_mechanics import paragraphs_only, rebuild
+from scripts.audit_set_mechanics import paragraphs_only
 from scripts.creature_ability_counts import printed_rows
 from scripts.listed_effects import (
     collect as collect_listed,
@@ -172,25 +174,118 @@ def observe(seed, variants, notes, methods=ALL):
     return out
 
 
-def batch(drafts, methods=ALL):
+def body_options_fast(scorer, requests):
+    """Exact equivalent of audit_set_mechanics.body_options using a pre-fitted PriceModel."""
+    requests = list(requests)
+    queries = [dict(row, pt=body) for row, prior, _, _ in requests for body in prior]
+    if not queries:
+        return [{} for _ in requests]
+    probabilities = scorer.probabilities(queries)
+    offset = 0
+    results = []
+    for row, prior, _, extra in requests:
+        block = probabilities[offset : offset + len(prior)]
+        offset += len(prior)
+        mv = row["mv"]
+        likelihood = (1 - extra) * block[:, mv - 1]
+        if extra and mv > 1:
+            likelihood = likelihood + extra * block[:, mv - 2]
+        weights = np.array(list(prior.values())) * likelihood
+        total = float(weights.sum())
+        results.append(
+            {
+                body: float(w / total)
+                for body, w in zip(prior, weights, strict=True)
+                if w > 0
+            }
+            if total > 0
+            else {}
+        )
+    return results
+
+
+def rebuild_fast(budget, scorer, draw_seed, variants, cache, priced):
+    """Exact equivalent of audit_set_mechanics.rebuild without re-fitting per seed."""
+    pending = []
+    requests = {}
+    for method, frame in variants.items():
+        for pos, (idx, c) in enumerate(
+            zip(frame.index, frame.to_dict("records"), strict=True)
+        ):
+            if not eligible(c):
+                continue
+            text, extra = c["oracle_text"], 0.0
+            if idx in priced.get(method, {}):
+                text, extra = priced[method][idx]
+            key = (
+                c["mana_cost"],
+                c["rarity_name"],
+                c["type_line"].split(" — ")[0],
+                tuple(c["keywords"]),
+                tuple(c["abilities"]),
+                text,
+                extra,
+            )
+            if key not in cache and key not in requests:
+                prepared = budget._prepare(dict(c, oracle_text=text))
+                if isinstance(prepared, str):
+                    cache[key] = None
+                else:
+                    requests[key] = (*prepared, extra)
+            pending.append((method, pos, idx, key))
+    for key, options in zip(
+        requests, body_options_fast(scorer, requests.values()), strict=True
+    ):
+        cache[key] = (
+            (list(options), list(options.values()), requests[key][2])
+            if options
+            else None
+        )
+    fallback = Counter()
+    for method, pos, idx, key in pending:
+        if cache[key] is None:
+            fallback[method] += 1
+            continue
+        choices, weights, delta = cache[key]
+        power, toughness = Random(f"{draw_seed}:{pos}:color-body").choices(
+            choices, weights=weights
+        )[0]
+        variants[method].loc[idx, ["power", "toughness", "stats"]] = [
+            power - delta,
+            toughness - delta,
+            power + toughness - 2 * delta,
+        ]
+    for method, frame in variants.items():
+        check = validate_generated_set(frame, require_synthesis=True)
+        if not check.is_valid:
+            raise ValueError((method, check.errors))
+    return fallback
+
+
+def batch(drafts, methods=ALL, scorer=None):
     budget = ColorBudget(audit.YEAR)
+    scorer = PriceModel(audit.YEAR) if scorer is None else scorer
     cache = {}
     rows = []
     status = Counter()
     for seed, draw_seed, variants, notes, priced in drafts:
-        status.update(rebuild(budget, draw_seed, variants, cache, priced))
+        status.update(rebuild_fast(budget, scorer, draw_seed, variants, cache, priced))
         rows.extend(observe(seed, variants, notes, methods))
         print("Validated", seed, flush=True)
     return rows, status
 
 
-def redrawn(drafts, workers, methods=ALL):
-    batches = [drafts[i : i + 4] for i in range(0, len(drafts), 4)]
-    run_batch = partial(batch, methods=methods)
+def redrawn(drafts, workers, methods=ALL, scorer=None):
+    if not drafts:
+        return [], Counter()
     if workers == 1:
-        parts = [run_batch(group) for group in batches]
+        parts = [batch(drafts, methods=methods, scorer=scorer)]
     else:
-        with ProcessPoolExecutor(max_workers=workers) as pool:
+        chunks = min(workers, len(drafts))
+        size = (len(drafts) + chunks - 1) // chunks
+        batches = [drafts[i : i + size] for i in range(0, len(drafts), size)]
+        run_batch = partial(batch, methods=methods)
+        with ProcessPoolExecutor(max_workers=chunks) as pool:
             parts = list(pool.map(run_batch, batches))
     samples = [row for rows, _ in parts for row in rows]
     fallback = sum((count for _, count in parts), Counter())
@@ -403,6 +498,7 @@ def card_examples(samples, scorer):
 
 def measured(cards, samples, fallback, made, bounds, scorer):
     """One set of drafts: census, strength metrics, decisions and examples."""
+    scorer.warm_samples(samples, ALL)
     reference = printed([r for r in cards if r["year"] >= audit.YEAR])
     rows = {m: banked.records(samples, m) for m in ALL}
     out = {"variants": {}, "written": {}}
@@ -501,7 +597,7 @@ def run(path, workers, sets=None):
     for key, seeds in sets.items():
         made = {m: draws(wide, capped, m, weights, scorer) for m in ALL}
         found = list(replay(single.drafts(seeds), cards, made, seeds))
-        samples, fallback = redrawn(found, workers, ALL)
+        samples, fallback = redrawn(found, workers, ALL, scorer=scorer)
         out["sets"][key] = {
             "seeds": [seeds.start, seeds.stop - 1],
             **measured(cards, samples, fallback, made, bounds, scorer),
